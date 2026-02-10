@@ -1,8 +1,9 @@
 # Tatians React UI Library — Production Monorepo
 
-A production-ready, enterprise-grade React UI component library built with modern tooling.
+Librería de componentes React y Next Js, diseñada como punto de partida para una librería de componentes para aplicaciones web.
 
-## 📦 Structure
+
+## 📦 Estructura
 
 ```
 tatians-react-ui-lib/
@@ -62,17 +63,17 @@ cd apps/storybook
 pnpm storybook
 ```
 
-## 🎯 Key Technologies
+## 🎯 Tecnologías claves
 
 - **Monorepo**: Turborepo + pnpm workspaces
 - **Build**: tsup (library) + Vite (apps)
-- **Testing**: Vitest (unit) + Playwright (e2e)
+- **Testing**: Vitest (unit) + Cypress (e2e)
 - **Documentation**: Storybook 7
 - **Styling**: CSS Modules + CSS Variables
 - **Language**: TypeScript (strict mode)
 - **Accessibility**: WCAG 2.1 AA ready
 
-## 📐 Architecture
+## 📐 Arquitectura
 
 ### packages/ui
 The core UI library with:
@@ -81,23 +82,22 @@ The core UI library with:
 - **Utils**: Helper functions and hooks
 - **Exports**: ES Modules, CommonJS, TypeScript declarations
 
-### apps/demo
+### Aplicación Demo (apps/demo)
 Vite + React application demonstrating library usage.
 
 ### apps/storybook
 Component playground and documentation with Storybook 7.
 
-## 🧪 Testing Strategy
+## 🧪 Estrategia de pruebas
 
 - **Unit Tests**: Vitest + React Testing Library (components/utils)
-- **E2E Tests**: Playwright (demo app interactions)
+- **E2E Tests**: Cypress (demo app interactions)
 - **Accessibility**: Built-in a11y addon in Storybook
 
-## 🎨 Design System
+## 🎨 Sistema de Diseño (Design System)
 
-- **CSS Modules**: Component-scoped styling
+- **CSS plano**: Component-scoped styling
 - **CSS Variables**: Token-based theming (colors, spacing, radius)
-- **Dark Mode**: Automatic via `prefers-color-scheme`
 - **No Runtime CSS**: Zero CSS-in-JS overhead
 
 ## 📋 Requirements Met
@@ -107,7 +107,7 @@ Component playground and documentation with Storybook 7.
 ✅ Vite for local development  
 ✅ tsup for production builds  
 ✅ Storybook 7 as consuming app  
-✅ CSS Modules + CSS Variables  
+✅ CSS plano + CSS Variables  
 ✅ TypeScript strict mode  
 ✅ Accessibility-ready structure  
 ✅ Server Components compatible  
