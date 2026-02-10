@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# Turbo - Caché del sistema de build Turbo
+.turbo/
+
+# Storybook - Build compilado de Storybook
+storybook-static/
+
+# Environment variables - Archivos de configuración sensibles
+.env
+.env.local
+.env.*.local
+
+# Test coverage - Reportes de cobertura de tests
+coverage/
+
+# Temporary files
+temp_constitution.txt

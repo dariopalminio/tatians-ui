@@ -1,0 +1,112 @@
+# Contributing to My React UI Library
+
+## Local Development Setup
+
+### Prerequisites
+- Node.js 18+ or higher
+- pnpm 8+
+
+### Getting Started
+
+1. Clone the repository
+2. Run `pnpm install`
+3. Run `pnpm dev` to start development servers
+
+### Development Workflow
+
+#### Working in packages/ui
+```bash
+cd packages/ui
+pnpm dev         # Start Vite dev server
+pnpm build       # Build with tsup
+pnpm test        # Run unit tests
+```
+
+#### Running Storybook
+```bash
+cd apps/storybook
+pnpm storybook
+```
+
+#### Running Demo App
+```bash
+cd apps/demo
+pnpm dev
+```
+
+### Testing
+
+**Unit Tests:**
+```bash
+pnpm test
+```
+
+**E2E Tests:**
+```bash
+pnpm exec playwright test
+pnpm exec playwright test --ui  # Interactive mode
+```
+
+### Code Quality
+
+**Linting:**
+```bash
+pnpm lint
+```
+
+**Formatting:**
+```bash
+pnpm format
+```
+
+## Adding New Components
+
+1. Create component in `packages/ui/src/components/<ComponentName>/`
+2. Add TypeScript interface and stories
+3. Add unit tests
+4. Export from `packages/ui/src/index.ts`
+5. Update Storybook if adding docs
+
+### Component Structure
+```
+ComponentName/
+├── ComponentName.tsx       # Component implementation
+├── ComponentName.module.css # Styles
+├── ComponentName.test.tsx   # Unit tests
+├── ComponentName.stories.tsx # Storybook stories
+└── index.ts               # Exports
+```
+
+## CSS Guidelines
+
+- Use CSS Modules for component scoping
+- Reference CSS variables for tokens (colors, spacing, etc.)
+- No CSS-in-JS or inline styles in components
+- Dark mode support via `prefers-color-scheme`
+
+## Accessibility
+
+All components must meet WCAG 2.1 AA standards:
+- Proper ARIA attributes
+- Keyboard navigation support
+- Focus management
+- Color contrast ratios
+- Reduced motion support
+
+## Commit Convention
+
+Follow conventional commits:
+```
+feat: add new Button component
+fix: resolve focus management issue
+docs: update contribution guide
+chore: update dependencies
+```
+
+## Before Submitting a PR
+
+- [ ] Code lint passes (`pnpm lint`)
+- [ ] Tests pass (`pnpm test`)
+- [ ] Storybook stories updated
+- [ ] Accessibility verified
+- [ ] Commit messages follow convention

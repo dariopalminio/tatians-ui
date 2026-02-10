@@ -1,0 +1,24 @@
+/* design tokens */
+:root {
+  --ui-primary: #2563eb;
+  --ui-secondary: #64748b;
+}
+
+/* button */
+.ui-button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+.ui-button--primary {
+  background: var(--ui-primary);
+  color: white;
+}
+
+.ui-button--secondary {
+  background: var(--ui-secondary);
+  color: white;
+}

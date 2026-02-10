@@ -1,0 +1,19 @@
+.ui-button {
+  font-family: var(--ui-font-family, system-ui, sans-serif);
+  padding: 0.5rem 1rem;
+  border-radius: var(--ui-radius, 6px);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Variants */
+.ui-button--primary {
+  background-color: var(--ui-color-primary, #2563eb);
+  color: white;
+}
+
+.ui-button--secondary {
+  background-color: var(--ui-color-secondary, #e5e7eb);
+  color: #111827;
+}

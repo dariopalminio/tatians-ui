@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@tatians-react-ui-lib/ui": ["../../packages/ui/src"]
+    }
+  },
+  "include": ["src"]
+}
