@@ -54,7 +54,7 @@ pnpm build
 pnpm test
 
 # E2E tests
-pnpm exec playwright test
+pnpm cy:open
 ```
 
 ### Storybook
