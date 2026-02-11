@@ -1,13 +1,4 @@
-# Feature Specification: Tatians React UI Library — Project Specification
-
-**Feature Branch**: `01-project-initial-structure`  
-**Created**: 2026-02-10  
-**Status**: Implemented 
-
-## Project Overview
-**Tatians React UI Library** es una librería de componentes React moderna, accesible y personalizable, diseñada como punto de partida para una librería de componentes para aplicaciones web de nivel empresarial.
-
-El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incluyendo configuración de monorepo con Turborepo, testing automatizado y documentación con Storybook.
+# Technical Implementation Plan: Estructura de Proyecto para Tatians React UI Library
 
 ## Stack Tecnológico
 
@@ -23,11 +14,14 @@ El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incl
 - **Component Bundler**: tsup (ESM + CJS)
 - **Component Documentation**: Storybook 7.6+
 - **Testing Framework**: Vitest 4.0+
-- **E2E Testing**: Playwright 1.40+
+- **E2E Testing**: Cypress 14.5.4
 - **Code Quality**: TypeScript, ESLint, Prettier
 
 ### Styling
-- **CSS Modules** (default)
+- **CSS plano + variables (design tokens) + convención de clases.** (default)
+- **No CSS Modules en runtime
+- **No CSS-in-JS
+- **No side effects raros
 - **CSS Variables** (para temas)
 - **Zero CSS-in-JS runtime**
 
@@ -136,7 +130,7 @@ pnpm build    # Build estático en storybook-static/
 ```
 components/ComponentName/
 ├── ComponentName.tsx       # Lógica del componente
-├── ComponentName.module.css # Estilos
+├── ComponentName.css # Estilos
 ├── ComponentName.stories.tsx # Historias de Storybook
 ├── ComponentName.test.tsx    # Tests unitarios
 └── index.ts              # Exportación
@@ -148,14 +142,14 @@ components/ComponentName/
 - JSDoc para APIs públicas
 
 ### Styling
-- CSS Modules para escopeo local
+- CSS para escopeo local
 - CSS Variables para temas
 - Sin colores hardcodeados en componentes
 
 ### Testing
 - Mínimo coverage: 80%
 - Vitest para pruebas unitarias
-- Playwright para E2E
+- Cypress para E2E
 
 ## Build Output
 
@@ -171,7 +165,7 @@ La librería es **totalmente compatible con Next.js 13.4+** (App Router):
 ### ✅ Características de compatibilidad:
 - Todos los componentes incluyen directiva `"use client"`
 - Exportación ESM/CJS dual para máxima compatibilidad
-- CSS Modules nativamente soportados por Next.js
+- CSS soportados por Next.js
 - Tipos TypeScript completos
 - React 18.2.0+ como peer dependency
 
