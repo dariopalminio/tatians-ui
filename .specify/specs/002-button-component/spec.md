@@ -43,6 +43,11 @@ El componente debe exponer y respetar estrictamente la siguiente interfaz de pro
 *   La ejecución de la acción (`onClick`) debe ser delegada totalmente al padre.
 *   El botón no debe decidir por sí mismo cuándo habilitarse o deshabilitarse; debe obedecer ciegamente a la prop `isDisabled`.
 
+### FR-04: Testing IDs como API pública
+*   El componente debe generar "data-testid" (para testing E2E) en el html.
+*   El componente debe generar "data-testid" por defecto basado en variant.
+*   El suario puede sobrescribir "data-testid" si necesita con la propiedad "testId" del componente.
+
 ## 4. Requisitos de Diseño y UX
 *   **Feedback Visual:** Debe tener estados visuales claros para `:hover`, `:active` (presionado) y `:focus-visible` (para navegación por teclado).
 *   **Contenido:** Debe aceptar contenido hijo arbitrario (texto, iconos o ambos) mediante la composición (ej. `children` o slots).

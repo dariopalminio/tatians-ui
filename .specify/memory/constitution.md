@@ -24,8 +24,8 @@ Reglas obligatorias:
 
 **Rationale**: Type safety previene bugs en tiempo de compilación, mejora DX y permite refactorización segura.
 
-### III. Test-First Obligatorio
-TDD es mandatorio para componentes nuevos y cambios de comportamiento.
+### III. Test Obligatorio
+El testing es mandatorio para componentes nuevos y cambios de comportamiento.
 Requisitos:
 - Tests unitarios ANTES de implementación (red-green-refactor)
 - Mínimo coverage: 80% por componente
@@ -35,7 +35,13 @@ Requisitos:
 
 **Rationale**: Tests mantienen código confiable, documentan comportamiento esperado, aseguran compatibilidad.
 
-### IV. CSS plano + Zero-Runtime Styling
+### IV. Testing IDs como API pública
+Los test IDs (para E2E Testing) son parte del contrato del componente.
+- Los componentes deben incluir un "data-testid" en su html generado (en el DOM).
+- Componente genera "data-testid" por defecto basado en variant.
+- Usuario puede sobrescribir "data-testid" si necesita mediante propiedad llamada "testId".
+
+### V. CSS plano + Zero-Runtime Styling
 El styling del Design System DEBE implementarse exclusivamente con CSS plano, variables CSS y convención explícita de clases.
 Principios:
 - El sistema de estilos NO introduce lógica ni dependencias en runtime.
@@ -51,7 +57,7 @@ Restricciones obligatorias
 
 **Rationale**: Minimiza bundle size, maximiza performance, facilita theming, compatible con Next.js App Router.
 
-### V. Next.js Compatibility
+### VI. Next.js Compatibility
 Todos los componentes DEBEN ser compatibles con Next.js 13.4+ (App Router).
 Requisitos:
 - Directiva `"use client"` en componentes interactivos
