@@ -1,4 +1,4 @@
-# Technical Implementation Plan: Estructura de Proyecto para Tatians React UI Library
+# Technical Implementation Plan: Estructura de Proyecto para React UI Library
 
 ## Stack Tecnológico
 

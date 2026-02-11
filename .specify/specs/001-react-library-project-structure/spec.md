@@ -1,4 +1,4 @@
-# Feature Specification: Estructura de Proyecto para Tatians React UI Library
+# Feature Specification: Estructura de Proyecto para React UI Library
 
 **Feature Branch**: `master`  
 **Created**: 2026-02-10  
