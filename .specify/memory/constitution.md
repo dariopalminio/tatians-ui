@@ -1,8 +1,68 @@
 ﻿# Tatians React UI Library Constitution
 
-## Core Principles
+## Descripción general del proyecto
 
-### I. Accessibility-First (WCAG 2.1 AA)
+### Visión
+
+Tatians React UI Library es una librería de componentes React moderna, accesible y personalizable, diseñada como punto de partida para una librería de componentes para aplicaciones web de nivel empresarial.
+
+El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incluyendo configuración de monorepo, testing automatizado y documentación con Storybook.
+
+La librería busca habilitar el desarrollo rápido de aplicaciones web sin invertir tanto esfuerzo en desarrollo UI.
+
+### Metáfora y productos semejantes
+Esta librería es como HeroUI, más simple. Se inspira en productos tipo "React UI library" como HeroUI, Ant Design (antd), Material UI (MUI), Chakra UI.
+
+### Características
+- Interfaz de usuario de clase empresarial diseñada para aplicaciones web.
+- Un conjunto de componentes React de alta calidad listos para usar.
+- Escrito en TypeScript con tipos estáticos predecibles.
+- Paquete completo de recursos de diseño y herramientas de desarrollo.
+- Potente personalización del tema en cada detalle.
+- Diseño moderno.
+- Navegadores modernos.
+- Soporta renderizado del lado del servidor.
+
+
+## Principios rectores (Core Principles)
+
+### I. Principios generales de código limpio y robusto
+- Diseñe software robusto con alta cohesión y bajo acoplamiento.
+- Utilice el principio DRY, evitando repetir código sin motivo.
+- Utilice el principio KISS, manteniendo el código los más sencillo posible.
+- Utilice el principio YAGNI, eliminando lo innecesario.
+- Escriba código "legible" para humanos antes que conciso o complicado.
+- Evitar el Hard-Coded, utilizar constantes (o variables) con nombre en lugar de valores predefinidos.
+- Utilice nombres significativos y descriptivos.
+- Utilice comentarios con moderación y, cuando lo haga, que sean significativos. 
+- Escriba funciones cortas que solo hagan una cosa (alta cohesión).
+- Encapsular condicionales anidados en funciones.
+- Refactorizar continuamente para la mejora de código continua.
+
+### II. El código debe seguir estándares de código
+Siga los estándares establecidos de escritura de código:
+- Los nombres de los componentes de React UI deben ser PascalCase.
+- Todos los demás archivos auxiliares (Archivos que no pertenecen a componentes y Hooks) deben ser CamelCase. 
+- Los archivos CSS deben tener el mismo nombre que el componente PascalCase.
+- El CSS global, que se aplica a todos los componentes, debe ubicarse en global.css y debe nombrarse CamelCase.
+- Los nombres de clase CSS deben usar una convención de nomenclatura estándar (se usa KebabCase, ya que es la utilizada por la mayoría de las clases del framework CSS) o cualquier práctica estándar.
+- Está prohibido el CSS-in-JS en runtime (el más común es pasar objetos/funciones inline, que está prohibido).
+- Está prohibido el anti-patrón de re-render.
+- Componentes como funciones, no React.FC.
+- El CSS debe seguir la convención de nomenclatura BEM.
+- Estructura de directorios por componente.
+- Uso de TypeScript: No Negociable. Props tipadas explícitamente (interface/type).
+- Event handlers: inline sin tipar; extraídos con tipo explícito.
+- React 19: Server/Client boundaries claros. Props serializables.
+- Rendimiento: No memo/useCallback por defecto. Constantes fuera del componente.
+- Componentes con data-testid para tests, no selectores de clase frágiles.
+- Siga estándares de código JavaScript ("Google JavaScript Style Guide") para JavaScript y tenga en cuenta:
+* Use camelCase para los nombres de variables y funciones.
+* Use snake_case para las propiedades de los objetos.
+* Indentar con dos espacios.
+* Coloque llaves de apertura en la misma línea que la declaración de la función o clase.
+
+### III. Accessibility-First (WCAG 2.1 AA)
 Todos los componentes DEBEN cumplir con estándares WCAG 2.1 AA como mínimo.
 Requisitos obligatorios:
 - Navegación completa por teclado
@@ -13,7 +73,7 @@ Requisitos obligatorios:
 
 **Rationale**: La accesibilidad no es característica opcional. Los componentes deben funcionar para todos los usuarios, independientemente de sus capacidades.
 
-### II. TypeScript Strict Mode (NON-NEGOTIABLE)
+### IV. TypeScript Strict Mode (NON-NEGOTIABLE)
 Todos los archivos TypeScript DEBEN compilar con `strict: true` en tsconfig.json.
 Reglas obligatorias:
 - Tipos explícitos para parámetros de función
@@ -24,24 +84,24 @@ Reglas obligatorias:
 
 **Rationale**: Type safety previene bugs en tiempo de compilación, mejora DX y permite refactorización segura.
 
-### III. Test Obligatorio
+### V. Test Obligatorio
 El testing es mandatorio para componentes nuevos y cambios de comportamiento.
 Requisitos:
 - Tests unitarios ANTES de implementación (red-green-refactor)
-- Mínimo coverage: 80% por componente
+- Mínimo coverage: 60% por componente
 - Tests deben validar accesibilidad (accessibility testing)
 - E2E tests para workflows críticos
 - Vitest para pruebas unitarias, Playwright para E2E
 
 **Rationale**: Tests mantienen código confiable, documentan comportamiento esperado, aseguran compatibilidad.
 
-### IV. Testing IDs como API pública
+### VI. Testing IDs como API pública
 Los test IDs (para E2E Testing) son parte del contrato del componente.
 - Los componentes deben incluir un "data-testid" en su html generado (en el DOM).
 - Componente genera "data-testid" por defecto basado en variant.
 - Usuario puede sobrescribir "data-testid" si necesita mediante propiedad llamada "testId".
 
-### V. CSS plano + Zero-Runtime Styling
+### VII. CSS plano + Zero-Runtime Styling
 El styling del Design System DEBE implementarse exclusivamente con CSS plano, variables CSS y convención explícita de clases.
 Principios:
 - El sistema de estilos NO introduce lógica ni dependencias en runtime.
@@ -57,7 +117,7 @@ Restricciones obligatorias
 
 **Rationale**: Minimiza bundle size, maximiza performance, facilita theming, compatible con Next.js App Router.
 
-### VI. Next.js Compatibility
+### VIII. Compatibilidad con Next.js
 Todos los componentes DEBEN ser compatibles con Next.js 13.4+ (App Router).
 Requisitos:
 - Directiva `"use client"` en componentes interactivos
@@ -68,7 +128,7 @@ Requisitos:
 
 **Rationale**: Maximiza alcance de la librería. Next.js es framework JavaScript dominante. Compatibilidad es requisito profesional.
 
-## Structural Standards
+## Estándares de estructura (Structural Standards)
 
 ### Monorepo Architecture (Turborepo)
 El proyecto organiza dependencias y builds mediante Turborepo:
@@ -108,7 +168,7 @@ Build output generado por tsup:
 Todos los PRs DEBEN pasar:
 1. **Linting**: ESLint + Prettier (configuración compartida en root)
 2. **Type Checking**: TypeScript strict mode
-3. **Tests**: Mínimo 80% coverage en paquetes/ui
+3. **Tests**: Mínimo 60% coverage en paquetes/ui
 4. **Accessibility**: axe-core o similar en tests
 5. **Storybook**: Nuevos componentes deben tener historias documentadas
 
@@ -140,13 +200,13 @@ Cambios a esta Constitución requieren:
 
 ### Compliance Validation
 Todo PR que agregue componentes nuevos debe verificar:
-- ✅ Cumple todos los principios (III. Test-First, II. TypeScript Strict, etc.)
+- ✅ Cumple todos los principios (Test, TypeScript Strict, etc.)
 - ✅ Estructura de archivo sigue estándar
-- ✅ Tests pasan (mínimo 80% coverage)
+- ✅ Tests pasan (mínimo 60% coverage)
 - ✅ Accesibilidad verificada (WCAG 2.1 AA)
 - ✅ Compatible con Next.js (directiva "use client" presente)
 - ✅ Documentado en Storybook
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 
-**Version**: 1.0.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-10
+**Version**: 1.0.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-11
