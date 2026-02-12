@@ -1,5 +1,9 @@
-//'use client';
-
 import "./styles.css";
 
-export * from "./components/Button/Button";
+export {
+  Button,
+  type ButtonProps,
+  type ButtonColor,
+  type ButtonSize,
+  type ButtonRadius,
+} from "./components/Button";

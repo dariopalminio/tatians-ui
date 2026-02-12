@@ -1,19 +1,137 @@
+/* ==========================================================================
+   Button Component — BEM + CSS Variables
+   ========================================================================== */
+
+/* Base
+   ========================================================================== */
+
 .ui-button {
-  font-family: var(--ui-font-family, system-ui, sans-serif);
-  padding: 0.5rem 1rem;
-  border-radius: var(--ui-radius, 6px);
+  font-family: var(--ui-font-family, system-ui, -apple-system, sans-serif);
+  font-weight: 500;
+  line-height: 1;
   border: none;
   cursor: pointer;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2rem;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
 }
 
-/* Variants */
+/* Color — primary
+   ========================================================================== */
+
 .ui-button--primary {
   background-color: var(--ui-color-primary, #2563eb);
-  color: white;
+  color: var(--ui-color-on-primary, #ffffff);
 }
 
+.ui-button--primary:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-color-primary-hover, #1d4ed8);
+}
+
+.ui-button--primary:active:not(.ui-button--disabled) {
+  background-color: var(--ui-color-primary-active, #1e40af);
+}
+
+/* Color — secondary
+   ========================================================================== */
+
 .ui-button--secondary {
-  background-color: var(--ui-color-secondary, #e5e7eb);
-  color: #111827;
+  background-color: var(--ui-color-secondary, #64748b);
+  color: var(--ui-color-on-secondary, #ffffff);
+}
+
+.ui-button--secondary:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-color-secondary-hover, #475569);
+}
+
+.ui-button--secondary:active:not(.ui-button--disabled) {
+  background-color: var(--ui-color-secondary-active, #334155);
+}
+
+/* Color — danger
+   ========================================================================== */
+
+.ui-button--danger {
+  background-color: var(--ui-color-danger, #dc2626);
+  color: var(--ui-color-on-danger, #ffffff);
+}
+
+.ui-button--danger:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-color-danger-hover, #b91c1c);
+}
+
+.ui-button--danger:active:not(.ui-button--disabled) {
+  background-color: var(--ui-color-danger-active, #991b1b);
+}
+
+/* Size
+   ========================================================================== */
+
+.ui-button--sm {
+  padding: 0.25rem 0.5rem;
+  font-size: var(--ui-font-size-sm, 0.75rem);
+}
+
+.ui-button--md {
+  padding: 0.5rem 1rem;
+  font-size: var(--ui-font-size-md, 0.875rem);
+}
+
+.ui-button--lg {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--ui-font-size-lg, 1rem);
+}
+
+/* Radius
+   ========================================================================== */
+
+.ui-button--radius-none {
+  border-radius: 0;
+}
+
+.ui-button--radius-sm {
+  border-radius: var(--ui-radius-sm, 4px);
+}
+
+.ui-button--radius-md {
+  border-radius: var(--ui-radius-md, 8px);
+}
+
+.ui-button--radius-lg {
+  border-radius: var(--ui-radius-lg, 12px);
+}
+
+.ui-button--radius-full {
+  border-radius: 9999px;
+}
+
+/* Disabled
+   ========================================================================== */
+
+.ui-button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Focus (keyboard navigation)
+   ========================================================================== */
+
+.ui-button:focus-visible {
+  outline: 2px solid var(--ui-color-focus-ring, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none;
+  }
 }

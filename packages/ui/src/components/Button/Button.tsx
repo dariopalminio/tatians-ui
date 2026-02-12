@@ -1,27 +1,85 @@
-"use client";
+import "./Button.css";
 
-export type ButtonVariant = "primary" | "secondary";
+/** Semantic color variants for the Button component */
+export type ButtonColor = "primary" | "secondary" | "danger";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  /** Test ID para E2E testing con Playwright */
-  dataTestId?: string;
+/** Size variants controlling padding and font size */
+export type ButtonSize = "sm" | "md" | "lg";
+
+/** Border radius variants */
+export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
+
+const VALID_COLORS: ButtonColor[] = ["primary", "secondary", "danger"];
+const VALID_SIZES: ButtonSize[] = ["sm", "md", "lg"];
+const VALID_RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
+
+/**
+ * Props for the Button component.
+ * Extends native button attributes (excluding `disabled` — use `isDisabled` instead).
+ */
+export interface ButtonProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
+  /** Semantic color variant. Defaults to `"primary"`. */
+  color?: ButtonColor;
+  /** Size controlling padding and font size. Defaults to `"md"`. */
+  size?: ButtonSize;
+  /** Border radius variant. Defaults to `"md"`. */
+  radius?: ButtonRadius;
+  /** Whether the button is disabled. Sets `disabled` and `aria-disabled` on the element. */
+  isDisabled?: boolean;
+  /** Custom data-testid for E2E testing. Overrides the default `ui-button-{color}`. */
+  testId?: string;
 }
 
+/**
+ * A stateless, controlled Button component.
+ *
+ * Renders a semantic `<button>` element with configurable color, size, radius,
+ * and disabled state. All behavior is delegated to the parent via props.
+ *
+ * @example
+ * ```tsx
+ * <Button color="primary" size="md" radius="md" onClick={handleClick}>
+ *   Click me
+ * </Button>
+ * ```
+ */
 export function Button({
-  variant = "primary",
+  color = "primary",
+  size = "md",
+  radius = "md",
+  isDisabled = false,
+  testId,
   className = "",
-  dataTestId,
-  ...props
+  children,
+  ...rest
 }: ButtonProps) {
-  // Test ID por defecto basado en el componente y variante
-  const defaultTestId = `ui-button-${variant}`;
-  
+  const resolvedColor = VALID_COLORS.includes(color) ? color : "primary";
+  const resolvedSize = VALID_SIZES.includes(size) ? size : "md";
+  const resolvedRadius = VALID_RADII.includes(radius) ? radius : "md";
+
+  const defaultTestId = `ui-button-${resolvedColor}`;
+
+  const classNames = [
+    "ui-button",
+    `ui-button--${resolvedColor}`,
+    `ui-button--${resolvedSize}`,
+    `ui-button--radius-${resolvedRadius}`,
+    isDisabled && "ui-button--disabled",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <button
-      {...props}
-      className={`ui-button ui-button--${variant} ${className}`}
-      data-testid={dataTestId || defaultTestId}
-    />
+      {...rest}
+      className={classNames}
+      disabled={isDisabled}
+      aria-disabled={isDisabled || undefined}
+      data-testid={testId || defaultTestId}
+    >
+      {children}
+    </button>
   );
 }

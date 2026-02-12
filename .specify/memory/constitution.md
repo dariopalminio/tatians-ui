@@ -206,6 +206,7 @@ Todo PR que agregue componentes nuevos debe verificar:
 - ✅ Accesibilidad verificada (WCAG 2.1 AA)
 - ✅ Compatible con Next.js (directiva "use client" presente)
 - ✅ Documentado en Storybook
+- ✅ El componente tiene su demostración implementada en /apps/demo
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 

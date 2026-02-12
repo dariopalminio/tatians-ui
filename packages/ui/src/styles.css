@@ -1,24 +1,37 @@
-/* design tokens */
+/* ==========================================================================
+   Design Tokens — CSS Custom Properties
+   ========================================================================== */
+
 :root {
-  --ui-primary: #2563eb;
-  --ui-secondary: #64748b;
-}
+  /* Colors — Primary */
+  --ui-color-primary: #2563eb;
+  --ui-color-primary-hover: #1d4ed8;
+  --ui-color-primary-active: #1e40af;
+  --ui-color-on-primary: #ffffff;
 
-/* button */
-.ui-button {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 500;
-  border: none;
-  cursor: pointer;
-}
+  /* Colors — Secondary */
+  --ui-color-secondary: #64748b;
+  --ui-color-secondary-hover: #475569;
+  --ui-color-secondary-active: #334155;
+  --ui-color-on-secondary: #ffffff;
 
-.ui-button--primary {
-  background: var(--ui-primary);
-  color: white;
-}
+  /* Colors — Danger */
+  --ui-color-danger: #dc2626;
+  --ui-color-danger-hover: #b91c1c;
+  --ui-color-danger-active: #991b1b;
+  --ui-color-on-danger: #ffffff;
 
-.ui-button--secondary {
-  background: var(--ui-secondary);
-  color: white;
+  /* Focus */
+  --ui-color-focus-ring: #2563eb;
+
+  /* Typography */
+  --ui-font-family: system-ui, -apple-system, sans-serif;
+  --ui-font-size-sm: 0.75rem;
+  --ui-font-size-md: 0.875rem;
+  --ui-font-size-lg: 1rem;
+
+  /* Radius */
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
 }

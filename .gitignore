@@ -38,3 +38,14 @@ coverage/
 
 # Temporary files
 temp_constitution.txt
+
+# Playwright - archivos generados
+apps/demo/e2e/test-results/
+apps/demo/e2e/playwright-report/
+apps/demo/e2e/*-report.html
+apps/demo/test-results/
+apps/demo/playwright-report/
+
+# Archivos de agentes/skills (¿deberían estar en el repo?)
+.claude/
+.cursor/
