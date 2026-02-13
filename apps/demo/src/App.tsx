@@ -34,14 +34,23 @@ function App() {
       <p>Aplicacion que consume la libreria @tatians-react-ui-lib.</p>
 
       {/* Color variants */}
-      <section style={SECTION_STYLE}>
+      <section style={SECTION_STYLE} data-testid="color-variants-demo">
         <h2>Color Variants</h2>
         <div style={ROW_STYLE}>
+          <Button color="default" testId="demo-btn-default" onClick={() => alert("Click: Default")}>
+            Default
+          </Button>
           <Button color="primary" testId="demo-btn-primary" onClick={() => alert("Click: Primary")}>
             Primary
           </Button>
           <Button color="secondary" testId="demo-btn-secondary" onClick={() => alert("Click: Secondary")}>
             Secondary
+          </Button>
+          <Button color="success" testId="demo-btn-success" onClick={() => alert("Click: Success")}>
+            Success
+          </Button>
+          <Button color="warning" testId="demo-btn-warning" onClick={() => alert("Click: Warning")}>
+            Warning
           </Button>
           <Button color="danger" testId="demo-btn-danger" onClick={() => alert("Click: Danger")}>
             Danger

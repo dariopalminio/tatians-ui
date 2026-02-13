@@ -1,7 +1,8 @@
 import "./Button.css";
+import type { ColorVariant } from "../ThemeProvider/types";
 
 /** Semantic color variants for the Button component */
-export type ButtonColor = "primary" | "secondary" | "danger";
+export type ButtonColor = ColorVariant;
 
 /** Size variants controlling padding and font size */
 export type ButtonSize = "sm" | "md" | "lg";
@@ -9,7 +10,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 /** Border radius variants */
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 
-const VALID_COLORS: ButtonColor[] = ["primary", "secondary", "danger"];
+const VALID_COLORS: ButtonColor[] = ["default", "primary", "secondary", "success", "warning", "danger"];
 const VALID_SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const VALID_RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
 
@@ -19,7 +20,17 @@ const VALID_RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
  */
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
-  /** Semantic color variant. Defaults to `"primary"`. */
+  /**
+   * Semantic color variant. Supports 6 color variants:
+   * - `default`: Neutral/fallback color
+   * - `primary`: Primary brand color
+   * - `secondary`: Secondary/accent color
+   * - `success`: Success/confirmation indicator (green)
+   * - `warning`: Warning/caution indicator (amber)
+   * - `danger`: Danger/error indicator (red)
+   *
+   * Defaults to `"primary"`.
+   */
   color?: ButtonColor;
   /** Size controlling padding and font size. Defaults to `"md"`. */
   size?: ButtonSize;

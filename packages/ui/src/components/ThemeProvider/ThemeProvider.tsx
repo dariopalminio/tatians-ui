@@ -1,5 +1,5 @@
 import { createContext, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { Theme, ThemeProviderProps, UseThemeReturn } from "./types";
+import type { Theme, ThemeProviderProps, UseThemeReturn, ThemeColors, LayoutTheme, ThemeConfig } from "./types";
 
 const STORAGE_KEY = "ui-theme-preference";
 
@@ -9,6 +9,62 @@ const useSafeLayoutEffect =
 
 /** @internal Context for useTheme hook. null means no provider above. */
 export const ThemeContext = createContext<UseThemeReturn | null>(null);
+
+/** Default semantic color tokens */
+const DEFAULT_COLORS: ThemeColors = {
+  default: "var(--ui-action-default)",
+  primary: "var(--ui-action-primary)",
+  secondary: "var(--ui-action-secondary)",
+  success: "var(--ui-action-success)",
+  warning: "var(--ui-action-warning)",
+  danger: "var(--ui-action-danger)",
+};
+
+/** Default layout theme configuration */
+const DEFAULT_LAYOUT: LayoutTheme = {
+  spacingUnit: 0.25,
+  spacing: {
+    xs: "var(--ui-space-xs)",
+    sm: "var(--ui-space-sm)",
+    md: "var(--ui-space-md)",
+    lg: "var(--ui-space-lg)",
+    xl: "var(--ui-space-xl)",
+  },
+  radius: {
+    none: "0",
+    sm: "var(--ui-radius-sm)",
+    md: "var(--ui-radius-md)",
+    lg: "var(--ui-radius-lg)",
+    full: "var(--ui-radius-full)",
+  },
+};
+
+/**
+ * Merges custom theme configuration with default values.
+ * Strategy: Shallow merge per category (colors, spacing, radius).
+ * Custom values override defaults; unspecified keys preserve defaults.
+ */
+function mergeThemeConfig(
+  customTheme?: ThemeConfig
+): { colors: ThemeColors; layout: LayoutTheme } {
+  return {
+    colors: {
+      ...DEFAULT_COLORS,
+      ...customTheme?.colors,
+    },
+    layout: {
+      spacingUnit: DEFAULT_LAYOUT.spacingUnit,
+      spacing: {
+        ...DEFAULT_LAYOUT.spacing,
+        ...customTheme?.spacing,
+      },
+      radius: {
+        ...DEFAULT_LAYOUT.radius,
+        ...customTheme?.radius,
+      },
+    },
+  };
+}
 
 function getSystemTheme(): Theme {
   if (typeof window === "undefined") return "light";
@@ -73,6 +129,7 @@ export function ThemeProvider({
   theme: controlledTheme,
   onThemeChange,
   enablePersistence = true,
+  customTheme,
   children,
 }: ThemeProviderProps) {
   const isControlled = controlledTheme !== undefined;
@@ -82,6 +139,12 @@ export function ThemeProvider({
   );
 
   const resolvedTheme = isControlled ? controlledTheme : internalTheme;
+
+  /* Merge custom theme with defaults */
+  const themeConfig = useMemo(
+    () => mergeThemeConfig(customTheme),
+    [customTheme]
+  );
 
   /* Keep a ref to the latest callback to avoid stale closures */
   const onChangeRef = useRef(onThemeChange);
@@ -149,8 +212,8 @@ export function ThemeProvider({
   }, [resolvedTheme, setTheme]);
 
   const value = useMemo<UseThemeReturn>(
-    () => ({ theme: resolvedTheme, setTheme, toggleTheme }),
-    [resolvedTheme, setTheme, toggleTheme],
+    () => ({ theme: resolvedTheme, setTheme, toggleTheme, config: themeConfig }),
+    [resolvedTheme, setTheme, toggleTheme, themeConfig],
   );
 
   return (

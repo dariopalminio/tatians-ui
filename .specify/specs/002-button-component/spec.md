@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/002-button-component`  
 **Created**: 2026-02-10  
-**Status**: Todo 
+**Status**: Done 
 
 ## 1. Contexto y Propósito
 El objetivo es crear un componente de interfaz fundamental (`Button`) que permita a los usuarios realizar acciones y elegir con un solo toque, y que servirá a los desarrolladores como bloque constructor para aplicaciones. Este componente debe ser puramente visual y funcionalmente determinista, actuando como un "dumb component" que delega toda la lógica al componente padre.

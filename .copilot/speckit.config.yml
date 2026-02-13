@@ -1,0 +1,9 @@
+specs:
+  directory: .specify/specs
+  naming: "{{id}}-{{title}}"
+
+memory:
+  constitution: .specify/memory/constitution.md
+
+templates:
+  directory: .specify/templates

@@ -25,6 +25,19 @@ function ThemeConsumer() {
   );
 }
 
+/* Helper component that exposes config values */
+function ConfigConsumer() {
+  const { config } = useTheme();
+  return (
+    <div>
+      <span data-testid="config-primary">{config.colors.primary}</span>
+      <span data-testid="config-success">{config.colors.success}</span>
+      <span data-testid="config-spacing-md">{config.layout.spacing.md}</span>
+      <span data-testid="config-radius-md">{config.layout.radius.md}</span>
+    </div>
+  );
+}
+
 beforeEach(() => {
   localStorage.clear();
   document.documentElement.removeAttribute("data-theme");
@@ -220,6 +233,76 @@ describe("ThemeProvider", () => {
     await user.click(screen.getByTestId("toggle"));
     expect(handleChange).toHaveBeenCalledWith("dark");
   });
+
+  // ---------------------------------------------------------------------------
+  // Custom theme configuration (T022-T025)
+  // ---------------------------------------------------------------------------
+
+  it("accepts custom color overrides", () => {
+    render(
+      <ThemeProvider
+        customTheme={{
+          colors: {
+            primary: "#FF5733",
+            success: "#00FF00",
+          },
+        }}
+      >
+        <ConfigConsumer />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByTestId("config-primary")).toHaveTextContent("#FF5733");
+    expect(screen.getByTestId("config-success")).toHaveTextContent("#00FF00");
+  });
+
+  it("merges custom colors with defaults", () => {
+    render(
+      <ThemeProvider
+        customTheme={{
+          colors: {
+            primary: "#custom-primary",
+          },
+        }}
+      >
+        <ConfigConsumer />
+      </ThemeProvider>,
+    );
+
+    // Custom value
+    expect(screen.getByTestId("config-primary")).toHaveTextContent("#custom-primary");
+    // Default value preserved
+    expect(screen.getByTestId("config-success")).toHaveTextContent("var(--ui-action-success)");
+  });
+
+  it("accepts partial spacing overrides", () => {
+    render(
+      <ThemeProvider
+        customTheme={{
+          spacing: {
+            md: "2rem",
+          },
+        }}
+      >
+        <ConfigConsumer />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByTestId("config-spacing-md")).toHaveTextContent("2rem");
+  });
+
+  it("exposes config through useTheme hook", () => {
+    render(
+      <ThemeProvider>
+        <ConfigConsumer />
+      </ThemeProvider>,
+    );
+
+    // Verify default config is accessible
+    expect(screen.getByTestId("config-primary")).toHaveTextContent("var(--ui-action-primary)");
+    expect(screen.getByTestId("config-spacing-md")).toHaveTextContent("var(--ui-space-md)");
+    expect(screen.getByTestId("config-radius-md")).toHaveTextContent("var(--ui-radius-md)");
+  });
 });
 
 describe("useTheme", () => {
@@ -234,7 +317,7 @@ describe("useTheme", () => {
     spy.mockRestore();
   });
 
-  it("returns theme, setTheme, and toggleTheme", () => {
+  it("returns theme, setTheme, toggleTheme, and config", () => {
     let hookResult: ReturnType<typeof useTheme> | undefined;
 
     function Spy() {
@@ -252,5 +335,8 @@ describe("useTheme", () => {
     expect(hookResult!.theme).toBe("light");
     expect(typeof hookResult!.setTheme).toBe("function");
     expect(typeof hookResult!.toggleTheme).toBe("function");
+    expect(hookResult!.config).toBeDefined();
+    expect(hookResult!.config.colors).toBeDefined();
+    expect(hookResult!.config.layout).toBeDefined();
   });
 });

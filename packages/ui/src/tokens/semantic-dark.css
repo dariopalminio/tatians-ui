@@ -27,12 +27,21 @@
   --ui-border-danger:     var(--ui-palette-error-400);
 
   /* Action (interactive elements) ---------------------------------------- */
+  --ui-action-default:          var(--ui-palette-neutral-400);
+  --ui-action-default-hover:    var(--ui-palette-neutral-300);
+  --ui-action-default-active:   var(--ui-palette-neutral-200);
   --ui-action-primary:          var(--ui-palette-brand-500);
   --ui-action-primary-hover:    var(--ui-palette-brand-400);
   --ui-action-primary-active:   var(--ui-palette-brand-300);
-  --ui-action-secondary:        var(--ui-palette-neutral-400);
-  --ui-action-secondary-hover:  var(--ui-palette-neutral-300);
-  --ui-action-secondary-active: var(--ui-palette-neutral-200);
+  --ui-action-secondary:        var(--ui-palette-neutral-500);
+  --ui-action-secondary-hover:  var(--ui-palette-neutral-600);
+  --ui-action-secondary-active: var(--ui-palette-neutral-700);
+  --ui-action-success:          var(--ui-palette-success-400);
+  --ui-action-success-hover:    var(--ui-palette-success-300);
+  --ui-action-success-active:   var(--ui-palette-success-200);
+  --ui-action-warning:          var(--ui-palette-warning-400);
+  --ui-action-warning-hover:    var(--ui-palette-warning-300);
+  --ui-action-warning-active:   var(--ui-palette-warning-200);
   --ui-action-danger:           var(--ui-palette-error-500);
   --ui-action-danger-hover:     var(--ui-palette-error-400);
   --ui-action-danger-active:    var(--ui-palette-error-300);
@@ -65,12 +74,21 @@
     --ui-border-focus:      var(--ui-palette-brand-400);
     --ui-border-danger:     var(--ui-palette-error-400);
 
+    --ui-action-default:          var(--ui-palette-neutral-400);
+    --ui-action-default-hover:    var(--ui-palette-neutral-300);
+    --ui-action-default-active:   var(--ui-palette-neutral-200);
     --ui-action-primary:          var(--ui-palette-brand-500);
     --ui-action-primary-hover:    var(--ui-palette-brand-400);
     --ui-action-primary-active:   var(--ui-palette-brand-300);
-    --ui-action-secondary:        var(--ui-palette-neutral-400);
-    --ui-action-secondary-hover:  var(--ui-palette-neutral-300);
-    --ui-action-secondary-active: var(--ui-palette-neutral-200);
+    --ui-action-secondary:        var(--ui-palette-neutral-500);
+    --ui-action-secondary-hover:  var(--ui-palette-neutral-600);
+    --ui-action-secondary-active: var(--ui-palette-neutral-700);
+    --ui-action-success:          var(--ui-palette-success-400);
+    --ui-action-success-hover:    var(--ui-palette-success-300);
+    --ui-action-success-active:   var(--ui-palette-success-200);
+    --ui-action-warning:          var(--ui-palette-warning-400);
+    --ui-action-warning-hover:    var(--ui-palette-warning-300);
+    --ui-action-warning-active:   var(--ui-palette-warning-200);
     --ui-action-danger:           var(--ui-palette-error-500);
     --ui-action-danger-hover:     var(--ui-palette-error-400);
     --ui-action-danger-active:    var(--ui-palette-error-300);

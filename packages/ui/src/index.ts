@@ -16,6 +16,10 @@ export {
   type ThemeMode,
   type ThemeProviderProps,
   type UseThemeReturn,
+  type ThemeColors,
+  type ColorVariant,
+  type LayoutTheme,
+  type ThemeConfig,
 } from "./components/ThemeProvider";
 
 export {

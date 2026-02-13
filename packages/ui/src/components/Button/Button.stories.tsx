@@ -11,8 +11,8 @@ const meta = {
   argTypes: {
     color: {
       control: "select",
-      options: ["primary", "secondary", "danger"],
-      description: "Semantic color variant",
+      options: ["default", "primary", "secondary", "success", "warning", "danger"],
+      description: "Semantic color variant (6 options available)",
       table: { defaultValue: { summary: "primary" } },
     },
     size: {
@@ -47,6 +47,13 @@ type Story = StoryObj<typeof meta>;
 // Color variants
 // ---------------------------------------------------------------------------
 
+export const Default: Story = {
+  args: {
+    color: "default",
+    children: "Default Button",
+  },
+};
+
 export const Primary: Story = {
   args: {
     color: "primary",
@@ -58,6 +65,20 @@ export const Secondary: Story = {
   args: {
     color: "secondary",
     children: "Secondary Button",
+  },
+};
+
+export const Success: Story = {
+  args: {
+    color: "success",
+    children: "Success Button",
+  },
+};
+
+export const Warning: Story = {
+  args: {
+    color: "warning",
+    children: "Warning Button",
   },
 };
 
@@ -177,8 +198,22 @@ export const WithEmoji: Story = {
 // All variants showcase
 // ---------------------------------------------------------------------------
 
+export const AllColorVariants: Story = {
+  name: "Showcase — All 6 Color Variants",
+  render: () => (
+    <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+      <Button color="default">Default</Button>
+      <Button color="primary">Primary</Button>
+      <Button color="secondary">Secondary</Button>
+      <Button color="success">Success</Button>
+      <Button color="warning">Warning</Button>
+      <Button color="danger">Danger</Button>
+    </div>
+  ),
+};
+
 export const AllColors: Story = {
-  name: "Showcase — All Colors",
+  name: "Showcase — All Colors (Legacy)",
   render: () => (
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
       <Button color="primary">Primary</Button>

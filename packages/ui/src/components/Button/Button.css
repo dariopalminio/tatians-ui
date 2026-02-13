@@ -69,6 +69,54 @@
   background-color: var(--ui-action-danger-active);
 }
 
+/* Color — default
+   ========================================================================== */
+
+.ui-button--default {
+  background-color: var(--ui-action-default);
+  color: var(--ui-fg-on-primary);
+}
+
+.ui-button--default:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-action-default-hover);
+}
+
+.ui-button--default:active:not(.ui-button--disabled) {
+  background-color: var(--ui-action-default-active);
+}
+
+/* Color — success
+   ========================================================================== */
+
+.ui-button--success {
+  background-color: var(--ui-action-success);
+  color: var(--ui-fg-on-primary);
+}
+
+.ui-button--success:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-action-success-hover);
+}
+
+.ui-button--success:active:not(.ui-button--disabled) {
+  background-color: var(--ui-action-success-active);
+}
+
+/* Color — warning
+   ========================================================================== */
+
+.ui-button--warning {
+  background-color: var(--ui-action-warning);
+  color: var(--ui-fg-on-primary);
+}
+
+.ui-button--warning:hover:not(.ui-button--disabled) {
+  background-color: var(--ui-action-warning-hover);
+}
+
+.ui-button--warning:active:not(.ui-button--disabled) {
+  background-color: var(--ui-action-warning-active);
+}
+
 /* Size
    ========================================================================== */
 

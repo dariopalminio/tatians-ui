@@ -8,4 +8,8 @@ export type {
   ThemeMode,
   ThemeProviderProps,
   UseThemeReturn,
+  ThemeColors,
+  ColorVariant,
+  LayoutTheme,
+  ThemeConfig,
 } from "./types";
