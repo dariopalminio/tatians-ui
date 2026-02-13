@@ -1,4 +1,4 @@
-import { Button } from "@tatians-react-ui-lib/ui";
+import { Button, ThemeToggle, useTheme } from "@tatians-react-ui-lib/ui";
 
 const SECTION_STYLE: React.CSSProperties = {
   marginTop: "2rem",
@@ -12,10 +12,25 @@ const ROW_STYLE: React.CSSProperties = {
   marginTop: "0.75rem",
 };
 
+function ThemeInfo() {
+  const { theme } = useTheme();
+  return (
+    <p style={{ fontSize: "var(--ui-font-size-sm)", color: "var(--ui-fg-muted)" }}>
+      Current theme: <strong>{theme}</strong>
+    </p>
+  );
+}
+
 function App() {
   return (
-    <div style={{ padding: "2rem", fontFamily: "system-ui" }}>
-      <h1>Demo App — Tatians React UI Library</h1>
+    <div style={{ padding: "2rem" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h1>Demo App — Tatians React UI Library</h1>
+        <ThemeToggle />
+      </div>
+
+      <ThemeInfo />
+
       <p>Aplicacion que consume la libreria @tatians-react-ui-lib.</p>
 
       {/* Color variants */}
@@ -83,10 +98,10 @@ function App() {
         <h2>Composition (Children)</h2>
         <div style={ROW_STYLE}>
           <Button color="primary" size="lg" radius="full">
-            <span aria-hidden="true">💾</span> Save
+            Save
           </Button>
           <Button color="danger" size="md">
-            <span aria-hidden="true">🗑️</span> Delete
+            Delete
           </Button>
         </div>
       </section>
