@@ -19,6 +19,7 @@ Esta librería es como HeroUI, más simple. Se inspira en productos tipo "React 
 - Escrito en TypeScript con tipos estáticos predecibles.
 - Paquete completo de recursos de diseño y herramientas de desarrollo.
 - Potente personalización del tema en cada detalle.
+- Soporte nativo de modo claro/oscuro con detección automática del sistema operativo.
 - Diseño moderno.
 - Navegadores modernos.
 - Soporta renderizado del lado del servidor.
@@ -34,7 +35,7 @@ Esta librería es como HeroUI, más simple. Se inspira en productos tipo "React 
 - Escriba código "legible" para humanos antes que conciso o complicado.
 - Evitar el Hard-Coded, utilizar constantes (o variables) con nombre en lugar de valores predefinidos.
 - Utilice nombres significativos y descriptivos.
-- Utilice comentarios con moderación y, cuando lo haga, que sean significativos. 
+- Utilice comentarios con moderación y, cuando lo haga, que sean significativos.
 - Escriba funciones cortas que solo hagan una cosa (alta cohesión).
 - Encapsular condicionales anidados en funciones.
 - Refactorizar continuamente para la mejora de código continua.
@@ -42,25 +43,23 @@ Esta librería es como HeroUI, más simple. Se inspira en productos tipo "React 
 ### II. El código debe seguir estándares de código
 Siga los estándares establecidos de escritura de código:
 - Los nombres de los componentes de React UI deben ser PascalCase.
-- Todos los demás archivos auxiliares (Archivos que no pertenecen a componentes y Hooks) deben ser CamelCase. 
+- Todos los demás archivos auxiliares (Archivos que no pertenecen a componentes y Hooks) deben ser CamelCase.
 - Los archivos CSS deben tener el mismo nombre que el componente PascalCase.
-- El CSS global, que se aplica a todos los componentes, debe ubicarse en global.css y debe nombrarse CamelCase.
+- El CSS de tokens y variables del design system se agrega en `styles.css` como entry point público del paquete (`dist/styles.css`). Los tokens se organizan en archivos modulares bajo `tokens/` y se importan vía `@import` en `styles.css`.
 - Los nombres de clase CSS deben usar una convención de nomenclatura estándar (se usa KebabCase, ya que es la utilizada por la mayoría de las clases del framework CSS) o cualquier práctica estándar.
-- Está prohibido el CSS-in-JS en runtime (el más común es pasar objetos/funciones inline, que está prohibido).
+- PROHIBIDO CSS-in-JS con runtime en componentes de la librería (`packages/ui`). Esto incluye styled-components, emotion, y objetos de estilo inline en componentes publicados. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
 - Está prohibido el anti-patrón de re-render.
 - Componentes como funciones, no React.FC.
 - El CSS debe seguir la convención de nomenclatura BEM.
 - Estructura de directorios por componente.
 - Uso de TypeScript: No Negociable. Props tipadas explícitamente (interface/type).
 - Event handlers: inline sin tipar; extraídos con tipo explícito.
-- React 19: Server/Client boundaries claros. Props serializables.
-- Rendimiento: No memo/useCallback por defecto. Constantes fuera del componente.
+- React 18.2+: Server/Client boundaries claros. Props serializables.
+- Rendimiento: No memo/useCallback por defecto en componentes de UI. Constantes fuera del componente. Excepción: Context providers DEBEN usar `useMemo` en su value y `useCallback` en funciones expuestas para evitar re-renders innecesarios del árbol de componentes.
 - Componentes con data-testid para tests, no selectores de clase frágiles.
-- Siga estándares de código JavaScript ("Google JavaScript Style Guide") para JavaScript y tenga en cuenta:
-* Use camelCase para los nombres de variables y funciones.
-* Use snake_case para las propiedades de los objetos.
-* Indentar con dos espacios.
-* Coloque llaves de apertura en la misma línea que la declaración de la función o clase.
+- Use camelCase para los nombres de variables, funciones y propiedades de objetos/props.
+- Indentar con dos espacios.
+- Coloque llaves de apertura en la misma línea que la declaración de la función o clase.
 
 ### III. Accessibility-First (WCAG 2.1 AA)
 Todos los componentes DEBEN cumplir con estándares WCAG 2.1 AA como mínimo.
@@ -122,11 +121,60 @@ Todos los componentes DEBEN ser compatibles con Next.js 13.4+ (App Router).
 Requisitos:
 - Directiva `"use client"` en componentes interactivos
 - Peer dependency: React 18.2.0+
-- Dual export: ESM (`.mjs`) + CommonJS (`.cjs`)
-- Tipos TypeScript completos (`.d.ts`)
+- Dual export: ESM (`.js`) + CommonJS (`.cjs`)
+- Tipos TypeScript completos (`.d.ts`, `.d.cts`)
 - No uso de APIs exclusivas del servidor en componentes
 
 **Rationale**: Maximiza alcance de la librería. Next.js es framework JavaScript dominante. Compatibilidad es requisito profesional.
+
+### IX. Design Token Architecture
+El sistema visual de la librería se basa en una arquitectura de Design Tokens en dos niveles implementada con CSS Variables nativas.
+
+#### Niveles obligatorios
+1. **Primitivo (Palette Tokens):** Valores base que definen escalas de color crudas.
+   - Nomenclatura: `--ui-palette-{color}-{scale}` (ej. `--ui-palette-brand-500`)
+   - PROHIBIDO usar directamente en componentes UI.
+2. **Semántico (Alias Tokens):** Referencia a primitivos según su función visual.
+   - Nomenclatura: `--ui-{categoría}-{propósito}` (ej. `--ui-bg-surface`, `--ui-fg-default`, `--ui-action-primary`)
+   - Estos son los ÚNICOS tokens permitidos dentro de los componentes.
+
+#### Categorías de tokens requeridas
+- **Color:** Background (bg), Foreground (fg), Border, Action, Status
+- **Spacing:** Escala basada en sistema de 4-point grid (`--ui-space-xs` a `--ui-space-xl`)
+- **Typography:** Font family, sizes, weights, line-heights (`--ui-font-*`, `--ui-line-height-*`)
+- **Border Radius:** Escala de redondeo (`--ui-radius-none` a `--ui-radius-full`)
+- **Shadow/Elevation:** Sombras adaptativas por tema (`--ui-shadow-sm` a `--ui-shadow-lg`)
+
+#### Prefijo obligatorio
+Todas las CSS Variables del design system DEBEN usar el prefijo `--ui-`.
+
+#### Organización de archivos
+Los tokens se organizan en archivos modulares bajo `packages/ui/src/tokens/` y se agregan mediante `@import` en `styles.css`, que actúa como único entry point público.
+
+**Rationale**: Desacopla definición visual del consumo. Permite cambiar paletas completas sin tocar componentes. Habilita theming (light/dark) reasignando tokens semánticos.
+
+### X. Theming y Dark Mode
+La librería soporta modo claro y oscuro de forma nativa.
+
+#### Mecanismo
+- El tema activo se controla mediante el atributo `data-theme` en `<html>` (`"light"` o `"dark"`).
+- El cambio de tema reasigna los valores de los **tokens semánticos**, no crea nuevas variables.
+- Fallback CSS-only: `@media (prefers-color-scheme: dark)` con selector `:root:not([data-theme])` para cuando JavaScript está deshabilitado.
+
+#### API React
+- **`<ThemeProvider>`**: Componente que provee contexto de theming a la aplicación. Soporta modo no controlado (`defaultTheme="system"`) y controlado (`theme={value}`).
+- **`useTheme()`**: Hook que retorna `{ theme, setTheme, toggleTheme }`.
+- **`themeScript`**: String con script inline anti-FOUC para inyectar en `<head>` antes del render.
+
+#### Prioridad de resolución de tema
+1. Preferencia guardada en `localStorage` (`ui-theme-preference`)
+2. Preferencia del Sistema Operativo (`prefers-color-scheme`)
+3. Tema por defecto (`light`)
+
+#### Prevención de FOUC
+Las aplicaciones que consumen la librería DEBEN inyectar el script anti-FOUC en el `<head>` del HTML para evitar flash blanco en modo oscuro.
+
+**Rationale**: El soporte de dark mode es expectativa estándar de librerías UI modernas. La arquitectura basada en CSS Variables permite el cambio de tema sin JS runtime en el styling.
 
 ## Estándares de estructura (Structural Standards)
 
@@ -140,16 +188,28 @@ El proyecto organiza dependencias y builds mediante Turborepo:
 Cada workspace tiene su propio package.json, tsconfig.json, scripts.
 
 ### Component Structure Standardized
-Cada componente DEBE seguir esta estructura:
+Cada componente DEBE seguir esta estructura base:
 
     components/ComponentName/
-    ├── ComponentName.tsx          # Lógica + tipos
-    ├── ComponentName.css          # Estilos
+    ├── ComponentName.tsx          # Componente principal
+    ├── ComponentName.css          # Estilos (si aplica)
     ├── ComponentName.stories.tsx  # Storybook docs
     ├── ComponentName.test.tsx     # Vitest tests
     └── index.ts                   # Exportación con "use client"
 
-No se permiten variaciones.
+Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), se permiten archivos adicionales:
+
+    components/ComponentName/
+    ├── ComponentName.tsx          # Componente principal
+    ├── ComponentName.css          # Estilos (si aplica)
+    ├── ComponentName.stories.tsx  # Storybook docs
+    ├── ComponentName.test.tsx     # Vitest tests
+    ├── types.ts                   # Tipos exportables (opcional)
+    ├── use*.ts                    # Hooks relacionados (opcional)
+    ├── *.ts                       # Utilidades asociadas (opcional)
+    └── index.ts                   # Exportación con "use client"
+
+Para componentes simples, los tipos pueden vivir dentro del `.tsx` principal. Los archivos adicionales se justifican cuando mejoran la legibilidad y la reutilización.
 
 ### Versioning & Release Management
 Semver aplicado estrictamente:
@@ -158,9 +218,10 @@ Semver aplicado estrictamente:
 - PATCH: Bug fixes, documentación, refactoring sin cambios de API
 
 Build output generado por tsup:
-- ESM: `dist/index.mjs` (forma preferida de bundlers modernos)
+- ESM: `dist/index.js` (forma preferida de bundlers modernos)
 - CJS: `dist/index.cjs` (compatibilidad legacy)
-- Types: `dist/index.d.ts` (TypeScript declarations)
+- Types: `dist/index.d.ts` + `dist/index.d.cts` (TypeScript declarations)
+- Styles: `dist/styles.css` (todos los tokens y estilos de componentes)
 
 ## Development Workflow
 
@@ -183,7 +244,7 @@ Todos los PRs DEBEN pasar:
 ### Documentation Requirements
 - Cada componente debe tener historias en Storybook (`.stories.tsx`)
 - Props deben estar documentadas con JSDoc
-- Cambios breaking deben documentarse en CHANGELOG (futura)
+- Todos los cambios notables deben documentarse en `CHANGELOG.md` siguiendo [Keep a Changelog](https://keepachangelog.com/)
 - README.md debe reflejar estado actual
 
 ## Governance
@@ -207,7 +268,8 @@ Todo PR que agregue componentes nuevos debe verificar:
 - ✅ Compatible con Next.js (directiva "use client" presente)
 - ✅ Documentado en Storybook
 - ✅ El componente tiene su demostración implementada en /apps/demo
+- ✅ Usa exclusivamente tokens semánticos (nunca primitivos ni valores hardcodeados)
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 
-**Version**: 1.0.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-11
+**Version**: 1.1.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-12

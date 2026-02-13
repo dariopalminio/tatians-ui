@@ -5,7 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2026-02-12
+## [Unreleased] — feat/003-theming-system
+
+### Added
+
+- **Design Tokens System**: Complete two-tier token architecture (primitive + semantic) covering 5 categories:
+  - **Color tokens**: Violet brand palette (50–950), neutral, error, success, and warning scales
+  - **Spacing tokens**: 4-point grid system (`--ui-space-xs` through `--ui-space-xl`)
+  - **Typography tokens**: Font families, 5 size levels, 3 weights, 3 line-heights
+  - **Border radius tokens**: `none`, `sm`, `md`, `lg`, `full`
+  - **Shadow/elevation tokens**: 3 levels (`sm`, `md`, `lg`) adaptive to light/dark themes
+
+- **Dark Mode Support**: Automatic detection of OS color preference via `prefers-color-scheme`, with CSS-only fallback when JavaScript is disabled
+
+- **`<ThemeProvider>` component**: React context provider for theme management
+  - Supports uncontrolled (`defaultTheme="system"`) and controlled (`theme={value}`) modes
+  - Persists user preference to `localStorage` with cross-tab synchronization
+  - Includes anti-FOUC inline script (`themeScript`) to prevent white flash on dark-preference loads
+
+- **`useTheme()` hook**: Returns `{ theme, setTheme, toggleTheme }` with full TypeScript types
+
+- **`<ThemeToggle>` component**: Ready-to-use theme switcher with sun/moon SVG icons
+  - Accessible: `role="switch"`, `aria-checked`, `aria-label`, keyboard navigable (Tab, Enter, Space)
+  - Supports `prefers-reduced-motion`
+  - Default `data-testid="theme-toggle"`, overridable via `testId` prop
+
+- **Exported TypeScript types**: `Theme`, `ThemeMode`, `ThemeProviderProps`, `ThemeToggleProps`, `UseThemeReturn`
+
+- **Storybook stories** for ThemeProvider (3 stories) and ThemeToggle (3 stories)
+
+- **Unit tests**: 30 new tests across ThemeProvider (15) and ThemeToggle (15) — total suite now at 60 tests
+
+- **Anti-FOUC script** in demo app `index.html` for zero-flash dark mode loading
+
+### Changed
+
+- **Button component migrated to semantic tokens**: All hardcoded CSS values replaced with semantic token references (`--ui-action-primary`, `--ui-fg-on-primary`, `--ui-border-focus`, `--ui-space-*`, etc.) — zero visual regression, all 30 existing tests pass unchanged
+
+- **`styles.css` refactored** from flat variable declarations to `@import` aggregator of modular token files
+
+- **Demo app updated**: Wrapped in `<ThemeProvider>`, uses semantic tokens for body styles, includes `<ThemeToggle>` in header and live theme indicator
+
+---
+
+## [1.0.0] - 2026-02-12— feat/002-button-component
 
 ### Added
 
