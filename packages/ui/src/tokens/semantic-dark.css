@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Semantic Tokens — Dark Theme
+   Overrides semantic tokens for dark mode.
+   Uses [data-theme="dark"] attribute set by ThemeProvider / anti-FOUC script.
+   Includes @media fallback for when JavaScript is disabled.
+   ========================================================================== */
+
+[data-theme="dark"] {
+  /* Background ----------------------------------------------------------- */
+  --ui-bg-surface:        var(--ui-palette-neutral-900);
+  --ui-bg-surface-raised: var(--ui-palette-neutral-800);
+  --ui-bg-muted:          var(--ui-palette-neutral-800);
+  --ui-bg-primary:        var(--ui-palette-brand-500);
+  --ui-bg-danger:         var(--ui-palette-error-500);
+
+  /* Foreground / Text ---------------------------------------------------- */
+  --ui-fg-default:        var(--ui-palette-neutral-50);
+  --ui-fg-muted:          var(--ui-palette-neutral-400);
+  --ui-fg-on-primary:     #ffffff;
+  --ui-fg-on-danger:      #ffffff;
+  --ui-fg-link:           var(--ui-palette-brand-300);
+
+  /* Border --------------------------------------------------------------- */
+  --ui-border-default:    var(--ui-palette-neutral-700);
+  --ui-border-subtle:     var(--ui-palette-neutral-800);
+  --ui-border-focus:      var(--ui-palette-brand-400);
+  --ui-border-danger:     var(--ui-palette-error-400);
+
+  /* Action (interactive elements) ---------------------------------------- */
+  --ui-action-primary:          var(--ui-palette-brand-500);
+  --ui-action-primary-hover:    var(--ui-palette-brand-400);
+  --ui-action-primary-active:   var(--ui-palette-brand-300);
+  --ui-action-secondary:        var(--ui-palette-neutral-400);
+  --ui-action-secondary-hover:  var(--ui-palette-neutral-300);
+  --ui-action-secondary-active: var(--ui-palette-neutral-200);
+  --ui-action-danger:           var(--ui-palette-error-500);
+  --ui-action-danger-hover:     var(--ui-palette-error-400);
+  --ui-action-danger-active:    var(--ui-palette-error-300);
+
+  /* Status --------------------------------------------------------------- */
+  --ui-status-success:    var(--ui-palette-success-400);
+  --ui-status-warning:    var(--ui-palette-warning-400);
+  --ui-status-error:      var(--ui-palette-error-400);
+  --ui-status-info:       var(--ui-palette-brand-300);
+}
+
+/* Fallback: auto-detect OS preference when JavaScript is disabled.
+   :root:not([data-theme]) matches only when no script has set the attribute. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ui-bg-surface:        var(--ui-palette-neutral-900);
+    --ui-bg-surface-raised: var(--ui-palette-neutral-800);
+    --ui-bg-muted:          var(--ui-palette-neutral-800);
+    --ui-bg-primary:        var(--ui-palette-brand-500);
+    --ui-bg-danger:         var(--ui-palette-error-500);
+
+    --ui-fg-default:        var(--ui-palette-neutral-50);
+    --ui-fg-muted:          var(--ui-palette-neutral-400);
+    --ui-fg-on-primary:     #ffffff;
+    --ui-fg-on-danger:      #ffffff;
+    --ui-fg-link:           var(--ui-palette-brand-300);
+
+    --ui-border-default:    var(--ui-palette-neutral-700);
+    --ui-border-subtle:     var(--ui-palette-neutral-800);
+    --ui-border-focus:      var(--ui-palette-brand-400);
+    --ui-border-danger:     var(--ui-palette-error-400);
+
+    --ui-action-primary:          var(--ui-palette-brand-500);
+    --ui-action-primary-hover:    var(--ui-palette-brand-400);
+    --ui-action-primary-active:   var(--ui-palette-brand-300);
+    --ui-action-secondary:        var(--ui-palette-neutral-400);
+    --ui-action-secondary-hover:  var(--ui-palette-neutral-300);
+    --ui-action-secondary-active: var(--ui-palette-neutral-200);
+    --ui-action-danger:           var(--ui-palette-error-500);
+    --ui-action-danger-hover:     var(--ui-palette-error-400);
+    --ui-action-danger-active:    var(--ui-palette-error-300);
+
+    --ui-status-success:    var(--ui-palette-success-400);
+    --ui-status-warning:    var(--ui-palette-warning-400);
+    --ui-status-error:      var(--ui-palette-error-400);
+    --ui-status-info:       var(--ui-palette-brand-300);
+  }
+}

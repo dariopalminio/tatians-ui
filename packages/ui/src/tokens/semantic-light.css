@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Semantic Tokens — Light Theme (Default)
+   Maps primitive palette tokens to functional purposes.
+   These are the ONLY tokens allowed inside components.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Background ----------------------------------------------------------- */
+  --ui-bg-surface:        var(--ui-palette-neutral-50);
+  --ui-bg-surface-raised: #ffffff;
+  --ui-bg-muted:          var(--ui-palette-neutral-100);
+  --ui-bg-primary:        var(--ui-palette-brand-500);
+  --ui-bg-danger:         var(--ui-palette-error-500);
+
+  /* Foreground / Text ---------------------------------------------------- */
+  --ui-fg-default:        var(--ui-palette-neutral-900);
+  --ui-fg-muted:          var(--ui-palette-neutral-500);
+  --ui-fg-on-primary:     #ffffff;
+  --ui-fg-on-danger:      #ffffff;
+  --ui-fg-link:           var(--ui-palette-brand-600);
+
+  /* Border --------------------------------------------------------------- */
+  --ui-border-default:    var(--ui-palette-neutral-200);
+  --ui-border-subtle:     var(--ui-palette-neutral-100);
+  --ui-border-focus:      var(--ui-palette-brand-500);
+  --ui-border-danger:     var(--ui-palette-error-500);
+
+  /* Action (interactive elements) ---------------------------------------- */
+  --ui-action-primary:          var(--ui-palette-brand-500);
+  --ui-action-primary-hover:    var(--ui-palette-brand-600);
+  --ui-action-primary-active:   var(--ui-palette-brand-700);
+  --ui-action-secondary:        var(--ui-palette-neutral-500);
+  --ui-action-secondary-hover:  var(--ui-palette-neutral-600);
+  --ui-action-secondary-active: var(--ui-palette-neutral-700);
+  --ui-action-danger:           var(--ui-palette-error-500);
+  --ui-action-danger-hover:     var(--ui-palette-error-600);
+  --ui-action-danger-active:    var(--ui-palette-error-700);
+
+  /* Status --------------------------------------------------------------- */
+  --ui-status-success:    var(--ui-palette-success-500);
+  --ui-status-warning:    var(--ui-palette-warning-500);
+  --ui-status-error:      var(--ui-palette-error-500);
+  --ui-status-info:       var(--ui-palette-brand-400);
+}

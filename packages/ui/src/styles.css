@@ -1,37 +1,16 @@
 /* ==========================================================================
-   Design Tokens — CSS Custom Properties
+   Design Tokens — Entry Point
+   Imports all token layers in the correct order:
+   1. Primitives (raw palette values)
+   2. Semantic light (default theme mapping)
+   3. Semantic dark (dark theme overrides + OS fallback)
+   4. Layout tokens (spacing, typography, radius, shadows)
    ========================================================================== */
 
-:root {
-  /* Colors — Primary */
-  --ui-color-primary: #2563eb;
-  --ui-color-primary-hover: #1d4ed8;
-  --ui-color-primary-active: #1e40af;
-  --ui-color-on-primary: #ffffff;
-
-  /* Colors — Secondary */
-  --ui-color-secondary: #64748b;
-  --ui-color-secondary-hover: #475569;
-  --ui-color-secondary-active: #334155;
-  --ui-color-on-secondary: #ffffff;
-
-  /* Colors — Danger */
-  --ui-color-danger: #dc2626;
-  --ui-color-danger-hover: #b91c1c;
-  --ui-color-danger-active: #991b1b;
-  --ui-color-on-danger: #ffffff;
-
-  /* Focus */
-  --ui-color-focus-ring: #2563eb;
-
-  /* Typography */
-  --ui-font-family: system-ui, -apple-system, sans-serif;
-  --ui-font-size-sm: 0.75rem;
-  --ui-font-size-md: 0.875rem;
-  --ui-font-size-lg: 1rem;
-
-  /* Radius */
-  --ui-radius-sm: 4px;
-  --ui-radius-md: 8px;
-  --ui-radius-lg: 12px;
-}
+@import "./tokens/primitives.css";
+@import "./tokens/semantic-light.css";
+@import "./tokens/semantic-dark.css";
+@import "./tokens/spacing.css";
+@import "./tokens/typography.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadows.css";

@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Button Component — BEM + CSS Variables
+   Button Component — BEM + Semantic Tokens
    ========================================================================== */
 
 /* Base
    ========================================================================== */
 
 .ui-button {
-  font-family: var(--ui-font-family, system-ui, -apple-system, sans-serif);
-  font-weight: 500;
+  font-family: var(--ui-font-family);
+  font-weight: var(--ui-font-weight-medium);
   line-height: 1;
   border: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
+  gap: var(--ui-space-sm);
   min-height: 2rem;
   transition:
     background-color 150ms ease,
@@ -25,89 +25,89 @@
    ========================================================================== */
 
 .ui-button--primary {
-  background-color: var(--ui-color-primary, #2563eb);
-  color: var(--ui-color-on-primary, #ffffff);
+  background-color: var(--ui-action-primary);
+  color: var(--ui-fg-on-primary);
 }
 
 .ui-button--primary:hover:not(.ui-button--disabled) {
-  background-color: var(--ui-color-primary-hover, #1d4ed8);
+  background-color: var(--ui-action-primary-hover);
 }
 
 .ui-button--primary:active:not(.ui-button--disabled) {
-  background-color: var(--ui-color-primary-active, #1e40af);
+  background-color: var(--ui-action-primary-active);
 }
 
 /* Color — secondary
    ========================================================================== */
 
 .ui-button--secondary {
-  background-color: var(--ui-color-secondary, #64748b);
-  color: var(--ui-color-on-secondary, #ffffff);
+  background-color: var(--ui-action-secondary);
+  color: var(--ui-fg-on-primary);
 }
 
 .ui-button--secondary:hover:not(.ui-button--disabled) {
-  background-color: var(--ui-color-secondary-hover, #475569);
+  background-color: var(--ui-action-secondary-hover);
 }
 
 .ui-button--secondary:active:not(.ui-button--disabled) {
-  background-color: var(--ui-color-secondary-active, #334155);
+  background-color: var(--ui-action-secondary-active);
 }
 
 /* Color — danger
    ========================================================================== */
 
 .ui-button--danger {
-  background-color: var(--ui-color-danger, #dc2626);
-  color: var(--ui-color-on-danger, #ffffff);
+  background-color: var(--ui-action-danger);
+  color: var(--ui-fg-on-danger);
 }
 
 .ui-button--danger:hover:not(.ui-button--disabled) {
-  background-color: var(--ui-color-danger-hover, #b91c1c);
+  background-color: var(--ui-action-danger-hover);
 }
 
 .ui-button--danger:active:not(.ui-button--disabled) {
-  background-color: var(--ui-color-danger-active, #991b1b);
+  background-color: var(--ui-action-danger-active);
 }
 
 /* Size
    ========================================================================== */
 
 .ui-button--sm {
-  padding: 0.25rem 0.5rem;
-  font-size: var(--ui-font-size-sm, 0.75rem);
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  font-size: var(--ui-font-size-xs);
 }
 
 .ui-button--md {
-  padding: 0.5rem 1rem;
-  font-size: var(--ui-font-size-md, 0.875rem);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  font-size: var(--ui-font-size-sm);
 }
 
 .ui-button--lg {
-  padding: 0.75rem 1.5rem;
-  font-size: var(--ui-font-size-lg, 1rem);
+  padding: calc(var(--ui-space-xs) + var(--ui-space-sm)) var(--ui-space-lg);
+  font-size: var(--ui-font-size-md);
 }
 
 /* Radius
    ========================================================================== */
 
 .ui-button--radius-none {
-  border-radius: 0;
+  border-radius: var(--ui-radius-none);
 }
 
 .ui-button--radius-sm {
-  border-radius: var(--ui-radius-sm, 4px);
+  border-radius: var(--ui-radius-sm);
 }
 
 .ui-button--radius-md {
-  border-radius: var(--ui-radius-md, 8px);
+  border-radius: var(--ui-radius-md);
 }
 
 .ui-button--radius-lg {
-  border-radius: var(--ui-radius-lg, 12px);
+  border-radius: var(--ui-radius-lg);
 }
 
 .ui-button--radius-full {
-  border-radius: 9999px;
+  border-radius: var(--ui-radius-full);
 }
 
 /* Disabled
@@ -123,7 +123,7 @@
    ========================================================================== */
 
 .ui-button:focus-visible {
-  outline: 2px solid var(--ui-color-focus-ring, #2563eb);
+  outline: 2px solid var(--ui-border-focus);
   outline-offset: 2px;
 }
 

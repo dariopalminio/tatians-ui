@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Shadow / Elevation Tokens (P1)
+   Values adapt between light and dark themes.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --ui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+                  0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+                  0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --ui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4),
+                  0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5),
+                  0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4),
+                    0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5),
+                    0 4px 6px -4px rgb(0 0 0 / 0.4);
+  }
+}

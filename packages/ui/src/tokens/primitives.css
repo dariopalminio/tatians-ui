@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Primitive Tokens — Color Palette Scales
+   Base color values. NEVER use directly in components.
+   Use semantic tokens instead (see semantic-light.css / semantic-dark.css).
+   ========================================================================== */
+
+:root {
+  /* Brand — Violet (anchored to #7F51D6 at 500) */
+  --ui-palette-brand-50:  #f5f1fe;
+  --ui-palette-brand-100: #ebe3fd;
+  --ui-palette-brand-200: #d5c5fa;
+  --ui-palette-brand-300: #bca0f5;
+  --ui-palette-brand-400: #a078ec;
+  --ui-palette-brand-500: #7f51d6;
+  --ui-palette-brand-600: #6a3dbf;
+  --ui-palette-brand-700: #5530a0;
+  --ui-palette-brand-800: #3f2480;
+  --ui-palette-brand-900: #2d1a5e;
+  --ui-palette-brand-950: #1a1038;
+
+  /* Neutral — Slate with subtle violet undertone */
+  --ui-palette-neutral-50:  #f9f9fc;
+  --ui-palette-neutral-100: #f2f1f7;
+  --ui-palette-neutral-200: #e5e3ee;
+  --ui-palette-neutral-300: #d0cedd;
+  --ui-palette-neutral-400: #a09db5;
+  --ui-palette-neutral-500: #716e8a;
+  --ui-palette-neutral-600: #5a576f;
+  --ui-palette-neutral-700: #46445a;
+  --ui-palette-neutral-800: #323046;
+  --ui-palette-neutral-900: #1f1d31;
+  --ui-palette-neutral-950: #131220;
+
+  /* Error — Red */
+  --ui-palette-error-50:  #fef5f5;
+  --ui-palette-error-100: #fde8e8;
+  --ui-palette-error-200: #fbc8c8;
+  --ui-palette-error-300: #f79a9a;
+  --ui-palette-error-400: #f06565;
+  --ui-palette-error-500: #e53e3e;
+  --ui-palette-error-600: #cc2d2d;
+  --ui-palette-error-700: #a82424;
+  --ui-palette-error-800: #871e1e;
+  --ui-palette-error-900: #6e1a1a;
+  --ui-palette-error-950: #450f0f;
+
+  /* Success — Green */
+  --ui-palette-success-50:  #f0fdf5;
+  --ui-palette-success-100: #dcfce8;
+  --ui-palette-success-200: #b8f5d0;
+  --ui-palette-success-300: #86ebb2;
+  --ui-palette-success-400: #4cd68d;
+  --ui-palette-success-500: #22c06c;
+  --ui-palette-success-600: #17a258;
+  --ui-palette-success-700: #128247;
+  --ui-palette-success-800: #13673a;
+  --ui-palette-success-900: #115532;
+  --ui-palette-success-950: #06301b;
+
+  /* Warning — Amber */
+  --ui-palette-warning-50:  #fffcf0;
+  --ui-palette-warning-100: #fff7d6;
+  --ui-palette-warning-200: #ffecaa;
+  --ui-palette-warning-300: #ffdd73;
+  --ui-palette-warning-400: #ffca3d;
+  --ui-palette-warning-500: #f0a800;
+  --ui-palette-warning-600: #d49000;
+  --ui-palette-warning-700: #a87000;
+  --ui-palette-warning-800: #865800;
+  --ui-palette-warning-900: #6b4600;
+  --ui-palette-warning-950: #442d00;
+}

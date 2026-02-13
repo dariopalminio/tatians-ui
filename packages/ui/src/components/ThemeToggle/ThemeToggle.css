@@ -1,0 +1,76 @@
+/* ==========================================================================
+   ThemeToggle Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Base
+   ========================================================================== */
+
+.ui-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-bg-surface-raised);
+  color: var(--ui-fg-default);
+  cursor: pointer;
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-sm);
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* Hover
+   ========================================================================== */
+
+.ui-theme-toggle:hover {
+  background-color: var(--ui-bg-muted);
+  border-color: var(--ui-border-focus);
+}
+
+/* Focus (keyboard navigation)
+   ========================================================================== */
+
+.ui-theme-toggle:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* Icons
+   ========================================================================== */
+
+.ui-theme-toggle__icon {
+  transition: opacity 150ms ease;
+}
+
+.ui-theme-toggle--light .ui-theme-toggle__icon--sun {
+  color: var(--ui-action-primary);
+  opacity: 1;
+}
+
+.ui-theme-toggle--light .ui-theme-toggle__icon--moon {
+  opacity: 0.4;
+}
+
+.ui-theme-toggle--dark .ui-theme-toggle__icon--sun {
+  opacity: 0.4;
+}
+
+.ui-theme-toggle--dark .ui-theme-toggle__icon--moon {
+  color: var(--ui-action-primary);
+  opacity: 1;
+}
+
+/* Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-theme-toggle,
+  .ui-theme-toggle__icon {
+    transition: none;
+  }
+}

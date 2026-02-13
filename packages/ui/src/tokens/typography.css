@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Typography Tokens — Font family, size, weight, line-height
+   ========================================================================== */
+
+:root {
+  /* Family */
+  --ui-font-family:      system-ui, -apple-system, sans-serif;
+  --ui-font-family-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Size */
+  --ui-font-size-xs:  0.75rem;   /* 12px */
+  --ui-font-size-sm:  0.875rem;  /* 14px */
+  --ui-font-size-md:  1rem;      /* 16px */
+  --ui-font-size-lg:  1.25rem;   /* 20px */
+  --ui-font-size-xl:  1.5rem;    /* 24px */
+
+  /* Weight */
+  --ui-font-weight-normal: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-bold:   700;
+
+  /* Line height */
+  --ui-line-height-tight:   1.25;
+  --ui-line-height-normal:  1.5;
+  --ui-line-height-relaxed: 1.75;
+}
