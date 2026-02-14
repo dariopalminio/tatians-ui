@@ -1,0 +1,89 @@
+/* ===========================================================================
+   Label Component Styles
+   Supports multiple placements including floating Material Design animation
+   ========================================================================== */
+
+/* Base Label
+   ========================================================================== */
+.ui-label {
+  display: inline-block;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: var(--ui-fg-default);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+/* Required Field Indicator (asterisk)
+   Using error-700 for better color contrast (WCAG 2 AA compliant)
+   ========================================================================== */
+.ui-label__required {
+  color: var(--ui-palette-error-700, #a82424);
+  margin-left: 4px;
+}
+
+/* Placement: Outside (default)
+   Label appears above input, left-aligned
+   ========================================================================== */
+.ui-label--outside {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Placement: Outside Top
+   Label appears above with larger gap
+   ========================================================================== */
+.ui-label--outside-top {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Placement: Outside Left
+   Label appears to the left of input (horizontal form layout)
+   ========================================================================== */
+.ui-label--outside-left {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 12px;
+  margin-bottom: 0;
+  padding-top: 0.625rem; /* 10px - aligns with md input padding */
+}
+
+/* Placement: Inside (Floating Label)
+   Material Design floating label pattern
+   ========================================================================== */
+.ui-label--inside {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  transition: 
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  background: var(--ui-bg-surface-raised, #ffffff);
+  padding: 0 4px;
+  font-size: 1rem; /* 16px */
+  color: var(--ui-fg-muted);
+  margin: 0;
+}
+
+/* Floating State: Label moves to top-left and scales down
+   Triggered by focus or when input has value
+   ========================================================================== */
+.ui-label--inside.ui-label--floating {
+  top: 0;
+  transform: translateY(-50%) scale(0.75);
+  color: var(--ui-border-focus);
+  font-size: 0.875rem; /* 14px, scaled to 10.5px via transform */
+}
+
+/* Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ui-label--inside {
+    transition: none;
+  }
+}

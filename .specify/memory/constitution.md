@@ -8,10 +8,10 @@ Tatians React UI Library es una librería de componentes React moderna, accesibl
 
 El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incluyendo configuración de monorepo, testing automatizado y documentación con Storybook.
 
-La librería busca habilitar el desarrollo rápido de aplicaciones web sin invertir tanto esfuerzo en desarrollo UI.
+La librería busca habilitar el desarrollo rápido de aplicaciones web (React y Next.js) sin invertir tanto esfuerzo en desarrollo UI.
 
 ### Metáfora y productos semejantes
-Esta librería es como HeroUI, más simple. Se inspira en productos tipo "React UI library" como HeroUI, Ant Design (antd), Material UI (MUI), Chakra UI.
+Esta librería es como HeroUI, más simple pero completa. Se inspira en productos tipo "React UI library" como: HeroUI, Ant Design (antd), Material UI (MUI) y Chakra UI.
 
 ### Características
 - Interfaz de usuario de clase empresarial diseñada para aplicaciones web.
@@ -60,6 +60,7 @@ Siga los estándares establecidos de escritura de código:
 - Use camelCase para los nombres de variables, funciones y propiedades de objetos/props.
 - Indentar con dos espacios.
 - Coloque llaves de apertura en la misma línea que la declaración de la función o clase.
+- Los componentes debe seguir el patrón "Extensible Styles", "Stateless components" and "controlled component".
 
 ### III. Accessibility-First (WCAG 2.1 AA)
 Todos los componentes DEBEN cumplir con estándares WCAG 2.1 AA como mínimo.
@@ -129,6 +130,21 @@ Requisitos:
 
 ### IX. Design Token Architecture
 El sistema visual de la librería se basa en una arquitectura de Design Tokens en dos niveles implementada con CSS Variables nativas.
+
+## X. Idioma: Español para nosotros, inglés para el mundo
+- Specs en español (para el equipo), Historias de Usuario en español y gherkin en español (siempre que se pueda).
+- Código y props en inglés (siguiendo estándares de código y comunidad)
+- Documentación técnica en inglés
+- La librería NO debe implementar i18n. Los textos visibles (UI Strings) deben ser provistos por el consumidor como props.
+
+## XI. Zero External Dependencies (ZED)
+La librería DEBE mantenerse libre de dependencias externas en runtime para garantizar:
+- Bundle size mínimo
+- Control total sobre el código
+- Compatibilidad garantizada
+- Facilidad de mantenimiento
+- Zero riesgo de breaking changes upstream
+- No se usarán librerías UI externas (como Material UI, Ant Design, etc.) ni librerías de utilidades (como lodash) en el código de los componentes. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
 
 #### Niveles obligatorios
 1. **Primitivo (Palette Tokens):** Valores base que definen escalas de color crudas.
@@ -259,16 +275,27 @@ Cambios a esta Constitución requieren:
    - PATCH: Clarificaciones, correcciones
 4. Documentación de fecha de enmienda
 
-### Compliance Validation
+### Compliance Validation (Definition of Done)
 Todo PR que agregue componentes nuevos debe verificar:
 - ✅ Cumple todos los principios (Test, TypeScript Strict, etc.)
 - ✅ Estructura de archivo sigue estándar
 - ✅ Tests pasan (mínimo 60% coverage)
 - ✅ Accesibilidad verificada (WCAG 2.1 AA)
 - ✅ Compatible con Next.js (directiva "use client" presente)
+- ✅ Los componentes DEBEN permitir la extensión de estilos sin perder su apariencia base ("Extensible Styles").
+- ✅ Los componentes DEBEN ser stateless por defecto ("Stateless components"), dejando el manejo del estado al consumidor.
+- ✅ Los componentes DEBEN implementar el patrón "controlled component" de React, dando control total al consumidor.
 - ✅ Documentado en Storybook
 - ✅ El componente tiene su demostración implementada en /apps/demo
 - ✅ Usa exclusivamente tokens semánticos (nunca primitivos ni valores hardcodeados)
+- ✅ Todas las propiedades visuales usan tokens CSS (`--ui-*`)
+- ✅ Documentado en Storybook
+- ✅ Ejemplos de uso en la demo app (`apps/demo/src/App.tsx`)
+- ✅ Los componentes están exportados desde `packages/ui/src/index.ts` 
+- ✅ Los componentes respetan el Sistema de Design Tokens y Theming
+- ✅ Los componentes siguen la convención de clases BEM simplificada (`.ui-component`)
+- ✅ Los componentes son responsive (se adaptan a diferentes viewports)
+- ✅ README.md actualizado (si aplica al componente)
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 

@@ -1,0 +1,320 @@
+/* ===========================================================================
+   Input Component Styles
+   Zero-runtime CSS using BEM naming convention and design tokens
+   ========================================================================== */
+
+:root {
+  --ui-input-height-sm: 32px;  /* 8 × 4px unit */
+  --ui-input-height-md: 40px;  /* 10 × 4px unit */
+  --ui-input-height-lg: 48px;  /* 12 × 4px unit */
+}
+
+/* Base Input Container
+   ========================================================================== */
+.ui-input {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  font-family: var(--ui-font-family, system-ui, -apple-system, sans-serif);
+}
+
+/* Input Field Element
+   ========================================================================== */
+.ui-input__field {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  font-family: inherit;
+  color: var(--ui-fg-default);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-input__field::placeholder {
+  color: var(--ui-fg-muted);
+  opacity: 1;
+}
+
+.ui-input__field:focus {
+  outline: none;
+}
+
+/* Autofill Styling (webkit box-shadow trick)
+   Prevents browser autofill yellow background from breaking aesthetics
+   ========================================================================== */
+.ui-input__field:-webkit-autofill,
+.ui-input__field:-webkit-autofill:hover,
+.ui-input__field:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--ui-bg-surface-raised, #ffffff) inset;
+  -webkit-text-fill-color: var(--ui-fg-default);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Size Variants (8px grid system)
+   ========================================================================== */
+.ui-input--sm {
+  height: var(--ui-input-height-sm);
+  padding: 0 calc(var(--ui-spacing-unit) * 2);
+}
+
+.ui-input--md {
+  height: var(--ui-input-height-md);
+  padding: 0 calc(var(--ui-spacing-unit) * 3);
+}
+
+.ui-input--lg {
+  height: var(--ui-input-height-lg);
+  padding: 0 calc(var(--ui-spacing-unit) * 4);
+}
+
+/* Variant: Outline (default)
+   Visible border, transparent background
+   ========================================================================== */
+.ui-input--outline {
+  border: 1px solid var(--ui-border-default);
+  border-radius: 0.5rem; /* 8px default, overridden by radius modifiers */
+  background: var(--ui-bg-surface-raised, #ffffff);
+}
+
+.ui-input--outline:hover:not(.ui-input--disabled) {
+  border-color: var(--ui-border-focus);
+}
+
+.ui-input--outline:focus-within {
+  border-color: var(--ui-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.ui-input--outline.ui-input--invalid {
+  border-color: var(--ui-border-danger);
+}
+
+.ui-input--outline.ui-input--invalid:focus-within {
+  border-color: var(--ui-border-danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Variant: Filled
+   Subtle background fill, bottom border emphasis
+   ========================================================================== */
+.ui-input--filled {
+  background: var(--ui-bg-muted);
+  border: none;
+  border-bottom: 2px solid var(--ui-border-default);
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.ui-input--filled:hover:not(.ui-input--disabled) {
+  background: var(--ui-bg-surface);
+}
+
+.ui-input--filled:focus-within {
+  border-bottom-color: var(--ui-border-focus);
+  background: var(--ui-bg-surface-raised, #ffffff);
+}
+
+.ui-input--filled.ui-input--invalid {
+  border-bottom-color: var(--ui-border-danger);
+}
+
+/* Variant: Flushed
+   Bottom border only (Material Design style)
+   ========================================================================== */
+.ui-input--flushed {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ui-border-default);
+  border-radius: 0;
+}
+
+.ui-input--flushed:focus-within {
+  border-bottom-color: var(--ui-border-focus);
+  border-bottom-width: 2px;
+}
+
+.ui-input--flushed.ui-input--invalid {
+  border-bottom-color: var(--ui-border-danger);
+}
+
+/* Variant: Unstyled
+   No default styles, for complete custom control
+   ========================================================================== */
+.ui-input--unstyled {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* Border Radius Modifiers
+   Override default radius for outline variant
+   ========================================================================== */
+.ui-input--radius-none {
+  border-radius: 0;
+}
+
+.ui-input--radius-sm {
+  border-radius: 0.25rem; /* 4px */
+}
+
+.ui-input--radius-md {
+  border-radius: 0.5rem; /* 8px */
+}
+
+.ui-input--radius-lg {
+  border-radius: 0.75rem; /* 12px */
+}
+
+.ui-input--radius-full {
+  border-radius: 9999px;
+}
+
+/* Special case: filled variant with radius preserves top rounding */
+.ui-input--filled.ui-input--radius-none {
+  border-radius: 0;
+}
+
+.ui-input--filled.ui-input--radius-sm {
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.ui-input--filled.ui-input--radius-md {
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.ui-input--filled.ui-input--radius-lg {
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.ui-input--filled.ui-input--radius-full {
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Icon Support
+   ========================================================================== */
+.ui-input__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-fg-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.ui-input__icon--left {
+  margin-left: 12px;
+  margin-right: -8px;
+}
+
+.ui-input--has-left-icon .ui-input__field {
+  padding-left: 40px;
+}
+
+/* Right Icons Container
+   Flexbox layout with 4px gap for multiple icons (loading + custom + password toggle)
+   ========================================================================== */
+.ui-input__right-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.ui-input--has-right-icon .ui-input__field {
+  padding-right: 40px;
+}
+
+/* Password Toggle Button
+   ========================================================================== */
+.ui-input__password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--ui-fg-muted);
+  font-size: 1.125rem;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ui-input__password-toggle:hover {
+  color: var(--ui-fg-default);
+}
+
+.ui-input__password-toggle:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Loading Spinner
+   CSS-only animated spinner with pointer-events: none
+   ========================================================================== */
+.ui-input__spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.ui-input__spinner-circle {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ui-border-default);
+  border-top-color: var(--ui-action-primary);
+  border-radius: 50%;
+  animation: ui-input-spin 0.6s linear infinite;
+}
+
+@keyframes ui-input-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* State: Disabled
+   ========================================================================== */
+.ui-input--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-input--disabled .ui-input__field {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Focus Visibility (keyboard navigation)
+   Handled by variant-specific rules above
+   ========================================================================== */
+
+/* High Contrast Mode Support
+   ========================================================================== */
+@media (prefers-contrast: high) {
+  .ui-input {
+    border-width: 2px;
+  }
+  
+  .ui-input:focus-within {
+    outline: 3px solid;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ui-input__field,
+  .ui-input__password-toggle,
+  .ui-input__spinner-circle {
+    transition: none;
+    animation: none;
+  }
+}

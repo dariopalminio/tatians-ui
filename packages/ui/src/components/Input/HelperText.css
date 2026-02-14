@@ -1,0 +1,21 @@
+/* ===========================================================================
+   HelperText Component Styles
+   Used for helper text and error messages below input
+   ========================================================================== */
+
+/* Base HelperText
+   ========================================================================== */
+.ui-helper-text {
+  margin-top: 4px;
+  font-size: 0.75rem; /* 12px */
+  color: var(--ui-fg-muted);
+  line-height: 1.4;
+}
+
+/* Error State
+   Uses semantic danger color and sets ARIA role for screen readers
+   Using error-700 for better color contrast (WCAG 2 AA compliant)
+   ========================================================================== */
+.ui-helper-text--error {
+  color: var(--ui-palette-error-700, #a82424);
+}
