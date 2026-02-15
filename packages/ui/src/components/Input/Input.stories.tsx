@@ -332,3 +332,319 @@ export const AllStates: Story = {
     </div>
   ),
 };
+
+// ---------------------------------------------------------------------------
+// Icons showcase (T129)
+// ---------------------------------------------------------------------------
+
+export const WithLeftIcon: Story = {
+  name: "Icons — Left Icon",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Input 
+        {...args} 
+        leftIcon={<span style={{ fontSize: "1.25rem" }}>🔍</span>}
+        placeholder="Search..."
+      />
+    </div>
+  ),
+};
+
+export const WithRightIcon: Story = {
+  name: "Icons — Right Icon",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Input 
+        {...args} 
+        rightIcon={<span style={{ fontSize: "1.25rem" }}>✓</span>}
+        placeholder="Username"
+        value="johndoe"
+      />
+    </div>
+  ),
+};
+
+export const WithBothIcons: Story = {
+  name: "Icons — Both Left and Right",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Input 
+        {...args} 
+        leftIcon={<span style={{ fontSize: "1.25rem" }}>👤</span>}
+        rightIcon={<span style={{ fontSize: "1.25rem" }}>✓</span>}
+        placeholder="Username"
+        value="johndoe"
+      />
+    </div>
+  ),
+};
+
+export const AllIconsShowcase: Story = {
+  name: "Showcase — All Icon Positions",
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", minWidth: "320px" }}>
+      <Input 
+        placeholder="No icons"
+      />
+      <Input 
+        leftIcon={<span style={{ fontSize: "1.25rem" }}>🔍</span>}
+        placeholder="Left icon only"
+      />
+      <Input 
+        rightIcon={<span style={{ fontSize: "1.25rem" }}>✓</span>}
+        placeholder="Right icon only"
+        value="Valid input"
+      />
+      <Input 
+        leftIcon={<span style={{ fontSize: "1.25rem" }}>📧</span>}
+        rightIcon={<span style={{ fontSize: "1.25rem" }}>✓</span>}
+        placeholder="Both icons"
+        value="email@example.com"
+      />
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Password with toggle (T130)
+// ---------------------------------------------------------------------------
+
+export const PasswordWithToggle: Story = {
+  name: "Password — With Visibility Toggle",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Label htmlFor="password-toggle">Password</Label>
+      <Input 
+        {...args}
+        id="password-toggle"
+        type="password"
+        placeholder="Enter password"
+        defaultValue="secret123"
+      />
+      <HelperText>Click the eye icon to toggle visibility</HelperText>
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Loading state (T131)
+// ---------------------------------------------------------------------------
+
+export const WithLoadingSpinner: Story = {
+  name: "Loading — With Spinner",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Label htmlFor="loading-input">Checking availability...</Label>
+      <Input 
+        {...args}
+        id="loading-input"
+        isLoading
+        placeholder="username"
+        value="johndoe"
+      />
+      <HelperText>Validating username...</HelperText>
+    </div>
+  ),
+};
+
+export const LoadingWithIcons: Story = {
+  name: "Loading — With Icons",
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Input 
+        {...args}
+        leftIcon={<span style={{ fontSize: "1.25rem" }}>🔍</span>}
+        isLoading
+        placeholder="Searching..."
+      />
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Label placements (T134)
+// ---------------------------------------------------------------------------
+
+export const LabelPlacementOutsideTop: Story = {
+  name: "Label Placement — Outside Top",
+  render: () => (
+    <div style={{ width: "320px" }}>
+      <Label htmlFor="label-outside-top" placement="outside-top">
+        Email Address
+      </Label>
+      <Input id="label-outside-top" type="email" placeholder="you@example.com" />
+    </div>
+  ),
+};
+
+export const LabelPlacementOutsideLeft: Story = {
+  name: "Label Placement — Outside Left",
+  render: () => (
+    <div style={{ width: "400px", display: "flex", alignItems: "center", gap: "1rem" }}>
+      <Label htmlFor="label-outside-left" placement="outside-left">
+        Email
+      </Label>
+      <Input id="label-outside-left" type="email" placeholder="you@example.com" />
+    </div>
+  ),
+};
+
+export const LabelPlacementInside: Story = {
+  name: "Label Placement — Inside (Floating)",
+  render: () => (
+    <div style={{ width: "320px", position: "relative" }}>
+      <Label htmlFor="label-inside" placement="inside" isFloating>
+        Email Address
+      </Label>
+      <Input id="label-inside" type="email" placeholder="" />
+      <HelperText>Material Design style floating label</HelperText>
+    </div>
+  ),
+};
+
+export const AllLabelPlacements: Story = {
+  name: "Showcase — All Label Placements",
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", minWidth: "400px" }}>
+      <div>
+        <Label htmlFor="place-1" placement="outside">
+          Outside (default)
+        </Label>
+        <Input id="place-1" placeholder="Enter text" />
+      </div>
+      
+      <div>
+        <Label htmlFor="place-2" placement="outside-top">
+          Outside Top
+        </Label>
+        <Input id="place-2" placeholder="Enter text" />
+      </div>
+      
+      <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+        <Label htmlFor="place-3" placement="outside-left">
+          Left
+        </Label>
+        <Input id="place-3" placeholder="Enter text" />
+      </div>
+      
+      <div style={{ position: "relative" }}>
+        <Label htmlFor="place-4" placement="inside" isFloating>
+          Inside (Floating)
+        </Label>
+        <Input id="place-4" placeholder="" />
+      </div>
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Complex example with all features (T136)
+// ---------------------------------------------------------------------------
+
+export const ComplexExample: Story = {
+  name: "Complex — All Features Combined",
+  render: () => (
+    <div style={{ width: "400px", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+      <div>
+        <Label htmlFor="complex-1" isRequired>
+          Username
+        </Label>
+        <Input 
+          id="complex-1"
+          leftIcon={<span style={{ fontSize: "1.25rem" }}>👤</span>}
+          rightIcon={<span style={{ fontSize: "1.25rem", color: "green" }}>✓</span>}
+          placeholder="johndoe"
+          value="johndoe"
+        />
+        <HelperText>Username is available</HelperText>
+      </div>
+
+      <div>
+        <Label htmlFor="complex-2" isRequired>
+          Email (Checking...)
+        </Label>
+        <Input 
+          id="complex-2"
+          type="email"
+          leftIcon={<span style={{ fontSize: "1.25rem" }}>📧</span>}
+          isLoading
+          placeholder="you@example.com"
+          value="john@example.com"
+        />
+        <HelperText>Verifying email address...</HelperText>
+      </div>
+
+      <div>
+        <Label htmlFor="complex-3" isRequired>
+          Password
+        </Label>
+        <Input 
+          id="complex-3"
+          type="password"
+          placeholder="Enter password"
+          defaultValue="secret123"
+          size="lg"
+          radius="lg"
+        />
+        <HelperText>At least 8 characters, one uppercase, one number</HelperText>
+      </div>
+
+      <div>
+        <Label htmlFor="complex-4" isRequired>
+          Confirmation
+        </Label>
+        <Input 
+          id="complex-4"
+          type="password"
+          placeholder="Confirm password"
+          isInvalid
+          aria-describedby="complex-error"
+        />
+        <HelperText id="complex-error" isError>
+          Passwords do not match
+        </HelperText>
+      </div>
+
+      <div>
+        <Label htmlFor="complex-5">
+          Phone Number (Optional)
+        </Label>
+        <Input 
+          id="complex-5"
+          type="tel"
+          leftIcon={<span style={{ fontSize: "1.25rem" }}>📱</span>}
+          placeholder="(555) 123-4567"
+          variant="filled"
+          size="md"
+        />
+      </div>
+    </div>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Variants grid for visual comparison
+// ---------------------------------------------------------------------------
+
+export const VariantsGrid: Story = {
+  name: "Showcase — Variants × Sizes Grid",
+  render: () => (
+    <div style={{ display: "grid", gridTemplateColumns: "auto 1fr 1fr", gap: "1rem", alignItems: "center" }}>
+      <div></div>
+      <div style={{ fontWeight: "bold" }}>Outline</div>
+      <div style={{ fontWeight: "bold" }}>Filled</div>
+      
+      <div style={{ fontWeight: "bold" }}>Small</div>
+      <Input variant="outline" size="sm" placeholder="Small outline" />
+      <Input variant="filled" size="sm" placeholder="Small filled" />
+      
+      <div style={{ fontWeight: "bold" }}>Medium</div>
+      <Input variant="outline" size="md" placeholder="Medium outline" />
+      <Input variant="filled" size="md" placeholder="Medium filled" />
+      
+      <div style={{ fontWeight: "bold" }}>Large</div>
+      <Input variant="outline" size="lg" placeholder="Large outline" />
+      <Input variant="filled" size="lg" placeholder="Large filled" />
+    </div>
+  ),
+};

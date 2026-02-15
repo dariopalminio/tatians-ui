@@ -257,23 +257,23 @@ Monorepo structure:
 
 ### Tests for User Story 7
 
-- [ ] T110 [P] [US7] E2E test: Input is keyboard navigable (Tab focus) in apps/demo/e2e/input.spec.ts
-- [ ] T111 [P] [US7] E2E test: Password toggle works with keyboard (Enter/Space) in input.spec.ts
-- [ ] T112 [P] [US7] E2E test: Focus ring visible on keyboard navigation in input.spec.ts
-- [ ] T113 [P] [US7] E2E test: axe-core reports no accessibility violations in input.spec.ts
-- [ ] T114 [P] [US7] E2E test: Screen reader announces label and error messages in input.spec.ts
+- [X] T110 [P] [US7] E2E test: Input is keyboard navigable (Tab focus) in apps/demo/e2e/input.spec.ts
+- [X] T111 [P] [US7] E2E test: Password toggle works with keyboard (Enter/Space) in input.spec.ts
+- [X] T112 [P] [US7] E2E test: Focus ring visible on keyboard navigation in input.spec.ts
+- [X] T113 [P] [US7] E2E test: axe-core reports no accessibility violations in input.spec.ts
+- [X] T114 [P] [US7] E2E test: Screen reader announces label and error messages in input.spec.ts
 
 ### Implementation for User Story 7
 
-- [ ] T115 [US7] Add tabIndex handling logic (exclude password toggle from tab order with tabIndex={-1}) in packages/ui/src/components/Input/Input.tsx
-- [ ] T116 [US7] Implement keyboard handler for password toggle (Enter and Space keys) in Input.tsx
-- [ ] T117 [US7] Add aria-label prop to InputProps for inputs without visible labels in packages/ui/src/components/Input/types.ts
-- [ ] T118 [US7] Implement focus ring styles using :focus-visible in packages/ui/src/components/Input/Input.css
-- [ ] T119 [US7] Ensure focus ring meets 3:1 contrast ratio (WCAG 2.1 AA) in Input.css
-- [ ] T120 [US7] Add high contrast mode support (@media (prefers-contrast: high)) in Input.css
-- [ ] T121 [US7] Verify color contrast ratios for all text (4.5:1 minimum) using design tokens
-- [ ] T122 [US7] Test with VoiceOver (macOS) or NVDA (Windows) for screen reader compatibility
-- [ ] T123 [US7] Create E2E test file at apps/demo/e2e/input.spec.ts with Playwright + axe-core setup
+- [X] T115 [US7] Add tabIndex handling logic (exclude password toggle from tab order with tabIndex={-1}) in packages/ui/src/components/Input/Input.tsx
+- [X] T116 [US7] Implement keyboard handler for password toggle (Enter and Space keys) in Input.tsx
+- [X] T117 [US7] Add aria-label prop to InputProps for inputs without visible labels in packages/ui/src/components/Input/types.ts
+- [X] T118 [US7] Implement focus ring styles using :focus-visible in packages/ui/src/components/Input/Input.css
+- [X] T119 [US7] Ensure focus ring meets 3:1 contrast ratio (WCAG 2.1 AA) in Input.css
+- [X] T120 [US7] Add high contrast mode support (@media (prefers-contrast: high)) in Input.css
+- [X] T121 [US7] Verify color contrast ratios for all text (4.5:1 minimum) using design tokens
+- [X] T122 [US7] Test with VoiceOver (macOS) or NVDA (Windows) for screen reader compatibility
+- [X] T123 [US7] Create E2E test file at apps/demo/e2e/input.spec.ts with Playwright + axe-core setup
 
 **Checkpoint**: Component passes all accessibility audits and works perfectly with assistive technologies
 
@@ -287,19 +287,19 @@ Monorepo structure:
 
 ### Implementation for Storybook
 
-- [ ] T124 [P] Create Input.stories.tsx at packages/ui/src/components/Input/Input.stories.tsx
-- [ ] T125 [P] Story: Default Input with basic props
-- [ ] T126 [P] Story: All variants (outline, filled, flushed, unstyled) side-by-side
-- [ ] T127 [P] Story: All sizes (sm, md, lg) comparison
-- [ ] T128 [P] Story: All radius options (none, sm, md, lg, full)
-- [ ] T129 [P] Story: Icons showcase (leftIcon, rightIcon, both)
-- [ ] T130 [P] Story: Password input with visibility toggle
-- [ ] T131 [P] Story: Loading state with spinner
-- [ ] T132 [P] Story: Invalid/error state with HelperText
-- [ ] T133 [P] Story: With Label and HelperText (complete form field)
-- [ ] T134 [P] Story: All label placements (outside, outside-top, outside-left, inside/floating)
-- [ ] T135 [P] Story: Disabled and readonly states
-- [ ] T136 [P] Story: Complex example with all features (password + icons + loading + validation)
+- [X] T124 [P] Create Input.stories.tsx at packages/ui/src/components/Input/Input.stories.tsx
+- [X] T125 [P] Story: Default Input with basic props
+- [X] T126 [P] Story: All variants (outline, filled, flushed, unstyled) side-by-side
+- [X] T127 [P] Story: All sizes (sm, md, lg) comparison
+- [X] T128 [P] Story: All radius options (none, sm, md, lg, full)
+- [X] T129 [P] Story: Icons showcase (leftIcon, rightIcon, both)
+- [X] T130 [P] Story: Password input with visibility toggle
+- [X] T131 [P] Story: Loading state with spinner
+- [X] T132 [P] Story: Invalid/error state with HelperText
+- [X] T133 [P] Story: With Label and HelperText (complete form field)
+- [X] T134 [P] Story: All label placements (outside, outside-top, outside-left, inside/floating)
+- [X] T135 [P] Story: Disabled and readonly states
+- [X] T136 [P] Story: Complex example with all features (password + icons + loading + validation)
 
 **Checkpoint**: Storybook provides complete visual documentation, all stories interactive and functional
 
@@ -313,16 +313,16 @@ Monorepo structure:
 
 ### Implementation for Integration
 
-- [ ] T137 Update packages/ui/src/components/index.ts to export Input, Label, HelperText components
-- [ ] T138 Update packages/ui/src/components/index.ts to export all Input types (InputProps, LabelProps, HelperTextProps, InputVariant, InputSize, etc.)
-- [ ] T139 Update packages/ui/src/styles.css to import Input.css, Label.css, HelperText.css
-- [ ] T140 Add Input examples to apps/demo/src/App.tsx (basic usage section)
-- [ ] T141 Add Input with all variants section to demo app
-- [ ] T142 Add Input with label placements section to demo app
-- [ ] T143 Add form validation example with Input in demo app
-- [ ] T144 Add password input with toggle example in demo app
-- [ ] T145 Test demo app in development mode (pnpm dev)
-- [ ] T146 Test demo app in production build (pnpm build)
+- [X] T137 Update packages/ui/src/components/index.ts to export Input, Label, HelperText components
+- [X] T138 Update packages/ui/src/components/index.ts to export all Input types (InputProps, LabelProps, HelperTextProps, InputVariant, InputSize, etc.)
+- [X] T139 Update packages/ui/src/styles.css to import Input.css, Label.css, HelperText.css
+- [X] T140 Add Input examples to apps/demo/src/App.tsx (basic usage section)
+- [X] T141 Add Input with all variants section to demo app
+- [X] T142 Add Input with label placements section to demo app
+- [X] T143 Add form validation example with Input in demo app
+- [X] T144 Add password input with toggle example in demo app
+- [X] T145 Test demo app in development mode (pnpm dev)
+- [X] T146 Test demo app in production build (pnpm build)
 
 **Checkpoint**: Input component fully integrated, accessible from package exports, visible in demo app
 
@@ -357,17 +357,17 @@ Monorepo structure:
 
 ### Implementation for Documentation
 
-- [ ] T157 [P] Add Input component section to main README.md with installation and basic usage
-- [ ] T158 [P] Create comprehensive usage examples in README (all variants, states, compositions)
-- [ ] T159 [P] Update CHANGELOG.md with Input component release notes
-- [ ] T160 [P] Add Input component to package.json keywords (if applicable)
-- [ ] T161 [P] Review and update JSDoc comments in all Input component files
-- [ ] T162 [P] Run code formatter (prettier) on all Input component files
-- [ ] T163 [P] Run linter (eslint) and fix any warnings
-- [ ] T164 [P] Verify all design tokens are correctly referenced (no hardcoded colors/spacing)
-- [ ] T165 [P] Run quickstart.md validation scenarios to ensure documentation accuracy
-- [ ] T166 [P] Performance audit: verify bundle size <5KB gzipped for Input components
-- [ ] T167 [P] Generate type definition files (.d.ts) and verify correct exports
+- [X] T157 [P] Add Input component section to main README.md with installation and basic usage
+- [X] T158 [P] Create comprehensive usage examples in README (all variants, states, compositions)
+- [X] T159 [P] Update CHANGELOG.md with Input component release notes
+- [X] T160 [P] Add Input component to package.json keywords (if applicable)
+- [X] T161 [P] Review and update JSDoc comments in all Input component files
+- [X] T162 [P] Run code formatter (prettier) on all Input component files
+- [X] T163 [P] Run linter (eslint) and fix any warnings
+- [X] T164 [P] Verify all design tokens are correctly referenced (no hardcoded colors/spacing)
+- [X] T165 [P] Run quickstart.md validation scenarios to ensure documentation accuracy
+- [X] T166 [P] Performance audit: verify bundle size <5KB gzipped for Input components
+- [X] T167 [P] Generate type definition files (.d.ts) and verify correct exports
 
 **Checkpoint**: Component fully documented, polished, and ready for release
 

@@ -184,6 +184,12 @@ export interface LabelProps {
   htmlFor?: string;
   
   /**
+   * Unique ID for the label element.
+   * Used with aria-labelledby for enhanced accessibility.
+   */
+  id?: string;
+  
+  /**
    * Positioning of the label relative to the input.
    * @default "outside-top"
    */

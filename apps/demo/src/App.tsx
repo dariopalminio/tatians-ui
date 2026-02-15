@@ -1,5 +1,7 @@
 import { ThemeToggle, useTheme } from "@tatians-react-ui-lib/ui";
 import { ButtonDemo } from "./components/ButtonDemo";
+import { ButtonGroupDemo } from "./components/ButtonGroupDemo";
+import { MenuBarIconDemo } from "./components/MenuBarIconDemo";
 import { InputDemo } from "./components/InputDemo";
 
 function ThemeInfo() {
@@ -24,6 +26,10 @@ function App() {
       <p>Aplicacion que consume la libreria @tatians-react-ui-lib.</p>
 
       <ButtonDemo />
+      
+      <ButtonGroupDemo />
+      
+      <MenuBarIconDemo />
       
       <InputDemo />
     </div>

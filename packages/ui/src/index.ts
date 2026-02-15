@@ -9,6 +9,25 @@ export {
 } from "./components/Button";
 
 export {
+  ButtonGroup,
+  type ButtonGroupProps,
+} from "./components/ButtonGroup";
+
+export {
+  MenuBarIcon,
+  type MenuBarIconProps,
+  AddIcon,
+  type AddIconProps,
+  EditIcon,
+  type EditIconProps,
+  TrashIcon,
+  type TrashIconProps,
+  CloseIcon,
+  type CloseIconProps
+  
+} from "./components/icons";
+
+export {
   ThemeProvider,
   useTheme,
   themeScript,

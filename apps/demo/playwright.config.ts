@@ -4,6 +4,15 @@ export default defineConfig({
   // Directorio donde están tus tests (ya está bien)
   testDir: './e2e',
   
+  // Global timeout settings
+  timeout: 30000, // 30 seconds per test
+  
+  // Limit workers to avoid overwhelming the dev server
+  workers: process.env.CI ? 1 : undefined,
+  
+  // Retry failed tests
+  retries: process.env.CI ? 2 : 0,
+  
   // ✅ REPORTER: HTML dentro de e2e/playwright-report
   reporter: [
     ['html', { outputFolder: 'e2e/playwright-report' }],
@@ -34,6 +43,9 @@ export default defineConfig({
   webServer: {
     command: 'pnpm dev',
     url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: true, // Always reuse server in dev
+    timeout: 120000, // 2 minutes to start the server
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
 });

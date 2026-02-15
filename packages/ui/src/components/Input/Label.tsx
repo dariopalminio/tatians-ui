@@ -17,6 +17,7 @@ import "./Label.css";
 export function Label({
   children,
   htmlFor,
+  id,
   placement = "outside-top",
   isFloating = false,
   isRequired = false,
@@ -32,7 +33,7 @@ export function Label({
     .join(" ");
   
   return (
-    <label htmlFor={htmlFor} className={classes}>
+    <label htmlFor={htmlFor} id={id} className={classes}>
       {children}
       {isRequired && (
         <span className={LABEL_CSS_CLASSES.REQUIRED} aria-label="required">

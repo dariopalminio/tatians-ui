@@ -2,7 +2,8 @@
 
 **title**: Reusable Input Component
 **Feature Branch**: `feat/005-input-component`  
-**Created**: 1.0.0 
+**Created**: 2026-02-14  
+**Version**: 1.0.0 
 **Status**: completed 
 
 # Specification: Reusable Input Component

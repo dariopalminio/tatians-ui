@@ -1,4 +1,4 @@
-import { Button } from "@tatians-react-ui-lib/ui";
+import { Button, AddIcon, EditIcon, TrashIcon, CloseIcon } from "@tatians-react-ui-lib/ui";
 
 const SECTION_STYLE: React.CSSProperties = {
   marginTop: "2rem",
@@ -109,6 +109,74 @@ export function ButtonDemo() {
           </Button>
           <Button color="primary" size="lg" radius="lg" isDisabled>
             Disabled Large Primary
+          </Button>
+        </div>
+      </section>
+
+      {/* Icon Only Mode */}
+      <section style={SECTION_STYLE} data-testid="icon-only-demo">
+        <h2>Icon Only Mode</h2>
+        <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.5rem" }}>
+          Compact buttons with only icons. Maintains 44x44px minimum for WCAG accessibility.
+        </p>
+
+        <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Color Variants</h3>
+        <div style={ROW_STYLE}>
+          <Button
+            isIconOnly
+            color="primary"
+            aria-label="Add item"
+            testId="demo-icon-btn-primary"
+          >
+            <AddIcon />
+          </Button>
+          <Button
+            isIconOnly
+            color="secondary"
+            aria-label="Edit item"
+          >
+            <EditIcon />
+          </Button>
+          <Button
+            isIconOnly
+            color="danger"
+            aria-label="Delete item"
+            testId="demo-icon-btn-danger"
+          >
+            <TrashIcon />
+          </Button>
+          <Button
+            isIconOnly
+            color="success"
+            aria-label="Delete item"
+            testId="demo-icon-btn-danger"
+          >
+            <CloseIcon />
+          </Button>
+        </div>
+
+        <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Sizes</h3>
+        <div style={ROW_STYLE}>
+          <Button isIconOnly size="sm" aria-label="Add small">
+            <AddIcon size={20} />
+          </Button>
+          <Button isIconOnly size="md" aria-label="Add medium">
+            <AddIcon size={24} />
+          </Button>
+          <Button isIconOnly size="lg" aria-label="Add large">
+            <AddIcon size={28} />
+          </Button>
+        </div>
+
+        <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Disabled State</h3>
+        <div style={ROW_STYLE}>
+          <Button
+            isIconOnly
+            isDisabled
+            aria-label="Add (disabled)"
+            testId="demo-icon-btn-disabled"
+          >
+            <AddIcon />
           </Button>
         </div>
       </section>

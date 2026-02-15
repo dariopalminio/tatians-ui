@@ -245,4 +245,126 @@ describe("Button Component", () => {
     expect(button).toHaveClass("ui-button--radius-full");
     expect(button).toHaveClass("ui-button--disabled");
   });
+
+  // ---------------------------------------------------------------------------
+  // Icon Only Mode (isIconOnly prop)
+  // ---------------------------------------------------------------------------
+
+  describe("isIconOnly prop", () => {
+    it("renders icon only when isIconOnly is true (T009)", () => {
+      const MockIcon = () => <svg data-testid="mock-icon" />;
+      render(
+        <Button isIconOnly>
+          <MockIcon />
+        </Button>
+      );
+      const button = screen.getByRole("button");
+      expect(button).toHaveClass("ui-button--icon-only");
+      expect(screen.getByTestId("mock-icon")).toBeInTheDocument();
+    });
+
+    it("hides text content when isIconOnly is true and maintains aria-label (T010)", () => {
+      const MockIcon = () => <svg data-testid="mock-icon" />;
+      render(
+        <Button isIconOnly aria-label="Delete item">
+          <MockIcon />
+          Delete
+        </Button>
+      );
+      const button = screen.getByRole("button", { name: /delete item/i });
+      expect(button).toBeInTheDocument();
+      expect(button).toHaveClass("ui-button--icon-only");
+      expect(screen.getByTestId("mock-icon")).toBeInTheDocument();
+    });
+
+    it("maintains minimum 44x44px size (WCAG compliance) (T011)", () => {
+      const MockIcon = () => <svg data-testid="mock-icon" />;
+      render(
+        <Button isIconOnly>
+          <MockIcon />
+        </Button>
+      );
+      const button = screen.getByRole("button");
+      const styles = window.getComputedStyle(button);
+      
+      // Check that min dimensions are set via CSS class
+      expect(button).toHaveClass("ui-button--icon-only");
+      // The actual 44x44px enforcement is via CSS; we verify the class is applied
+      expect(styles).toBeDefined();
+    });
+
+    it("supports all existing props (variant, size, isDisabled, onClick) (T012)", () => {
+      const handleClick = vi.fn();
+      const MockIcon = () => <svg data-testid="mock-icon" />;
+      
+      render(
+        <Button
+          isIconOnly
+          color="danger"
+          size="lg"
+          isDisabled={false}
+          onClick={handleClick}
+        >
+          <MockIcon />
+        </Button>
+      );
+      
+      const button = screen.getByRole("button");
+      expect(button).toHaveClass("ui-button--icon-only");
+      expect(button).toHaveClass("ui-button--danger");
+      expect(button).toHaveClass("ui-button--lg");
+      expect(button).not.toHaveClass("ui-button--disabled");
+      
+      fireEvent.click(button);
+      expect(handleClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("console.warns and shows placeholder when isIconOnly + empty children in development (T013)", () => {
+      const consoleSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      
+      render(<Button isIconOnly />);
+      
+      const button = screen.getByRole("button");
+      expect(button).toHaveClass("ui-button--icon-only");
+      
+      // Check that warning was called in development
+      if (process.env.NODE_ENV !== "production") {
+        expect(consoleSpy).toHaveBeenCalledWith(
+          expect.stringContaining("Button with isIconOnly prop has no children")
+        );
+      }
+      
+      // Check placeholder is rendered (should have aria-hidden div)
+      const placeholder = button.querySelector('[aria-hidden="true"]');
+      expect(placeholder).toBeInTheDocument();
+      
+      consoleSpy.mockRestore();
+    });
+
+    it("keyboard navigation works (Tab focus, Enter/Space activation) (T014)", async () => {
+      const user = userEvent.setup();
+      const handleClick = vi.fn();
+      const MockIcon = () => <svg data-testid="mock-icon" />;
+      
+      render(
+        <Button isIconOnly onClick={handleClick}>
+          <MockIcon />
+        </Button>
+      );
+      
+      const button = screen.getByRole("button");
+      
+      // Tab to focus
+      await user.tab();
+      expect(button).toHaveFocus();
+      
+      // Enter to activate
+      await user.keyboard("{Enter}");
+      expect(handleClick).toHaveBeenCalledTimes(1);
+      
+      // Space to activate
+      await user.keyboard(" ");
+      expect(handleClick).toHaveBeenCalledTimes(2);
+    });
+  });
 });

@@ -34,13 +34,15 @@
     "@types/glob": "^8.0.0",
     "@vitejs/plugin-react": "^4.0.0",
     "@vitest/ui": "^4.0.18",
+    "axe-core": "^4.11.1",
     "fs-extra": "^11.0.0",
     "glob": "^10.0.0",
     "happy-dom": "^20.6.1",
     "jsdom": "^28.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.0.18"
+    "vitest": "^4.0.18",
+    "vitest-axe": "^0.1.0"
   },
   "peerDependencies": {
     "react": "^18.2.0",

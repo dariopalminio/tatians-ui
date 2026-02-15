@@ -84,17 +84,21 @@
 }
 
 .ui-input--outline:focus-within {
-  border-color: var(--ui-border-focus);
+  border-color: var(--ui-border-focus, #3b82f6);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 
 .ui-input--outline.ui-input--invalid {
-  border-color: var(--ui-border-danger);
+  border-color: var(--ui-border-danger, #ef4444);
 }
 
 .ui-input--outline.ui-input--invalid:focus-within {
-  border-color: var(--ui-border-danger);
+  border-color: var(--ui-border-danger, #ef4444);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 
 /* Variant: Filled
@@ -228,6 +232,7 @@
 }
 
 /* Password Toggle Button
+   Minimum 44×44px touch target for accessibility (WCAG 2.1 AA)
    ========================================================================== */
 .ui-input__password-toggle {
   display: flex;
@@ -236,21 +241,25 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--ui-fg-muted);
   font-size: 1.125rem;
   transition: color 0.2s ease;
   flex-shrink: 0;
+  border-radius: 0.25rem;
 }
 
 .ui-input__password-toggle:hover {
   color: var(--ui-fg-default);
+  background: var(--ui-bg-surface-hover, rgba(0, 0, 0, 0.05));
 }
 
 .ui-input__password-toggle:focus-visible {
-  outline: 2px solid var(--ui-border-focus);
+  outline: 2px solid var(--ui-border-focus, #3b82f6);
   outline-offset: 2px;
-  border-radius: 0.25rem;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
 }
 
 /* Loading Spinner

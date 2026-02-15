@@ -1,0 +1,10 @@
+/**
+ * EditIcon component styles
+ * Minimal styling - layout only, color/size controlled by props
+ */
+
+.ui-edit-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

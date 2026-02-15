@@ -1,8 +1,8 @@
 # Feature Specification: Tipos para Sistema de Theming 
 
 **Feature Branch**: `feat/004-theming-system-types`  
-**Created**: 2027-02-12  
-**Status**: Implemented 
+**Created**: 2026-02-12  
+**Status**: implemented 
 
 ## 1. Contexto
 Se requiere establecer una capa de tipado estricto para el sistema de diseño. El objetivo es eliminar la ambigüedad en el uso de estilos y garantizar que cualquier desarrollador que consuma la librería tenga guías claras proporcionadas por su entorno de desarrollo.

@@ -82,9 +82,131 @@ pnpm storybook
 ### packages/ui
 The core UI library with:
 - **Components**: Accessible, reusable React components
+  - **Button**: Color variants, sizes, icon-only mode (WCAG 44×44px touch targets)
+  - **ButtonGroup**: Horizontal button container with seamless grouping and disabled propagation
+  - **MenuBarIcon**: SVG hamburger menu icon with filled/outline variants
+  - **Input**: Multi-variant text input with icons, loading states, password toggle
+  - **Label**: Multi-placement label with floating Material Design style
+  - **HelperText**: Helper text and error messages with accessibility support
+  - **ThemeProvider**: Light/dark theme context provider
+  - **ThemeToggle**: Theme switcher component
 - **Theme**: CSS variable tokens for theming (light/dark)
 - **Utils**: Helper functions and hooks
 - **Exports**: ES Modules, CommonJS, TypeScript declarations
+
+## 📚 Component API Documentation
+
+### Input Component
+
+Fully accessible text input component with multiple variants, sizes, icons, and states.
+
+#### Basic Usage
+
+```tsx
+import { Input, Label, HelperText } from '@tatians-react-ui-lib/ui';
+
+function MyForm() {
+  const [email, setEmail] = useState('');
+  
+  return (
+    <div>
+      <Label htmlFor="email">Email Address</Label>
+      <Input
+        id="email"
+        type="email"
+        placeholder="you@example.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <HelperText>We'll never share your email</HelperText>
+    </div>
+  );
+}
+```
+
+#### Input Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'outline' \| 'filled' \| 'flushed' \| 'unstyled'` | `'outline'` | Visual style variant |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size (36px, 44px, 52px heights) |
+| `radius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Border radius |
+| `type` | `'text' \| 'email' \| 'password' \| 'search' \| 'tel' \| 'url'` | `'text'` | Input type |
+| `leftIcon` | `React.ReactNode` | - | Icon on the left side |
+| `rightIcon` | `React.ReactNode` | - | Icon on the right side |
+| `isLoading` | `boolean` | `false` | Shows loading spinner |
+| `isInvalid` | `boolean` | `false` | Error state with red border |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `readOnly` | `boolean` | `false` | Read-only state |
+| `testId` | `string` | - | data-testid for testing |
+
+#### Label Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `htmlFor` | `string` | - | ID of associated input |
+| `id` | `string` | - | Label ID for aria-labelledby |
+| `placement` | `'outside' \| 'outside-top' \| 'outside-left' \| 'inside'` | `'outside-top'` | Label position |
+| `isFloating` | `boolean` | `false` | Material Design floating label |
+| `isRequired` | `boolean` | `false` | Shows asterisk indicator |
+
+#### HelperText Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isError` | `boolean` | `false` | Error styling with role="alert" |
+| `id` | `string` | - | ID for aria-describedby |
+
+#### Advanced Examples
+
+```tsx
+// With icons and loading state
+<Input
+  leftIcon={<SearchIcon />}
+  isLoading
+  placeholder="Searching..."
+/>
+
+// Password input with toggle
+<Input
+  type="password"
+  placeholder="Enter password"
+/>
+
+// Error state with helper text
+<div>
+  <Label htmlFor="email-input" isRequired>Email</Label>
+  <Input
+    id="email-input"
+    isInvalid
+    aria-describedby="email-error"
+  />
+  <HelperText id="email-error" isError>
+    Please enter a valid email
+  </HelperText>
+</div>
+
+// All sizes
+<Input size="sm" placeholder="Small" />
+<Input size="md" placeholder="Medium" />
+<Input size="lg" placeholder="Large" />
+
+// All variants
+<Input variant="outline" placeholder="Outline" />
+<Input variant="filled" placeholder="Filled" />
+<Input variant="flushed" placeholder="Flushed" />
+<Input variant="unstyled" placeholder="Unstyled" />
+```
+
+#### Accessibility Features
+
+- ✅ WCAG 2.1 AA compliant
+- ✅ Full keyboard navigation support
+- ✅ Screen reader friendly (ARIA attributes)
+- ✅ Focus indicators with 4.5:1 contrast ratio
+- ✅ 44×44px touch targets (password toggle)
+- ✅ Semantic HTML (label association)
+- ✅ Error announcements with role="alert"
 
 ### Aplicación Demo (apps/demo)
 Vite + React application demonstrating library usage.
@@ -195,37 +317,51 @@ git checkout -b feat/xxx-feature
 
 ### 🔄 Flujo de Trabajo: Los "Slash Commands"
 
+El flujo de trabajo con SDD es el siguiente:
+
+📝 SPEC (qué)      →  🧠 PLAN (cómo)    →  ✅ TASKS (desglose)    →  💻 IMPLEMENTACIÓN
+     ↑                      ↑                        ↑                          ↑
+     └── Tú escribes        └── IA planifica        └── IA desglosa            └── IA ejecuta
+          (historias)            (arquitectura)          (tareas atómicas)          (código)
+
 Una vez inicializado, abrirás tu chat de IA (ej. GitHub Copilot Chat en VS Code) y usarás los siguientes comandos en orden.
 ⚠️ Nota Importante sobre Rutas: Como discutimos, para evitar que la IA cree archivos en lugares incorrectos (ej. /specs/feat/), asegúrate de tener abierto el archivo relevante en tu editor o ser explícito en el prompt: "Usa la estructura estándar en .specify/specs/" [Contexto de conversación].
-Paso 1: Definir las Reglas (/speckit.constitution)
+
+**Paso 1**: Definir las Reglas (/speckit.constitution)
 Establece los principios no negociables (tu "Definition of Done").
 * Comando: /speckit.constitution
-* Prompt: "Define que usamos TypeScript estricto, no permitimos any, usamos Tailwind CSS para estilos y requerimos 80% de cobertura de tests."
+* Prompt: "Define que usamos TypeScript estricto, no permitimos any, no usamos Tailwind CSS para estilos y requerimos 80% de cobertura de tests."
 * Resultado: Crea .specify/memory/constitution.md. La IA leerá esto antes de escribir cualquier línea de código futura.
-Paso 2: Crear la Especificación (/speckit.specify)
+⚠️ Nota: Este paso es crítico para evitar que la IA tome atajos o escriba código que no cumpla con tus estándares. Es tu "Constitución" para el proyecto. Asegurate de editarlo y colocar la visión del proyecto, principios de programación, reglas de codificación, estándares de calidad, Definition of Done,etc. Cuanto más detallado, mejor.
+
+**Paso 2**: Crear la Especificación (/speckit.specify)
 Describe el "Qué" y el "Por qué" (User Story), sin detalles técnicos.
-* Comando: /speckit.specify
-* Prompt: "Crea una funcionalidad para un componente Input reutilizable que soporte variantes (outline, filled), validación de errores y modo password."
-* Resultado: Crea una carpeta nueva (ej. .specify/specs/001-input-component/spec.md) con historias de usuario y criterios de aceptación.
-Paso 3: Aclarar Ambigüedades (/speckit.clarify) (Crítico)
+* Comando: /speckit.specify o /speckit.specify  idioma=es 
+* Prompt: Escribe la historia de usuario que quieres contruir, por ejemplo: "Como desarrollador, quiero un componente Button que soporte un modo icon-only para interfaces compactas, para mejorar la usabilidad en dispositivos móviles."
+* Resultado: Crea una carpeta nueva (ej. .specify/specs/002-button-component/spec.md) con historias de usuario y criterios de aceptación.
+
+**Paso 3**: Aclarar Ambigüedades (/speckit.clarify) (Crítico)
 La IA analiza tu spec y te hace preguntas (Edge Cases).
 * Comando: /speckit.clarify
 * Acción: La IA te preguntará: "¿El input debe soportar iconos a la derecha? ¿Qué pasa con el autocompletado del navegador?". Responde a estas preguntas en el chat.
 * Resultado: Actualiza el spec.md con tus respuestas, reduciendo errores futuros.
-Paso 4: Plan Técnico (/speckit.plan)
+
+**Paso 4**: Plan Técnico (/speckit.plan)
 Define el "Cómo" (Stack tecnológico).
 * Comando: /speckit.plan
 * Prompt: "Usa React con hooks, Tailwind para los estilos y exporta el componente como default."
 * Resultado: Genera plan.md, data-model.md (si aplica) y research.md en la misma carpeta.
-Paso 5: Generar Tareas (/speckit.tasks)
+**Paso 5**: Generar Tareas (/speckit.tasks)
 Desglosa el plan en pasos atómicos de implementación.
 * Comando: /speckit.tasks
 * Resultado: Genera tasks.md. Aquí verás pasos como "Crear archivo X", "Escribir Test Y", "Implementar Z". Busca tareas marcadas con [P] que indican que se pueden hacer en paralelo.
-Paso 6: Análisis de Calidad (/speckit.analyze) (Opcional pero recomendado)
+
+**Paso 6**: Análisis de Calidad (/speckit.analyze) (Opcional pero recomendado)
 Verifica la consistencia entre Spec, Plan y Tasks antes de codificar.
 * Comando: /speckit.analyze
 * Acción: Si encuentra discrepancias (ej. "El plan menciona Tests pero no hay tareas de testing"), te pedirá corregirlas.
-Paso 7: Implementación (/speckit.implement)
+
+**Paso 7**: Implementación (/speckit.implement)
 La IA escribe el código.
 * Comando: /speckit.implement
 * Acción: La IA leerá tasks.md y ejecutará los comandos en tu terminal (crear archivos, instalar dependencias) y escribirá el código.

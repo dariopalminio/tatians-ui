@@ -1,0 +1,10 @@
+/**
+ * MenuBarIcon component styles
+ * Minimal styling - layout only, color/size controlled by props
+ */
+
+.ui-menu-bar-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

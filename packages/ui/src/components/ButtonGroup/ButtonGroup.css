@@ -1,0 +1,25 @@
+/* ==========================================================================
+   ButtonGroup Component — Horizontal Button Container
+   ========================================================================== */
+
+.ui-button-group {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  align-items: center;
+}
+
+/* Remove left/right radius from middle buttons for seamless grouping */
+.ui-button-group > .ui-button:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+
+.ui-button-group > .ui-button:first-child:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.ui-button-group > .ui-button:last-child:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

@@ -38,6 +38,12 @@ export interface ButtonProps
   radius?: ButtonRadius;
   /** Whether the button is disabled. Sets `disabled` and `aria-disabled` on the element. */
   isDisabled?: boolean;
+  /**
+   * When true, renders only the icon (children) without text.
+   * Maintains minimum 44x44px touch target for accessibility (WCAG 2.1 AA).
+   * @default false
+   */
+  isIconOnly?: boolean;
   /** Custom data-testid for E2E testing. Overrides the default `ui-button-{color}`. */
   testId?: string;
 }
@@ -60,6 +66,7 @@ export function Button({
   size = "md",
   radius = "md",
   isDisabled = false,
+  isIconOnly = false,
   testId,
   className = "",
   children,
@@ -71,16 +78,34 @@ export function Button({
 
   const defaultTestId = `ui-button-${resolvedColor}`;
 
+  // Warn in development if isIconOnly is true but children is empty
+  if (process.env.NODE_ENV !== "production" && isIconOnly && !children) {
+    console.warn(
+      "Button with isIconOnly prop has no children. Consider providing an icon element or removing isIconOnly."
+    );
+  }
+
   const classNames = [
     "ui-button",
     `ui-button--${resolvedColor}`,
     `ui-button--${resolvedSize}`,
     `ui-button--radius-${resolvedRadius}`,
     isDisabled && "ui-button--disabled",
+    isIconOnly && "ui-button--icon-only",
     className,
   ]
     .filter(Boolean)
     .join(" ");
+
+  // Render placeholder when isIconOnly is true but no children provided
+  const buttonContent = isIconOnly && !children ? (
+    <div
+      aria-hidden="true"
+      className="ui-button__icon-placeholder"
+    />
+  ) : (
+    children
+  );
 
   return (
     <button
@@ -90,7 +115,7 @@ export function Button({
       aria-disabled={isDisabled || undefined}
       data-testid={testId || defaultTestId}
     >
-      {children}
+      {buttonContent}
     </button>
   );
 }

@@ -167,6 +167,26 @@
   pointer-events: none;
 }
 
+/* Icon Only Mode
+   ========================================================================== */
+
+.ui-button--icon-only {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--ui-space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-button__icon-placeholder {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--ui-fg-muted);
+  opacity: 0.5;
+}
+
 /* Focus (keyboard navigation)
    ========================================================================== */
 

@@ -90,6 +90,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           className={INPUT_CSS_CLASSES.FIELD}
           disabled={disabled}
           aria-invalid={isInvalid || undefined}
+          aria-busy={isLoading || undefined}
           {...restProps}
         />
         
