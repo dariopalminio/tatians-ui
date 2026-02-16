@@ -179,6 +179,25 @@
   justify-content: center;
 }
 
+/* Icon Only Size Variants */
+.ui-button--sm.ui-button--icon-only {
+  min-width: 32px;
+  min-height: 32px;
+  padding: var(--ui-space-xs);
+}
+
+.ui-button--md.ui-button--icon-only {
+  min-width: 40px;
+  min-height: 40px;
+  padding: var(--ui-space-sm);
+}
+
+.ui-button--lg.ui-button--icon-only {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--ui-space-md);
+}
+
 .ui-button__icon-placeholder {
   width: 24px;
   height: 24px;

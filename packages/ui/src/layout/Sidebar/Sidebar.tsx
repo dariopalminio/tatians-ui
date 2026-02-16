@@ -121,16 +121,17 @@ export function Sidebar({
 
     // Close button (always in the same position)
     const closeButton = collapsible ? (
-        <Button
-            color="default"
-            size="sm"
-            isIconOnly
-            onClick={handleClose}
-            aria-label="Close sidebar"
-            className="ui-sidebar__toggle"
-        >
-            <CloseIcon />
-        </Button>
+        <div className="ui-sidebar__header">
+            <Button
+                color="default"
+                size="sm"
+                isIconOnly
+                onClick={handleClose}
+                aria-label="Close sidebar"
+            >
+                <CloseIcon />
+            </Button>
+        </div>
     ) : null;
 
     // Desktop mode: regular sidebar
@@ -145,7 +146,9 @@ export function Sidebar({
             >
                 <div className="ui-sidebar__content">
                     {closeButton}
-                    {children}
+                    <div className="ui-sidebar__body">
+                        {children}
+                    </div>
                 </div>
             </aside>
         );
@@ -183,7 +186,9 @@ export function Sidebar({
                 >
                     <div className="ui-sidebar__content">
                         {closeButton}
-                        {children}
+                        <div className="ui-sidebar__body">
+                            {children}
+                        </div>
                     </div>
                 </aside>
             </FocusTrap>
