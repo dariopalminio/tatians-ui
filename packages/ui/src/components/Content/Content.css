@@ -1,0 +1,63 @@
+/**
+ * Content Component Styles
+ * 
+ * Main content area with flex-grow and scroll behavior.
+ * Uses semantic spacing tokens for padding variants.
+ * 
+ * Feature: 007-layout-system
+ */
+
+.ui-content {
+  /* Flexbox: grow to fill available space */
+  flex: 1;
+  
+  /* Scrolling */
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  /* Semantic background */
+  background-color: var(--ui-bg-default);
+  color: var(--ui-fg-default);
+  
+  /* Ensure min-height for short content */
+  min-height: 0;
+}
+
+/* Padding variants using semantic tokens */
+.ui-content--padding-none {
+  padding: 0;
+}
+
+.ui-content--padding-xs {
+  padding: var(--ui-space-xs);
+}
+
+.ui-content--padding-sm {
+  padding: var(--ui-space-sm);
+}
+
+.ui-content--padding-md {
+  padding: var(--ui-space-md);
+}
+
+.ui-content--padding-lg {
+  padding: var(--ui-space-lg);
+}
+
+.ui-content--padding-xl {
+  padding: var(--ui-space-xl);
+}
+
+/* Smooth scrolling on browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-content {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Remove smooth scrolling for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-content {
+    scroll-behavior: auto;
+  }
+}

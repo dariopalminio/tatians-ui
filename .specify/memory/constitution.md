@@ -145,6 +145,26 @@ La librería DEBE mantenerse libre de dependencias externas en runtime para gara
 - Facilidad de mantenimiento
 - Zero riesgo de breaking changes upstream
 - No se usarán librerías UI externas (como Material UI, Ant Design, etc.) ni librerías de utilidades (como lodash) en el código de los componentes. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
+- Excepciones a ZED: se permiten excepciones muy ountuales como  `focus-trap-react` que es implementación de trap focus accesible probada en todos los navegadores y donde la complejidad de keyboard events supera el beneficio de implementación propia (tamaño ~2.5KB).
+
+### XII. Versionamiento de código y gestión de releases
+- Semver aplicado estrictamente: MAJOR, MINOR, PATCH
+- Los branches y commits deben seguir la convención "Conventional Commits" (https://www.conventionalcommits.org/en/v1.0.0/). El commit contiene los siguientes elementos estructurales para comunicar la intención a los consumidores de tu librería:
+   - fix: un commit de tipo fix corrige un bug en tu código base (esto se correlaciona con PATCH en Versionado Semántico).
+   - feat: un commit de tipo feat introduce una nueva funcionalidad a la código base (esto se correlaciona con MINOR en Versionado Semántico).
+   - BREAKING CHANGE: un commit que tiene un pie de página BREAKING CHANGE:, o añade un ! después del tipo/ámbito, introduce un cambio disruptivo en la API (correlacionándose con MAJOR en Versionado Semántico). Un BREAKING CHANGE puede ser parte de commits de cualquier tipo.
+   - Se permiten otros tipos además de fix: y feat:. Por ejemplo, @commitlint/config-conventional (basado en la convención de Angular) recomienda build:, chore:, ci:, docs:, style:, refactor:, perf:, test:, entre otros.
+   - Se pueden proporcionar otros pies de página además de BREAKING CHANGE: <descripción> que siguen una convención similar al formato git trailer.
+   - La especificación de Conventional Commits no exige tipos adicionales, y estos no tienen un efecto implícito en el Versionado Semántico (a menos que incluyan un BREAKING CHANGE). Se puede proporcionar un scope (ámbito) al tipo de un commit para aportar información contextual adicional, y se escribe entre paréntesis, ej., feat(parser): add ability to parse arrays.
+- Las ramas de github siguen el estándar "Conventional Branch" (https://conventional-branch.github.io/). Se soportan os siguientes prefijos:
+main:
+    - master es la rama principal de desarrollo.
+    - si se usa rama de desarrollo se llamará 'develop'
+    - feat: para nuevas features (e.g., feature/100-add-login-page, feat/101-add-login-page)
+    - bugfix/ (or fix/): For bug fixes (e.g., bugfix/fix-header-bug, fix/header-bug)
+    - hotfix/: For urgent fixes (e.g., hotfix/security-patch)
+    - release/: For branches preparing a release (e.g., release/v1.2.0)
+    - chore/: For non-code tasks like dependency, docs updates (e.g., chore/update-dependencies)
 
 #### Niveles obligatorios
 1. **Primitivo (Palette Tokens):** Valores base que definen escalas de color crudas.

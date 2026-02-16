@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Layout Tokens
+   
+   CSS variables for layout system components (AppLayout, Sidebar, Topbar, 
+   Content, Footer). These tokens define dimensions, z-index stacking, and
+   transitions for the layout architecture.
+   
+   Feature: 007-layout-system
+   ========================================================================== */
+
+:root {
+  /* Sidebar Dimensions */
+  --ui-sidebar-width: 240px;
+  --ui-sidebar-width-collapsed: 64px;
+  
+  /* Component Heights */
+  --ui-topbar-height: 64px;
+  --ui-footer-height: 48px;
+  
+  /* Z-Index Layering (prevents stacking conflicts) */
+  --ui-z-index-sidebar: 90;
+  --ui-z-index-topbar: 100;
+  --ui-z-index-backdrop: 150;
+  --ui-z-index-drawer: 200;
+  
+  /* Transitions (smooth animations for collapse/expand) */
+  --ui-layout-transition-duration: 300ms;
+  --ui-layout-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Derived values for CSS properties */
+:root {
+  /* Sidebar transition shorthand */
+  --ui-sidebar-transition: width var(--ui-layout-transition-duration) var(--ui-layout-transition-easing);
+  
+  /* Drawer slide transition */
+  --ui-drawer-transition: transform var(--ui-layout-transition-duration) var(--ui-layout-transition-easing);
+}
+
+/* Responsive breakpoints (documented for reference, used in JS)
+   Mobile: < 768px
+   Tablet: 768px - 1023px
+   Desktop: >= 1024px
+   These values are matched in useBreakpoint.ts hook
+*/

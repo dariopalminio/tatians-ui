@@ -351,6 +351,7 @@ Define el "Cómo" (Stack tecnológico).
 * Comando: /speckit.plan
 * Prompt: "Usa React con hooks, Tailwind para los estilos y exporta el componente como default."
 * Resultado: Genera plan.md, data-model.md (si aplica) y research.md en la misma carpeta.
+
 **Paso 5**: Generar Tareas (/speckit.tasks)
 Desglosa el plan en pasos atómicos de implementación.
 * Comando: /speckit.tasks

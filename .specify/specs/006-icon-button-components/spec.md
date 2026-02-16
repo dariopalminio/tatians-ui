@@ -5,6 +5,9 @@
 **Status**: completed  
 **Input**: User description: "ButtonGroup: Como desarrollador, quiero agrupar varios botones icono para crear barras de herramientas compactas. Button solo icono básico: Como desarrollador, quiero crear un botón reutilizable que contenga solo un icono. MenuBarIcon: Como desarrollador, quiero tener un componente de icono típico de menú de barra superior reutilizables."
 
+## Context and Purpose
+This specification defines a fundamental `Input` component for the UI library. The goal is to standardize data entry throughout the application, ensuring visual consistency, native accessibility, and ease of use for developers. This component acts as an abstraction over the native HTML `<input>` element, enriching it with styling capabilities, validation, and icons, without sacrificing native semantics.
+
 ## Clarifications
 
 ### Session 2026-02-14

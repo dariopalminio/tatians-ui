@@ -1,0 +1,48 @@
+/**
+ * AppLayout Component Styles
+ * 
+ * Root container with flexbox layout.
+ * Supports column (default) and row (with sidebar) directions.
+ * 
+ * Feature: 007-layout-system
+ */
+
+.ui-app-layout {
+  /* Full viewport height */
+  min-height: 100vh;
+  
+  /* Flexbox layout */
+  display: flex;
+  flex-direction: column;
+  
+  /* Semantic colors */
+  background-color: var(--ui-bg-default);
+  color: var(--ui-fg-default);
+  
+  /* Ensure no overflow */
+  overflow: hidden;
+}
+
+/* With sidebar: switch to row layout */
+.ui-app-layout--has-sider {
+  flex-direction: row;
+}
+
+/* Responsive behavior */
+.ui-app-layout--mobile {
+  /* Mobile-specific styles if needed */
+}
+
+.ui-app-layout--tablet {
+  /* Tablet-specific styles if needed */
+}
+
+.ui-app-layout--desktop {
+  /* Desktop-specific styles if needed */
+}
+
+/* Nested layout support: inner layouts should not take full viewport height */
+.ui-app-layout .ui-app-layout {
+  min-height: auto;
+  height: 100%;
+}

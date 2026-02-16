@@ -1,0 +1,137 @@
+/**
+ * Sidebar Component Styles
+ * 
+ * Collapsible sidebar (desktop) and slide-in drawer (mobile).
+ * Smooth animations and responsive behavior.
+ * 
+ * Feature: 007-layout-system
+ */
+
+.ui-sidebar {
+  /* Dimensions */
+  --sidebar-width: var(--ui-sidebar-width, 240px);
+  --sidebar-collapsed-width: var(--ui-sidebar-width-collapsed, 64px);
+  
+  /* Desktop: Fixed sidebar */
+  position: relative;
+  width: var(--sidebar-width);
+  height: 100vh;
+  
+  /* Styling */
+  background-color: var(--ui-bg-surface);
+  border-right: 1px solid var(--ui-border-default);
+  
+  /* Transitions */
+  transition: transform var(--ui-transition-duration, 300ms) ease, 
+              width var(--ui-transition-duration, 300ms) ease,
+              border-right 300ms ease;
+  
+  /* Layering */
+  z-index: var(--ui-z-index-sidebar);
+  
+  /* Scrolling */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Desktop: Collapsed state */
+.ui-sidebar--collapsed {
+  transform: translateX(-100%);
+  width: 0;
+  min-width: 0;
+  border-right: none;
+  overflow: hidden;
+}
+
+/* Content wrapper */
+.ui-sidebar__content {
+  padding: var(--ui-space-md);
+  min-height: 100%;
+}
+
+/* Toggle button */
+.ui-sidebar__toggle {
+  /* Position */
+  position: absolute;
+  top: var(--ui-space-md);
+  left: var(--ui-space-md);
+  
+  /* Layering */
+  z-index: 1;
+}
+
+/* ========== MOBILE DRAWER MODE ========== */
+
+.ui-sidebar--drawer {
+  /* Convert to fixed overlay */
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  
+  /* Full mobile width (or custom) */
+  width: var(--sidebar-width);
+  max-width: 85vw; /* Don't cover entire screen */
+  height: 100vh;
+  
+  /* Initially hidden (slide from left) */
+  transform: translateX(-100%);
+  transition: var(--ui-drawer-transition);
+  
+  /* Layering above content */
+  z-index: var(--ui-z-index-drawer);
+  
+  /* Shadow for depth */
+  box-shadow: var(--ui-shadow-lg);
+  
+  /* Hidden until opened */
+  visibility: hidden;
+}
+
+.ui-sidebar--drawer.ui-sidebar--open {
+  /* Slide in */
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Backdrop (mobile only) */
+.ui-sidebar__backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  
+  background-color: rgba(0, 0, 0, 0.5);
+  
+  z-index: var(--ui-z-index-backdrop);
+  
+  /* Fade in */
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ui-sidebar,
+  .ui-sidebar--drawer {
+    transition: none;
+  }
+  
+  .ui-sidebar__backdrop {
+    animation: none;
+  }
+}
+
+/* Performance optimization: will-change for animations */
+.ui-sidebar--drawer {
+  will-change: transform;
+}

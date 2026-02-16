@@ -7,6 +7,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - [if applicable, e.g., PostgreSQL, CoreData, files or N/A] (feat/005-input-component)
 - TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency only), zero runtime dependencies (006-icon-button-components)
 - N/A (stateless UI components) (006-icon-button-components)
+- TypeScript 5.3+ with strict mode enabled, React 18.2+ + React 18.2+ (peer dependency), focus-trap-react ~2.13.0 (drawer focus management exception to ZED policy, justified byWCAG compliance complexity) (feat/007-layout-system)
+- N/A (UI component library) (feat/007-layout-system)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -26,10 +28,10 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- feat/007-layout-system: Added TypeScript 5.3+ with strict mode enabled, React 18.2+ + React 18.2+ (peer dependency), focus-trap-react ~2.13.0 (drawer focus management exception to ZED policy, justified byWCAG compliance complexity)
+- feat/007-layout-system: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 - 006-icon-button-components: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency only), zero runtime dependencies
-- feat/005-input-component: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
-- feat/004-theming-system-types: Added TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
