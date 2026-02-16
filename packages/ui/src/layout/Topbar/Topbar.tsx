@@ -11,8 +11,8 @@
 
 import type { ReactNode } from 'react';
 import { useLayoutContext } from '../AppLayout/useLayoutContext';
-import { Button } from '../Button';
-import { MenuBarIcon } from '../icons';
+import { Button } from '../../components/Button';
+import { MenuBarIcon } from '../../components/icons';
 import './Topbar.css';
 
 export interface TopbarProps {

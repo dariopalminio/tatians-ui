@@ -12,8 +12,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { FocusTrap } from 'focus-trap-react';
 import { useLayoutContext } from '../AppLayout/useLayoutContext';
-import { Button } from '../Button';
-import { CloseIcon } from '../icons';
+import { Button } from '../../components/Button';
+import { CloseIcon } from '../../components/icons';
 import './Sidebar.css';
 
 export interface SidebarProps {

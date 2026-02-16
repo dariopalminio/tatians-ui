@@ -70,25 +70,13 @@ export {
   useLayoutContext,
   type LayoutContextValue,
   type Breakpoint,
-} from "./components/AppLayout";
-
-export {
   Content,
   type ContentProps,
-} from "./components/Content";
-
-export {
   Sidebar,
   type SidebarProps,
-} from "./components/Sidebar";
-
-export {
   Topbar,
   type TopbarProps,
-} from "./components/Topbar";
-
-export {
   Footer,
   type FooterProps,
-} from "./components/Footer";
+} from "./layout";
 
