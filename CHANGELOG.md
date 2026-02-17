@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-02-16 — feat/008-sidebar-hybrid-mode
+
+### Added
+
+- **Sidebar Floating Mode (`useSidebarFloating` hook)**: Hybrid sidebar that temporarily expands on hover/focus and auto-collapses after a configurable delay
+  - `enableFloatingMode` prop on `Sidebar` activates the behavior
+  - Configurable `floatingDelay` (default 300ms) with debounced collapse
+  - SSR-safe implementation (`typeof window` guards throughout)
+  - Respects `prefers-reduced-motion`: disables floating on reduced-motion preference
+  - Desktop-only activation via `matchMedia("(min-width: 1024px)")` — disabled on mobile/tablet
+  - Proper cleanup of timers on unmount via `useEffect` teardown
+  - Exposed via `LayoutContext` for app-wide consumption (`floatingModeEnabled`, `sidebarFloating`)
+
+- **Storybook Documentation**: Sidebar and Layout stories
+  - Sidebar stories covering collapsed, expanded, floating mode, and responsive behavior
+  - Layout stories demonstrating `AppLayout`, `Topbar`, `Content`, `Footer` composition
+
+- **Demo App — Layout & Sidebar showcase**
+  - Interactive sidebar with collapsible navigation and floating mode toggle
+  - Visual "Floating" badge indicator in Topbar when floating mode is active
+  - Mobile-responsive: sidebar auto-closes on nav click for small viewports
+
+### Fixed
+
+- **Button `icon-only` WCAG 2.5.5 compliance**: `md` size icon-only buttons now render at 44×44px minimum touch target (was 40px)
+
+- **E2E Test Suite — Page Object Model refactor**
+  - Migrated all E2E specs (`button`, `icon-buttons`, `input`) to POM pattern for maintainability
+  - Created `ButtonPage`, `IconsPage`, `InputPage` page objects under `e2e/pages/`
+  - Fixed `IconsPage` to navigate to correct routes (`/button-group` for ButtonGroup, `/icons` for MenuBarIcon)
+  - Replaced fragile `page.evaluate(querySelector)` with `locator.evaluate()` for keyboard interaction tests
+  - Added `waitForLoadState("networkidle")` on SPA route transitions
+  - All 147 E2E tests pass on Chromium, Firefox, and WebKit
+
+### Changed
+
+- **Project structure refactor**: Moved `useSidebarFloating` hook into `layout/hooks/` directory for better organization
+- **TypeScript config** (`apps/demo/tsconfig.json`): Added `e2e` to `include` and `@/*` path alias for cleaner test imports
+
 ## [Unreleased] — 2026-02-15
 
 ### Added
