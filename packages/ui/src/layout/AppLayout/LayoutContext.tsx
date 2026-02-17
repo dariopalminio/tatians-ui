@@ -5,8 +5,10 @@
  * - Sidebar collapse/expand state
  * - Responsive breakpoint detection
  * - Layout configuration (hasSider)
+ * - Floating sidebar mode state (Feature 008)
  * 
  * Feature: 007-layout-system
+ * Feature: 008-sidebar-hybrid-mode
  * @see contracts/LayoutContext.ts for type definitions
  */
 
@@ -32,6 +34,27 @@ export interface LayoutContextValue {
   
   /** Current responsive breakpoint based on window width */
   breakpoint: Breakpoint;
+  
+  /** Whether sidebar is currently in floating hover mode (Feature 008) */
+  sidebarFloating: boolean;
+  
+  /** Setter for sidebar floating state (Feature 008) */
+  setSidebarFloating: (floating: boolean) => void;
+  
+  /** Whether floating mode is globally enabled (Feature 008) */
+  floatingModeEnabled: boolean;
+  
+  /** Setter for floating mode enabled state (Feature 008) */
+  setFloatingModeEnabled: (enabled: boolean) => void;
+  
+  /** Feature 008: Handler to trigger sidebar hover open */
+  handleSidebarMouseEnter?: () => void;
+  
+  /** Feature 008: Handler to trigger sidebar hover close */
+  handleSidebarMouseLeave?: () => void;
+  
+  /** Feature 008: Setter for sidebar hover handlers (called by Sidebar) */
+  setSidebarHoverHandlers?: (handlers: { handleMouseEnter?: () => void; handleMouseLeave?: () => void }) => void;
 }
 
 /**

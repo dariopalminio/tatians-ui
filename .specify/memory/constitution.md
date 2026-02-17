@@ -39,6 +39,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - Escriba funciones cortas que solo hagan una cosa (alta cohesión).
 - Encapsular condicionales anidados en funciones.
 - Refactorizar continuamente para la mejora de código continua.
+- Aplicar el principio Fail Fast (o "Fallar Rápido") usando Guard Clauses (Cláusulas de Guarda) en secuencias de if.
 
 ### II. El código debe seguir estándares de código
 Siga los estándares establecidos de escritura de código:
@@ -246,6 +247,14 @@ Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), s
     └── index.ts                   # Exportación con "use client"
 
 Para componentes simples, los tipos pueden vivir dentro del `.tsx` principal. Los archivos adicionales se justifican cuando mejoran la legibilidad y la reutilización.
+
+Para hooks de la librería que no están acoplados a un componente específico, se pueden organizar en una carpeta `hooks/` dentro de `packages/ui/src/`.
+
+Si el hook es exclusivo del layout o componente y no se usa en otros componentes, debería vivir dentro de la carpeta específica del layout o componente, no en hooks/ global.
+
+components/: Componentes pequeños y reutilizables (Button, Input, Icon)
+layout/: Componentes que definen la arquitectura de la página (AppLayout, Sidebar)
+hooks/: Lógica reutilizable
 
 ### Versioning & Release Management
 Semver aplicado estrictamente:

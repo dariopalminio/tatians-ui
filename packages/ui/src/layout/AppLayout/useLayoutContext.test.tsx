@@ -49,8 +49,9 @@ describe("useLayoutContext Hook", () => {
     expect(result.current).toBeDefined();
     expect(result.current.breakpoint).toBeDefined();
     expect(result.current.siderCollapsed).toBeDefined();
-    expect(result.current.toggleSiderCollapsed).toBeDefined();
     expect(result.current.setSiderCollapsed).toBeDefined();
+    expect(result.current.sidebarFloating).toBeDefined();
+    expect(result.current.setSidebarFloating).toBeDefined();
     expect(result.current.hasSider).toBe(true);
   });
 
@@ -65,14 +66,14 @@ describe("useLayoutContext Hook", () => {
     expect(['mobile', 'tablet', 'desktop']).toContain(result.current.breakpoint);
   });
 
-  it("provides initial siderCollapsed as false", () => {
+  it("provides initial siderCollapsed as true (default collapsed)", () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AppLayout hasSider>{children}</AppLayout>
     );
 
     const { result } = renderHook(() => useLayoutContext(), { wrapper });
 
-    expect(result.current.siderCollapsed).toBe(false);
+    expect(result.current.siderCollapsed).toBe(true);
   });
 
   it("reflects hasSider prop value", () => {
@@ -95,16 +96,6 @@ describe("useLayoutContext Hook", () => {
   // Function References (T029)
   // ---------------------------------------------------------------------------
 
-  it("provides toggleSiderCollapsed function", () => {
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <AppLayout hasSider>{children}</AppLayout>
-    );
-
-    const { result } = renderHook(() => useLayoutContext(), { wrapper });
-
-    expect(typeof result.current.toggleSiderCollapsed).toBe("function");
-  });
-
   it("provides setSiderCollapsed function", () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AppLayout hasSider>{children}</AppLayout>
@@ -113,5 +104,15 @@ describe("useLayoutContext Hook", () => {
     const { result } = renderHook(() => useLayoutContext(), { wrapper });
 
     expect(typeof result.current.setSiderCollapsed).toBe("function");
+  });
+
+  it("provides setSidebarFloating function", () => {
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <AppLayout hasSider>{children}</AppLayout>
+    );
+
+    const { result } = renderHook(() => useLayoutContext(), { wrapper });
+
+    expect(typeof result.current.setSidebarFloating).toBe("function");
   });
 });

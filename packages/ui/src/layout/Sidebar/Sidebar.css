@@ -12,7 +12,7 @@
   --sidebar-width: var(--ui-sidebar-width, 240px);
   --sidebar-collapsed-width: var(--ui-sidebar-width-collapsed, 64px);
   
-  /* Desktop: Fixed sidebar */
+  /* Desktop: Fixed sidebar (visible when expanded) */
   position: relative;
   width: var(--sidebar-width);
   height: 100vh;
@@ -34,13 +34,118 @@
   overflow-x: hidden;
 }
 
-/* Desktop: Collapsed state */
+/* Desktop: Collapsed state - completely hidden, out of layout flow (Feature 008) */
 .ui-sidebar--collapsed {
+  /* Take sidebar out of layout flow to prevent content shift */
+  position: fixed;
+  top: 0;
+  left: 0;
+  
+  /* Hide completely off-screen */
   transform: translateX(-100%);
   width: 0;
   min-width: 0;
   border-right: none;
   overflow: hidden;
+  
+  /* Below floating z-index but above normal content */
+  z-index: calc(var(--ui-sidebar-floating-z) - 10);
+}
+
+/* Desktop: Floating hover mode (Feature 008) */
+.ui-sidebar--floating {
+  /* Override collapsed state */
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  transform: translateX(0) !important;
+  width: var(--sidebar-width) !important;
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  
+  /* Visual elevation */
+  z-index: var(--ui-sidebar-floating-z);
+  box-shadow: var(--ui-shadow-lg);
+  border-right: 1px solid var(--ui-border-default);
+  
+  /* Smooth transition */
+  transition: width var(--ui-sidebar-floating-transition-duration) ease-out,
+              transform var(--ui-sidebar-floating-transition-duration) ease-out;
+  
+  /* Ensure visibility */
+  overflow-y: auto;
+  overflow-x: hidden;
+  visibility: visible;
+}
+
+/* Floating mode backdrop - transparent overlay for outside clicks (Feature 008) */
+.ui-sidebar__floating-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  
+  background-color: transparent;
+  
+  /* Below floating sidebar but above regular content */
+  z-index: calc(var(--ui-sidebar-floating-z) - 1);
+  
+  cursor: default;
+}
+
+/* Floating detection area - wider hover target when collapsed (Feature 008) */
+.ui-sidebar__floating-detector {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px; /* Wider detection area */
+  height: 80px;
+  
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 16px;
+  
+  z-index: calc(var(--ui-sidebar-floating-z) + 1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Floating trigger button - always visible when collapsed (Feature 008) */
+.ui-sidebar__floating-trigger {
+  position: relative; /* Changed from fixed since it's inside detector */
+  
+  width: 32px;
+  height: 32px;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background-color: var(--ui-bg-surface);
+  border: 1px solid var(--ui-border-default);
+  border-radius: 6px;
+  
+  cursor: pointer;
+  
+  /* Allow pointer events to pass through to detector parent */
+  pointer-events: none;
+  
+  box-shadow: var(--ui-shadow-sm);
+  
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.ui-sidebar__floating-trigger:hover {
+  box-shadow: var(--ui-shadow-md);
+  transform: scale(1.05);
+}
+
+.ui-sidebar__floating-trigger svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ui-text-primary);
 }
 
 /* Content wrapper */

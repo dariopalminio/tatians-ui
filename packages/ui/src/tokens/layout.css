@@ -23,9 +23,15 @@
   --ui-z-index-backdrop: 150;
   --ui-z-index-drawer: 200;
   
+  /* Z-Index for Floating Sidebar (Feature 008) */
+  --ui-sidebar-floating-z: 50;
+  
   /* Transitions (smooth animations for collapse/expand) */
   --ui-layout-transition-duration: 300ms;
   --ui-layout-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Floating Mode Transition (Feature 008) */
+  --ui-sidebar-floating-transition-duration: 200ms;
 }
 
 /* Derived values for CSS properties */
@@ -43,3 +49,10 @@
    Desktop: >= 1024px
    These values are matched in useBreakpoint.ts hook
 */
+
+/* Accessibility: Reduced Motion Support (Feature 008) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-sidebar-floating-transition-duration: 0ms;
+  }
+}

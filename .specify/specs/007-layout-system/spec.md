@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/007-layout-system`  
 **Creado**: 15 de febrero de 2026  
-**Estado**: Borrador  
+**Estado**: completed  
 **Input**: "Spec: Sistema de Layout (LayoutSystem) - Componentes de layout predefinidos (AppLayout, Sidebar, Topbar, Content, Footer) para estructurar rápidamente interfaces de aplicación"
 
 ## Context and Purpose

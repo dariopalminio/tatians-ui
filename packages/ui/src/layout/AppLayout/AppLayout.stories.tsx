@@ -213,7 +213,11 @@ function BreakpointIndicator() {
 }
 
 function CollapsedStateIndicator() {
-  const { siderCollapsed, toggleSiderCollapsed } = useLayoutContext();
+  const { siderCollapsed, setSiderCollapsed } = useLayoutContext();
+  
+  const toggleSidebar = () => {
+    setSiderCollapsed(!siderCollapsed);
+  };
   
   return (
     <div
@@ -229,7 +233,7 @@ function CollapsedStateIndicator() {
         {siderCollapsed ? "Collapsed" : "Expanded"}
       </p>
       <button
-        onClick={toggleSiderCollapsed}
+        onClick={toggleSidebar}
         style={{
           marginTop: "1rem",
           padding: "0.5rem 1rem",

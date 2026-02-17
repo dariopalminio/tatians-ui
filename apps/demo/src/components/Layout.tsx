@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
-import { ThemeToggle } from '@tatians-react-ui-lib/ui';
+import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Sidebar, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
 
 const navItems = [
@@ -12,8 +12,19 @@ const navItems = [
   { path: '/input', label: 'Input', icon: '📝' },
 ];
 
-export function Layout() {
+function LayoutContent() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
+  // T058: Access floating mode state from context
+  const { floatingModeEnabled, sidebarFloating } = useLayoutContext();
+
+  // Debug: log initial state
+  useEffect(() => {
+    console.log('[Layout] Initial sidebarCollapsed:', sidebarCollapsed);
+  }, []);
+
+  useEffect(() => {
+    console.log('[Layout] sidebarCollapsed changed to:', sidebarCollapsed);
+  }, [sidebarCollapsed]);
 
   const handleNavClick = () => {
     // Close sidebar on mobile after navigation
@@ -23,12 +34,13 @@ export function Layout() {
   };
 
   return (
-    <AppLayout hasSider testId="demo-layout">
+    <>
       <Sidebar
         collapsible
         collapsed={sidebarCollapsed}
         onCollapse={setSidebarCollapsed}
         aria-label="Demo navigation"
+        enableFloatingMode={floatingModeEnabled}
       >
         <nav>
           <h3 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Components</h3>
@@ -67,7 +79,26 @@ export function Layout() {
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
         <Topbar sticky>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-            <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Library Demo</h1>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Library Demo</h1>
+              {/* T060: Visual indicator when floating mode is active */}
+              {sidebarFloating && (
+                <span 
+                  style={{
+                    padding: '0.25rem 0.5rem',
+                    borderRadius: '4px',
+                    backgroundColor: 'var(--ui-color-primary, #2196f3)',
+                    color: 'white',
+                    fontSize: '0.75rem',
+                    fontWeight: 500,
+                    animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                  }}
+                  title="Sidebar is currently in floating preview mode"
+                >
+                  🎯 Floating
+                </span>
+              )}
+            </div>
             <ThemeToggle />
           </div>
         </Topbar>
@@ -84,6 +115,14 @@ export function Layout() {
           <a href="#terms" style={{ color: 'inherit' }}>Terms</a>
         </Footer>
       </div>
+    </>
+  );
+}
+
+export function Layout() {
+  return (
+    <AppLayout hasSider testId="demo-layout">
+      <LayoutContent />
     </AppLayout>
   );
 }

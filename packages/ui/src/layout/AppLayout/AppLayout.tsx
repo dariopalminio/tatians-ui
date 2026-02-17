@@ -5,6 +5,7 @@
  * (Sidebar, Topbar, Content, Footer) and manages layout state.
  * 
  * Feature: 007-layout-system
+ * Feature: 008-sidebar-hybrid-mode (floating mode state)
  */
 
 "use client";
@@ -40,12 +41,35 @@ export function AppLayout({
   // Detect current responsive breakpoint
   const breakpoint = useBreakpoint();
   
-  // Manage sidebar collapse state (uncontrolled mode)
-  const [siderCollapsed, setSiderCollapsed] = useState<boolean>(false);
+  // Manage sidebar collapse state (uncontrolled mode) - default to collapsed (Feature 008)
+  const [siderCollapsed, setSiderCollapsed] = useState<boolean>(true);
+  
+  // Feature 008: Manage floating sidebar state
+  const [sidebarFloating, setSidebarFloating] = useState<boolean>(false);
+  const [floatingModeEnabled, setFloatingModeEnabled] = useState<boolean>(true);
+  const [sidebarHoverHandlers, setSidebarHoverHandlers] = useState<{
+    handleMouseEnter?: () => void;
+    handleMouseLeave?: () => void;
+  }>({});
   
   // Memoize setSiderCollapsed function (outside of useMemo)
   const setSiderCollapsedCallback = useCallback((collapsed: boolean) => {
     setSiderCollapsed(collapsed);
+  }, []);
+  
+  // Memoize setSidebarFloating function
+  const setSidebarFloatingCallback = useCallback((floating: boolean) => {
+    setSidebarFloating(floating);
+  }, []);
+  
+  // Memoize setFloatingModeEnabled function
+  const setFloatingModeEnabledCallback = useCallback((enabled: boolean) => {
+    setFloatingModeEnabled(enabled);
+  }, []);
+  
+  // Memoize setSidebarHoverHandlers function (Feature 008)
+  const setSidebarHoverHandlersCallback = useCallback((handlers: { handleMouseEnter?: () => void; handleMouseLeave?: () => void }) => {
+    setSidebarHoverHandlers(handlers);
   }, []);
   
   // Memoize context value (Constitution requirement: prevent unnecessary re-renders)
@@ -54,7 +78,25 @@ export function AppLayout({
     setSiderCollapsed: setSiderCollapsedCallback,
     hasSider,
     breakpoint,
-  }), [siderCollapsed, hasSider, breakpoint, setSiderCollapsedCallback]);
+    sidebarFloating,
+    setSidebarFloating: setSidebarFloatingCallback,
+    floatingModeEnabled,
+    setFloatingModeEnabled: setFloatingModeEnabledCallback,
+    handleSidebarMouseEnter: sidebarHoverHandlers.handleMouseEnter,
+    handleSidebarMouseLeave: sidebarHoverHandlers.handleMouseLeave,
+    setSidebarHoverHandlers: setSidebarHoverHandlersCallback,
+  }), [
+    siderCollapsed,
+    hasSider,
+    breakpoint,
+    sidebarFloating,
+    floatingModeEnabled,
+    setSiderCollapsedCallback,
+    setSidebarFloatingCallback,
+    setFloatingModeEnabledCallback,
+    sidebarHoverHandlers,
+    setSidebarHoverHandlersCallback,
+  ]);
   
   const classes = [
     'ui-app-layout',

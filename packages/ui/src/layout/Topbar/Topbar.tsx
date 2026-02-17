@@ -42,7 +42,14 @@ export function Topbar({
   className = '',
   testId = 'topbar',
 }: TopbarProps) {
-  const { hasSider, breakpoint, setSiderCollapsed, siderCollapsed } = useLayoutContext();
+  const { 
+    hasSider, 
+    breakpoint, 
+    setSiderCollapsed, 
+    siderCollapsed,
+    handleSidebarMouseEnter,
+    handleSidebarMouseLeave,
+  } = useLayoutContext();
   
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
@@ -92,6 +99,8 @@ export function Topbar({
             size="sm"
             isIconOnly
             onClick={handleOpenSidebar}
+            onMouseEnter={handleSidebarMouseEnter}
+            onMouseLeave={handleSidebarMouseLeave}
             aria-label="Open sidebar"
             className="ui-topbar__open-sidebar"
           >

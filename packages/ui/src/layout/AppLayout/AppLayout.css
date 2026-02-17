@@ -23,9 +23,15 @@
   overflow: hidden;
 }
 
-/* With sidebar: switch to row layout */
+/* With sidebar: switch to row layout (Feature 008: only when sidebar is visible) */
 .ui-app-layout--has-sider {
   flex-direction: row;
+}
+
+/* Feature 008: When sidebar is collapsed on desktop, layout reverts to column 
+   (collapsed sidebar is position: fixed, so it's out of flex flow) */
+.ui-app-layout--has-sider.ui-app-layout--sidebar-collapsed {
+  /* Keep row direction, but collapsed sidebar won't take space due to position: fixed */
 }
 
 /* Responsive behavior */

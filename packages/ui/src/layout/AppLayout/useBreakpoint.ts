@@ -54,8 +54,8 @@ export function useBreakpoint(): Breakpoint {
   });
   
   useEffect(() => {
-    // Skip if not in browser environment
-    if (typeof window === 'undefined') {
+    // Skip if not in browser environment or matchMedia is not available
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return;
     }
     

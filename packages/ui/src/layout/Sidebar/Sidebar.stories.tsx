@@ -555,3 +555,340 @@ export const RichContentSidebar: Story = {
     </AppLayout>
   ),
 };
+
+// ---------------------------------------------------------------------------
+// Floating Mode Stories (T054-T057) - Feature 008
+// ---------------------------------------------------------------------------
+
+/**
+ * T054: Floating Mode - Default
+ * 
+ * Demonstrates the default floating mode behavior:
+ * - Sidebar starts collapsed (64px width)
+ * - On hover, expands to 240px after 150ms delay (hoverOpenDelay)
+ * - On mouse leave, collapses after 300ms delay (hoverCloseDelay)
+ * - Only active on desktop viewports (≥1024px)
+ * 
+ * Try hovering over the collapsed sidebar to see the floating preview.
+ */
+export const FloatingModeDefault: Story = {
+  render: () => {
+    const [collapsed, setCollapsed] = useState(true);
+    
+    return (
+      <AppLayout hasSider>
+        <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+          <Topbar>
+            <span>Floating Mode - Default Delays</span>
+          </Topbar>
+          <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+            <Sidebar 
+              collapsible 
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              enableFloatingMode={true}
+            >
+              <nav style={{ padding: "1rem" }}>
+                <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Navigation</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#home" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      🏠 Home
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#profile" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      👤 Profile
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#settings" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      ⚙️ Settings
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#help" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      ❓ Help
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <Content padding="lg">
+              <h2>Floating Mode - Default Configuration</h2>
+              <p><strong>Usage:</strong> Hover over the collapsed sidebar (left edge) to see it expand temporarily.</p>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-surface-secondary, #f5f5f5)", borderRadius: "8px" }}>
+                <h3 style={{ marginBottom: "0.5rem" }}>Default Delays:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem", marginBottom: "1rem" }}>
+                  <li><code>hoverOpenDelay</code>: 150ms (time before sidebar expands on hover)</li>
+                  <li><code>hoverCloseDelay</code>: 300ms (time before sidebar collapses after mouse leaves)</li>
+                </ul>
+                
+                <h3 style={{ marginBottom: "0.5rem" }}>Behavior:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem" }}>
+                  <li>Hover over collapsed sidebar → waits 150ms → expands to 240px</li>
+                  <li>Mouse leaves sidebar → waits 300ms → collapses back to 64px</li>
+                  <li>Click navigation item → collapses immediately (no delay)</li>
+                  <li>Click outside floating sidebar → collapses immediately</li>
+                </ul>
+              </div>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-info-surface, #e3f2fd)", borderRadius: "8px", border: "1px solid var(--ui-color-info, #2196f3)" }}>
+                <strong>💡 Tip:</strong> This is the recommended configuration for most applications. The delays provide a smooth user experience without being too aggressive.
+              </div>
+            </Content>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  },
+};
+
+/**
+ * T055: Floating Mode - Custom Delays
+ * 
+ * Demonstrates custom delay configuration:
+ * - hoverOpenDelay={0} - Instant expansion on hover (no delay)
+ * - hoverCloseDelay={500} - Slower collapse (500ms delay)
+ * 
+ * Useful for applications where users need more time to interact with the sidebar.
+ */
+export const FloatingModeCustomDelays: Story = {
+  render: () => {
+    const [collapsed, setCollapsed] = useState(true);
+    
+    return (
+      <AppLayout hasSider>
+        <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+          <Topbar>
+            <span>Floating Mode - Custom Delays (Fast Open, Slow Close)</span>
+          </Topbar>
+          <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+            <Sidebar 
+              collapsible 
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              enableFloatingMode={true}
+              hoverOpenDelay={0}
+              hoverCloseDelay={500}
+            >
+              <nav style={{ padding: "1rem" }}>
+                <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Quick Access</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#dashboard" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      📊 Dashboard
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#projects" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      📁 Projects
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#team" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      👥 Team
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#analytics" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      📈 Analytics
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <Content padding="lg">
+              <h2>Floating Mode - Custom Delays</h2>
+              <p><strong>Configuration:</strong> Instant open, delayed close for easier interaction.</p>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-surface-secondary, #f5f5f5)", borderRadius: "8px" }}>
+                <h3 style={{ marginBottom: "0.5rem" }}>Custom Delays:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem", marginBottom: "1rem" }}>
+                  <li><code>hoverOpenDelay={0}</code>: Expands immediately on hover (no delay)</li>
+                  <li><code>hoverCloseDelay={500}</code>: Waits 500ms before collapsing</li>
+                </ul>
+                
+                <h3 style={{ marginBottom: "0.5rem" }}>Use Cases:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem" }}>
+                  <li>Applications with complex navigation requiring more time to browse</li>
+                  <li>Users who prefer immediate feedback (instant open)</li>
+                  <li>Preventing accidental collapse when mouse briefly leaves sidebar</li>
+                </ul>
+              </div>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-warning-surface, #fff3e0)", borderRadius: "8px", border: "1px solid var(--ui-color-warning, #ff9800)" }}>
+                <strong>⚠️ Note:</strong> Zero delay for opening can feel aggressive. Test with users to ensure it doesn't cause accidental expansions during mouse movement.
+              </div>
+            </Content>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  },
+};
+
+/**
+ * T056: Floating Mode - Disabled
+ * 
+ * Demonstrates sidebar with floating mode disabled:
+ * - enableFloatingMode={false}
+ * - Sidebar behaves like a traditional collapsible sidebar
+ * - No hover expansion, only manual toggle via button
+ */
+export const FloatingModeDisabled: Story = {
+  render: () => {
+    const [collapsed, setCollapsed] = useState(true);
+    
+    return (
+      <AppLayout hasSider>
+        <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+          <Topbar>
+            <span>Floating Mode - Disabled (Traditional Sidebar)</span>
+          </Topbar>
+          <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+            <Sidebar 
+              collapsible 
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              enableFloatingMode={false}
+            >
+              <nav style={{ padding: "1rem" }}>
+                <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Navigation</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#home" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      🏠 Home
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#docs" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      📚 Documentation
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#components" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      🧩 Components
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <Content padding="lg">
+              <h2>Floating Mode - Disabled</h2>
+              <p><strong>Configuration:</strong> Traditional sidebar behavior without floating preview.</p>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-surface-secondary, #f5f5f5)", borderRadius: "8px" }}>
+                <h3 style={{ marginBottom: "0.5rem" }}>Behavior:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem", marginBottom: "1rem" }}>
+                  <li>Hovering over collapsed sidebar does nothing</li>
+                  <li>Only way to expand is via the toggle button</li>
+                  <li>Sidebar persists in expanded state until manually collapsed</li>
+                  <li>Simpler, more predictable behavior</li>
+                </ul>
+                
+                <h3 style={{ marginBottom: "0.5rem" }}>When to Use:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem" }}>
+                  <li>Applications where users prefer explicit control</li>
+                  <li>Scenarios where hover interactions might be distracting</li>
+                  <li>Touch devices where hover doesn't make sense</li>
+                  <li>Accessibility-focused applications (hover can be problematic)</li>
+                </ul>
+              </div>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-info-surface, #e3f2fd)", borderRadius: "8px", border: "1px solid var(--ui-color-info, #2196f3)" }}>
+                <strong>💡 Tip:</strong> This is the default behavior for sidebars. Enable floating mode explicitly when you want the hover preview feature.
+              </div>
+            </Content>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  },
+};
+
+/**
+ * T057: Floating Mode - Mobile Breakpoint
+ * 
+ * Demonstrates responsive behavior:
+ * - On desktop (≥1024px): Floating mode works
+ * - On mobile (&lt;1024px): Floating mode disabled, drawer mode active
+ * 
+ * Resize browser window to see the transition.
+ */
+export const FloatingModeMobileBreakpoint: Story = {
+  render: () => {
+    const [collapsed, setCollapsed] = useState(true);
+    
+    return (
+      <AppLayout hasSider>
+        <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
+          <Topbar>
+            <span>Floating Mode - Responsive Behavior</span>
+          </Topbar>
+          <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+            <Sidebar 
+              collapsible 
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              enableFloatingMode={true}
+            >
+              <nav style={{ padding: "1rem" }}>
+                <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Responsive Nav</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#home" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      🏠 Home
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#about" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      ℹ️ About
+                    </a>
+                  </li>
+                  <li style={{ marginBottom: "0.5rem" }}>
+                    <a href="#contact" style={{ color: "inherit", textDecoration: "none", display: "block", padding: "0.5rem", borderRadius: "4px" }}>
+                      📧 Contact
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <Content padding="lg">
+              <h2>Floating Mode - Mobile Breakpoint</h2>
+              <p><strong>Responsive Behavior:</strong> Adapts to viewport size automatically.</p>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-surface-secondary, #f5f5f5)", borderRadius: "8px" }}>
+                <h3 style={{ marginBottom: "0.5rem" }}>Desktop (≥1024px):</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem", marginBottom: "1rem" }}>
+                  <li>Floating mode active</li>
+                  <li>Sidebar collapses to 64px icon strip</li>
+                  <li>Hover expands to 240px temporarily</li>
+                  <li>Persists in page layout</li>
+                </ul>
+                
+                <h3 style={{ marginBottom: "0.5rem" }}>Mobile {"(<1024px)"}:</h3>
+                <ul style={{ listStyle: "disc", paddingLeft: "1.5rem" }}>
+                  <li>Floating mode disabled automatically</li>
+                  <li>Sidebar becomes a drawer (overlay)</li>
+                  <li>Hamburger menu button appears</li>
+                  <li>Drawer slides in from left with backdrop</li>
+                  <li>Focus trap and keyboard navigation active</li>
+                </ul>
+              </div>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-success-surface, #e8f5e9)", borderRadius: "8px", border: "1px solid var(--ui-color-success, #4caf50)" }}>
+                <strong>✅ Automatic:</strong> You don't need to do anything special. The sidebar automatically switches between floating mode (desktop) and drawer mode (mobile) based on the viewport width.
+              </div>
+              
+              <div style={{ marginTop: "1.5rem", padding: "1rem", backgroundColor: "var(--ui-color-warning-surface, #fff3e0)", borderRadius: "8px", border: "1px solid var(--ui-color-warning, #ff9800)" }}>
+                <strong>🧪 Try it:</strong> Resize your browser window to see the transition. Breakpoint is at 1024px.
+              </div>
+            </Content>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  },
+};
