@@ -1,45 +1,45 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { InputPage } from "@/e2e/pages/InputPage";
 
 test.describe("Input Component", () => {
+  let inputPage: InputPage;
+
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    inputPage = new InputPage(page);
+    await inputPage.goto();
   });
 
   // ---------------------------------------------------------------------------
   // Rendering & Variants
   // ---------------------------------------------------------------------------
 
-  test("renders outline variant (default)", async ({ page }) => {
-    const input = page.getByTestId("demo-input-outline");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--outline/);
+  test("renders outline variant (default)", async () => {
+    await expect(inputPage.outlineInput).toBeVisible();
+    await expect(inputPage.outlineInput).toHaveClass(/ui-input--outline/);
   });
 
-  test("renders filled variant", async ({ page }) => {
-    const input = page.getByTestId("demo-input-filled");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--filled/);
+  test("renders filled variant", async () => {
+    await expect(inputPage.filledInput).toBeVisible();
+    await expect(inputPage.filledInput).toHaveClass(/ui-input--filled/);
   });
 
-  test("renders flushed variant", async ({ page }) => {
-    const input = page.getByTestId("demo-input-flushed");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--flushed/);
+  test("renders flushed variant", async () => {
+    await expect(inputPage.flushedInput).toBeVisible();
+    await expect(inputPage.flushedInput).toHaveClass(/ui-input--flushed/);
   });
 
-  test("renders unstyled variant", async ({ page }) => {
-    const input = page.getByTestId("demo-input-unstyled");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--unstyled/);
+  test("renders unstyled variant", async () => {
+    await expect(inputPage.unstyledInput).toBeVisible();
+    await expect(inputPage.unstyledInput).toHaveClass(/ui-input--unstyled/);
   });
 
   // ---------------------------------------------------------------------------
   // Sizes
   // ---------------------------------------------------------------------------
 
-  test("renders small size (sm)", async ({ page }) => {
-    const container = page.getByTestId("demo-input-sm");
+  test("renders small size (sm)", async () => {
+    const container = inputPage.smInput;
     await expect(container).toBeVisible();
     await expect(container).toHaveClass(/ui-input--sm/);
     
@@ -47,8 +47,8 @@ test.describe("Input Component", () => {
     expect(height).toBe("32px");
   });
 
-  test("renders medium size (md)", async ({ page }) => {
-    const container = page.getByTestId("demo-input-md");
+  test("renders medium size (md)", async () => {
+    const container = inputPage.mdInput;
     await expect(container).toBeVisible();
     await expect(container).toHaveClass(/ui-input--md/);
     
@@ -56,8 +56,8 @@ test.describe("Input Component", () => {
     expect(height).toBe("40px");
   });
 
-  test("renders large size (lg)", async ({ page }) => {
-    const container = page.getByTestId("demo-input-lg");
+  test("renders large size (lg)", async () => {
+    const container = inputPage.lgInput;
     await expect(container).toBeVisible();
     await expect(container).toHaveClass(/ui-input--lg/);
     
@@ -69,8 +69,8 @@ test.describe("Input Component", () => {
   // States
   // ---------------------------------------------------------------------------
 
-  test("shows invalid state with error styling", async ({ page }) => {
-    const container = page.getByTestId("demo-input-invalid");
+  test("shows invalid state with error styling", async () => {
+    const container = inputPage.invalidInput;
     await expect(container).toBeVisible();
     await expect(container).toHaveClass(/ui-input--invalid/);
     
@@ -78,8 +78,8 @@ test.describe("Input Component", () => {
     await expect(input).toHaveAttribute("aria-invalid", "true");
   });
 
-  test("disabled input is not interactive", async ({ page }) => {
-    const container = page.getByTestId("demo-input-disabled");
+  test("disabled input is not interactive", async () => {
+    const container = inputPage.disabledInput;
     await expect(container).toBeVisible();
     await expect(container).toHaveClass(/ui-input--disabled/);
     
@@ -87,8 +87,8 @@ test.describe("Input Component", () => {
     await expect(input).toBeDisabled();
   });
 
-  test("readonly input is not editable", async ({ page }) => {
-    const container = page.getByTestId("demo-input-readonly");
+  test("readonly input is not editable", async () => {
+    const container = inputPage.readonlyInput;
     await expect(container).toBeVisible();
     
     const input = container.locator('input');
@@ -101,8 +101,8 @@ test.describe("Input Component", () => {
   // Password Toggle
   // ---------------------------------------------------------------------------
 
-  test("password toggle switches between password and text", async ({ page }) => {
-    const container = page.getByTestId("demo-input-password");
+  test("password toggle switches between password and text", async () => {
+    const container = inputPage.passwordInput;
     const inputField = container.locator('input');
     const toggleButton = container.locator("button[aria-label*='password']");
     
@@ -126,16 +126,16 @@ test.describe("Input Component", () => {
   // Icons
   // ---------------------------------------------------------------------------
 
-  test("renders left icon", async ({ page }) => {
-    const container = page.getByTestId("demo-input-with-left-icon");
+  test("renders left icon", async () => {
+    const container = inputPage.leftIconInput;
     await expect(container).toBeVisible();
     
     const leftIcon = container.locator(".ui-input__icon--left");
     await expect(leftIcon).toBeVisible();
   });
 
-  test("renders right icon", async ({ page }) => {
-    const container = page.getByTestId("demo-input-with-right-icon");
+  test("renders right icon", async () => {
+    const container = inputPage.rightIconInput;
     await expect(container).toBeVisible();
     
     const rightIcon = container.locator(".ui-input__icon--right");
@@ -146,8 +146,8 @@ test.describe("Input Component", () => {
   // Keyboard Navigation
   // ---------------------------------------------------------------------------
 
-  test("input is focusable and can receive keyboard focus", async ({ page }) => {
-    const container = page.getByTestId("demo-input-outline");
+  test("input is focusable and can receive keyboard focus", async () => {
+    const container = inputPage.outlineInput;
     const input = container.locator('input');
     
     // Verify input can be focused
@@ -155,8 +155,8 @@ test.describe("Input Component", () => {
     await expect(input).toBeFocused();
   });
 
-  test("can type text into input", async ({ page }) => {
-    const container = page.getByTestId("demo-input-outline");
+  test("can type text into input", async () => {
+    const container = inputPage.outlineInput;
     const input = container.locator('input');
     
     await input.click();
@@ -180,8 +180,8 @@ test.describe("Input Component", () => {
   // ---------------------------------------------------------------------------
 
   test("label is associated with input via htmlFor", async ({ page }) => {
-    const label = page.getByText("Email Address", { exact: true });
-    const input = page.locator("#email");
+    const label = inputPage.emailLabel;
+    const input = inputPage.emailInput;
     
     await expect(label).toBeVisible();
     await expect(input).toBeVisible();
@@ -193,8 +193,8 @@ test.describe("Input Component", () => {
   });
 
   test("clicking label focuses the input", async ({ page }) => {
-    const label = page.getByText("Username", { exact: true });
-    const input = page.locator("#username");
+    const label = inputPage.usernameLabel;
+    const input = inputPage.usernameInput;
     
     await expect(label).toBeVisible();
     await expect(input).toBeVisible();
@@ -208,24 +208,22 @@ test.describe("Input Component", () => {
   // Helper Text & Error Messages
   // ---------------------------------------------------------------------------
 
-  test("displays helper text", async ({ page }) => {
-    const helperText = page.getByText("Enter your email address");
-    await expect(helperText).toBeVisible();
-    await expect(helperText).toHaveClass(/ui-helper-text/);
+  test("displays helper text", async () => {
+    await expect(inputPage.helperText).toBeVisible();
+    await expect(inputPage.helperText).toHaveClass(/ui-helper-text/);
   });
 
-  test("displays error message with invalid state", async ({ page }) => {
-    const errorText = page.getByText("This field is required");
-    await expect(errorText).toBeVisible();
-    await expect(errorText).toHaveClass(/ui-helper-text--error/);
+  test("displays error message with invalid state", async () => {
+    await expect(inputPage.errorText).toBeVisible();
+    await expect(inputPage.errorText).toHaveClass(/ui-helper-text--error/);
   });
 
   // ---------------------------------------------------------------------------
   // Loading State
   // ---------------------------------------------------------------------------
 
-  test("shows loading spinner when isLoading is true", async ({ page }) => {
-    const container = page.getByTestId("demo-input-loading");
+  test("shows loading spinner when isLoading is true", async () => {
+    const container = inputPage.loadingInput;
     await expect(container).toBeVisible();
     
     const spinner = container.locator(".ui-input__spinner");
@@ -249,14 +247,14 @@ test.describe("Input Component", () => {
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
-  test("input has proper ARIA attributes", async ({ page }) => {
-    const container = page.getByTestId("demo-input-invalid");
+  test("input has proper ARIA attributes", async () => {
+    const container = inputPage.invalidInput;
     const invalidInput = container.locator('input');
     await expect(invalidInput).toHaveAttribute("aria-invalid", "true");
   });
 
-  test("required input is indicated to screen readers", async ({ page }) => {
-    const container = page.getByTestId("demo-input-required");
+  test("required input is indicated to screen readers", async () => {
+    const container = inputPage.requiredInput;
     const requiredInput = container.locator('input');
     await expect(requiredInput).toHaveAttribute("required");
   });
@@ -265,33 +263,28 @@ test.describe("Input Component", () => {
   // Border Radius Variants
   // ---------------------------------------------------------------------------
 
-  test("renders with none radius", async ({ page }) => {
-    const input = page.getByTestId("demo-input-radius-none");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--radius-none/);
+  test("renders with none radius", async () => {
+    await expect(inputPage.radiusNoneInput).toBeVisible();
+    await expect(inputPage.radiusNoneInput).toHaveClass(/ui-input--radius-none/);
   });
 
-  test("renders with sm radius", async ({ page }) => {
-    const input = page.getByTestId("demo-input-radius-sm");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--radius-sm/);
+  test("renders with sm radius", async () => {
+    await expect(inputPage.radiusSmInput).toBeVisible();
+    await expect(inputPage.radiusSmInput).toHaveClass(/ui-input--radius-sm/);
   });
 
-  test("renders with md radius (default)", async ({ page }) => {
-    const input = page.getByTestId("demo-input-radius-md");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--radius-md/);
+  test("renders with md radius (default)", async () => {
+    await expect(inputPage.radiusMdInput).toBeVisible();
+    await expect(inputPage.radiusMdInput).toHaveClass(/ui-input--radius-md/);
   });
 
-  test("renders with lg radius", async ({ page }) => {
-    const input = page.getByTestId("demo-input-radius-lg");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--radius-lg/);
+  test("renders with lg radius", async () => {
+    await expect(inputPage.radiusLgInput).toBeVisible();
+    await expect(inputPage.radiusLgInput).toHaveClass(/ui-input--radius-lg/);
   });
 
-  test("renders with full radius", async ({ page }) => {
-    const input = page.getByTestId("demo-input-radius-full");
-    await expect(input).toBeVisible();
-    await expect(input).toHaveClass(/ui-input--radius-full/);
+  test("renders with full radius", async () => {
+    await expect(inputPage.radiusFullInput).toBeVisible();
+    await expect(inputPage.radiusFullInput).toHaveClass(/ui-input--radius-full/);
   });
 });

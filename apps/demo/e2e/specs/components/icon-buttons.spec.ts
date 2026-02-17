@@ -1,8 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { IconsPage } from "@/e2e/pages/IconsPage";
 
 test.describe("Icon Button Components Integration", () => {
+  let iconsPage: IconsPage;
+
   test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+    iconsPage = new IconsPage(page);
+    await iconsPage.goto();
   });
 
   // ---------------------------------------------------------------------------
@@ -10,44 +14,38 @@ test.describe("Icon Button Components Integration", () => {
   // ---------------------------------------------------------------------------
 
   test("Button isIconOnly is keyboard accessible (Tab, Enter, Space)", async ({ page }) => {
-    // Navigate to the icon-only demo section
-    const iconOnlyButton = page.getByTestId("demo-icon-btn-primary");
-    
-    // Wait for button to be visible
+    const iconOnlyButton = iconsPage.iconOnlyButton;
     await expect(iconOnlyButton).toBeVisible();
-    
+
     // Focus the button directly (more reliable than Tab navigation)
     await iconOnlyButton.focus();
-    
-    // Verify button is focused
     await expect(iconOnlyButton).toBeFocused();
-    
-    // Test Enter key activation
-    await page.evaluate(() => {
-      const btn = document.querySelector('[data-testid="demo-icon-btn-primary"]');
-      if (btn) {
-        btn.addEventListener("click", () => {
-          btn.setAttribute("data-click-count", String(Number(btn.getAttribute("data-click-count") || 0) + 1));
-        });
-      }
+
+    // Attach a click counter directly to the focused element
+    await iconOnlyButton.evaluate((el) => {
+      el.setAttribute("data-click-count", "0");
+      el.addEventListener("click", () => {
+        el.setAttribute("data-click-count", String(Number(el.getAttribute("data-click-count") || 0) + 1));
+      });
     });
-    
+
+    // Test Enter key activation
     await page.keyboard.press("Enter");
     await page.waitForTimeout(100);
-    
+
     const clickCountAfterEnter = await iconOnlyButton.getAttribute("data-click-count");
     expect(Number(clickCountAfterEnter)).toBeGreaterThan(0);
-    
+
     // Test Space key activation
     await page.keyboard.press("Space");
     await page.waitForTimeout(100);
-    
+
     const clickCountAfterSpace = await iconOnlyButton.getAttribute("data-click-count");
     expect(Number(clickCountAfterSpace)).toBeGreaterThan(Number(clickCountAfterEnter));
   });
 
-  test("Button isIconOnly maintains 44x44px minimum touch target (WCAG 2.5.5)", async ({ page }) => {
-    const iconOnlyButton = page.getByTestId("demo-icon-btn-primary");
+  test("Button isIconOnly maintains 44x44px minimum touch target (WCAG 2.5.5)", async () => {
+    const iconOnlyButton = iconsPage.iconOnlyButton;
     
     await expect(iconOnlyButton).toBeVisible();
     
@@ -83,7 +81,7 @@ test.describe("Icon Button Components Integration", () => {
 
   test("ButtonGroup toolbar navigation works with multiple icon buttons", async ({ page }) => {
     // Find the toolbar demo section with ButtonGroup
-    const buttonGroup = page.locator('[data-testid="demo-button-group-toolbar"]');
+    const buttonGroup = iconsPage.buttonGroupToolbar;
     await expect(buttonGroup).toBeVisible();
     
     // Get all buttons within the group
@@ -115,9 +113,9 @@ test.describe("Icon Button Components Integration", () => {
     }
   });
 
-  test("ButtonGroup disabled state prevents all button clicks", async ({ page }) => {
+  test("ButtonGroup disabled state prevents all button clicks", async () => {
     // Find a disabled ButtonGroup demo
-    const disabledButton = page.getByTestId("demo-button-group-disabled");
+    const disabledButton = iconsPage.buttonGroupDisabled;
     
     await expect(disabledButton).toBeVisible();
     
@@ -145,31 +143,29 @@ test.describe("Icon Button Components Integration", () => {
   // ---------------------------------------------------------------------------
 
   test("MenuBarIcon in Button renders and is clickable", async ({ page }) => {
-    const menuBarButton = page.getByTestId("demo-menubar-btn-primary");
-    
+    // MenuBarIcon demos are on the /icons page
+    await iconsPage.gotoIcons();
+
+    const menuBarButton = iconsPage.menuBarButtonPrimary;
     await expect(menuBarButton).toBeVisible();
-    
+
     // Verify MenuBarIcon is rendered inside (SVG element)
     const svg = menuBarButton.locator("svg");
     await expect(svg).toBeVisible();
-    
+
     // Verify SVG has menu-bar-icon class
     await expect(svg).toHaveClass(/ui-menu-bar-icon/);
-    
+
     // Verify button is clickable
-    let clicked = false;
-    await page.evaluate(() => {
-      const btn = document.querySelector('[data-testid="demo-menubar-btn-primary"]');
-      if (btn) {
-        btn.addEventListener("click", () => {
-          btn.setAttribute("data-was-clicked", "true");
-        });
-      }
+    await menuBarButton.evaluate((el) => {
+      el.addEventListener("click", () => {
+        el.setAttribute("data-was-clicked", "true");
+      });
     });
-    
+
     await menuBarButton.click();
     await page.waitForTimeout(50);
-    
+
     const wasClicked = await menuBarButton.getAttribute("data-was-clicked");
     expect(wasClicked).toBe("true");
   });
@@ -183,7 +179,7 @@ test.describe("Icon Button Components Integration", () => {
     // ButtonGroup container + Button isIconOnly prop + MenuBarIcon component
     
     // Navigate to demo section with integrated components
-    const toolbarGroup = page.locator('[data-testid="demo-button-group-toolbar"]');
+    const toolbarGroup = iconsPage.buttonGroupToolbar;
     await expect(toolbarGroup).toBeVisible();
     
     // Verify ButtonGroup renders
@@ -248,9 +244,11 @@ test.describe("Icon Button Components Integration", () => {
   // Accessibility Edge Cases
   // ---------------------------------------------------------------------------
 
-  test("Disabled MenuBarIcon button is not keyboard accessible", async ({ page }) => {
-    const disabledMenuButton = page.getByTestId("demo-menubar-btn-disabled");
-    
+  test("Disabled MenuBarIcon button is not keyboard accessible", async () => {
+    // MenuBarIcon demos are on the /icons page
+    await iconsPage.gotoIcons();
+
+    const disabledMenuButton = iconsPage.menuBarButtonDisabled;
     await expect(disabledMenuButton).toBeVisible();
     await expect(disabledMenuButton).toBeDisabled();
     
@@ -270,8 +268,8 @@ test.describe("Icon Button Components Integration", () => {
     expect(isFocused).toBe(false);
   });
 
-  test("Icon-only buttons have accessible labels", async ({ page }) => {
-    const iconButton = page.getByTestId("demo-icon-btn-primary");
+  test("Icon-only buttons have accessible labels", async () => {
+    const iconButton = iconsPage.iconOnlyButton;
     
     await expect(iconButton).toBeVisible();
     
