@@ -1,5 +1,23 @@
 ﻿# Tatians React UI Library Constitution
 
+## 📜 Purpose
+
+Este documento sirve como fuente de la verdad (**single source of truth (SSOT)**) tanto para **agentes de IA** como para **desarrolladores humanos** que trabajan en este proyecto.
+
+### For AI Agents 🤖
+
+- **Read this first** before any task
+- **Follow these rules** for all code generation and file operations
+- **Reference this document** when unsure about conventions
+- **Do not override** these rules unless explicitly instructed
+
+### Para desarrolladores 👨‍💻
+
+- **Comprende los estándares** antes de contribuir
+- **Sigue estas pautas** para mantener la coherencia
+- **Actualiza este documento** cuando cambien las reglas
+- **Consúltalo** durante las revisiones de código
+
 ## Descripción general del proyecto
 
 ### Visión
@@ -24,10 +42,9 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - Navegadores modernos.
 - Soporta renderizado del lado del servidor.
 
-
 ## Principios rectores (Core Principles)
 
-### I. Principios generales de código limpio y robusto
+### I. Principios generales de código limpio y robusto (Clean and robust code principles)
 - Diseñe software robusto con alta cohesión y bajo acoplamiento.
 - Utilice el principio DRY, evitando repetir código sin motivo.
 - Utilice el principio KISS, manteniendo el código los más sencillo posible.
@@ -41,7 +58,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - Refactorizar continuamente para la mejora de código continua.
 - Aplicar el principio Fail Fast (o "Fallar Rápido") usando Guard Clauses (Cláusulas de Guarda) en secuencias de if.
 
-### II. El código debe seguir estándares de código
+### II. El código debe seguir estándares de código (Respect coding standards)
 Siga los estándares establecidos de escritura de código:
 - Los nombres de los componentes de React UI deben ser PascalCase.
 - Todos los demás archivos auxiliares (Archivos que no pertenecen a componentes y Hooks) deben ser CamelCase.
@@ -96,7 +113,7 @@ Requisitos:
 
 **Rationale**: Tests mantienen código confiable, documentan comportamiento esperado, aseguran compatibilidad.
 
-### VI. Testing IDs como API pública
+### VI. Testing IDs como API pública (ID Test as a Public API)
 Los test IDs (para E2E Testing) son parte del contrato del componente.
 - Los componentes deben incluir un "data-testid" en su html generado (en el DOM).
 - Componente genera "data-testid" por defecto basado en variant.
@@ -118,7 +135,7 @@ Restricciones obligatorias
 
 **Rationale**: Minimiza bundle size, maximiza performance, facilita theming, compatible con Next.js App Router.
 
-### VIII. Compatibilidad con Next.js
+### VIII. Compatibilidad con Next.js (Next.js compatibility)
 Todos los componentes DEBEN ser compatibles con Next.js 13.4+ (App Router).
 Requisitos:
 - Directiva `"use client"` en componentes interactivos
@@ -132,13 +149,13 @@ Requisitos:
 ### IX. Design Token Architecture
 El sistema visual de la librería se basa en una arquitectura de Design Tokens en dos niveles implementada con CSS Variables nativas.
 
-## X. Idioma: Español para nosotros, inglés para el mundo
+### X. Idioma: Español para nosotros, inglés para el mundo
 - Specs en español (para el equipo), Historias de Usuario en español y gherkin en español (siempre que se pueda).
 - Código y props en inglés (siguiendo estándares de código y comunidad)
 - Documentación técnica en inglés
 - La librería NO debe implementar i18n. Los textos visibles (UI Strings) deben ser provistos por el consumidor como props.
 
-## XI. Zero External Dependencies (ZED)
+### XI. Zero External Dependencies (ZED)
 La librería DEBE mantenerse libre de dependencias externas en runtime para garantizar:
 - Bundle size mínimo
 - Control total sobre el código
@@ -148,7 +165,7 @@ La librería DEBE mantenerse libre de dependencias externas en runtime para gara
 - No se usarán librerías UI externas (como Material UI, Ant Design, etc.) ni librerías de utilidades (como lodash) en el código de los componentes. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
 - Excepciones a ZED: se permiten excepciones muy ountuales como  `focus-trap-react` que es implementación de trap focus accesible probada en todos los navegadores y donde la complejidad de keyboard events supera el beneficio de implementación propia (tamaño ~2.5KB).
 
-### XII. Versionamiento de código y gestión de releases
+### XII. Versionamiento de código y gestión de releases (coding versioning and release management)
 - Semver aplicado estrictamente: MAJOR, MINOR, PATCH
 - Los branches y commits deben seguir la convención "Conventional Commits" (https://www.conventionalcommits.org/en/v1.0.0/). El commit contiene los siguientes elementos estructurales para comunicar la intención a los consumidores de tu librería:
    - fix: un commit de tipo fix corrige un bug en tu código base (esto se correlaciona con PATCH en Versionado Semántico).
@@ -160,7 +177,7 @@ La librería DEBE mantenerse libre de dependencias externas en runtime para gara
 - Las ramas de github siguen el estándar "Conventional Branch" (https://conventional-branch.github.io/). Se soportan os siguientes prefijos:
 main:
     - master es la rama principal de desarrollo.
-    - si se usa rama de desarrollo se llamará 'develop'
+    - Si se usa rama de desarrollo se llamará 'develop'
     - feat: para nuevas features (e.g., feature/100-add-login-page, feat/101-add-login-page)
     - bugfix/ (or fix/): For bug fixes (e.g., bugfix/fix-header-bug, fix/header-bug)
     - hotfix/: For urgent fixes (e.g., hotfix/security-patch)
@@ -267,6 +284,17 @@ Build output generado por tsup:
 - CJS: `dist/index.cjs` (compatibilidad legacy)
 - Types: `dist/index.d.ts` + `dist/index.d.cts` (TypeScript declarations)
 - Styles: `dist/styles.css` (todos los tokens y estilos de componentes)
+
+### Feature directory structure (as defined in constitution) for Spec Driven Development
+
+.specify/specs/{{ID}}-{{name}}/
+├── spec.md # Requirements and user stories
+├── plan.md # Technical plan
+├── tasks.md # Breakdown of tasks
+├── research.md # Technical research
+└── contracts/ # TypeScript interfaces
+├── ComponentProps.ts
+└── ComponentClasses.ts
 
 ## Development Workflow
 
