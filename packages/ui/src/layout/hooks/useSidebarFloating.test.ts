@@ -570,4 +570,188 @@ describe("useSidebarFloating Hook", () => {
     
     vi.useRealTimers();
   });
+
+  // ---------------------------------------------------------------------------
+  // T030: Reset isFloating on persistent expand
+  // ---------------------------------------------------------------------------
+
+  it("should reset isFloating when collapsed prop changes to false", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: true,
+      hoverOpenDelay: 150,
+      hoverCloseDelay: 300,
+    };
+
+    const { result, rerender } = renderHook(
+      ({ collapsed }) => useSidebarFloating({ ...params, collapsed }),
+      { initialProps: { collapsed: true } }
+    );
+
+    // Wait for transition guard
+    act(() => { vi.advanceTimersByTime(300); });
+
+    // Activate floating
+    act(() => { result.current.handleMouseEnter(); });
+    act(() => { vi.advanceTimersByTime(150); });
+    expect(result.current.isFloating).toBe(true);
+
+    // Now, expand the sidebar persistently
+    rerender({ collapsed: false });
+
+    // isFloating should be reset to false immediately
+    expect(result.current.isFloating).toBe(false);
+    
+    vi.useRealTimers();
+  });
+
+  // ---------------------------------------------------------------------------
+  // T031: Cancel timers on persistent expand
+  // ---------------------------------------------------------------------------
+
+  it("should cancel timers when collapsed changes to false", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: true,
+      hoverOpenDelay: 150,
+      hoverCloseDelay: 300,
+    };
+
+    const { result, rerender } = renderHook(
+      ({ collapsed }) => useSidebarFloating({ ...params, collapsed }),
+      { initialProps: { collapsed: true } }
+    );
+
+    // Wait for transition guard
+    act(() => { vi.advanceTimersByTime(300); });
+
+    // Start open timer
+    act(() => { result.current.handleMouseEnter(); });
+
+    // Expand sidebar before open timer finishes
+    rerender({ collapsed: false });
+
+    // Advance time past original open delay
+    act(() => { vi.advanceTimersByTime(200); });
+
+    // isFloating should remain false because the timer was cancelled
+    expect(result.current.isFloating).toBe(false);
+    
+    vi.useRealTimers();
+  });
+
+  // ---------------------------------------------------------------------------
+  // T039: No floating on keyboard focus
+  // ---------------------------------------------------------------------------
+
+  it("should not activate floating when keyboard focus is used (no mouse events)", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: true,
+      hoverOpenDelay: 150,
+      hoverCloseDelay: 300,
+    };
+
+    const { result } = renderHook(() => useSidebarFloating(params));
+    
+    // No mouse events are fired, just advance time
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+
+    // isFloating should remain false
+    expect(result.current.isFloating).toBe(false);
+    
+    vi.useRealTimers();
+  });
+
+  // ---------------------------------------------------------------------------
+  // T049: Custom hoverOpenDelay
+  // ---------------------------------------------------------------------------
+  
+  it("should use custom hoverOpenDelay value", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: true,
+      hoverOpenDelay: 1000, // Custom
+      hoverCloseDelay: 300,
+    };
+
+    const { result } = renderHook(() => useSidebarFloating(params));
+    act(() => { vi.advanceTimersByTime(300); }); // Transition guard
+    act(() => { result.current.handleMouseEnter(); });
+    act(() => { vi.advanceTimersByTime(999); });
+    expect(result.current.isFloating).toBe(false);
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(result.current.isFloating).toBe(true);
+    
+    vi.useRealTimers();
+  });
+
+  // ---------------------------------------------------------------------------
+  // T050: Custom hoverCloseDelay
+  // ---------------------------------------------------------------------------
+
+  it("should use custom hoverCloseDelay value", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: true,
+      hoverOpenDelay: 150,
+      hoverCloseDelay: 1000, // Custom
+    };
+
+    const { result } = renderHook(() => useSidebarFloating(params));
+    act(() => { vi.advanceTimersByTime(300); }); // Transition guard
+    act(() => { result.current.handleMouseEnter(); });
+    act(() => { vi.advanceTimersByTime(150); });
+    expect(result.current.isFloating).toBe(true);
+    
+    act(() => { result.current.handleMouseLeave(); });
+    act(() => { vi.advanceTimersByTime(999); });
+    expect(result.current.isFloating).toBe(true);
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(result.current.isFloating).toBe(false);
+    
+    vi.useRealTimers();
+  });
+
+  // ---------------------------------------------------------------------------
+  // T051: Disable floating mode
+  // ---------------------------------------------------------------------------
+
+  it("should disable floating when enableFloatingMode=false", () => {
+    vi.useFakeTimers();
+    window.matchMedia = createMatchMediaMock(true) as any;
+
+    const params: UseSidebarFloatingParams = {
+      collapsed: true,
+      enableFloatingMode: false, // Disabled
+      hoverOpenDelay: 150,
+      hoverCloseDelay: 300,
+    };
+
+    const { result } = renderHook(() => useSidebarFloating(params));
+    act(() => { vi.advanceTimersByTime(300); }); // Transition guard
+    act(() => { result.current.handleMouseEnter(); });
+    act(() => { vi.advanceTimersByTime(500); });
+
+    expect(result.current.isFloating).toBe(false);
+    
+    vi.useRealTimers();
+  });
 });

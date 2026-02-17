@@ -654,5 +654,195 @@ describe("Sidebar Component", () => {
 
       vi.useRealTimers();
     });
+
+    // ---------------------------------------------------------------------------
+    // Floating Mode Integration Tests (T032-T033)
+    // ---------------------------------------------------------------------------
+
+    // T032: Convert floating to persistent expanded
+    it("should convert floating to persistent expanded when toggle clicked during hover", async () => {
+      vi.useFakeTimers();
+      const onCollapseSpy = vi.fn();
+      
+      render(
+        <AppLayout hasSider>
+          <Sidebar collapsible collapsed={true} onCollapse={onCollapseSpy}>
+            <nav>Navigation</nav>
+          </Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+      const detector = document.querySelector(".ui-sidebar__floating-detector");
+
+      // Activate floating mode
+      await act(async () => { vi.advanceTimersByTime(300); });
+      fireEvent.mouseEnter(detector!);
+      await act(async () => { vi.advanceTimersByTime(150); });
+      
+      expect(sidebar).toHaveClass("ui-sidebar--floating");
+
+      // Click the collapse/expand toggle button inside the sidebar
+      const toggleButton = screen.getByRole("button", { name: /close sidebar/i });
+      fireEvent.click(toggleButton);
+
+      // It should call onCollapse with `false` to signal expansion
+      expect(onCollapseSpy).toHaveBeenCalledWith(false);
+
+      vi.useRealTimers();
+    });
+
+    // T033: No floating when persistently expanded
+    it("should not activate floating when sidebar is persistently expanded", async () => {
+      vi.useFakeTimers();
+      
+      render(
+        <AppLayout hasSider>
+          <Sidebar collapsible collapsed={false}>
+            <nav>Navigation</nav>
+          </Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+      expect(sidebar).not.toHaveClass("ui-sidebar--collapsed");
+
+      // The floating detector should not even be rendered
+      const detector = document.querySelector(".ui-sidebar__floating-detector");
+      expect(detector).not.toBeInTheDocument();
+
+      vi.useRealTimers();
+    });
+
+    // T040: No floating on keyboard focus
+    it("should not add ui-sidebar--floating class when focusing with keyboard", async () => {
+      vi.useFakeTimers();
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      
+      // Mock desktop viewport for this specific test
+      window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+        matches: query.includes("(min-width: 1024px)"),
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }));
+
+      render(
+        <AppLayout hasSider>
+          <Sidebar collapsible collapsed={true}>
+            <nav>Navigation</nav>
+          </Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+      const triggerButton = screen.getByRole("button", { name: /open sidebar/i });
+
+      // Tab to the trigger button
+      await user.tab();
+      expect(triggerButton).toHaveFocus();
+
+      // Advance time to see if any timers would have fired
+      await act(async () => {
+        vi.advanceTimersByTime(500);
+      });
+
+      // Sidebar should not become floating
+      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+
+      vi.useRealTimers();
+    });
+
+    // T052: Custom delay props
+    it("should accept and apply custom delay props", async () => {
+      vi.useFakeTimers();
+      
+      render(
+        <AppLayout hasSider>
+          <Sidebar collapsible collapsed={true} hoverOpenDelay={500} hoverCloseDelay={1000}>
+            <nav>Navigation</nav>
+          </Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+      const detector = document.querySelector(".ui-sidebar__floating-detector");
+
+      // --- Test Open Delay ---
+      await act(async () => { vi.advanceTimersByTime(300); }); // transition guard
+      fireEvent.mouseEnter(detector!);
+      
+      await act(async () => { vi.advanceTimersByTime(499); });
+      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      
+      await act(async () => { vi.advanceTimersByTime(1); });
+      expect(sidebar).toHaveClass("ui-sidebar--floating");
+
+      // --- Test Close Delay ---
+      fireEvent.mouseLeave(sidebar);
+      
+      await act(async () => { vi.advanceTimersByTime(999); });
+      expect(sidebar).toHaveClass("ui-sidebar--floating");
+
+      await act(async () => { vi.advanceTimersByTime(1); });
+      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+
+      vi.useRealTimers();
+    });
+
+    // T053: Warn in dev mode for invalid prop values
+    describe("Dev Mode Warnings", () => {
+      let consoleWarnSpy: any;
+
+      beforeEach(() => {
+        consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        process.env.NODE_ENV = 'development';
+      });
+
+      afterEach(() => {
+        consoleWarnSpy.mockRestore();
+        process.env.NODE_ENV = 'test';
+      });
+
+      it("should warn for negative hoverOpenDelay", () => {
+        render(
+          <AppLayout hasSider>
+            <Sidebar collapsible collapsed={true} hoverOpenDelay={-100}>Test</Sidebar>
+          </AppLayout>
+        );
+        expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining("hoverOpenDelay (-100ms) is negative"));
+      });
+
+      it("should warn for negative hoverCloseDelay", () => {
+        render(
+          <AppLayout hasSider>
+            <Sidebar collapsible collapsed={true} hoverCloseDelay={-100}>Test</Sidebar>
+          </AppLayout>
+        );
+        expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining("hoverCloseDelay (-100ms) is negative"));
+      });
+
+      it("should warn for very short hoverCloseDelay", () => {
+        render(
+          <AppLayout hasSider>
+            <Sidebar collapsible collapsed={true} hoverCloseDelay={50}>Test</Sidebar>
+          </AppLayout>
+        );
+        expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining("hoverCloseDelay (50ms) is very short"));
+      });
+
+      it("should warn if collapsed prop is provided without onCollapse handler", () => {
+        render(
+          <AppLayout hasSider>
+            <Sidebar collapsible collapsed={true}>Test</Sidebar>
+          </AppLayout>
+        );
+        expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining("You provided a `collapsed` prop without an `onCollapse` handler"));
+      });
+    });
   });
 });

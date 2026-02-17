@@ -119,19 +119,24 @@ export function Sidebar({
         };
     }, [handleMouseEnter, handleMouseLeave, setSidebarHoverHandlers]);
 
-    // Debug logging (Feature 008)
+    // Debug logging (T061: Enhanced Dev Mode Logging)
     useEffect(() => {
         if (process.env.NODE_ENV === 'development') {
-            console.log('[Sidebar] State:', {
-                collapsed,
-                isFloating,
-                isDesktop,
-                enableFloatingMode,
-                breakpoint,
-                isMobile,
-            });
+            console.log(
+                '[Sidebar] State Update:',
+                {
+                    collapsed,
+                    isFloating,
+                    isDesktop,
+                    isMobile,
+                    breakpoint,
+                    enableFloatingMode,
+                },
+                'Prop `collapsed`:', collapsed,
+                'Context `siderCollapsed`:', contextCollapsed
+            );
         }
-    }, [collapsed, isFloating, isDesktop, enableFloatingMode, breakpoint, isMobile]);
+    }, [collapsed, isFloating, isDesktop, isMobile, breakpoint, enableFloatingMode, contextCollapsed]);
 
     // Sync floating state to context
     useEffect(() => {
