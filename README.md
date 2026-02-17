@@ -369,5 +369,8 @@ La IA escribe el código.
 * Consejo: Mantén el archivo tasks.md abierto en el editor para dar contexto a Copilot
 
 
+## 📄 Licencia
+
+Este proyecto está licenciado bajo la **MIT License** - ver el archivo [LICENSE](LICENSE) para más detalles.
 
 

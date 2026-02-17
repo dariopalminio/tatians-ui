@@ -1,3 +1,11 @@
+/**
+ * @license MIT
+ * Copyright (c) 2026 Tatians React UI Library
+ * 
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LayoutPage } from './pages/LayoutPage';
