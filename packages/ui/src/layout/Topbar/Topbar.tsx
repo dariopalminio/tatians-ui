@@ -51,11 +51,12 @@ export function Topbar({
     handleSidebarMouseLeave,
     sidebarOpenType,
     setSidebarFloatingPinned,
+    sidebarFloatingPinned,
   } = useLayoutContext();
   
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
-  const showOpenButton = hasSider && !isMobile && siderCollapsed;
+  const showOpenButton = hasSider && !isMobile && siderCollapsed && !sidebarFloatingPinned;
   
   const handleHamburgerClick = () => {
     setSiderCollapsed(!(siderCollapsed ?? false));

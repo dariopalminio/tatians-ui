@@ -78,6 +78,11 @@
   visibility: visible;
 }
 
+/* Desktop: Floating pinned mode - click-opened float needs to be above topbar (Feature 009) */
+.ui-sidebar--floating.ui-sidebar--floating-pinned {
+  z-index: calc(var(--ui-z-index-topbar) + 10);
+}
+
 /* Floating mode backdrop - transparent overlay for outside clicks (Feature 008) */
 .ui-sidebar__floating-backdrop {
   position: fixed;
@@ -92,6 +97,11 @@
   z-index: calc(var(--ui-sidebar-floating-z) - 1);
   
   cursor: default;
+}
+
+/* When pinned float is active, backdrop must also be above topbar (Feature 009) */
+.ui-sidebar__floating-backdrop--pinned {
+  z-index: calc(var(--ui-z-index-topbar) + 5);
 }
 
 /* Floating detection area - wider hover target when collapsed (Feature 008) */

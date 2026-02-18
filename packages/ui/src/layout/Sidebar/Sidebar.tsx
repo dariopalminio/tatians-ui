@@ -292,6 +292,7 @@ export function Sidebar({
         'ui-sidebar',
         collapsed && !isMobile && !sidebarFloatingPinned && 'ui-sidebar--collapsed',
         (isFloating || sidebarFloatingPinned) && 'ui-sidebar--floating',
+        sidebarFloatingPinned && 'ui-sidebar--floating-pinned',
         isMobile && 'ui-sidebar--drawer',
         isMobile && isOpen && 'ui-sidebar--open',
         className,
@@ -324,7 +325,7 @@ export function Sidebar({
         return (
             <>
                 {/* Floating trigger area - wider detection zone when collapsed */}
-                {collapsed && isDesktop && enableFloatingMode && (
+                {collapsed && isDesktop && enableFloatingMode && !sidebarFloatingPinned && (
                     <div
                         className="ui-sidebar__floating-detector"
                         onMouseEnter={handleMouseEnter}
@@ -344,7 +345,7 @@ export function Sidebar({
                 {/* Floating mode backdrop - transparent, collapses on click (Feature 008 + 009) */}
                 {(isFloating || sidebarFloatingPinned) && (
                     <div
-                        className="ui-sidebar__floating-backdrop"
+                        className={`ui-sidebar__floating-backdrop${sidebarFloatingPinned ? ' ui-sidebar__floating-backdrop--pinned' : ''}`}
                         onClick={() => {
                             if (sidebarFloatingPinned) {
                                 setSidebarFloatingPinned(false);
