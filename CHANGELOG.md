@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Topbar "Open sidebar" button visible in float mode** (Feature 009): The ☰ button remained visible after clicking it with `openType="float"`. Now hides correctly when `sidebarFloatingPinned` is true, matching push mode behavior
 - **Sidebar close button hidden behind Topbar in float mode** (Feature 009): The pinned-float sidebar used `z-index: 50` while the Topbar had `z-index: 100`, causing the Topbar to cover the sidebar's close button. Added `.ui-sidebar--floating-pinned` CSS modifier with `z-index: 110` so the pinned-float sidebar renders identically to push mode (close button fully accessible). Floating backdrop also elevated for pinned state
+- **Button sizes all rendering at same height**: `sm`, `md`, and `lg` buttons all had the same visual height due to `min-height` + variable padding. Changed to explicit `height` values (32px / 40px / 48px) with `box-sizing: border-box` and zero vertical padding. Icon-only buttons now use fixed `width × height` (sm: 32×32, md: 44×44 for WCAG 2.5.5, lg: 48×48)
 
 ---
 

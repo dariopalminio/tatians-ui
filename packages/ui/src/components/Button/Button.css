@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--ui-space-sm);
-  min-height: 2rem;
+  box-sizing: border-box;
   transition:
     background-color 150ms ease,
     opacity 150ms ease;
@@ -121,17 +121,20 @@
    ========================================================================== */
 
 .ui-button--sm {
-  padding: var(--ui-space-xs) var(--ui-space-sm);
+  height: 32px;
+  padding: 0 var(--ui-space-sm);
   font-size: var(--ui-font-size-xs);
 }
 
 .ui-button--md {
-  padding: var(--ui-space-sm) var(--ui-space-md);
+  height: 40px;
+  padding: 0 var(--ui-space-md);
   font-size: var(--ui-font-size-sm);
 }
 
 .ui-button--lg {
-  padding: calc(var(--ui-space-xs) + var(--ui-space-sm)) var(--ui-space-lg);
+  height: 48px;
+  padding: 0 var(--ui-space-lg);
   font-size: var(--ui-font-size-md);
 }
 
@@ -171,9 +174,6 @@
    ========================================================================== */
 
 .ui-button--icon-only {
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--ui-space-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -181,21 +181,21 @@
 
 /* Icon Only Size Variants */
 .ui-button--sm.ui-button--icon-only {
-  min-width: 32px;
-  min-height: 32px;
-  padding: var(--ui-space-xs);
+  width: 32px;
+  height: 32px;
+  padding: 0;
 }
 
 .ui-button--md.ui-button--icon-only {
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--ui-space-sm);
+  width: 44px;
+  height: 44px;
+  padding: 0;
 }
 
 .ui-button--lg.ui-button--icon-only {
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--ui-space-md);
+  width: 48px;
+  height: 48px;
+  padding: 0;
 }
 
 .ui-button__icon-placeholder {

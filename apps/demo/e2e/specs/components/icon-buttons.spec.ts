@@ -66,13 +66,13 @@ test.describe("Icon Button Components Integration", () => {
     const dimensions = await iconOnlyButton.evaluate((el) => {
       const style = getComputedStyle(el);
       return {
-        minWidth: parseFloat(style.minWidth),
-        minHeight: parseFloat(style.minHeight),
+        width: parseFloat(style.width),
+        height: parseFloat(style.height),
       };
     });
     
-    expect(dimensions.minWidth).toBeGreaterThanOrEqual(44);
-    expect(dimensions.minHeight).toBeGreaterThanOrEqual(44);
+    expect(dimensions.width).toBeGreaterThanOrEqual(44);
+    expect(dimensions.height).toBeGreaterThanOrEqual(44);
   });
 
   // ---------------------------------------------------------------------------
