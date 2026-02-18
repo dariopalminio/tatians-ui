@@ -1,10 +1,20 @@
 # Feature Specification: Configuración de Tipo de Apertura del Sidebar
 
 **Feature Branch**: `feat/009-sidebar-type-config`  
-**Created**: 2026-02-18  
-**Status**: Draft  
+**Created**: 2026-02-17  
+**Status**: completed  
 **Extends**: [007-layout-system](../007-layout-system/spec.md) - Sidebar component, [008-sidebar-hybrid-mode](../008-sidebar-hybrid-mode/spec.md) - Floating hover mode  
-**Input**: User description: "Quiero que el sidebar pueda recibir un parámetro que indique el tipo de sidebar que se desplegará al hacer click en open sidebar. Por ahora habría un solo tipo, el que al hacer clic se abre el sidebar desplazando el contenido de la derecha. Quiero agregar el tipo que al hacer clic en el botón open sidebar se abre en modo flotante sin desplazar nada. El resto de comportamiento que tiene ahora no se debe cambiar (el comportamiento de hover no se debe cambiar)."
+
+## 1. Contexto y Propósito
+
+El propósito de esta especificación es definir la implementación de una nueva funcionalidad en el componente Sidebar que permita configurar el tipo de apertura al hacer clic en el botón "Open sidebar" del Topbar. Actualmente, el comportamiento por defecto es que al hacer clic en "Open sidebar" el sidebar se expande desplazando el contenido a la derecha (modo push). La nueva funcionalidad permitirá configurar un nuevo tipo de apertura ("float") que hará que el sidebar se abra flotando sobre el contenido sin desplazar nada. Esta configuración se realizará a través de un nuevo parámetro que se agregará al componente Sidebar. El objetivo es ofrecer a los usuarios de la librería una mayor flexibilidad para adaptar el comportamiento del sidebar a sus necesidades específicas, sin afectar el comportamiento actual ni la experiencia de usuario existente.
+
+Se aplican estándares de componentes de panel avanzado, estos modos representan:
+* **Floating**: Modo flotante, el sidebar se superpone al contenido sin desplazarlo. Aparece temporalmente (por ejemplo, al hacer hover) .
+* **Pinned**: Modo fijo/persistente, el sidebar está anclado y desplaza el contenido permanentemente. Se mantiene abierto hasta que el usuario lo cierra explícitamente .
+* **Pinned Float**: Combinación, un estado híbrido donde el sidebar está anclado pero se comporta como flotante en ciertas condiciones (generalmente en responsive)
+
+Este spec se enfoca exclusivamente en la configuración del tipo de apertura al hacer clic, sin modificar el comportamiento de hover ni el comportamiento móvil (drawer). El nuevo parámetro permitirá a los usuarios elegir entre el modo "push" (desplazando contenido) y el modo "float" (flotante) para la acción de clic, mientras que el hover seguirá funcionando como un modo flotante temporal (Floating) independientemente del tipo configurado.
 
 ## Contexto y Dependencias
 
