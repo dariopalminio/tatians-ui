@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Sidebar `handleClose`**: 3-way branching — pinned float (collapse directly), hover float (convert to push expanded), normal (collapse)
 - **Sidebar `isOpen`**: Now includes `sidebarFloatingPinned` state for Escape key handling
 
+### Fixed
+
+- **Topbar "Open sidebar" button visible in float mode** (Feature 009): The ☰ button remained visible after clicking it with `openType="float"`. Now hides correctly when `sidebarFloatingPinned` is true, matching push mode behavior
+- **Sidebar close button hidden behind Topbar in float mode** (Feature 009): The pinned-float sidebar used `z-index: 50` while the Topbar had `z-index: 100`, causing the Topbar to cover the sidebar's close button. Added `.ui-sidebar--floating-pinned` CSS modifier with `z-index: 110` so the pinned-float sidebar renders identically to push mode (close button fully accessible). Floating backdrop also elevated for pinned state
+
 ---
 
 ## [Unreleased] — 2026-02-16 — feat/008-sidebar-hybrid-mode
