@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/008-sidebar-hybrid-mode`  
 **Created**: 2026-02-16  
-**Status**: Draft  
+**Status**: completed  
 **Extends**: [007-layout-system](../007-layout-system/spec.md) - Sidebar component  
 **Input**: User description: "Agregar modo flotante con hover al Sidebar existente - Inspirado en Notion.so, permite que el sidebar aparezca temporalmente al pasar el mouse sobre el área de colapso, sin desplazar el contenido"
 
