@@ -6,3 +6,4 @@
 "use client";
 
 export { Sidebar, type SidebarProps } from './Sidebar';
+export { type SidebarOpenType } from '../AppLayout/LayoutContext';

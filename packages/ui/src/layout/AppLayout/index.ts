@@ -7,4 +7,4 @@
 
 export { AppLayout, type AppLayoutProps } from './AppLayout';
 export { useLayoutContext } from './useLayoutContext';
-export { type LayoutContextValue, type Breakpoint } from './LayoutContext';
+export { type LayoutContextValue, type Breakpoint, type SidebarOpenType } from './LayoutContext';

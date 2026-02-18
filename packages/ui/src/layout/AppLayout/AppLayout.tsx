@@ -11,7 +11,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, type ReactNode } from 'react';
-import { LayoutContext } from './LayoutContext';
+import { LayoutContext, type SidebarOpenType } from './LayoutContext';
 import { useBreakpoint } from './useBreakpoint';
 import './AppLayout.css';
 
@@ -47,6 +47,10 @@ export function AppLayout({
   // Feature 008: Manage floating sidebar state
   const [sidebarFloating, setSidebarFloating] = useState<boolean>(false);
   const [floatingModeEnabled, setFloatingModeEnabled] = useState<boolean>(true);
+
+  // Feature 009: Manage sidebar open type and floating pinned state
+  const [sidebarOpenType, setSidebarOpenTypeRaw] = useState<SidebarOpenType>('push');
+  const [sidebarFloatingPinned, setSidebarFloatingPinnedRaw] = useState(false);
   const [sidebarHoverHandlers, setSidebarHoverHandlers] = useState<{
     handleMouseEnter?: () => void;
     handleMouseLeave?: () => void;
@@ -71,6 +75,10 @@ export function AppLayout({
   const setSidebarHoverHandlersCallback = useCallback((handlers: { handleMouseEnter?: () => void; handleMouseLeave?: () => void }) => {
     setSidebarHoverHandlers(handlers);
   }, []);
+
+  // Feature 009: Memoize sidebar open type and floating pinned setters
+  const setSidebarOpenType = useCallback((t: SidebarOpenType) => setSidebarOpenTypeRaw(t), []);
+  const setSidebarFloatingPinned = useCallback((p: boolean) => setSidebarFloatingPinnedRaw(p), []);
   
   // Memoize context value (Constitution requirement: prevent unnecessary re-renders)
   const contextValue = useMemo(() => ({
@@ -85,6 +93,10 @@ export function AppLayout({
     handleSidebarMouseEnter: sidebarHoverHandlers.handleMouseEnter,
     handleSidebarMouseLeave: sidebarHoverHandlers.handleMouseLeave,
     setSidebarHoverHandlers: setSidebarHoverHandlersCallback,
+    sidebarOpenType,
+    setSidebarOpenType,
+    sidebarFloatingPinned,
+    setSidebarFloatingPinned,
   }), [
     siderCollapsed,
     hasSider,
@@ -96,6 +108,10 @@ export function AppLayout({
     setFloatingModeEnabledCallback,
     sidebarHoverHandlers,
     setSidebarHoverHandlersCallback,
+    sidebarOpenType,
+    setSidebarOpenType,
+    sidebarFloatingPinned,
+    setSidebarFloatingPinned,
   ]);
   
   const classes = [

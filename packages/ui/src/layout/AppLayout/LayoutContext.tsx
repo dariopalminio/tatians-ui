@@ -20,6 +20,13 @@ import { createContext, type ReactNode } from 'react';
 export type Breakpoint = 'mobile' | 'tablet' | 'desktop';
 
 /**
+ * Defines how the sidebar opens when clicking "Open sidebar" (Feature 009)
+ * - 'push': expands displacing content (default, current behavior)
+ * - 'float': opens as floating overlay without displacing content
+ */
+export type SidebarOpenType = 'push' | 'float';
+
+/**
  * Layout context value provided by AppLayout
  */
 export interface LayoutContextValue {
@@ -55,6 +62,18 @@ export interface LayoutContextValue {
   
   /** Feature 008: Setter for sidebar hover handlers (called by Sidebar) */
   setSidebarHoverHandlers?: (handlers: { handleMouseEnter?: () => void; handleMouseLeave?: () => void }) => void;
+
+  /** Sidebar's configured open type (Feature 009) */
+  sidebarOpenType: SidebarOpenType;
+
+  /** Setter for sidebar open type (Feature 009) */
+  setSidebarOpenType: (type: SidebarOpenType) => void;
+
+  /** Whether sidebar is in pinned floating state - opened via click with openType='float' (Feature 009) */
+  sidebarFloatingPinned: boolean;
+
+  /** Setter for pinned floating state (Feature 009) */
+  setSidebarFloatingPinned: (pinned: boolean) => void;
 }
 
 /**

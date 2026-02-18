@@ -49,6 +49,12 @@ const meta = {
       control: "text",
       description: "Custom data-testid for E2E testing",
     },
+    openType: {
+      control: "select",
+      options: ["push", "float"],
+      description: "How the sidebar opens when clicking 'Open sidebar'. 'push' displaces content, 'float' opens as overlay.",
+      table: { defaultValue: { summary: "'push'" } },
+    },
   },
 } satisfies Meta<typeof Sidebar>;
 
@@ -890,5 +896,112 @@ export const FloatingModeMobileBreakpoint: Story = {
         </div>
       </AppLayout>
     );
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Feature 009: Open Type Configuration
+// ---------------------------------------------------------------------------
+
+/**
+ * ## Open Type: Push (Default)
+ * 
+ * When `openType="push"` (default), clicking "Open sidebar" expands the sidebar
+ * and displaces content to the right. This is the traditional sidebar behavior.
+ */
+export const OpenTypePush: Story = {
+  name: "Feature 009: Open Type Push",
+  render: () => {
+    const SidebarPush = () => {
+      const [collapsed, setCollapsed] = useState(true);
+      return (
+        <div style={{ height: "400px" }}>
+          <AppLayout hasSider>
+            <Sidebar
+              collapsible
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              openType="push"
+            >
+              <nav>
+                <h3 style={{ marginBottom: "0.5rem" }}>Navigation</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>🏠 Home</li>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>📦 Products</li>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>⚙️ Settings</li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Topbar sticky>
+                <h2 style={{ margin: 0, fontSize: "1.25rem" }}>Open Type: Push</h2>
+              </Topbar>
+              <Content padding="lg">
+                <h3>openType="push" (Default)</h3>
+                <p>Click "☰ Open Sidebar" to see the sidebar expand and push content to the right.</p>
+                <p>This is the default behavior and is retrocompatible with previous versions.</p>
+              </Content>
+            </div>
+          </AppLayout>
+        </div>
+      );
+    };
+    return <SidebarPush />;
+  },
+};
+
+/**
+ * ## Open Type: Float
+ * 
+ * When `openType="float"`, clicking "Open sidebar" opens the sidebar as a
+ * floating overlay without displacing content. The sidebar stays open until
+ * explicitly closed via:
+ * - Close button
+ * - Backdrop click
+ * - Escape key
+ * - Navigation item click
+ */
+export const OpenTypeFloat: Story = {
+  name: "Feature 009: Open Type Float",
+  render: () => {
+    const SidebarFloat = () => {
+      const [collapsed, setCollapsed] = useState(true);
+      return (
+        <div style={{ height: "400px" }}>
+          <AppLayout hasSider>
+            <Sidebar
+              collapsible
+              collapsed={collapsed}
+              onCollapse={setCollapsed}
+              openType="float"
+            >
+              <nav>
+                <h3 style={{ marginBottom: "0.5rem" }}>Navigation</h3>
+                <ul style={{ listStyle: "none", padding: 0 }}>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>🏠 Home</li>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>📦 Products</li>
+                  <li style={{ padding: "0.5rem", cursor: "pointer" }}>⚙️ Settings</li>
+                </ul>
+              </nav>
+            </Sidebar>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Topbar sticky>
+                <h2 style={{ margin: 0, fontSize: "1.25rem" }}>Open Type: Float</h2>
+              </Topbar>
+              <Content padding="lg">
+                <h3>openType="float"</h3>
+                <p>Click "☰ Open Sidebar" to see the sidebar open as a floating overlay.</p>
+                <p>The content does NOT shift. The sidebar floats above the content.</p>
+                <p>Close with: close button, backdrop click, Escape, or clicking a nav item.</p>
+                <div style={{ marginTop: "1rem", padding: "1rem", backgroundColor: "var(--ui-color-info-surface, #e3f2fd)", borderRadius: "8px", border: "1px solid var(--ui-color-info, #2196f3)" }}>
+                  <strong>💡 Note:</strong> Hover behavior remains unchanged — hovering still opens a temporary float regardless of this prop.
+                </div>
+              </Content>
+            </div>
+          </AppLayout>
+        </div>
+      );
+    };
+    return <SidebarFloat />;
   },
 };

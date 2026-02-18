@@ -15,7 +15,8 @@ const navItems = [
 function LayoutContent() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   // T058: Access floating mode state from context
-  const { floatingModeEnabled, sidebarFloating } = useLayoutContext();
+  // Feature 009: Read sidebarOpenType from context (controlled by LayoutInfoDemo checkbox)
+  const { floatingModeEnabled, sidebarFloating, sidebarFloatingPinned, sidebarOpenType, setSidebarOpenType } = useLayoutContext();
 
   // Debug: log initial state
   useEffect(() => {
@@ -41,6 +42,7 @@ function LayoutContent() {
         onCollapse={setSidebarCollapsed}
         aria-label="Demo navigation"
         enableFloatingMode={floatingModeEnabled}
+        openType={sidebarOpenType}
       >
         <nav>
           <h3 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Components</h3>
@@ -98,6 +100,39 @@ function LayoutContent() {
                   🎯 Floating
                 </span>
               )}
+              {sidebarFloatingPinned && (
+                <span 
+                  style={{
+                    padding: '0.25rem 0.5rem',
+                    borderRadius: '4px',
+                    backgroundColor: 'var(--ui-color-success, #4caf50)',
+                    color: 'white',
+                    fontSize: '0.75rem',
+                    fontWeight: 500,
+                  }}
+                  title="Sidebar is pinned in floating mode (click-opened)"
+                >
+                  📌 Pinned Float
+                </span>
+              )}
+              {/* Feature 009: Open type selector */}
+              <select
+                value={sidebarOpenType}
+                onChange={(e) => setSidebarOpenType(e.target.value as 'push' | 'float')}
+                style={{
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '4px',
+                  border: '1px solid var(--ui-color-border, #ccc)',
+                  fontSize: '0.75rem',
+                  background: 'var(--ui-bg-surface, #fff)',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                }}
+                title="Sidebar open type (Feature 009)"
+              >
+                <option value="push">Open: Push</option>
+                <option value="float">Open: Float</option>
+              </select>
             </div>
             <ThemeToggle />
           </div>

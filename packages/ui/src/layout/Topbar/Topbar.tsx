@@ -49,6 +49,8 @@ export function Topbar({
     siderCollapsed,
     handleSidebarMouseEnter,
     handleSidebarMouseLeave,
+    sidebarOpenType,
+    setSidebarFloatingPinned,
   } = useLayoutContext();
   
   const isMobile = breakpoint === 'mobile';
@@ -60,7 +62,11 @@ export function Topbar({
   };
   
   const handleOpenSidebar = () => {
-    setSiderCollapsed(false);
+    if (sidebarOpenType === 'float') {
+      setSidebarFloatingPinned(true);
+    } else {
+      setSiderCollapsed(false);
+    }
   };
   
   const classes = [

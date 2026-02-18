@@ -74,6 +74,7 @@ export {
   type ContentProps,
   Sidebar,
   type SidebarProps,
+  type SidebarOpenType,
   Topbar,
   type TopbarProps,
   Footer,

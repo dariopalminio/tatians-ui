@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-02-16 — feat/009-sidebar-type-config
+
+### Added
+
+- **Sidebar `openType` prop** (Feature 009): Configurable sidebar open behavior
+  - `openType="push"` (default): Opens sidebar by displacing content (existing behavior, fully retrocompatible)
+  - `openType="float"`: Opens sidebar as a floating overlay without displacing content
+  - New `SidebarOpenType` exported type: `'push' | 'float'`
+  - Click-float ("pinned float") stays open until explicitly closed via close button, backdrop, Escape, or navigation click
+  - Hover behavior is completely unaffected by `openType` — always opens as temporary float
+  - Mobile behavior is unaffected — always opens as drawer regardless of `openType`
+  - Visual coherence: Float-pinned and hover-float share the same CSS class (`ui-sidebar--floating`)
+  - Dynamic `openType` changes close the sidebar automatically (edge case handling)
+  - Dev mode validation warns for invalid `openType` values
+  - Full keyboard accessibility: Enter/Space on "Open sidebar" respects `openType`, Escape closes float-pinned
+
+- **LayoutContext extensions** (Feature 009):
+  - `sidebarOpenType: SidebarOpenType` — current open type propagated through context
+  - `setSidebarOpenType` — setter (used internally by Sidebar)
+  - `sidebarFloatingPinned: boolean` — whether sidebar is in "pinned float" state
+  - `setSidebarFloatingPinned` — setter (used by Topbar for float-click)
+
+- **Storybook stories**: New "Open Type Push" and "Open Type Float" stories demonstrating the `openType` prop
+
+- **Demo App**: Open type selector in Topbar, "Pinned Float" badge indicator, updated state display
+
+### Changed
+
+- **Topbar `handleOpenSidebar`**: Now checks `sidebarOpenType` and either calls `setSiderCollapsed(false)` (push) or `setSidebarFloatingPinned(true)` (float)
+- **Sidebar `handleClose`**: 3-way branching — pinned float (collapse directly), hover float (convert to push expanded), normal (collapse)
+- **Sidebar `isOpen`**: Now includes `sidebarFloatingPinned` state for Escape key handling
+
+---
+
 ## [Unreleased] — 2026-02-16 — feat/008-sidebar-hybrid-mode
 
 ### Added

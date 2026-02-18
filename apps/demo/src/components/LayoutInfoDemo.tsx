@@ -16,7 +16,10 @@ export function LayoutInfoDemo() {
         breakpoint, 
         sidebarFloating, 
         floatingModeEnabled, 
-        setFloatingModeEnabled 
+        setFloatingModeEnabled,
+        sidebarOpenType,
+        setSidebarOpenType,
+        sidebarFloatingPinned,
     } = useLayoutContext();
 
     return (<>
@@ -56,6 +59,31 @@ export function LayoutInfoDemo() {
             </p>
         </div>
 
+        {/* Feature 009: Checkbox to toggle open type */}
+        <div style={{ 
+            marginTop: '1.5rem', 
+            padding: '1rem', 
+            background: 'var(--ui-color-surface-secondary, #f5f5f5)', 
+            borderRadius: '8px',
+            border: '2px solid var(--ui-color-secondary, #9c27b0)'
+        }}>
+            <h3 style={{ marginTop: 0, marginBottom: '0.75rem' }}>🔀 Feature 009: Open Type Control</h3>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                <input 
+                    type="checkbox" 
+                    checked={sidebarOpenType === 'float'}
+                    onChange={(e) => setSidebarOpenType(e.target.checked ? 'float' : 'push')}
+                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                />
+                <span style={{ fontSize: '1rem', fontWeight: 500 }}>
+                    Open as Float (overlay without displacing content)
+                </span>
+            </label>
+            <p style={{ marginTop: '0.5rem', marginBottom: '0', fontSize: '0.875rem', color: 'var(--ui-color-text-secondary, #666)' }}>
+                When enabled, clicking "Open sidebar" opens it as a floating overlay. When disabled, it pushes content to the right (default).
+            </p>
+        </div>
+
         {/* T059: Display current floating state */}
         <div style={{ 
             marginTop: '1.5rem', 
@@ -63,7 +91,7 @@ export function LayoutInfoDemo() {
             background: 'var(--ui-color-surface-secondary, #f5f5f5)', 
             borderRadius: '8px' 
         }}>
-            <h3 style={{ marginTop: 0, marginBottom: '0.75rem' }}>📊 Current State (Feature 008)</h3>
+            <h3 style={{ marginTop: 0, marginBottom: '0.75rem' }}>📊 Current State (Feature 008 + 009)</h3>
             <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.5rem 1rem' }}>
                 <dt style={{ fontWeight: 600 }}>Floating Mode Enabled:</dt>
                 <dd style={{ margin: 0, color: floatingModeEnabled ? 'var(--ui-color-success, #4caf50)' : 'var(--ui-color-error, #f44336)' }}>
@@ -78,6 +106,16 @@ export function LayoutInfoDemo() {
                 <dt style={{ fontWeight: 600 }}>Floating Active:</dt>
                 <dd style={{ margin: 0, color: sidebarFloating ? 'var(--ui-color-primary, #2196f3)' : 'inherit', fontWeight: sidebarFloating ? 600 : 400 }}>
                     {sidebarFloating ? '🎯 YES - Hover preview active!' : '⚪ No'}
+                </dd>
+                
+                <dt style={{ fontWeight: 600 }}>Open Type:</dt>
+                <dd style={{ margin: 0 }}>
+                    {sidebarOpenType === 'float' ? '🔲 Float (overlay)' : '📐 Push (displace content)'}
+                </dd>
+                
+                <dt style={{ fontWeight: 600 }}>Floating Pinned:</dt>
+                <dd style={{ margin: 0, color: sidebarFloatingPinned ? 'var(--ui-color-success, #4caf50)' : 'inherit', fontWeight: sidebarFloatingPinned ? 600 : 400 }}>
+                    {sidebarFloatingPinned ? '📌 YES - Click-opened float!' : '⚪ No'}
                 </dd>
                 
                 <dt style={{ fontWeight: 600 }}>Current Breakpoint:</dt>
@@ -96,6 +134,7 @@ export function LayoutInfoDemo() {
             <li>On mobile, click the hamburger menu to open the drawer</li>
             <li>Press ESC to close the mobile drawer</li>
             <li>Scroll down to see the sticky topbar in action</li>
+            <li><strong>Feature 009:</strong> Change the Open Type above to "float" then click "☰ Open Sidebar" to see the sidebar open as a floating overlay</li>
         </ol>
 
         <div style={{ height: '100vh', marginTop: '2rem', padding: '2rem', background: 'rgba(0,0,0,0.03)', borderRadius: '8px' }}>
