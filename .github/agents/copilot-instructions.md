@@ -13,6 +13,7 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (estado flotante es temporal; persistencia del estado colapsado/expandido ya implementada en 007) (008-sidebar-hybrid-mode)
 - TypeScript 5.x + React 18.2+ + React (peer), focus-trap-react (excepción ZED) (009-sidebar-type-config)
 - N/A (estado en React — no persiste) (009-sidebar-type-config)
+- TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED) (feat/010-checkbox-component)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -32,9 +33,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- feat/010-checkbox-component: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED)
+- feat/010-checkbox-component: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED)
 - 009-sidebar-type-config: Added TypeScript 5.x + React 18.2+ + React (peer), focus-trap-react (excepción ZED)
-- 008-sidebar-hybrid-mode: Added TypeScript 5.0+ with strict mode (`strict: true` in tsconfig.json) + React 18.2+, CSS Variables (native browser support, no CSS-in-JS runtime)
-- feat/007-layout-system: Added TypeScript 5.3+ with strict mode enabled, React 18.2+ + React 18.2+ (peer dependency), focus-trap-react ~2.13.0 (drawer focus management exception to ZED policy, justified byWCAG compliance complexity)
 
 
 <!-- MANUAL ADDITIONS START -->
