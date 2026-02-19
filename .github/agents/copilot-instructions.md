@@ -14,6 +14,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - TypeScript 5.x + React 18.2+ + React (peer), focus-trap-react (excepción ZED) (009-sidebar-type-config)
 - N/A (estado en React — no persiste) (009-sidebar-type-config)
 - TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED) (feat/010-checkbox-component)
+- TypeScript 5.x, React 18.2+ + None (Zero External Dependencies, ZED). Uses React Context API. (011-checkbox-group-component)
+- N/A (stateless, no persistence) (011-checkbox-group-component)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -33,9 +35,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- 011-checkbox-group-component: Added TypeScript 5.x, React 18.2+ + None (Zero External Dependencies, ZED). Uses React Context API.
 - feat/010-checkbox-component: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED)
 - feat/010-checkbox-component: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED)
-- 009-sidebar-type-config: Added TypeScript 5.x + React 18.2+ + React (peer), focus-trap-react (excepción ZED)
 
 
 <!-- MANUAL ADDITIONS START -->

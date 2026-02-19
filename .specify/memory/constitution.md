@@ -242,6 +242,7 @@ El proyecto organiza dependencias y builds mediante Turborepo:
 Cada workspace tiene su propio package.json, tsconfig.json, scripts.
 
 ### Component Structure Standardized
+
 Cada componente DEBE seguir esta estructura base:
 
     components/ComponentName/
@@ -272,6 +273,27 @@ Si el hook es exclusivo del layout o componente y no se usa en otros componentes
 components/: Componentes pequeños y reutilizables (Button, Input, Icon)
 layout/: Componentes que definen la arquitectura de la página (AppLayout, Sidebar)
 hooks/: Lógica reutilizable
+
+### Demostración en la demo app
+
+Garantizar que todos los componentes de la librería tengan una demostración funcional y accesible en la aplicación demo, facilitando su prueba, documentación y validación visual.
+
+Cada componente nuevo ComponentName DEBE tener una demostración implementada en `apps/demo/src/components/`, una página dedicada en `apps/demo/src/pages/` para mostrar su uso y una entrada 'Route' en apps/demo/src/App.tsx.
+
+apps/demo/src/
+├── components/
+│   └── ComponentNameDemo.tsx      # Componente de demostración
+├── pages/
+│   └── ComponentNamePage.tsx       # Página de demostración
+└── sidebar/
+    └── index.tsx                       # Entrada en menú lateral
+
+Requisitos:
+* Cada componente tiene una entrada única en el menú lateral (una entrada 'Route' en `apps/demo/src/App.tsx`) que apunta a su página de demostración.
+* El label de la entrada en el menú lateral debe ser el nombre del componente (ej. "Button", "Input").
+* El path debe ser /{nombre-componente} en minúsculas
+* Incluye un icon representativo (puede ser emoji o icono de la librería)
+* La página muestra y referencia al componente correspondiente
 
 ### Versioning & Release Management
 Semver aplicado estrictamente:
