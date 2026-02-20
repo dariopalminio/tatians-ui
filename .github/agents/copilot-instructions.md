@@ -37,9 +37,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- 014-alert: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 - 013-modal-component: Added TypeScript 5.x (strict mode) + React 18.2+, focus-trap-react (for accessible focus management)
 - 011-checkbox-group-component: Added TypeScript 5.x, React 18.2+ + None (Zero External Dependencies, ZED). Uses React Context API.
-- feat/010-checkbox-component: Added TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency), ninguna runtime dependency nueva (ZED)
 
 
 <!-- MANUAL ADDITIONS START -->

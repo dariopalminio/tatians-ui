@@ -9,7 +9,7 @@
 
 ---
 
-## 1. Contexto y Propósito
+## Contexto y Propósito
 
 Esta especificación define un componente `Checkbox` reutilizable para la librería UI. El objetivo es proporcionar una caja de verificación estándar que permita a los usuarios seleccionar o deseleccionar opciones individuales, o marcar múltiples elementos de una lista. El componente debe ser visualmente personalizable (tamaño, color, radio de borde, efecto line-through), accesible según WCAG 2.1 AA, y seguir el patrón de componente controlado de React, otorgando control total al consumidor sobre el estado de selección.
 

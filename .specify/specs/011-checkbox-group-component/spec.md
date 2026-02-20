@@ -5,7 +5,9 @@
 **Created**: 2026-02-19  
 **Version**: 1.0.0  
 **Status**: Draft  
-**Input**: User description: "Crear el spec para un CheckboxGroup que permite agrupar varios Checkbox (especificado en .specify/specs/010-checkbox-component/spec.md) permitiendo al usuario seleccionar una o más elementos de cajas de verificación de una lista de múltiples opciones (múltiples Checkbox). Permite pasarle como hijos a los componentes Checkbox y recibe los parámetros: defaultValue y label. Permite deshabilitar el grupo: isDisabled. Definir la orientación con la propiedad: orientation ('horizontal'). Es un componente controlado con las propiedades value y onValueChange. Permite el atributo isRequired y onValueChange."
+
+## Contexto y Propósito
+El objetivo es crear un componente `CheckboxGroup` que permita agrupar varios `Checkbox` (especificado en .specify/specs/010-checkbox-component/spec.md) permitiendo al usuario seleccionar una o más elementos de cajas de verificación de una lista de múltiples opciones (múltiples `Checkbox`). Permite pasarle como hijos a los componentes `Checkbox` y recibe los parámetros: `defaultValue` y `label`. Permite deshabilitar el grupo: `isDisabled`. Definir la orientación con la propiedad: `orientation` ('horizontal'). Es un componente controlado con las propiedades `value` y `onValueChange`. Permite el atributo `isRequired` y `onValueChange`.
 
 ## Clarifications
 ### Session 2026-02-19

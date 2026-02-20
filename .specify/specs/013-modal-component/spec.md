@@ -3,7 +3,21 @@
 **Feature Branch**: `013-modal-component`
 **Created**: February 19, 2026
 **Status**: Draft
-**Input**: User description: "Crea el spec de un componente Modal para la librerìa que muestra un cuadro de diálogo con contenido personalizado que requiere atención o proporciona información adicional. Import Library exports 5 modal-related components: Modal: The main component to display a modal. ModalContent: The wrapper of the other modal components. ModalHeader: The header of the modal. ModalBody: The body of the modal. ModalFooter: The footer of the modal. Usage When the modal opens: Focus is bounded within the modal and set to the first tabbable element. Content behind the modal dialog is inert, meaning that users cannot interact with it. Modo de uso: import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, } from '@tatians-react-ui-lib/ui'; ... Sizes Permite una variedad de tamaños ... Non-dismissible ... Modal placement ... Overflow scroll ... Backdrop ..."
+
+## Contexto y Propósito
+El objetivo es crear un componente Modal para la librería que muestra un cuadro de diálogo con contenido personalizado que requiere atención o proporciona información adicional. La librería exporta 5 componentes relacionados con el modal: 
+* Modal: El componente principal para mostrar un modal. 
+* ModalContent: El contenedor de los otros componentes del modal. 
+* ModalHeader: El encabezado del modal. 
+* ModalBody: El cuerpo del modal. 
+* ModalFooter: El pie del modal. 
+
+Cuando el modal se abre: El enfoque se limita dentro del modal y se establece en el primer elemento que se puede tabular. El contenido detrás del cuadro de diálogo del modal es inerte, lo que significa que los usuarios no pueden interactuar con él.
+
+Modo de uso:
+```tsx
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure, } from '@tatians-react-ui-lib/ui';
+```
 
 ## User Scenarios & Testing *(mandatory)*
 

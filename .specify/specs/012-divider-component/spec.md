@@ -3,7 +3,21 @@
 **Feature Branch**: `012-divider-component`  
 **Created**: 2026-02-19  
 **Status**: Draft  
-**Input**: User description: "Crea el spec para el Divider. El Divider es un componente que separa el contenido de una página. import {Divider} from '@tatians-react-ui-lib/ui'; Forma de uso: export default function App() { return (<><Divider className='my-4' /></>); } Atributos de datos: El divisor tiene los siguientes atributos en el elemento 'base': -orientación de datos: La orientación del divisor. Basada en la propiedad de orientación. Accesibilidad - Se añade la función de separador al divisor. - Compatibilidad con orientación horizontal y vertical. - Compatibilidad con el elemento HTML <hr> o un tipo de elemento personalizado."
+
+## Contexto y Propósito
+El objetivo es crear el componente Divider. El Divider es un componente que separa el contenido de una página.
+El Divider es un componente de presentación que se utiliza para separar visualmente secciones de contenido en una página. Puede ser horizontal o vertical, y su función principal es mejorar la legibilidad y organización del contenido. El Divider es un componente accesible que cumple con las pautas de accesibilidad web (WCAG 2.1 AA) y utiliza atributos de datos para indicar su orientación. El Divider puede renderizarse como un elemento HTML <hr> o como un tipo de elemento personalizado, según las necesidades del desarrollador.
+
+```tsx
+import {Divider} from '@tatians-react-ui-lib/ui';
+```
+Atributos de datos: El divisor tiene los siguientes atributos en el elemento 'base':
+- orientación de datos: La orientación del divisor. Basada en la propiedad de orientación.
+
+Accesibilidad:
+- Se añade la función de separador al divisor.
+- Compatibilidad con orientación horizontal y vertical.
+- Compatibilidad con el elemento HTML <hr> o un tipo de elemento personalizado.
 
 ## Escenarios de Usuario y Testing *(obligatorio)*
 
