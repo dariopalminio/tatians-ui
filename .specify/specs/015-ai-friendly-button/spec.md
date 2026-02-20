@@ -3,7 +3,10 @@
 **Feature Branch**: `015-ai-friendly-button`
 **Created**: 2026-02-20
 **Status**: Draft
-**Input**: User description: "Componente de botón AI-friendly, copiable por CLI, editable y entendible por humanos y agentes IA. Primer componente AI-friendly de la librería, debe poder copiarse con npx tatians-ui add button y editarse en ./components/ui/button/"
+
+## Contexto y Propósito
+
+El objetivo es implementar un componente de botón que sea AI-friendly, es decir, que tenga una estructura clara, comentarios y documentación que faciliten su comprensión y edición tanto para desarrolladores humanos como para agentes IA. Este componente servirá como el primer ejemplo de cómo diseñar componentes con esta filosofía, y se podrá copiar fácilmente usando la CLI de la librería (`npx tatians-ui add button`), generando un boilerplate editable en `./components/ui/button/`. Esto permitirá a los usuarios adoptar y personalizar el componente de manera rápida, fomentando la colaboración entre humanos y IA en el desarrollo de interfaces.
 
 ## User Scenarios & Testing *(mandatory)*
 
