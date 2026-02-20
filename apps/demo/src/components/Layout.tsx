@@ -115,24 +115,6 @@ function LayoutContent() {
                   📌 Pinned Float
                 </span>
               )}
-              {/* Feature 009: Open type selector */}
-              <select
-                value={sidebarOpenType}
-                onChange={(e) => setSidebarOpenType(e.target.value as 'push' | 'float')}
-                style={{
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '4px',
-                  border: '1px solid var(--ui-color-border, #ccc)',
-                  fontSize: '0.75rem',
-                  background: 'var(--ui-bg-surface, #fff)',
-                  color: 'inherit',
-                  cursor: 'pointer',
-                }}
-                title="Sidebar open type (Feature 009)"
-              >
-                <option value="push">Open: Push</option>
-                <option value="float">Open: Float</option>
-              </select>
             </div>
             <ThemeToggle />
           </div>
