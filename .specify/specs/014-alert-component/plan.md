@@ -1,7 +1,7 @@
 # Implementation Plan: Alert Component
 
-**Branch**: `014-alert` | **Date**: February 19, 2026 | **Spec**: [.specify/specs/014-alert/spec.md](.specify/specs/014-alert/spec.md)
-**Input**: Feature specification from `.specify/specs/014-alert/spec.md`
+**Branch**: `014-alert` | **Date**: February 19, 2026 | **Spec**: [.specify/specs/014-alert-component/spec.md](.specify/specs/014-alert-component/spec.md)
+**Input**: Feature specification from `.specify/specs/014-alert-component/spec.md`
 
 **Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
 
@@ -44,7 +44,7 @@ El componente Alert es una notificación temporal, accesible, personalizable y s
 ### Documentation (this feature)
 
 ```text
-.specify/specs/014-alert/
+.specify/specs/014-alert-component/
 ├── plan.md              # This file (/speckit.plan command output)
 ├── research.md          # Phase 0 output (/speckit.plan command)
 ├── data-model.md        # Phase 1 output (/speckit.plan command)

@@ -5,7 +5,7 @@
 **Status**: completed  
 **Extends**: [007-layout-system](../007-layout-system/spec.md) - Sidebar component, [008-sidebar-hybrid-mode](../008-sidebar-hybrid-mode/spec.md) - Floating hover mode  
 
-## 1. Contexto y Propósito
+## Contexto y Propósito
 
 El propósito de esta especificación es definir la implementación de una nueva funcionalidad en el componente Sidebar que permita configurar el tipo de apertura al hacer clic en el botón "Open sidebar" del Topbar. Actualmente, el comportamiento por defecto es que al hacer clic en "Open sidebar" el sidebar se expande desplazando el contenido a la derecha (modo push). La nueva funcionalidad permitirá configurar un nuevo tipo de apertura ("float") que hará que el sidebar se abra flotando sobre el contenido sin desplazar nada. Esta configuración se realizará a través de un nuevo parámetro que se agregará al componente Sidebar. El objetivo es ofrecer a los usuarios de la librería una mayor flexibilidad para adaptar el comportamiento del sidebar a sus necesidades específicas, sin afectar el comportamiento actual ni la experiencia de usuario existente.
 

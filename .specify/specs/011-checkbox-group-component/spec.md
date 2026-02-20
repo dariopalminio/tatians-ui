@@ -1,7 +1,7 @@
 # Feature Specification: Componente CheckboxGroup
 
 **title**: Checkbox Group Component  
-**Feature Branch**: `011-checkbox-group-component`  
+**Feature Branch**: `feat/011-checkbox-group-component`  
 **Created**: 2026-02-19  
 **Version**: 1.0.0  
 **Status**: Draft  

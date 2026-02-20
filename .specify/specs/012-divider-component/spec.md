@@ -1,6 +1,6 @@
 # Feature Specification: Divider Component
 
-**Feature Branch**: `012-divider-component`  
+**Feature Branch**: `feat/012-divider-component`  
 **Created**: 2026-02-19  
 **Status**: Draft  
 

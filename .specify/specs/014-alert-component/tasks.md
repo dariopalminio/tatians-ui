@@ -1,7 +1,7 @@
 ---
 # Tasks: Alert Component
 
-**Input**: Design documents from `/specs/014-alert/`
+**Input**: Design documents from `/specs/014-alert-component/`
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/
 
 ## Phase 1: Setup (Shared Infrastructure)

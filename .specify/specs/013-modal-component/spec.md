@@ -1,6 +1,6 @@
 # Feature Specification: Modal Component
 
-**Feature Branch**: `013-modal-component`
+**Feature Branch**: `feat/013-modal-component`
 **Created**: February 19, 2026
 **Status**: Draft
 

@@ -2,7 +2,7 @@
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: February 19, 2026
-**Feature**: [014-alert/spec.md](.specify/specs/014-alert/spec.md)
+**Feature**: [014-alert/spec.md](.specify/specs/014-alert-component/spec.md)
 
 ## Content Quality
 

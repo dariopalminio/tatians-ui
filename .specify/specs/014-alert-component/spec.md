@@ -1,6 +1,6 @@
 # Feature Specification: Alert Component
 
-**Feature Branch**: `014-alert`
+**Feature Branch**: `feat/014-alert-component`
 **Created**: February 19, 2026
 **Status**: Draft
 
