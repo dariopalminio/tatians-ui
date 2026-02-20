@@ -18,6 +18,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (stateless, no persistence) (011-checkbox-group-component)
 - TypeScript 5.x (strict mode) + React 18.2+, focus-trap-react (for accessible focus management) (013-modal-component)
 - N/A (UI component, no persistent storage) (013-modal-component)
+- TypeScript 5.x, React 18.2+ + Ninguna (Zero External Dependencies, salvo excepciones mínimas como focus-trap-react si aplica) (015-ai-friendly-button)
+- N/A (no requiere almacenamiento) (015-ai-friendly-button)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -37,9 +39,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- 015-ai-friendly-button: Added TypeScript 5.x, React 18.2+ + Ninguna (Zero External Dependencies, salvo excepciones mínimas como focus-trap-react si aplica)
 - 014-alert: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 - 013-modal-component: Added TypeScript 5.x (strict mode) + React 18.2+, focus-trap-react (for accessible focus management)
-- 011-checkbox-group-component: Added TypeScript 5.x, React 18.2+ + None (Zero External Dependencies, ZED). Uses React Context API.
 
 
 <!-- MANUAL ADDITIONS START -->
