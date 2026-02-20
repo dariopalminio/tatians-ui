@@ -22,11 +22,11 @@ Este documento sirve como fuente de la verdad (**single source of truth (SSOT)**
 
 ### Visión
 
-Tatians React UI Library es una librería de componentes React moderna, accesible y personalizable, diseñada como punto de partida para una librería de componentes para aplicaciones web de nivel empresarial.
+Tatians React UI Library es una librería de componentes React moderna y una librería bimodal AI-friendly, accesible y personalizable, diseñada como punto de partida para una librería de componentes para aplicaciones web de nivel empresarial y amigable con la IA.
 
 El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incluyendo configuración de monorepo, testing automatizado y documentación con Storybook.
 
-La librería busca habilitar el desarrollo rápido de aplicaciones web (React y Next.js) sin invertir tanto esfuerzo en desarrollo UI.
+La librería busca habilitar el desarrollo rápido de aplicaciones web (React y Next.js) sin invertir tanto esfuerzo en desarrollo UI y facilitar el desarrollo asistido con IA.
 
 ### Metáfora y productos semejantes
 Esta librería es como HeroUI, más simple pero completa. Se inspira en productos tipo "React UI library" como: HeroUI, Ant Design (antd), Material UI (MUI) y Chakra UI.
@@ -184,6 +184,29 @@ main:
     - release/: For branches preparing a release (e.g., release/v1.2.0)
     - chore/: For non-code tasks like dependency, docs updates (e.g., chore/update-dependencies)
 
+### XIII. Librería bimodal AI-friendly (AI-friendly bimodal library)
+
+Esta librería, además de ser manejada y consumida como una librería tradicional por desarrolladores humanos, estará diseñada para ser consumida y extendida por agentes de IA. Esto significa que los componentes y la arquitectura DEBEN ser fácilmente entendibles y manipulables tanto por humanos como por IA.
+
+Los componentes tendrán la posibilidad de ser copiados (componentes copiables) a través de la CLI de la librería (npx tatiansui add {componente}) para generar un boilerplate con la estructura de archivos y código base, que luego el usuario puede editar. Esto permite una experiencia de desarrollo con IA fluida y rápida, especialmente para desarrolladores que prefieren comenzar con un template predefinido: copia, personaliza y colabora con IA. Perfecto cuando necesita control total del código.
+
+```bash
+# El usuario hace:
+npx tatians-ui@latest add button
+# Luego edita el código en ./components/ui/button/
+```
+
+Esta es una librería que el usuario desarrollador puede copiar, pegar y modificar con IA.
+
+Nos inspiramos en librerías semejantes como HeroUI (librería UI) y Assistant UI (librería especializada en chat) que también ofrecen componentes copiables a través de CLI, lo que facilita la personalización y extensión de la librería por parte de los usuarios.
+
+#### Diseñado para IA
+
+* **Código explícito:** La IA puede leer y modificar directamente
+* **Comentarios estratégicos:** Marcas "// AI: modifica aquí para cambiar X"
+* **Estructura predecible:** Mismo patrón en todos los componentes
+
+# → Se copia a: components/ui/sidebar-floating/
 #### Niveles obligatorios
 1. **Primitivo (Palette Tokens):** Valores base que definen escalas de color crudas.
    - Nomenclatura: `--ui-palette-{color}-{scale}` (ej. `--ui-palette-brand-500`)
