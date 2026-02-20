@@ -307,13 +307,7 @@ Resultado: Verás una nueva carpeta oculta .specify en la raíz. No la borres, a
 ```bash
 # 1. Crear rama
 git checkout -b feat/xxx-feature
-
 ```
-# En VS Code, usar comandos:
-#    /specify → Crear especificación
-#    /plan    → Generar plan técnico
-#    /tasks   → Desglosar tareas
-
 
 ### 🔄 Flujo de Trabajo: Los "Slash Commands"
 
