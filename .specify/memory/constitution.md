@@ -186,17 +186,14 @@ main:
 
 ### XIII. Librería bimodal AI-friendly (AI-friendly bimodal library)
 
-Esta librería, además de ser manejada y consumida como una librería tradicional por desarrolladores humanos, estará diseñada para ser consumida y extendida por agentes de IA. Esto significa que los componentes y la arquitectura DEBEN ser fácilmente entendibles y manipulables tanto por humanos como por IA.
-
-Los componentes tendrán la posibilidad de ser copiados (componentes copiables) a través de la CLI de la librería (npx tatiansui add {componente}) para generar un boilerplate con la estructura de archivos y código base, que luego el usuario puede editar. Esto permite una experiencia de desarrollo con IA fluida y rápida, especialmente para desarrolladores que prefieren comenzar con un template predefinido: copia, personaliza y colabora con IA. Perfecto cuando necesita control total del código.
-
-```bash
-# El usuario hace:
-npx tatians-ui@latest add button
-# Luego edita el código en ./components/ui/button/
-```
-
-Esta es una librería que el usuario desarrollador puede copiar, pegar y modificar con IA.
+Esta librería, además de ser manejada y consumida como una librería tradicional por desarrolladores humanos, estará diseñada para ser consumida y extendida por agentes de IA. Esto significa que los componentes y la arquitectura DEBEN ser fácilmente entendibles y manipulables tanto por humanos como por IA. Para ser "AI-friendly", la librería seguirá estos principios adicionales:
+- **Utilizar un espacio de nombres superficial (Shallow Namespace):** Los componentes y archivos DEBEN tener nombres claros y predecibles, evitando anidamientos profundos o convenciones de nombres complejas que puedan confundir a los agentes de IA. La funcionalidad de la librería DEBE ser accesible directamente desde el import raíz (por ejemplo, from my_library import feature) en lugar de estar enterrada en submódulos anidados.
+- **Proporcionar anotaciones de tipo completas:** El código de la librería DEBE incluir anotaciones de tipo completas y explícitas, lo que facilita a los agentes de IA entender las interfaces, tipos de datos y contratos de función. Todas las funciones y métodos públicos deben incluir "type hints" detallados. Estas anotaciones actúan como documentación integrada que ayuda a los modelos de IA a comprender las entradas y salidas esperadas, lo que disminuye los errores en el código que la IA genera al interactuar con la librería.
+- **Escribir excelente documentación en línea:** El código DEBE incluir comentarios claros y concisos que expliquen la funcionalidad, el propósito y los casos de uso de cada componente y función. Además, se deben proporcionar ejemplos de uso en los comentarios para ilustrar cómo se espera que se utilicen las funciones.
+- **Crear documentación clara y sin ambigüedades:** La documentación de la librería DEBE ser clara, concisa y sin ambigüedades, utilizando un lenguaje sencillo y directo. Se DEBE evitar el uso de jerga técnica innecesaria y explicar claramente los términos específicos del dominio. La documentación DEBE incluir ejemplos de código que demuestren cómo usar cada función o componente, así como casos de uso comunes.
+- **Sistema de copiado vía CLI:** Los componentes tendrán la posibilidad de ser copiados (componentes copiables) a través de la CLI de la librería (npx tatians-ui add {componente}) para generar un boilerplate con la estructura de archivos y código base, que luego el usuario puede editar.
+- **Comentarios estratégicos para IA:** Se DEBE incluir, cuando sea necesario, comentarios específicos dentro del código (por ejemplo, marcados con AI:) para indicar a los asistentes dónde realizar cambios, cómo modificar la API o qué archivos editar para cambiar estilos.
+- **Arquitectura manipulable:** La estructura de archivos y la organización del código DEBEN ser predecibles y consistentes, siguiendo patrones estándar que los agentes de IA puedan aprender y anticipar. Esto incluye la ubicación de los componentes, estilos, tests y documentación dentro de la estructura del proyecto.
 
 Nos inspiramos en librerías semejantes como HeroUI (librería UI) y Assistant UI (librería especializada en chat) que también ofrecen componentes copiables a través de CLI, lo que facilita la personalización y extensión de la librería por parte de los usuarios.
 
