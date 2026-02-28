@@ -5,6 +5,52 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-02-28 — feat/010-011-checkbox-components
+
+### Added
+
+- **Checkbox Component** (Feature 010): Accessible, controlled checkbox with rich prop API
+  - **6 Color variants**: `default`, `primary`, `secondary`, `success`, `warning`, `danger` — mapped to existing `--ui-action-{color}` semantic tokens
+  - **3 Sizes**: `sm`, `md`, `lg` following the 4-point grid system
+  - **5 Border radius options**: `none`, `sm`, `md`, `lg`, `full`
+  - **`lineThrough` prop**: Applies `text-decoration: line-through` to the label when checked — ideal for task-list UIs
+  - **Controlled mode**: `isSelected` + `onValueChange` pattern consistent with the rest of the design system
+  - **`isDisabled` state**: Prevents interaction, applies visual muted styling (`opacity`, `cursor: not-allowed`), removes from tab order via `tabIndex={-1}`
+  - **`ariaLabel` prop**: Accessible label for checkboxes rendered without visible children (WCAG 2.1 AA)
+  - **`ref` forwarding**: Full `forwardRef` support targeting the native `<input>` element
+  - **Dev-mode validation**: Console warnings for invalid `size`, `color`, or `radius` values with safe fallbacks
+  - **CheckboxGroup integration**: Automatically derives `isSelected`, `isDisabled`, and `color` from context when placed inside a `CheckboxGroup`
+  - **BEM CSS**: Zero-runtime CSS with classes `.ui-checkbox`, `.ui-checkbox__box`, `.ui-checkbox__icon`, `.ui-checkbox__label` and all modifier variants
+
+- **CheckboxGroup Component** (Feature 011): Container for coordinating multiple `Checkbox` components
+  - **Controlled and uncontrolled modes**: `value` (controlled) and `defaultValue` (uncontrolled) with `onValueChange` callback receiving the full updated array
+  - **`orientation` prop**: `"vertical"` (default) or `"horizontal"` layout for child checkboxes
+  - **`isDisabled` prop**: Propagates disabled state to all child `Checkbox` components via React Context
+  - **`color` prop**: Propagates a uniform color variant to all child checkboxes
+  - **`label` prop**: Visible group label with automatic `aria-labelledby` association (`useId`-generated)
+  - **`description` prop**: Helper text rendered below the group with `aria-describedby` association
+  - **`isRequired` prop**: Displays required asterisk (`*`) and sets `aria-required` on the `role="group"` element
+  - **`isInvalid` prop**: Applies error visual styling via `.ui-checkbox-group--invalid` CSS modifier
+  - **React Context (`CheckboxGroupContext`)**: Typed context (`CheckboxGroupContextValue`) providing `groupValues`, `isDisabled`, `color`, and `toggleValue` to child checkboxes
+  - **BEM CSS**: `.ui-checkbox-group`, `.ui-checkbox-group__label`, `.ui-checkbox-group__wrapper`, `.ui-checkbox-group__description` with `--horizontal`, `--disabled`, `--invalid` modifiers
+
+- **Storybook Documentation**: Stories for both components
+  - Checkbox: all color variants, sizes, radii, disabled state, `lineThrough`, standalone and in-group usage
+  - CheckboxGroup: controlled and uncontrolled modes, vertical and horizontal orientation, required/invalid states, description text
+
+- **TypeScript Types**: Full type definitions with strict mode
+  - `CheckboxProps`, `CheckboxColor`, `CheckboxSize`, `CheckboxRadius`
+  - `CheckboxGroupProps`, `CheckboxGroupContextValue`
+  - `CHECKBOX_CSS_CLASSES` and `CHECKBOX_GROUP_CSS_CLASSES` BEM constants exported for consumers
+
+- **Testing**:
+  - Unit tests (Vitest + React Testing Library) covering rendering, controlled toggling, label click, disabled state, all variants, `lineThrough`, `ref` forwarding, ARIA attributes, and context integration
+  - CheckboxGroup unit tests covering controlled/uncontrolled modes, `toggleValue` logic, disabled propagation, `isRequired`, `isInvalid`, `description`, and orientation
+  - E2E tests (Playwright) updated for cross-browser Checkbox interaction
+  - Validate testId for testing on all components.
+
+---
+
 ## [Unreleased] — 2026-02-17 — feat/009-sidebar-type-config
 
 ### Added

@@ -307,10 +307,11 @@ Cada componente nuevo ComponentName DEBE tener una demostración implementada en
 apps/demo/src/
 ├── components/
 │   └── ComponentNameDemo.tsx      # Componente de demostración
+│   └── SidebarDemo.tsx # Entrada en menú lateral
 ├── pages/
-│   └── ComponentNamePage.tsx       # Página de demostración
-└── sidebar/
-    └── index.tsx                       # Entrada en menú lateral
+│   ├── ComponentNamePage.tsx # Página de demostración
+├── App.tsx              # Rutas y menú lateral
+
 
 Requisitos:
 * Cada componente tiene una entrada única en el menú lateral (una entrada 'Route' en `apps/demo/src/App.tsx`) que apunta a su página de demostración.
