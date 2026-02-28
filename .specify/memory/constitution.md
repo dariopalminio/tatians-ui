@@ -74,7 +74,6 @@ Siga los estándares establecidos de escritura de código:
 - Event handlers: inline sin tipar; extraídos con tipo explícito.
 - React 18.2+: Server/Client boundaries claros. Props serializables.
 - Rendimiento: No memo/useCallback por defecto en componentes de UI. Constantes fuera del componente. Excepción: Context providers DEBEN usar `useMemo` en su value y `useCallback` en funciones expuestas para evitar re-renders innecesarios del árbol de componentes.
-- Componentes con data-testid para tests, no selectores de clase frágiles.
 - Use camelCase para los nombres de variables, funciones y propiedades de objetos/props.
 - Indentar con dos espacios.
 - Coloque llaves de apertura en la misma línea que la declaración de la función o clase.
@@ -115,9 +114,14 @@ Requisitos:
 
 ### VI. Testing IDs como API pública (ID Test as a Public API)
 Los test IDs (para E2E Testing) son parte del contrato del componente.
-- Los componentes deben incluir un "data-testid" en su html generado (en el DOM).
-- Componente genera "data-testid" por defecto basado en variant.
-- Usuario puede sobrescribir "data-testid" si necesita mediante propiedad llamada "testId".
+- Los componentes DEBEN incluir un "data-testid" en su html generado (en el DOM).
+- Todo componente interactivo DEBE poder recibir optativamente un string de data-testid mediante la prop llamada testId.
+- Usuario puede sobrescribir "data-testid" si necesita mediante propiedad llamada testId.
+- Si el usuario no pasa testId, el componente DEBE generar "data-testid" por defecto basado en variant o en algún valor único o que identifique al la instancia del componente.
+- Se DEBE evita colisiones, sin duplicados ni ambiguedades en el DOM (ej. "ui-button-primary", "ui-button-secondary", “settings-button-save”, etc.).
+- El consumidor del componente debe proveer un "testId" con el patrón siguiente: <scope|domain|feature|component>-<element>-<key|name|action>. Por ejemplo: “settings-button-save”.
+- Se DEBE evitar el uso de clases CSS y no se debe usar usar texto visible si puede cambiar por i18n o por cambios de diseño, ya que esto puede romper los tests.
+- Pregúntate: "Si un QA lee este testid en 6 meses, ¿entenderá qué representa sin abrir el código?"; Si la respuesta es sí entonces vas bien.
 
 ### VII. CSS plano + Zero-Runtime Styling
 El styling del Design System DEBE implementarse exclusivamente con CSS plano, variables CSS y convención explícita de clases.
