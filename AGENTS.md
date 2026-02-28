@@ -148,12 +148,16 @@ Stop generation immediately after the completion marker.
 
 ## 🎯 Use Examples
 
-### Example 1: New Specification
-User: "/speckit.specify Crear componente Button con variantes primary/secondary"
+### Example 1: New Specification (for a different GitHub agent)
+User: "/speckit specify Crear spec de componente Button con variantes primary/secondary"
 AI: You must extract SPEC_NAME from the current branch or ask for it if not on a feature branch
 
-### Example 2: Implementation
-User: "/speckit.implement 008-layout-sidebar-hibrid"
+### Example 2: New Specification (for a different GitHub agent)
+User: "/speckit specify 002-button-component con variantes primary/secondary"
+AI: Create .specify\specs\002-button-component\spec.md using .specify\templates\spec-template.md as template, replacing placeholders with the provided information.
+
+### Example 3: Implementation (for a different GitHub agent)
+User: "/speckit phase:implement 008-layout-sidebar-hibrid"
 AI: Use SPEC_NAME = "008-layout-sidebar-hibrid" → .specify/specs/008-layout-sidebar-hibrid/ → branch feat/008-layout-sidebar-hibrid → execute implementation following previous instructions.
 
 ### **Error Handling**❗ Special Situations Handling
@@ -161,3 +165,6 @@ AI: Use SPEC_NAME = "008-layout-sidebar-hibrid" → .specify/specs/008-layout-si
 - **If SPEC_NAME is not provided**: Ask explicitly "Which specification do you want to implement? (format: XXX-name)"
 - **If the branch does not exist**: Create it before implementing
 - **If any required file is missing**: Stop and report: "Missing file {file} in .specify/specs/{SPEC_NAME}/"
+
+### Skill required
+Use spec-kit-skill

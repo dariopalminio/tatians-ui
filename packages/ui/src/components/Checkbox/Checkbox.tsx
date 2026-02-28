@@ -8,24 +8,27 @@ import {
   VALID_COLORS,
   VALID_RADII,
 } from "./types";
+import { useCheckboxGroupContext } from "../CheckboxGroup/CheckboxGroupContext";
 import "./Checkbox.css";
 
 /**
  * Reusable Checkbox component.
  * Allows users to select one or more items from a set.
+ * When used inside a CheckboxGroup, state is coordinated via context.
  *
  * @see spec.md
  */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
     {
-      isSelected = false,
-      onValueChange,
+      value,
+      isSelected: isSelectedProp = false,
+      onValueChange: onValueChangeProp,
       size = "md",
-      color = "primary",
+      color: colorProp = "primary",
       radius = "md",
       lineThrough = false,
-      isDisabled = false,
+      isDisabled: isDisabledProp = false,
       ariaLabel,
       children,
       className,
@@ -34,6 +37,18 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref
   ) {
+    const groupContext = useCheckboxGroupContext();
+
+    // Derive state from group context when inside a CheckboxGroup
+    const inGroup = groupContext !== null && value !== undefined;
+    const isSelected = inGroup
+      ? groupContext.groupValues.includes(value)
+      : isSelectedProp;
+    const isDisabled = inGroup
+      ? groupContext.isDisabled || isDisabledProp
+      : isDisabledProp;
+    const color = inGroup && groupContext.color ? groupContext.color : colorProp;
+
     // Runtime validation with fallback
     const safeSize = VALID_SIZES.includes(size) ? size : "md";
     const safeColor = VALID_COLORS.includes(color) ? color : "primary";
@@ -57,7 +72,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
     const handleChange = () => {
       if (isDisabled) return;
-      onValueChange?.(!isSelected);
+
+      if (inGroup) {
+        groupContext.toggleValue(value);
+      } else {
+        onValueChangeProp?.(!isSelected);
+      }
     };
 
     const rootClasses = [

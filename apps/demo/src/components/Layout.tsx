@@ -11,6 +11,7 @@ const navItems = [
   { path: '/icons', label: 'Icons Components', icon: '⭐' },
   { path: '/input', label: 'Input', icon: '📝' },
   { path: '/checkbox', label: 'Checkbox', icon: '✅' },
+  { path: '/checkbox-group', label: 'CheckboxGroup', icon: '☑️' },
 ];
 
 function LayoutContent() {

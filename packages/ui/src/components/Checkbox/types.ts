@@ -32,6 +32,12 @@ export type CheckboxRadius = "none" | "sm" | "md" | "lg" | "full";
  */
 export interface CheckboxProps {
   /**
+   * Unique value identifying this checkbox within a CheckboxGroup.
+   * Required when used inside a CheckboxGroup.
+   */
+  value?: string;
+
+  /**
    * Whether the checkbox is currently checked.
    * Must be used with `onValueChange` for controlled behavior.
    * @default false

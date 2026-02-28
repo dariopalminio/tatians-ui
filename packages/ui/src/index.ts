@@ -72,6 +72,12 @@ export {
   type CheckboxRadius,
 } from "./components/Checkbox";
 
+export {
+  CheckboxGroup,
+  CHECKBOX_GROUP_CSS_CLASSES,
+  type CheckboxGroupProps,
+} from "./components/CheckboxGroup";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

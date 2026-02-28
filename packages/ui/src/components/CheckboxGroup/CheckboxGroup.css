@@ -1,0 +1,57 @@
+/* CheckboxGroup - Base */
+.ui-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+}
+
+/* Label */
+.ui-checkbox-group__label {
+  font-size: var(--ui-font-size-sm);
+  font-weight: 500;
+  color: var(--ui-fg-default);
+  line-height: 1.4;
+}
+
+/* Wrapper (contains the Checkbox children) */
+.ui-checkbox-group__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-sm);
+}
+
+/* Horizontal orientation */
+.ui-checkbox-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+}
+
+/* Description */
+.ui-checkbox-group__description {
+  font-size: var(--ui-font-size-xs);
+  color: var(--ui-fg-muted);
+  line-height: 1.4;
+}
+
+/* Disabled State */
+.ui-checkbox-group--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-checkbox-group--disabled .ui-checkbox-group__label {
+  cursor: not-allowed;
+}
+
+/* Invalid State */
+.ui-checkbox-group--invalid .ui-checkbox-group__description {
+  color: var(--ui-action-danger);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-checkbox-group {
+    transition: none;
+  }
+}
