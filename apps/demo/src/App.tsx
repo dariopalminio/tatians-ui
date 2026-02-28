@@ -14,6 +14,7 @@ import { ButtonPage } from './pages/ButtonPage';
 import { ButtonGroupPage } from './pages/ButtonGroupPage';
 import { IconsPage } from './pages/IconsPage';
 import { InputPage } from './pages/InputPage';
+import { CheckboxPage } from './pages/CheckboxPage';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="button-group" element={<ButtonGroupPage />} />
           <Route path="icons" element={<IconsPage />} />
           <Route path="input" element={<InputPage />} />
+          <Route path="checkbox" element={<CheckboxPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -10,6 +10,7 @@ const navItems = [
   { path: '/button-group', label: 'Button Group', icon: '🔲' },
   { path: '/icons', label: 'Icons Components', icon: '⭐' },
   { path: '/input', label: 'Input', icon: '📝' },
+  { path: '/checkbox', label: 'Checkbox', icon: '✅' },
 ];
 
 function LayoutContent() {

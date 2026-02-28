@@ -1,0 +1,222 @@
+/* Base Styles */
+.ui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  width: max-content;
+}
+
+/* Visually Hidden Input */
+.ui-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visual Box */
+.ui-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--ui-border-default);
+  background-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  box-sizing: border-box;
+}
+
+/* Checkmark Icon (Border Trick) */
+.ui-checkbox__icon {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-checkbox__icon::after {
+  content: "";
+  display: block;
+  width: 30%;
+  height: 60%;
+  border: solid var(--ui-fg-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 150ms ease;
+  margin-top: -10%; /* Visual alignment fix for rotated element */
+}
+
+/* Checked State */
+.ui-checkbox--checked .ui-checkbox__icon::after {
+  opacity: 1;
+}
+
+/* Focus Visible */
+.ui-checkbox__input:focus-visible ~ .ui-checkbox__box {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* Disabled State */
+.ui-checkbox--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Size Variants */
+.ui-checkbox--sm .ui-checkbox__box {
+  width: 16px;
+  height: 16px;
+}
+.ui-checkbox--sm .ui-checkbox__icon::after {
+  border-width: 0 1.5px 1.5px 0;
+}
+.ui-checkbox--sm .ui-checkbox__label {
+  font-size: var(--ui-font-size-xs);
+  margin-left: var(--ui-space-xs);
+}
+
+.ui-checkbox--md .ui-checkbox__box {
+  width: 20px;
+  height: 20px;
+}
+.ui-checkbox--md .ui-checkbox__icon::after {
+  border-width: 0 2px 2px 0;
+}
+.ui-checkbox--md .ui-checkbox__label {
+  font-size: var(--ui-font-size-sm);
+  margin-left: var(--ui-space-sm);
+}
+
+.ui-checkbox--lg .ui-checkbox__box {
+  width: 24px;
+  height: 24px;
+}
+.ui-checkbox--lg .ui-checkbox__icon::after {
+  border-width: 0 2.5px 2.5px 0;
+}
+.ui-checkbox--lg .ui-checkbox__label {
+  font-size: var(--ui-font-size-md);
+  margin-left: var(--ui-space-sm);
+}
+
+/* Color Variants */
+
+/* Default */
+.ui-checkbox--default.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-default);
+  border-color: var(--ui-action-default);
+}
+.ui-checkbox--default:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-default-hover);
+}
+.ui-checkbox--default.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-default-hover);
+  border-color: var(--ui-action-default-hover);
+}
+
+/* Primary */
+.ui-checkbox--primary.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-primary);
+  border-color: var(--ui-action-primary);
+}
+.ui-checkbox--primary:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-primary-hover);
+}
+.ui-checkbox--primary.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-primary-hover);
+  border-color: var(--ui-action-primary-hover);
+}
+
+/* Secondary */
+.ui-checkbox--secondary.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-secondary);
+  border-color: var(--ui-action-secondary);
+}
+.ui-checkbox--secondary:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-secondary-hover);
+}
+.ui-checkbox--secondary.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-secondary-hover);
+  border-color: var(--ui-action-secondary-hover);
+}
+
+/* Success */
+.ui-checkbox--success.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-success);
+  border-color: var(--ui-action-success);
+}
+.ui-checkbox--success:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-success-hover);
+}
+.ui-checkbox--success.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-success-hover);
+  border-color: var(--ui-action-success-hover);
+}
+
+/* Warning */
+.ui-checkbox--warning.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-warning);
+  border-color: var(--ui-action-warning);
+}
+.ui-checkbox--warning:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-warning-hover);
+}
+.ui-checkbox--warning.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-warning-hover);
+  border-color: var(--ui-action-warning-hover);
+}
+
+/* Danger */
+.ui-checkbox--danger.ui-checkbox--checked .ui-checkbox__box {
+  background-color: var(--ui-action-danger);
+  border-color: var(--ui-action-danger);
+}
+.ui-checkbox--danger:not(.ui-checkbox--disabled):not(.ui-checkbox--checked):hover .ui-checkbox__box {
+  border-color: var(--ui-action-danger-hover);
+}
+.ui-checkbox--danger.ui-checkbox--checked:not(.ui-checkbox--disabled):hover .ui-checkbox__box {
+  background-color: var(--ui-action-danger-hover);
+  border-color: var(--ui-action-danger-hover);
+}
+
+/* Radius Variants */
+.ui-checkbox--radius-none .ui-checkbox__box {
+  border-radius: var(--ui-radius-none);
+}
+.ui-checkbox--radius-sm .ui-checkbox__box {
+  border-radius: var(--ui-radius-sm);
+}
+.ui-checkbox--radius-md .ui-checkbox__box {
+  border-radius: var(--ui-radius-md);
+}
+.ui-checkbox--radius-lg .ui-checkbox__box {
+  border-radius: var(--ui-radius-lg);
+}
+.ui-checkbox--radius-full .ui-checkbox__box {
+  border-radius: var(--ui-radius-full);
+}
+
+/* Line Through */
+.ui-checkbox--line-through.ui-checkbox--checked .ui-checkbox__label {
+  text-decoration: line-through;
+  opacity: 0.8; /* Slight fade for completed items */
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-checkbox__box,
+  .ui-checkbox__icon::after {
+    transition: none;
+  }
+}

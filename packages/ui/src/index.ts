@@ -63,6 +63,15 @@ export {
   type InputType,
 } from "./components/Input";
 
+export {
+  Checkbox,
+  CHECKBOX_CSS_CLASSES,
+  type CheckboxProps,
+  type CheckboxColor,
+  type CheckboxSize,
+  type CheckboxRadius,
+} from "./components/Checkbox";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,
