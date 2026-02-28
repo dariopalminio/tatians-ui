@@ -37,7 +37,7 @@ export interface TrashIconProps extends React.SVGAttributes<SVGSVGElement> {
    * Custom data-testid for E2E testing.
    * @default "trash-icon"
    */
-  "data-testid"?: string;
+  testId?: string;
 
   /**
    * Accessible label for the icon.
@@ -78,7 +78,7 @@ export function TrashIcon({
   size = 24,
   color,
   className = "",
-  "data-testid": testId = "trash-icon",
+  testId = "trash-icon",
   "aria-label": ariaLabel,
   ...props
 }: TrashIconProps) {

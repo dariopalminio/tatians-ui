@@ -8,17 +8,18 @@
   width: max-content;
 }
 
-/* Visually Hidden Input */
+/* Transparent input overlay positioned over the visual box for reliable pointer interaction */
 .ui-checkbox__input {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px; /* md default - matches .ui-checkbox--md .ui-checkbox__box */
+  height: 20px;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  z-index: 1;
 }
 
 /* Visual Box */
@@ -31,6 +32,7 @@
   background-color: transparent;
   transition: background-color 150ms ease, border-color 150ms ease;
   box-sizing: border-box;
+  pointer-events: none;
 }
 
 /* Checkmark Icon (Border Trick) */
@@ -74,6 +76,16 @@
 }
 
 /* Size Variants */
+.ui-checkbox--sm .ui-checkbox__input {
+  width: 16px;
+  height: 16px;
+}
+
+.ui-checkbox--lg .ui-checkbox__input {
+  width: 24px;
+  height: 24px;
+}
+
 .ui-checkbox--sm .ui-checkbox__box {
   width: 16px;
   height: 16px;

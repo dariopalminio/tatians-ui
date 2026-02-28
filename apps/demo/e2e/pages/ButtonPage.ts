@@ -15,10 +15,10 @@ export class ButtonPage {
     this.primaryButton = page.getByTestId("demo-btn-primary");
     this.secondaryButton = page.getByTestId("demo-btn-secondary");
     this.dangerButton = page.getByTestId("demo-btn-danger");
-    this.smButton = page.getByTestId("demo-btn-sm");
-    this.mdButton = page.getByTestId("demo-btn-md");
-    this.lgButton = page.getByTestId("demo-btn-lg");
-    this.disabledButton = page.getByTestId("demo-btn-disabled");
+    this.smButton = page.getByTestId("demo-btn-size-sm");
+    this.mdButton = page.getByTestId("demo-btn-size-md");
+    this.lgButton = page.getByTestId("demo-btn-size-lg");
+    this.disabledButton = page.getByTestId("demo-btn-disabled-primary");
   }
 
   async goto() {

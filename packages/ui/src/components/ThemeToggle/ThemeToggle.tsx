@@ -25,7 +25,7 @@ export interface ThemeToggleProps {
  * ```
  */
 export function ThemeToggle({
-  testId = "theme-toggle",
+  testId,
   onThemeChange,
 }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
@@ -37,6 +37,8 @@ export function ThemeToggle({
     onThemeChange?.(next);
   };
 
+  const defaultTestId = `generated-ui-theme-toggle`;
+  
   return (
     <button
       type="button"
@@ -44,7 +46,7 @@ export function ThemeToggle({
       aria-checked={isDark}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={`ui-theme-toggle ${isDark ? "ui-theme-toggle--dark" : "ui-theme-toggle--light"}`}
-      data-testid={testId}
+      data-testid={testId || defaultTestId}
       onClick={handleClick}
     >
       {/* Sun icon */}

@@ -18,16 +18,16 @@ import './Topbar.css';
 export interface TopbarProps {
   /** Children (logo, nav links, search, actions, etc.) */
   children: ReactNode;
-  
+
   /** Make topbar sticky (position: sticky, default: false) */
   sticky?: boolean;
-  
+
   /** Override default height (default: 64px) */
   height?: number | string;
-  
+
   /** Custom CSS class */
   className?: string;
-  
+
   /** Test ID (default: 'topbar') */
   testId?: string;
 }
@@ -40,12 +40,12 @@ export function Topbar({
   sticky = false,
   height,
   className = '',
-  testId = 'topbar',
+  testId,
 }: TopbarProps) {
-  const { 
-    hasSider, 
-    breakpoint, 
-    setSiderCollapsed, 
+  const {
+    hasSider,
+    breakpoint,
+    setSiderCollapsed,
     siderCollapsed,
     handleSidebarMouseEnter,
     handleSidebarMouseLeave,
@@ -53,15 +53,17 @@ export function Topbar({
     setSidebarFloatingPinned,
     sidebarFloatingPinned,
   } = useLayoutContext();
-  
+
+  const defaultTestId = `generated-ui-topbar-layout`;
+
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
   const showOpenButton = hasSider && !isMobile && siderCollapsed && !sidebarFloatingPinned;
-  
+
   const handleHamburgerClick = () => {
     setSiderCollapsed(!(siderCollapsed ?? false));
   };
-  
+
   const handleOpenSidebar = () => {
     if (sidebarOpenType === 'float') {
       setSidebarFloatingPinned(true);
@@ -69,22 +71,22 @@ export function Topbar({
       setSiderCollapsed(false);
     }
   };
-  
+
   const classes = [
     'ui-topbar',
     sticky && 'ui-topbar--sticky',
     className,
   ].filter(Boolean).join(' ');
-  
+
   const customStyles = {} as React.CSSProperties & {
     '--topbar-height'?: string;
   };
   if (height) {
     customStyles['--topbar-height'] = typeof height === 'number' ? `${height}px` : height;
   }
-  
+
   return (
-    <header className={classes} style={customStyles} data-testid={testId}>
+    <header className={classes} style={customStyles} data-testid={testId || defaultTestId}>
       <div className="ui-topbar__content">
         {showHamburger && (
           <Button
@@ -95,11 +97,12 @@ export function Topbar({
             aria-label={siderCollapsed ? 'Open menu' : 'Close menu'}
             aria-expanded={!siderCollapsed}
             className="ui-topbar__hamburger"
+            testId="sidebar-mobile-toggle"
           >
             <MenuBarIcon />
           </Button>
         )}
-        
+
         {showOpenButton && (
           <Button
             color="default"
@@ -110,11 +113,12 @@ export function Topbar({
             onMouseLeave={handleSidebarMouseLeave}
             aria-label="Open sidebar"
             className="ui-topbar__open-sidebar"
+            testId="sidebar-open-btn"
           >
             <MenuBarIcon />
           </Button>
         )}
-        
+
         {children}
       </div>
     </header>

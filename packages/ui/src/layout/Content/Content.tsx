@@ -49,7 +49,7 @@ export function Content({
   children,
   padding,
   className = '',
-  testId = 'content',
+  testId,
 }: ContentProps) {
   // Normalize padding to token name
   const paddingToken = typeof padding === 'number' 
@@ -62,8 +62,10 @@ export function Content({
     className,
   ].filter(Boolean).join(' ');
   
+  const defaultTestId = `generated-ui-content-layout`;
+
   return (
-    <main className={classes} data-testid={testId}>
+    <main className={classes} data-testid={testId || defaultTestId}>
       {children}
     </main>
   );

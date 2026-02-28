@@ -32,7 +32,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       ariaLabel,
       children,
       className,
-      testId = "ui-checkbox",
+      testId,
       ...restProps
     },
     ref
@@ -53,6 +53,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const safeSize = VALID_SIZES.includes(size) ? size : "md";
     const safeColor = VALID_COLORS.includes(color) ? color : "primary";
     const safeRadius = VALID_RADII.includes(radius) ? radius : "md";
+
+    const defaultTestId = `generated-ui-checkbox-${safeColor}-${safeSize}-${safeRadius}`;
+
 
     if (process.env.NODE_ENV !== "production") {
       if (size !== safeSize) {
@@ -100,7 +103,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       .join(" ");
 
     return (
-      <label className={rootClasses} data-testid={testId}>
+      <label className={rootClasses} data-testid={testId || defaultTestId}>
         <input
           ref={ref}
           type="checkbox"

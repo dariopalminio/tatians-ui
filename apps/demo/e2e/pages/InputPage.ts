@@ -45,9 +45,9 @@ export class InputPage {
     this.leftIconInput = page.getByTestId("demo-input-with-left-icon");
     this.rightIconInput = page.getByTestId("demo-input-with-right-icon");
     this.emailLabel = page.getByText("Email Address", { exact: true });
-    this.emailInput = page.locator("#email");
+    this.emailInput = page.getByTestId("demo-input-email").locator("input");
     this.usernameLabel = page.getByText("Username", { exact: true });
-    this.usernameInput = page.locator("#username");
+    this.usernameInput = page.getByTestId("demo-input-username").locator("input");
     this.helperText = page.getByText("Enter your email address");
     this.errorText = page.getByText("This field is required");
     this.loadingInput = page.getByTestId("demo-input-loading");

@@ -2,63 +2,73 @@ import { type Page, type Locator } from "@playwright/test";
 
 export class LayoutPage {
   readonly page: Page;
-  
+
   // Layout components
   readonly appLayout: Locator;
   readonly sidebar: Locator;
   readonly topbar: Locator;
   readonly content: Locator;
   readonly footer: Locator;
-  
+
   // Sidebar controls
   readonly sidebarCloseButton: Locator;
   readonly sidebarOpenButton: Locator;
   readonly sidebarMobileToggle: Locator;
   readonly floatingDetector: Locator;
   readonly backdrop: Locator;
-  
+
   // Navigation items
   readonly navLinks: Locator;
   readonly layoutNavLink: Locator;
   readonly themeNavLink: Locator;
   readonly buttonNavLink: Locator;
-  
+
   // Feature 008: Floating mode controls
   readonly floatingModeCheckbox: Locator;
   readonly floatingIndicator: Locator;
   readonly floatingStatusText: Locator;
-  
+  readonly floatingBackdrop: Locator;
+  readonly floatingPinnedIndicator: Locator;
+
+  // Feature 009: Open Type control
+  readonly openTypeCheckbox: Locator;
+
   // Theme toggle
   readonly themeToggle: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    
+
     // Layout structure
     this.appLayout = page.getByTestId("demo-layout");
-    this.sidebar = page.getByTestId("sidebar");
-    this.topbar = page.getByTestId("topbar");
-    this.content = page.getByTestId("content");
-    this.footer = page.getByTestId("footer");
-    
+    this.sidebar = page.getByTestId("main-left-sidebar");
+    this.topbar = page.getByTestId("main-topbar");
+    this.content = page.getByTestId("main-content");
+    this.footer = page.getByTestId("main-footer");
+
     // Sidebar controls
-    this.sidebarCloseButton = this.sidebar.locator('button[aria-label="Close sidebar"]');
-    this.sidebarOpenButton = this.topbar.locator('button[aria-label="Open sidebar"]');
-    this.sidebarMobileToggle = this.topbar.locator('button[aria-label="Open menu"], button[aria-label="Close menu"]');
-    this.floatingDetector = page.locator('.ui-sidebar__floating-detector');
-    this.backdrop = page.locator('.ui-sidebar__backdrop');
-    
+    this.sidebarCloseButton = this.sidebar.getByTestId("sidebar-close-btn");
+    this.sidebarOpenButton = this.topbar.getByTestId("sidebar-open-btn");
+    this.sidebarMobileToggle = this.topbar.getByTestId("sidebar-mobile-toggle");
+    this.floatingDetector = page.getByTestId("sidebar-floating-detector");
+    this.backdrop = page.getByTestId("sidebar-backdrop");
+
     // Navigation (inside sidebar)
     this.navLinks = this.sidebar.locator('nav a');
     this.layoutNavLink = this.sidebar.locator('nav a[href="/"]');
     this.themeNavLink = this.sidebar.locator('nav a[href="/theme"]');
     this.buttonNavLink = this.sidebar.locator('nav a[href="/button"]');
-    
+
     // Feature 008: Floating mode
-    this.floatingModeCheckbox = page.locator('label:has-text("Enable Floating Mode") input[type="checkbox"]');
+    this.floatingModeCheckbox = page.getByTestId("floating-mode-checkbox");
     this.floatingIndicator = this.topbar.locator('span[title="Sidebar is currently in floating preview mode"]');
     this.floatingStatusText = page.locator('dt:has-text("Floating Active:")');
-    
+    this.floatingBackdrop = page.getByTestId("sidebar-floating-backdrop");
+    this.floatingPinnedIndicator = this.topbar.locator('span[title="Sidebar is pinned in floating mode (click-opened)"]');
+
+    // Feature 009: Open Type control
+    this.openTypeCheckbox = page.getByTestId("open-type-checkbox");
+
     // Theme
     this.themeToggle = page.getByTestId("theme-toggle");
   }

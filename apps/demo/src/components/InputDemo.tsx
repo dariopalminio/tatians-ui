@@ -13,7 +13,7 @@ export function InputDemo() {
   return (
     <section style={SECTION_STYLE} data-testid="input-demo-section">
       <h2>Input Component</h2>
-      
+
       <h3 style={{ marginTop: "1.5rem" }}>Basic Input</h3>
       <div style={{ marginTop: "0.75rem", maxWidth: "400px" }}>
         <Input
@@ -41,9 +41,9 @@ export function InputDemo() {
       <h3 style={{ marginTop: "1.5rem" }}>With Label and Helper Text</h3>
       <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginTop: "0.75rem", maxWidth: "400px" }}>
         <div>
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="demo-input-email">Email Address</Label>
           <Input
-            id="email"
+            id="demo-input-email"
             type="email"
             placeholder="you@example.com"
             value={email}
@@ -52,13 +52,13 @@ export function InputDemo() {
           />
           <HelperText>We'll never share your email with anyone.</HelperText>
         </div>
-        
+
         <div>
-          <Label htmlFor="username">Username</Label>
+          <Label htmlFor="demo-input-username">Username</Label>
           <Input
-            id="username"
+            id="demo-input-username"
             placeholder="Enter username"
-            testId="demo-input-with-label"
+            testId="demo-input-username"
           />
           <HelperText>Enter your email address</HelperText>
         </div>

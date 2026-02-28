@@ -33,11 +33,12 @@ export interface MenuBarIconProps extends React.SVGAttributes<SVGSVGElement> {
    */
   className?: string;
 
+
   /**
    * Custom data-testid for E2E testing.
    * @default "menu-bar-icon"
    */
-  "data-testid"?: string;
+  testId?: string;
 
   /**
    * Accessible label for the icon.
@@ -78,7 +79,7 @@ export function MenuBarIcon({
   size = 24,
   color,
   className = "",
-  "data-testid": testId = "menu-bar-icon",
+  testId = "menu-bar-icon",
   "aria-label": ariaLabel,
   ...props
 }: MenuBarIconProps) {

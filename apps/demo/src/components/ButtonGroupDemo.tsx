@@ -66,22 +66,22 @@ export function ButtonGroupDemo() {
   return (
     <>
       {/* Text Button Groups */}
-      <section style={SECTION_STYLE} data-testid="button-group-text-demo">
+      <section style={SECTION_STYLE} data-testid="section-button-group-text-demo">
         <h2>ButtonGroup — Text Buttons</h2>
         <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.5rem" }}>
           Groups of text buttons with seamless horizontal alignment (gap: 0).
         </p>
         <div style={ROW_STYLE}>
-          <ButtonGroup>
+          <ButtonGroup testId="button-group-text-demo">
             <Button color="primary" testId="demo-group-save">Save</Button>
             <Button color="secondary" testId="demo-group-cancel">Cancel</Button>
-            <Button color="danger">Delete</Button>
+            <Button color="danger" testId="demo-group-delete">Delete</Button>
           </ButtonGroup>
         </div>
       </section>
 
       {/* Icon-Only Toolbars */}
-      <section style={SECTION_STYLE} data-testid="button-group-icon-demo">
+      <section style={SECTION_STYLE} data-testid="section-button-group-icon-demo">
         <h2>ButtonGroup — Icon-Only Toolbars</h2>
         <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.5rem" }}>
           Compact toolbars with icon-only buttons for text editing, alignment, and actions.
@@ -93,10 +93,10 @@ export function ButtonGroupDemo() {
             <Button isIconOnly aria-label="Bold" testId="demo-group-bold">
               <BoldIcon />
             </Button>
-            <Button isIconOnly aria-label="Italic">
+            <Button isIconOnly aria-label="Italic"  testId="demo-group-italic">
               <ItalicIcon />
             </Button>
-            <Button isIconOnly aria-label="Underline">
+            <Button isIconOnly aria-label="Underline" testId="demo-group-underline">
               <UnderlineIcon />
             </Button>
           </ButtonGroup>
@@ -104,14 +104,14 @@ export function ButtonGroupDemo() {
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Text Alignment</h3>
         <div style={ROW_STYLE}>
-          <ButtonGroup>
-            <Button isIconOnly aria-label="Align left">
+          <ButtonGroup testId="demo-button-group-alignment">
+            <Button isIconOnly aria-label="Align left" testId="demo-group-align-left">
               <AlignLeftIcon />
             </Button>
-            <Button isIconOnly aria-label="Align center">
+            <Button isIconOnly aria-label="Align center" testId="demo-group-align-center">
               <AlignCenterIcon />
             </Button>
-            <Button isIconOnly aria-label="Align right">
+            <Button isIconOnly aria-label="Align right" testId="demo-group-align-right">
               <AlignRightIcon />
             </Button>
           </ButtonGroup>
@@ -129,10 +129,10 @@ export function ButtonGroupDemo() {
             <Button isIconOnly aria-label="Bold" testId="demo-button-group-disabled">
               <BoldIcon />
             </Button>
-            <Button isIconOnly aria-label="Italic">
+            <Button isIconOnly aria-label="Italic" testId="demo-button-group-disabled-italic">
               <ItalicIcon />
             </Button>
-            <Button isIconOnly aria-label="Underline">
+            <Button isIconOnly aria-label="Underline" testId="demo-button-group-disabled-underline">
               <UnderlineIcon />
             </Button>
           </ButtonGroup>
@@ -146,21 +146,21 @@ export function ButtonGroupDemo() {
           Buttons of different sizes align vertically to the center.
         </p>
         <div style={ROW_STYLE}>
-          <ButtonGroup>
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
+          <ButtonGroup testId="demo-button-group-mixed-sizes">
+            <Button size="sm" testId="demo-button-grouped-small">Small</Button>
+            <Button size="md" testId="demo-button-grouped-medium">Medium</Button>
+            <Button size="lg" testId="demo-button-grouped-large">Large</Button>
           </ButtonGroup>
         </div>
         <div style={ROW_STYLE}>
-          <ButtonGroup>
-            <Button isIconOnly size="sm" aria-label="Bold small">
+          <ButtonGroup testId="demo-button-group-mixed-sizes-icons">
+            <Button isIconOnly size="sm" aria-label="Bold small" testId="demo-button-grouped-icon-sm">
               <BoldIcon />
             </Button>
-            <Button isIconOnly size="md" aria-label="Italic medium">
+            <Button isIconOnly size="md" aria-label="Italic medium" testId="demo-button-grouped-icon-md">
               <ItalicIcon />
             </Button>
-            <Button isIconOnly size="lg" aria-label="Underline large">
+            <Button isIconOnly size="lg" aria-label="Underline large" testId="demo-button-grouped-icon-lg">
               <UnderlineIcon />
             </Button>
           </ButtonGroup>
@@ -174,14 +174,14 @@ export function ButtonGroupDemo() {
           Buttons with different color variants grouped together.
         </p>
         <div style={ROW_STYLE}>
-          <ButtonGroup>
-            <Button color="primary" isIconOnly aria-label="Save">
+          <ButtonGroup testId="demo-button-group-mixed-colors">
+            <Button color="primary" isIconOnly aria-label="Save" testId="demo-button-grouped-color-primary">
               <BoldIcon />
             </Button>
-            <Button color="secondary" isIconOnly aria-label="Edit">
+            <Button color="secondary" isIconOnly aria-label="Edit" testId="demo-button-grouped-color-secondary">
               <ItalicIcon />
             </Button>
-            <Button color="danger" isIconOnly aria-label="Delete">
+            <Button color="danger" isIconOnly aria-label="Delete" testId="demo-button-grouped-color-danger">
               <UnderlineIcon />
             </Button>
           </ButtonGroup>

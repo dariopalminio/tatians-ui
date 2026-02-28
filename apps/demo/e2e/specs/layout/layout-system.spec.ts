@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { LayoutPage } from "../../pages/LayoutPage";
 
 test.describe("Layout System - Feature 007", () => {
@@ -41,6 +42,17 @@ test.describe("Layout System - Feature 007", () => {
         (el) => getComputedStyle(el).paddingLeft
       );
       expect(parseInt(paddingLeft)).toBeGreaterThan(0);
+    });
+
+    test("should not have accessibility violations", async ({ page }) => {
+      const results = await new AxeBuilder({ page })
+        .disableRules(["aria-hidden-focus", "color-contrast"])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+
+    test("sidebar has aria-label for accessibility", async () => {
+      await expect(layout.sidebar).toHaveAttribute("aria-label", "Demo navigation");
     });
 
     test("Content scrolls independently when it exceeds viewport", async ({ page }) => {
@@ -158,6 +170,13 @@ test.describe("Layout System - Feature 007", () => {
       await expect(layout.topbar).toBeVisible();
     });
 
+    test("topbar has position sticky CSS", async () => {
+      const position = await layout.topbar.evaluate(
+        (el) => getComputedStyle(el).position
+      );
+      expect(position).toBe("sticky");
+    });
+
     test("topbar shows title and theme toggle", async () => {
       await expect(layout.topbar.locator("h1")).toContainText("Tatians UI Library Demo");
       await expect(layout.themeToggle).toBeVisible();
@@ -209,6 +228,10 @@ test.describe("Layout System - Feature 007", () => {
   // ---------------------------------------------------------------------------
 
   test.describe("Responsive Behavior", () => {
+    test.afterEach(async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+    });
+
     test("mobile: hamburger button appears in topbar", async () => {
       await layout.setViewportSize(375, 667);
       await expect(layout.sidebarMobileToggle).toBeVisible();
@@ -231,6 +254,14 @@ test.describe("Layout System - Feature 007", () => {
 
       const open = await layout.isSidebarOpen();
       expect(open).toBe(false);
+    });
+
+    test("mobile: drawer has role=dialog and aria-modal", async () => {
+      await layout.setViewportSize(375, 667);
+      await layout.openMobileDrawer();
+
+      await expect(layout.sidebar).toHaveAttribute("role", "dialog");
+      await expect(layout.sidebar).toHaveAttribute("aria-modal", "true");
     });
 
     test("desktop: 'Open sidebar' button visible when collapsed", async () => {
@@ -261,9 +292,23 @@ test.describe("Layout System - Feature 007", () => {
     test("clicking a nav link navigates to the page", async ({ page }) => {
       await layout.openSidebar();
       await layout.themeNavLink.click();
-      await page.waitForTimeout(300);
+      await page.waitForURL('**/theme');
 
-      expect(page.url()).toContain("/theme");
+      await expect(page).toHaveURL(/\/theme/);
+    });
+
+    test("sidebar supports keyboard navigation between links", async ({ page, browserName }) => {
+      // WebKit handles Tab focus differently on some platforms
+      test.skip(browserName === "webkit", "WebKit Tab focus behavior differs");
+
+      await layout.openSidebar();
+
+      // Focus first link and tab to second
+      await layout.layoutNavLink.focus();
+      await expect(layout.layoutNavLink).toBeFocused();
+
+      await page.keyboard.press("Tab");
+      await expect(layout.themeNavLink).toBeFocused();
     });
 
     test("mobile: nav click closes drawer", async ({ page }) => {

@@ -66,12 +66,14 @@ export function CheckboxGroup({
   color,
   children,
   className,
-  testId = "ui-checkbox-group",
+  testId,
 }: CheckboxGroupProps) {
   const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
 
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
+
+  const defaultTestId = `generated-ui-checkbox-group-${color}-${orientation}`; 
 
   const toggleValue = useCallback(
     (checkboxValue: string) => {
@@ -128,7 +130,7 @@ export function CheckboxGroup({
         aria-required={isRequired || undefined}
         aria-disabled={isDisabled || undefined}
         className={rootClasses}
-        data-testid={testId}
+        data-testid={testId || defaultTestId}
       >
         {label && (
           <span id={labelId} className={CHECKBOX_GROUP_CSS_CLASSES.LABEL}>

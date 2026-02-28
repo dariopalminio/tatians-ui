@@ -49,6 +49,7 @@ export function LayoutInfoDemo() {
                     type="checkbox"
                     checked={floatingModeEnabled}
                     onChange={(e) => setFloatingModeEnabled(e.target.checked)}
+                    data-testid="floating-mode-checkbox"
                     style={{ width: '18px', height: '18px', cursor: 'pointer' }}
                 />
                 <span style={{ fontSize: '1rem', fontWeight: 500 }}>
@@ -74,6 +75,7 @@ export function LayoutInfoDemo() {
                     type="checkbox"
                     checked={sidebarOpenType === 'float'}
                     onChange={(e) => setSidebarOpenType(e.target.checked ? 'float' : 'push')}
+                    data-testid="open-type-checkbox"
                     style={{ width: '18px', height: '18px', cursor: 'pointer' }}
                 />
                 <span style={{ fontSize: '1rem', fontWeight: 500 }}>

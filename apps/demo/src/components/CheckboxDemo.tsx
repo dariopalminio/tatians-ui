@@ -14,7 +14,7 @@ export function CheckboxDemo() {
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Interactive Playground</h2>
         <div className="flex gap-4 p-4 border rounded-lg items-center bg-white dark:bg-zinc-900">
-          <Checkbox
+          <Checkbox testId="checkbox-demo-interactive"
             isSelected={isSelected}
             onValueChange={setIsSelected}
             isDisabled={isDisabled}
@@ -46,40 +46,40 @@ export function CheckboxDemo() {
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Sizes</h2>
         <div className="flex flex-col gap-4">
-          <Checkbox size="sm" isSelected={isSmallChecked} onValueChange={setIsSmallChecked}>Small (16px)</Checkbox>
-          <Checkbox size="md" isSelected={isMediumChecked} onValueChange={setIsMediumChecked}>Medium (20px)</Checkbox>
-          <Checkbox size="lg" isSelected={isLargeChecked} onValueChange={setIsLargeChecked}>Large (24px)</Checkbox>
+          <Checkbox size="sm" isSelected={isSmallChecked} onValueChange={setIsSmallChecked} testId="checkbox-demo-size-sm">Small (16px)</Checkbox>
+          <Checkbox size="md" isSelected={isMediumChecked} onValueChange={setIsMediumChecked} testId="checkbox-demo-size-md">Medium (20px)</Checkbox>
+          <Checkbox size="lg" isSelected={isLargeChecked} onValueChange={setIsLargeChecked} testId="checkbox-demo-size-lg">Large (24px)</Checkbox>
         </div>
       </div>
 
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Colors</h2>
         <div className="flex flex-wrap gap-4">
-          <Checkbox color="default" isSelected>Default</Checkbox>
-          <Checkbox color="primary" isSelected>Primary</Checkbox>
-          <Checkbox color="secondary" isSelected>Secondary</Checkbox>
-          <Checkbox color="success" isSelected>Success</Checkbox>
-          <Checkbox color="warning" isSelected>Warning</Checkbox>
-          <Checkbox color="danger" isSelected>Danger</Checkbox>
+          <Checkbox color="default" isSelected testId="checkbox-demo-color-default">Default</Checkbox>
+          <Checkbox color="primary" isSelected testId="checkbox-demo-color-primary">Primary</Checkbox>
+          <Checkbox color="secondary" isSelected testId="checkbox-demo-color-secondary">Secondary</Checkbox>
+          <Checkbox color="success" isSelected testId="checkbox-demo-color-success">Success</Checkbox>
+          <Checkbox color="warning" isSelected testId="checkbox-demo-color-warning">Warning</Checkbox>
+          <Checkbox color="danger" isSelected testId="checkbox-demo-color-danger">Danger</Checkbox>
         </div>
       </div>
 
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Radius</h2>
         <div className="flex flex-wrap gap-4">
-          <Checkbox radius="none" isSelected>None</Checkbox>
-          <Checkbox radius="sm" isSelected>Small</Checkbox>
-          <Checkbox radius="md" isSelected>Medium</Checkbox>
-          <Checkbox radius="lg" isSelected>Large</Checkbox>
-          <Checkbox radius="full" isSelected>Full</Checkbox>
+          <Checkbox radius="none" isSelected testId="checkbox-demo-radius-none">None</Checkbox>
+          <Checkbox radius="sm" isSelected testId="checkbox-demo-radius-sm">Small</Checkbox>
+          <Checkbox radius="md" isSelected testId="checkbox-demo-radius-md">Medium</Checkbox>
+          <Checkbox radius="lg" isSelected testId="checkbox-demo-radius-lg">Large</Checkbox>
+          <Checkbox radius="full" isSelected testId="checkbox-demo-radius-full">Full</Checkbox>
         </div>
       </div>
 
       <div className="space-y-4">
         <h2 className="text-xl font-bold">States</h2>
         <div className="flex gap-4">
-          <Checkbox isDisabled>Disabled Unchecked</Checkbox>
-          <Checkbox isDisabled isSelected>Disabled Checked</Checkbox>
+          <Checkbox isDisabled testId="checkbox-demo-state-disabled-unchecked">Disabled Unchecked</Checkbox>
+          <Checkbox isDisabled isSelected testId="checkbox-demo-state-disabled-checked">Disabled Checked</Checkbox>
         </div>
       </div>
     </div>

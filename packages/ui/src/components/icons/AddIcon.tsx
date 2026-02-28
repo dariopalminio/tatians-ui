@@ -37,7 +37,7 @@ export interface AddIconProps extends React.SVGAttributes<SVGSVGElement> {
    * Custom data-testid for E2E testing.
    * @default "add-icon"
    */
-  "data-testid"?: string;
+  testId?: string;
 
   /**
    * Accessible label for the icon.
@@ -78,7 +78,7 @@ export function AddIcon({
   size = 24,
   color,
   className = "",
-  "data-testid": testId = "add-icon",
+  testId = "add-icon",
   "aria-label": ariaLabel,
   ...props
 }: AddIconProps) {

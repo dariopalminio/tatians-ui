@@ -37,7 +37,7 @@ export interface EditIconProps extends React.SVGAttributes<SVGSVGElement> {
    * Custom data-testid for E2E testing.
    * @default "edit-icon"
    */
-  "data-testid"?: string;
+  testId?: string;
 
   /**
    * Accessible label for the icon.
@@ -78,7 +78,7 @@ export function EditIcon({
   size = 24,
   color,
   className = "",
-  "data-testid": testId = "edit-icon",
+  testId = "edit-icon",
   "aria-label": ariaLabel,
   ...props
 }: EditIconProps) {

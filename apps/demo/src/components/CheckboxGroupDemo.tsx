@@ -26,12 +26,13 @@ export function CheckboxGroupDemo() {
             isDisabled={isDisabled}
             orientation={isHorizontal ? "horizontal" : "vertical"}
             isRequired={isRequired}
+            testId="checkbox-group-demo-cities"
           >
-            <Checkbox value="buenos-aires">Buenos Aires</Checkbox>
-            <Checkbox value="london">London</Checkbox>
-            <Checkbox value="sydney">Sydney</Checkbox>
-            <Checkbox value="tokyo">Tokyo</Checkbox>
-            <Checkbox value="paris">Paris</Checkbox>
+            <Checkbox value="buenos-aires" testId="checkbox-group-demo-city-buenos-aires">Buenos Aires</Checkbox>
+            <Checkbox value="london" testId="checkbox-group-demo-city-london">London</Checkbox>
+            <Checkbox value="sydney" testId="checkbox-group-demo-city-sydney">Sydney</Checkbox>
+            <Checkbox value="tokyo" testId="checkbox-group-demo-city-tokyo">Tokyo</Checkbox>
+            <Checkbox value="paris" testId="checkbox-group-demo-city-paris">Paris</Checkbox>
           </CheckboxGroup>
         </div>
         <div className="flex gap-4">
@@ -69,20 +70,22 @@ export function CheckboxGroupDemo() {
           <CheckboxGroup
             label="Vertical (default)"
             defaultValue={["a"]}
+            testId="checkbox-group-demo-vertical"
           >
-            <Checkbox value="a">Option A</Checkbox>
-            <Checkbox value="b">Option B</Checkbox>
-            <Checkbox value="c">Option C</Checkbox>
+            <Checkbox value="a" testId="checkbox-group-demo-vertical-option-a">Option A</Checkbox>
+            <Checkbox value="b" testId="checkbox-group-demo-vertical-option-b">Option B</Checkbox>
+            <Checkbox value="c" testId="checkbox-group-demo-vertical-option-c">Option C</Checkbox>
           </CheckboxGroup>
 
           <CheckboxGroup
             label="Horizontal"
             orientation="horizontal"
             defaultValue={["a"]}
+            testId="checkbox-group-demo-horizontal"
           >
-            <Checkbox value="a">Option A</Checkbox>
-            <Checkbox value="b">Option B</Checkbox>
-            <Checkbox value="c">Option C</Checkbox>
+            <Checkbox value="a" testId="checkbox-group-demo-horizontal-option-a">Option A</Checkbox>
+            <Checkbox value="b" testId="checkbox-group-demo-horizontal-option-b">Option B</Checkbox>
+            <Checkbox value="c" testId="checkbox-group-demo-horizontal-option-c">Option C</Checkbox>
           </CheckboxGroup>
         </div>
       </div>
@@ -100,9 +103,10 @@ export function CheckboxGroupDemo() {
               color={color}
               orientation="horizontal"
               defaultValue={["a"]}
+              testId={`checkbox-group-demo-color-${color}`}
             >
-              <Checkbox value="a">Option A</Checkbox>
-              <Checkbox value="b">Option B</Checkbox>
+              <Checkbox value="a" testId={`checkbox-grouped-demo-color-${color}-option-a`}>Option A</Checkbox>
+              <Checkbox value="b" testId={`checkbox-grouped-demo-color-${color}-option-b`}>Option B</Checkbox>
             </CheckboxGroup>
           ))}
         </div>
@@ -123,10 +127,11 @@ export function CheckboxGroupDemo() {
             }
             value={colorValue}
             onValueChange={setColorValue}
+            testId="checkbox-group-demo-validation"
           >
-            <Checkbox value="red">Red</Checkbox>
-            <Checkbox value="green">Green</Checkbox>
-            <Checkbox value="blue">Blue</Checkbox>
+            <Checkbox value="red" testId="checkbox-grouped-demo-validation-option-red">Red</Checkbox>
+            <Checkbox value="green" testId="checkbox-grouped-demo-validation-option-green">Green</Checkbox>
+            <Checkbox value="blue" testId="checkbox-grouped-demo-validation-option-blue">Blue</Checkbox>
           </CheckboxGroup>
         </div>
       </div>
@@ -139,10 +144,11 @@ export function CheckboxGroupDemo() {
             label="Disabled group"
             isDisabled
             defaultValue={["a", "b"]}
+            testId="checkbox-group-demo-disabled"
           >
-            <Checkbox value="a">Option A (selected)</Checkbox>
-            <Checkbox value="b">Option B (selected)</Checkbox>
-            <Checkbox value="c">Option C</Checkbox>
+            <Checkbox value="a" testId="checkbox-grouped-demo-disabled-option-a">Option A (selected)</Checkbox>
+            <Checkbox value="b" testId="checkbox-grouped-demo-disabled-option-b">Option B (selected)</Checkbox>
+            <Checkbox value="c" testId="checkbox-grouped-demo-disabled-option-c">Option C</Checkbox>
           </CheckboxGroup>
         </div>
       </div>

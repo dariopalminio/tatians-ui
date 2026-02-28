@@ -87,16 +87,17 @@ export function Sidebar({
     collapsedWidth,
     'aria-label': ariaLabel = 'Main navigation',
     className = '',
-    testId = 'sidebar',
+    testId,
     enableFloatingMode = true,
     hoverOpenDelay = 150,
     hoverCloseDelay = 300,
     openType = 'push',
 }: SidebarProps) {
-    const { 
-        breakpoint, 
-        setSiderCollapsed, 
-        siderCollapsed: contextCollapsed, 
+    const defaultTestId = `generated-ui-sidebar-layout`;
+    const {
+        breakpoint,
+        setSiderCollapsed,
+        siderCollapsed: contextCollapsed,
         setSidebarFloating,
         setSidebarHoverHandlers,
         setSidebarOpenType,
@@ -162,7 +163,7 @@ export function Sidebar({
                 handleMouseLeave,
             });
         }
-        
+
         // Cleanup on unmount
         return () => {
             if (setSidebarHoverHandlers) {
@@ -266,7 +267,7 @@ export function Sidebar({
     };
 
     const handleEscapeKey = (e: React.KeyboardEvent) => {
-        if (e.key === 'Escape' && isOpen) {
+        if (e.key === 'Escape' && (isOpen || isFloating)) {
             handleClose();
         }
     };
@@ -278,7 +279,7 @@ export function Sidebar({
             // Check if click target is a link or button (navigation item)
             const target = e.target as HTMLElement;
             const isNavigationClick = target.closest('a, button:not(.ui-sidebar__header button)');
-            
+
             if (isNavigationClick) {
                 if (sidebarFloatingPinned) {
                     setSidebarFloatingPinned(false);
@@ -314,6 +315,7 @@ export function Sidebar({
                 isIconOnly
                 onClick={handleClose}
                 aria-label="Close sidebar"
+                testId="sidebar-close-btn"
             >
                 <CloseIcon />
             </Button>
@@ -336,6 +338,8 @@ export function Sidebar({
                             className="ui-sidebar__floating-trigger"
                             aria-label="Open sidebar"
                             type="button"
+                            tabIndex={-1}
+                            data-testid="sidebar-floating-detector"
                         >
                             <MenuBarIcon aria-hidden="true" />
                         </button>
@@ -353,6 +357,7 @@ export function Sidebar({
                             onCollapse?.(true);
                         }}
                         aria-hidden="true"
+                        data-testid={sidebarFloatingPinned ? "sidebar-floating-backdrop-pinned" : "sidebar-floating-backdrop"}
                     />
                 )}
 
@@ -360,7 +365,7 @@ export function Sidebar({
                     className={sidebarClasses}
                     style={customStyles}
                     aria-label={ariaLabel}
-                    data-testid={testId}
+                    data-testid={testId || defaultTestId}
                     onKeyDown={handleEscapeKey}
                     onMouseEnter={(collapsed && enableFloatingMode && isDesktop && !sidebarFloatingPinned) ? handleMouseEnter : undefined}
                     onMouseLeave={(collapsed && enableFloatingMode && isDesktop && !sidebarFloatingPinned) ? handleMouseLeave : undefined}
@@ -386,6 +391,7 @@ export function Sidebar({
                     className="ui-sidebar__backdrop"
                     onClick={handleBackdropClick}
                     aria-hidden="true"
+                    data-testid="sidebar-backdrop"
                 />
             )}
 
@@ -402,7 +408,7 @@ export function Sidebar({
                     className={sidebarClasses}
                     style={customStyles}
                     aria-label={ariaLabel}
-                    data-testid={testId}
+                    data-testid={testId || defaultTestId}
                     role="dialog"
                     aria-modal="true"
                     onKeyDown={handleEscapeKey}

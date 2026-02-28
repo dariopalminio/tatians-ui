@@ -36,7 +36,7 @@ export function AppLayout({
   children,
   hasSider = false,
   className = '',
-  testId = 'app-layout',
+  testId,
 }: AppLayoutProps) {
   // Detect current responsive breakpoint
   const breakpoint = useBreakpoint();
@@ -121,9 +121,11 @@ export function AppLayout({
     className,
   ].filter(Boolean).join(' ');
   
+  const defaultTestId = `generated-ui-app-layout`;
+
   return (
     <LayoutContext.Provider value={contextValue}>
-      <div className={classes} data-testid={testId}>
+      <div className={classes} data-testid={testId || defaultTestId}>
         {children}
       </div>
     </LayoutContext.Provider>

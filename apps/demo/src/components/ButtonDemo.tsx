@@ -44,13 +44,13 @@ export function ButtonDemo() {
       <section style={SECTION_STYLE}>
         <h2>Size Variants</h2>
         <div style={ROW_STYLE}>
-          <Button size="sm" testId="demo-btn-sm">
+          <Button size="sm" testId="demo-btn-size-sm">
             Small
           </Button>
-          <Button size="md" testId="demo-btn-md">
+          <Button size="md" testId="demo-btn-size-md">
             Medium
           </Button>
-          <Button size="lg" testId="demo-btn-lg">
+          <Button size="lg" testId="demo-btn-size-lg">
             Large
           </Button>
         </div>
@@ -60,11 +60,11 @@ export function ButtonDemo() {
       <section style={SECTION_STYLE}>
         <h2>Radius Variants</h2>
         <div style={ROW_STYLE}>
-          <Button radius="none">None</Button>
-          <Button radius="sm">Small</Button>
-          <Button radius="md">Medium</Button>
-          <Button radius="lg">Large</Button>
-          <Button radius="full">Full</Button>
+          <Button radius="none" testId="demo-btn-radius-none">None</Button>
+          <Button radius="sm" testId="demo-btn-radius-sm">Small</Button>
+          <Button radius="md" testId="demo-btn-radius-md">Medium</Button>
+          <Button radius="lg" testId="demo-btn-radius-lg">Large</Button>
+          <Button radius="full" testId="demo-btn-radius-full">Full</Button>
         </div>
       </section>
 
@@ -72,13 +72,13 @@ export function ButtonDemo() {
       <section style={SECTION_STYLE}>
         <h2>Disabled State</h2>
         <div style={ROW_STYLE}>
-          <Button isDisabled testId="demo-btn-disabled">
+          <Button isDisabled testId="demo-btn-disabled-primary">
             Disabled Primary
           </Button>
-          <Button color="secondary" isDisabled>
+          <Button color="secondary" isDisabled testId="demo-btn-disabled-secondary">
             Disabled Secondary
           </Button>
-          <Button color="danger" isDisabled>
+          <Button color="danger" isDisabled testId="demo-btn-disabled-danger">
             Disabled Danger
           </Button>
         </div>
@@ -88,10 +88,10 @@ export function ButtonDemo() {
       <section style={SECTION_STYLE}>
         <h2>Composition (Children)</h2>
         <div style={ROW_STYLE}>
-          <Button color="primary" size="lg" radius="full">
+          <Button color="primary" size="lg" radius="full" testId="demo-btn-composition-primary-lg-full">
             Save
           </Button>
-          <Button color="danger" size="md">
+          <Button color="danger" size="md" testId="demo-btn-composition-danger-md">
             Delete
           </Button>
         </div>
@@ -101,13 +101,13 @@ export function ButtonDemo() {
       <section style={SECTION_STYLE}>
         <h2>Combined Props</h2>
         <div style={ROW_STYLE}>
-          <Button color="danger" size="lg" radius="full">
+          <Button color="danger" size="lg" radius="full" testId="demo-btn-combined-danger-lg-full">
             Large Danger Full
           </Button>
-          <Button color="secondary" size="sm" radius="none">
+          <Button color="secondary" size="sm" radius="none" testId="demo-btn-combined-secondary-sm-none">
             Small Secondary None
           </Button>
-          <Button color="primary" size="lg" radius="lg" isDisabled>
+          <Button color="primary" size="lg" radius="lg" isDisabled testId="demo-btn-combined-primary-lg-lg">
             Disabled Large Primary
           </Button>
         </div>
@@ -126,7 +126,7 @@ export function ButtonDemo() {
             isIconOnly
             color="primary"
             aria-label="Add item"
-            testId="demo-icon-btn-primary"
+            testId="demo-icon-btn-color-primary"
           >
             <AddIcon />
           </Button>
@@ -134,6 +134,7 @@ export function ButtonDemo() {
             isIconOnly
             color="secondary"
             aria-label="Edit item"
+            testId="demo-icon-btn-color-secondary"
           >
             <EditIcon />
           </Button>
@@ -141,15 +142,15 @@ export function ButtonDemo() {
             isIconOnly
             color="danger"
             aria-label="Delete item"
-            testId="demo-icon-btn-danger"
+            testId="demo-icon-btn-color-danger"
           >
             <TrashIcon />
           </Button>
           <Button
             isIconOnly
             color="success"
-            aria-label="Delete item"
-            testId="demo-icon-btn-danger"
+            aria-label="Close item"
+            testId="demo-icon-btn-color-success"
           >
             <CloseIcon />
           </Button>
@@ -157,13 +158,13 @@ export function ButtonDemo() {
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Sizes</h3>
         <div style={ROW_STYLE}>
-          <Button isIconOnly size="sm" aria-label="Add small">
+          <Button isIconOnly size="sm" aria-label="Add small" testId="demo-icon-btn-size-sm">
             <AddIcon size={20} />
           </Button>
-          <Button isIconOnly size="md" aria-label="Add medium">
+          <Button isIconOnly size="md" aria-label="Add medium" testId="demo-icon-btn-size-md">
             <AddIcon size={24} />
           </Button>
-          <Button isIconOnly size="lg" aria-label="Add large">
+          <Button isIconOnly size="lg" aria-label="Add large" testId="demo-icon-btn-size-lg">
             <AddIcon size={28} />
           </Button>
         </div>

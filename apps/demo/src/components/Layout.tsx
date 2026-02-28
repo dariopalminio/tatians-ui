@@ -45,6 +45,7 @@ function LayoutContent() {
         aria-label="Demo navigation"
         enableFloatingMode={floatingModeEnabled}
         openType={sidebarOpenType}
+        testId='main-left-sidebar'
       >
         <nav>
           <h3 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Components</h3>
@@ -81,7 +82,7 @@ function LayoutContent() {
       </Sidebar>
 
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <Topbar sticky>
+        <Topbar sticky testId='main-topbar'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Library Demo</h1>
@@ -118,15 +119,15 @@ function LayoutContent() {
                 </span>
               )}
             </div>
-            <ThemeToggle />
+            <ThemeToggle testId='theme-toggle'/>
           </div>
         </Topbar>
 
-        <Content padding="lg">
+        <Content padding="lg" testId='main-content'>
           <Outlet />
         </Content>
 
-        <Footer>
+        <Footer testId='main-footer'>
           <span>© 2026 Tatians React UI Library</span>
           <span>•</span>
           <a href="#privacy" style={{ color: 'inherit' }}>Privacy</a>

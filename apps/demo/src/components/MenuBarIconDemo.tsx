@@ -25,13 +25,13 @@ export function MenuBarIconDemo() {
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Variants</h3>
         <div style={ROW_STYLE}>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon filled={false} data-testid="icon-outline" />
+            <MenuBarIcon filled={false} testId ="icon-outline" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>
               Outline (1.5px)
             </p>
           </div>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon filled data-testid="icon-filled" />
+            <MenuBarIcon filled testId="icon-filled" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>
               Filled (2px)
             </p>
@@ -41,42 +41,42 @@ export function MenuBarIconDemo() {
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Sizes</h3>
         <div style={ROW_STYLE}>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon size={16} />
+            <MenuBarIcon size={16} testId="menu-bar-icon-16" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>16px</p>
           </div>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon size={24} />
+            <MenuBarIcon size={24} testId="menu-bar-icon-24" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>24px (default)</p>
           </div>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon size={32} />
+            <MenuBarIcon size={32} testId="menu-bar-icon-32" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>32px</p>
           </div>
           <div style={{ textAlign: "center" }}>
-            <MenuBarIcon size={48} />
+            <MenuBarIcon size={48} testId="menu-bar-icon-48" />
             <p style={{ marginTop: "0.25rem", fontSize: "0.75rem", color: "#666" }}>48px</p>
           </div>
         </div>
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Colors</h3>
         <div style={ROW_STYLE}>
-          <MenuBarIcon color="#000000" />
-          <MenuBarIcon color="#3b82f6" />
-          <MenuBarIcon color="#ef4444" />
-          <MenuBarIcon color="#10b981" />
-          <MenuBarIcon color="#f59e0b" />
+          <MenuBarIcon color="#000000" testId="menu-bar-icon-black" />
+          <MenuBarIcon color="#3b82f6" testId="menu-bar-icon-blue" />
+          <MenuBarIcon color="#ef4444" testId="menu-bar-icon-red" />
+          <MenuBarIcon color="#10b981" testId="menu-bar-icon-green" />
+          <MenuBarIcon color="#f59e0b" testId="menu-bar-icon-yellow" />
         </div>
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Inherited Color (currentColor)</h3>
         <div style={ROW_STYLE}>
           <div style={{ color: "#ef4444" }}>
-            <MenuBarIcon />
+            <MenuBarIcon testId="menu-bar-icon-inherited-red" />
           </div>
           <div style={{ color: "#10b981" }}>
-            <MenuBarIcon />
+            <MenuBarIcon testId="menu-bar-icon-inherited-green" />
           </div>
           <div style={{ color: "#3b82f6" }}>
-            <MenuBarIcon />
+            <MenuBarIcon testId="menu-bar-icon-inherited-blue" />
           </div>
         </div>
       </section>
@@ -91,36 +91,36 @@ export function MenuBarIconDemo() {
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Button Variants</h3>
         <div style={ROW_STYLE}>
           <Button isIconOnly color="primary" aria-label="Open menu" testId="demo-menubar-btn-primary">
-            <MenuBarIcon />
+            <MenuBarIcon testId="demo-menubar-icon-primary" />
           </Button>
-          <Button isIconOnly color="secondary" aria-label="Open menu">
-            <MenuBarIcon />
+          <Button isIconOnly color="secondary" aria-label="Open menu" testId="demo-menubar-btn-secondary">
+            <MenuBarIcon testId="demo-menubar-icon-secondary" />
           </Button>
-          <Button isIconOnly color="danger" aria-label="Open menu">
-            <MenuBarIcon />
+          <Button isIconOnly color="danger" aria-label="Open menu" testId="demo-menubar-btn-danger">
+            <MenuBarIcon testId="demo-menubar-icon-danger" />
           </Button>
-          <Button isIconOnly color="success" aria-label="Open menu">
-            <MenuBarIcon filled />
+          <Button isIconOnly color="success" aria-label="Open menu" testId="demo-menubar-btn-success">
+            <MenuBarIcon filled testId="demo-menubar-icon-success" />
           </Button>
         </div>
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Button Sizes</h3>
         <div style={ROW_STYLE}>
-          <Button isIconOnly size="sm" aria-label="Open menu small">
-            <MenuBarIcon size={20} />
+          <Button isIconOnly size="sm" aria-label="Open menu small" testId="demo-menubar-btn-small">
+            <MenuBarIcon size={20} testId="demo-menubar-icon-small" />
           </Button>
-          <Button isIconOnly size="md" aria-label="Open menu medium">
-            <MenuBarIcon size={24} />
+          <Button isIconOnly size="md" aria-label="Open menu medium" testId="demo-menubar-btn-medium">
+            <MenuBarIcon size={24} testId="demo-menubar-icon-medium" />
           </Button>
-          <Button isIconOnly size="lg" aria-label="Open menu large">
-            <MenuBarIcon size={28} />
+          <Button isIconOnly size="lg" aria-label="Open menu large" testId="demo-menubar-btn-large">
+            <MenuBarIcon size={28} testId="demo-menubar-icon-large" />
           </Button>
         </div>
 
         <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Disabled State</h3>
         <div style={ROW_STYLE}>
           <Button isIconOnly isDisabled aria-label="Open menu (disabled)" testId="demo-menubar-btn-disabled">
-            <MenuBarIcon />
+            <MenuBarIcon testId="demo-menubar-icon-disabled" />
           </Button>
         </div>
       </section>

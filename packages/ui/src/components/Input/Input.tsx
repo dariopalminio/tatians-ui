@@ -75,8 +75,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       .filter(Boolean)
       .join(" ");
     
+    const defaultTestId = `generated-ui-input-${variant}-${size}-${radius}`;
+
     return (
-      <div className={classes} data-testid={testId}>
+      <div className={classes} data-testid={testId || defaultTestId}>
         {leftIcon && (
           <span className={`${INPUT_CSS_CLASSES.ICON} ${INPUT_CSS_CLASSES.ICON_LEFT}`}>
             {leftIcon}

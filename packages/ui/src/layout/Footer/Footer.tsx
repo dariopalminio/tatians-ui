@@ -32,7 +32,7 @@ export function Footer({
   children,
   height,
   className = '',
-  testId = 'footer',
+  testId,
 }: FooterProps) {
   const customStyles = {} as React.CSSProperties & {
     '--footer-height'?: string;
@@ -41,8 +41,10 @@ export function Footer({
     customStyles['--footer-height'] = typeof height === 'number' ? `${height}px` : height;
   }
   
+  const defaultTestId = `generated-ui-footer-layout`;
+
   return (
-    <footer className={`ui-footer ${className}`} style={customStyles} data-testid={testId}>
+    <footer className={`ui-footer ${className}`} style={customStyles} data-testid={testId || defaultTestId}>
       <div className="ui-footer__content">
         {children}
       </div>

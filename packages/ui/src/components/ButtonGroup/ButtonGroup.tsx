@@ -55,7 +55,7 @@ export function ButtonGroup({
   children,
   isDisabled = false,
   className = "",
-  testId = "button-group",
+  testId,
 }: ButtonGroupProps) {
   // Return null if no children provided
   if (!children) {
@@ -83,9 +83,10 @@ export function ButtonGroup({
   });
 
   const classNames = ["ui-button-group", className].filter(Boolean).join(" ");
+  const defaultTestId = `generated-ui-button-group-${isDisabled}`;
 
   return (
-    <div className={classNames} data-testid={testId}>
+    <div className={classNames} data-testid={testId || defaultTestId}>
       {enhancedChildren}
     </div>
   );
