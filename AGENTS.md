@@ -35,12 +35,12 @@ This project uses **Spec Kit** with a custom directory structure. Please follow 
 
 ### 📂 Specification Files Location
 
-- **Feature directory**: `.specify/specs/{{ID}}-{{name}}/`
-- **Spec file**: `.specify/specs/{{ID}}-{{name}}/spec.md`
-- **Plan file**: `.specify/specs/{{ID}}-{{name}}/plan.md`
-- **Tasks file**: `.specify/specs/{{ID}}-{{name}}/tasks.md`
-- **Research file**: `.specify/specs/{{ID}}-{{name}}/research.md`
-- **Contracts directory**: `.specify/specs/{{ID}}-{{name}}/contracts/`
+- **Feature directory**: `.specify/specs/{SPEC_NAME}/`
+- **Spec file**: `.specify/specs/{SPEC_NAME}/spec.md`
+- **Plan file**: `.specify/specs/{SPEC_NAME}/plan.md`
+- **Tasks file**: `.specify/specs/{SPEC_NAME}/tasks.md`
+- **Research file**: `.specify/specs/{SPEC_NAME}/research.md`
+- **Contracts directory**: `.specify/specs/{SPEC_NAME}/contracts/`
 
 ### 📄 Memory and Configuration Files
 
@@ -58,15 +58,81 @@ This project uses **Spec Kit** with a custom directory structure. Please follow 
 If the current branch is `feat/008-layout-sidebar-hibrid`:
 - ID = `008`
 - name = `layout-sidebar-hibrid`
+- SPEC_NAME = {{ID}}-{{name}} = `008-layout-sidebar-hibrid`
 - Full path = `.specify/specs/008-layout-sidebar-hibrid/`
 
-### 🛠️ Command Workflow
+#### 🛠️ Spec Workflow
+
+#### Specifying & Planning Workflow
 
 When executing `/speckit.specify`, `/speckit.plan`, or `/speckit.tasks`:
-1. Extract ID and name from current branch (`feat/XXX-name`)
-2. Build path: `.specify/specs/XXX-name/`
+1. Extract ID and name from current branch (`feat/{SPEC_NAME}`) or ID-name (XXX-name) passed in the prompt
+2. Build path: `.specify/specs/{SPEC_NAME}/`
 3. Check if directory exists; create if needed
 4. Save/write files to that location
+
+#### Implementation Workflow
+
+When executing `/speckit.implement` or the activity es implementation you must do the following.
+The user must pass the ID-name or SPEC_NAME (XXX-name) in the prompt, you cannot extract it from the branch name.
+
+**PHASE 1 – Analysis**
+- Read and analyze file .specify\memory\constitution.md
+- Parse .specify\specs\{SPEC_NAME}\spec.md
+- Read and analyze all files within the directory .specify\specs\{SPEC_NAME}
+- Extract acceptance criteria as checklist
+- Parse plan.md
+- Extract architecture constraints
+- Read data-model.md
+- Read files in contracts folders
+- Read \checklists\requirements.md
+- Parse tasks.md
+- Build ordered execution graph
+
+**PHASE 2 – Git Branching**
+Implementations of a spec should always be done in a spec feat/{SPEC_NAME} branch.
+If we are not on the spec branch (we are on master or develop) we must create the spec branch: 
+- Create branch feat/{SPEC_NAME}
+- Checkout to feat/{SPEC_NAME}
+- Work on feat/{SPEC_NAME}
+
+**PHASE 3 – Implementation**
+1. Execute ordered execution graph 
+2. For each task:
+- Implement code
+- Run static reasoning validation
+- Validate against spec acceptance criteria
+- Create/update tests
+- Mark task complete
+
+**PHASE 4 – Validation**
+- Ensure 100% acceptance criteria coverage
+- Ensure no failing tests
+- Ensure no unused code
+- Ensure no TODOs remain
+
+If a requirement is unclear:
+Stop and ask for clarification.
+
+Do not hallucinate functionality.
+
+Termination Rules:
+
+You MUST stop immediately when:
+
+- All tasks in tasks.md are completed.
+- All acceptance criteria from spec.md are satisfied.
+- No failing tests remain.
+
+When done, output ONLY:
+
+=== IMPLEMENTATION COMPLETE ===
+
+Do not re-evaluate.
+Do not re-summarize.
+Do not continue reasoning.
+Do not loop.
+Stop generation immediately after the completion marker.
 
 ### ✅ Validation
 
@@ -79,3 +145,19 @@ When executing `/speckit.specify`, `/speckit.plan`, or `/speckit.tasks`:
 - Demo app is in `apps/demo/`
 - Storybook is in `apps/storybook/`
 - Tests: unit tests next to components, E2E tests in `apps/demo/e2e/specs/`
+
+## 🎯 Use Examples
+
+### Example 1: New Specification
+User: "/speckit.specify Crear componente Button con variantes primary/secondary"
+AI: You must extract SPEC_NAME from the current branch or ask for it if not on a feature branch
+
+### Example 2: Implementation
+User: "/speckit.implement 008-layout-sidebar-hibrid"
+AI: Use SPEC_NAME = "008-layout-sidebar-hibrid" → .specify/specs/008-layout-sidebar-hibrid/ → branch feat/008-layout-sidebar-hibrid → execute implementation following previous instructions.
+
+### **Error Handling**❗ Special Situations Handling
+
+- **If SPEC_NAME is not provided**: Ask explicitly "Which specification do you want to implement? (format: XXX-name)"
+- **If the branch does not exist**: Create it before implementing
+- **If any required file is missing**: Stop and report: "Missing file {file} in .specify/specs/{SPEC_NAME}/"
