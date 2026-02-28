@@ -113,12 +113,12 @@ Requisitos:
 **Rationale**: Tests mantienen código confiable, documentan comportamiento esperado, aseguran compatibilidad.
 
 ### VI. Testing IDs como API pública (ID Test as a Public API)
-Los test IDs (para E2E Testing) son parte del contrato del componente.
+Los test IDs (para E2E Testing) son parte del contrato del componente y deben considerarse seguir las siguientes reglas:
 - Los componentes DEBEN incluir un "data-testid" en su html generado (en el DOM).
 - Todo componente interactivo DEBE poder recibir optativamente un string de data-testid mediante la prop llamada testId.
 - Usuario puede sobrescribir "data-testid" si necesita mediante propiedad llamada testId.
-- Si el usuario no pasa testId, el componente DEBE generar "data-testid" por defecto basado en variant o en algún valor único o que identifique al la instancia del componente.
-- Se DEBE evita colisiones, sin duplicados ni ambiguedades en el DOM (ej. "ui-button-primary", "ui-button-secondary", “settings-button-save”, etc.).
+- Si el usuario no pasa testId, el componente DEBE generar "data-testid" por defecto basado en variant o en algún valor único o que identifique a la instancia del componente.
+- Se DEBE evitar colisiones, sin duplicados ni ambiguedades en el DOM (ej. "ui-button-primary", "ui-button-secondary", “settings-button-save”, etc.).
 - El consumidor del componente debe proveer un "testId" con el patrón siguiente: <scope|domain|feature|component>-<element>-<key|name|action>. Por ejemplo: “settings-button-save”.
 - Se DEBE evitar el uso de clases CSS y no se debe usar usar texto visible si puede cambiar por i18n o por cambios de diseño, ya que esto puede romper los tests.
 - Pregúntate: "Si un QA lee este testid en 6 meses, ¿entenderá qué representa sin abrir el código?"; Si la respuesta es sí entonces vas bien.
