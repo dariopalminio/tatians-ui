@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-01 — feat/015-ai-friendly-button
+
+### Added
+
+- **CLI `tatians-ui`** (Feature 015): Herramienta de línea de comandos para copiar componentes AI-friendly directamente en cualquier proyecto React/Next.js
+  - `npx tatians-ui add button` — copia el template de Button en `components/ui/button/`
+  - `npx tatians-ui add button --name MyCard` — copia con nombre personalizado; renombra archivos y reemplaza todos los tokens `Button`/`ui-button` en el contenido mediante regex de una sola pasada (evita colisiones en nombres compuestos como `IconButton`)
+  - **Conversiones de case** automáticas: cualquier formato de entrada (`my-card`, `myCard`, `MyCard`) se normaliza a PascalCase + kebab-case
+  - **Merge strategy**: si un archivo ya existe, se omite; seguro de re-ejecutar sin sobrescribir customizaciones
+  - **Validación**: nombre vacío o inválido (no PascalCase) termina con error descriptivo + `exit(1)`
+  - **Template `Button`**: componente AI-friendly stateless con `variant`, `size`, `loading`, `disabled`, `testId`, compatible con Next.js App Router (`"use client"`)
+  - Sin dependencias runtime nuevas — usa solo `fs` y `String.prototype.replace`
+
+### Fixed
+
+- **Demo app (`vite.config.ts`)**: el alias `@tatians-react-ui-lib/ui` apuntaba a `packages/ui/dist` (directorio), causando `EISDIR: illegal operation on a directory` al arrancar Vite. Ahora apunta a `packages/ui/src`, consistente con `tsconfig.json` y sin necesidad de rebuild previo
+
+---
+
 ## [Unreleased] — 2026-03-01 — feat/014-alert-component
 
 ### Added

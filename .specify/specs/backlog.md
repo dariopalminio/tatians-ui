@@ -4,7 +4,7 @@
 - [x] **Theming** - Soporte para temas claros y oscuros, con personalización de colores, tipografía y estilos globales.
 - [x] **Layout** - Estructura y disposición de los componentes en la interfaz.
 - [x] **Sidebar (hibrid mode)** - Navegación lateral adaptable a diferentes tamaños de pantalla y configurable (flotante y push).
-- [ ] **AI Frendly** - Componentes amigables con inteligencia artificial.
+- [x] **AI Frendly** - Componentes amigables con inteligencia artificial.
 
 ## Components UI esenciales para la mayoría de las aplicaciones, priorizados por su impacto en la experiencia del usuario y la frecuencia de uso:
 - [x] **Button** - Interacciones primarias (enviar, cancelar, acciones principales)
