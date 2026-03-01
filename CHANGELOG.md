@@ -5,6 +5,47 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-01 — feat/014-alert-component
+
+### Added
+
+- **Alert Component** (Feature 014): Accessible, customizable notification component with color variants, visual styles, visibility control, and slot system
+  - **6 color variants**: `default` · `primary` · `secondary` · `success` · `warning` · `danger` — each with its own semantic icon (info circle, check, triangle, X circle)
+  - **4 visual variants**: `solid` (filled background, white text) · `bordered` (transparent bg, colored border) · `flat` (light tint bg, default) · `faded` (very light tint + subtle border)
+  - **5 radius options**: `none` · `sm` · `md` (default) · `lg` · `full`
+  - **`isVisible` / `onVisibleChange`**: Controlled visibility — when `false` the component is fully removed from the DOM
+  - **`onClose` callback**: Additional callback fired alongside `onVisibleChange` when the alert is dismissed
+  - **`closeable` prop**: Shows or hides the close button (default `true`); close button exposes `aria-label="Close"` for accessibility
+  - **Slot override system** (`slots` prop): Replace any structural part with custom `ReactNode` — `base`, `title`, `description`, `mainWrapper`, `closeButton`, `iconWrapper`, `alertIcon`
+  - **`customStyles` prop**: Add extra CSS class names to any slot by name (`{ title: "bold", base: "my-card" }`)
+  - **`testId` prop**: Default `data-testid="ui-alert"`, overridable per instance
+  - **Data attributes**: `data-visible`, `data-closeable`, `data-has-title`, `data-has-description` — exposed on the root element for E2E querying and CSS targeting
+  - **Dev-mode validation**: Console warnings for invalid `color`, `variant`, or `radius` values, with safe fallbacks to defaults
+  - **Accessibility (WCAG 2.2 AA)**: `role="alert"` on the root element; `aria-label="Close"` on the dismiss button; icons are `aria-hidden="true"`
+  - **BEM CSS**: `.ui-alert`, `.ui-alert--color-{color}`, `.ui-alert--variant-{variant}`, `.ui-alert--radius-{radius}`, `.ui-alert__icon-wrapper`, `.ui-alert__main-wrapper`, `.ui-alert__title`, `.ui-alert__description`, `.ui-alert__close-button` — zero CSS-in-JS, all tokens semantic
+  - **Dark mode**: Full dark theme support via `[data-theme="dark"]` attribute; 36 new semantic tokens added to `semantic-light.css` and `semantic-dark.css` for alert color palette
+  - **Next.js App Router compatible**: `"use client"` directive on all component files
+
+- **TypeScript types**: `AlertProps`, `AlertSlots`, `AlertColor`, `AlertVariant`, `AlertRadius`, `AlertSlotName` — all exported from the public API
+
+- **Storybook Documentation**: 8 stories — Default, Colors, Variants, WithoutCloseButton, TitleOnly, DescriptionOnly, ControlledVisibility, CustomStyles
+
+- **Unit Tests**: 51 Vitest + React Testing Library tests
+  - Rendering: visible/invisible state, title/description presence, icon-only mode
+  - Accessibility: `role="alert"`, `aria-label="Close"` on close button
+  - Data attributes: `data-visible`, `data-closeable`, `data-has-title`, `data-has-description` (present/absent logic)
+  - Close button: shown when `closeable=true`, hidden when `closeable=false`
+  - Events: `onVisibleChange(false)`, `onClose`, both together
+  - Color classes: all 6 colors including invalid-prop fallback
+  - Variant classes: all 4 variants including invalid-prop fallback
+  - Radius classes, `className`, `testId`
+  - `customStyles`: base, title, description slot classes
+  - Slots: `alertIcon`, `title`, `description`, `closeButton`, `iconWrapper`, `mainWrapper`, empty slots
+
+- **Demo App**: New `/alert` route with 6 interactive sections — Colors, Variants, Radius, Controlled Visibility, Without Close Button, Custom Slots
+
+---
+
 ## [Unreleased] — 2026-03-01 — feat/013-modal-component
 
 ### Added
