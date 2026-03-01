@@ -78,6 +78,12 @@ export {
   type CheckboxGroupProps,
 } from "./components/CheckboxGroup";
 
+export {
+  Divider,
+  type DividerProps,
+  type DividerOrientation,
+} from "./components/Divider";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

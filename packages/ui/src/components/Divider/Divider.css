@@ -1,0 +1,26 @@
+/* ==========================================
+   Divider Component — BEM + CSS Tokens
+   ========================================== */
+
+.ui-divider {
+  border: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  background-color: var(--ui-border-default);
+}
+
+/* Horizontal (default) */
+.ui-divider--horizontal {
+  display: block;
+  width: 100%;
+  height: 1px;
+}
+
+/* Vertical */
+.ui-divider--vertical {
+  display: inline-block;
+  width: 1px;
+  height: 100%;
+  align-self: stretch;
+}
