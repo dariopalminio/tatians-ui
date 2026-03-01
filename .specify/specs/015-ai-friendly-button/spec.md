@@ -1,6 +1,6 @@
 # Feature Specification: Botón AI-friendly
 
-**Feature Branch**: `015-ai-friendly-button`
+**Feature Branch**: `feat/015-ai-friendly-button`
 **Created**: 2026-02-20
 **Status**: Draft
 
