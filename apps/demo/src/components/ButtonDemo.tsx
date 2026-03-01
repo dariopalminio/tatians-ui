@@ -17,6 +17,34 @@ export function ButtonDemo() {
     <>
       {/* Color variants */}
       <section style={SECTION_STYLE} data-testid="color-variants-demo">
+        <h2>🤖 AI-friendly Button</h2>
+        <div style={ROW_STYLE}>
+          <p style={{ color: 'var(--ui-fg-muted)', marginBottom: '0.75rem', fontSize: '0.875rem' }}>
+            A standalone, editable Button component you can copy into your project with one CLI command. No library dependency required — customize freely with plain CSS and TypeScript.
+          </p>
+          <p style={{ color: 'var(--ui-fg-muted)', marginBottom: '0.75rem', fontSize: '0.875rem' }}>
+            Run the following command in your project to copy the AI-friendly Button:
+          </p>
+          <pre
+            style={{
+              background: 'var(--ui-bg-muted)',
+              border: '1px solid var(--ui-border-default)',
+              borderRadius: '8px',
+              padding: '1rem',
+              fontSize: '0.875rem',
+              overflowX: 'auto',
+            }}
+          >
+            <code>npx tatians-ui@latest add button</code>
+          </pre>
+          <p style={{ color: 'var(--ui-fg-muted)', marginTop: '0.75rem', fontSize: '0.875rem' }}>
+            Files are copied to <code>./components/ui/button/</code>. Existing files are preserved —
+            safe to re-run after updates.
+          </p>
+        </div>
+      </section>
+      {/* Color variants */}
+      <section style={SECTION_STYLE} data-testid="color-variants-demo">
         <h2>Color Variants</h2>
         <div style={ROW_STYLE}>
           <Button color="default" testId="demo-btn-default" onClick={() => alert("Click: Default")}>

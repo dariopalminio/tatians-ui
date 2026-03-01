@@ -71,7 +71,12 @@ Como desarrollador, quiero que el proceso de copiar y personalizar el botón sea
 - **FR-005**: El sistema DEBE documentar los puntos de extensión y personalización en el código generado.
 - **FR-006**: El CLI DEBE fusionar archivos si el directorio destino ya existe: solo añade/actualiza archivos nuevos, preservando archivos personalizados existentes.
 - **FR-007**: El sistema DEBE informar al usuario si el entorno no es compatible.
-
+- **FR-008**: La estrategia de copiado del CLI DEBE ser archivos físicos (copia los templates Button.tsx/Button.css/etc. como archivos estáticos).
+- **FR-009**: El CLI recibe parameterización y hace string replacement. Por ejemplo:   
+```bash
+npx tatians-ui add button --name MyIconButton
+npx tatians-ui add button   # sin cambios — comportamiento actual  
+```
 ### Key Entities
 
 - **Componente Botón**: Representa el botón base, con estructura y documentación orientada a IA y humanos.

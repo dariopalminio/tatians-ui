@@ -6,10 +6,9 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      // ✅ Asegúrate que esto apunte correctamente
-      //'@tatians-react-ui-lib/ui': path.resolve(__dirname, '../../packages/ui/src'),
-      // O si usas el build:
-      '@tatians-react-ui-lib/ui': path.resolve(__dirname, '../../packages/ui/dist'),
+      '@tatians-react-ui-lib/ui': path.resolve(__dirname, '../../packages/ui/src'),
+      // AI-friendly copiable components — source of truth for CLI templates
+      '@ui-button': path.resolve(__dirname, '../../packages/cli/src/templates/button'),
     },
   },
   css: {

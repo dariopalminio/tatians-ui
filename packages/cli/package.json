@@ -1,0 +1,21 @@
+{
+  "name": "@tatians-react-ui-lib/cli",
+  "version": "1.0.0",
+  "description": "CLI for tatians-react-ui-lib — copy AI-friendly UI components into your project",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "bin": {
+    "tatians-ui": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -15,6 +15,7 @@ const navItems = [
   { path: '/divider', label: 'Divider', icon: '➖' },
   { path: '/modal', label: 'Modal', icon: '🪟' },
   { path: '/alert', label: 'Alert', icon: '🔔' },
+  /* Aquí puedes agregar más opciones para nuevas páginas de componentes a medida que los desarrollas */
 ];
 
 export function SidebarDemo() {

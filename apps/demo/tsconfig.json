@@ -4,6 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@tatians-react-ui-lib/ui": ["../../packages/ui/src"],
+      "@ui-button": ["../../packages/cli/src/templates/button"],
       "@/*": ["./*"]
     }
   },
