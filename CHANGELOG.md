@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-01 — feat/012-divider-component
+
+### Added
+
+- **Divider Component** (Feature 012): Lightweight, accessible separator for visually dividing sections of content
+  - **`orientation` prop**: `"horizontal"` (default, full-width 1px line) or `"vertical"` (inline 1px line stretching to parent height)
+  - **`as` prop**: Configurable base element — defaults to `<hr>` for semantic HTML; accepts any valid element type (`div`, `span`, etc.) for contexts where `<hr>` is not semantically appropriate
+  - **`data-orientation` attribute**: Always reflects the current `orientation` value on the root element for CSS/JS targeting
+  - **Accessibility**: Renders `role="separator"` and `aria-orientation` on every variant, including custom elements, ensuring WCAG 2.1 AA compliance for screen readers
+  - **`testId` prop**: Default `data-testid="ui-divider"`, overridable by consumers
+  - **`className` and `style` props**: Full customization support — extra classes merge with BEM classes; inline styles apply directly to the root element
+  - **Zero external dependencies**: Stateless, zero-runtime, no CSS-in-JS
+  - **BEM CSS**: `.ui-divider`, `.ui-divider--horizontal`, `.ui-divider--vertical` — uses `--ui-border-default` semantic token for the line color
+  - **TypeScript types**: `DividerProps` and `DividerOrientation` exported from the package public API
+  - **`"use client"` directive**: Compatible with Next.js App Router
+
+- **Storybook Documentation**: 5 stories covering all use cases
+  - Default, Horizontal, Vertical, AsDiv (custom element), CustomStyle
+
+- **Unit Tests**: 14 Vitest + React Testing Library tests
+  - Default rendering (`<hr>`, testId, orientation defaults)
+  - Horizontal and vertical orientation (classes + ARIA attributes)
+  - Custom element via `as` prop (`div`, `span`) — verifies tag name and accessibility attributes are preserved
+  - Accessibility: `role="separator"`, `aria-orientation` for both orientations
+  - Customization: `className` merging, custom `testId`, inline `style`
+
+- **Demo App**: New `/divider` route with four interactive sections
+  - Horizontal separator between content blocks
+  - Vertical separator inside a flex row
+  - Custom element examples (`as="div"` vs `as="hr"`)
+  - Inline style customization with CSS token overrides
+
+---
+
 ## [Unreleased] — 2026-02-28 — feat/010-011-checkbox-components
 
 ### Added

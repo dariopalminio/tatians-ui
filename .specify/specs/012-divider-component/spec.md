@@ -1,8 +1,8 @@
 # Feature Specification: Divider Component
 
 **Feature Branch**: `feat/012-divider-component`  
-**Created**: 2026-02-19  
-**Status**: Draft  
+**Created**: 2026-03-01  
+**Status**: implemented  
 
 ## Contexto y Propósito
 El objetivo es crear el componente Divider. El Divider es un componente que separa el contenido de una página.
