@@ -14,6 +14,7 @@ const navItems = [
   { path: '/checkbox-group', label: 'CheckboxGroup', icon: '☑️' },
   { path: '/divider', label: 'Divider', icon: '➖' },
   { path: '/modal', label: 'Modal', icon: '🪟' },
+  { path: '/alert', label: 'Alert', icon: '🔔' },
 ];
 
 export function SidebarDemo() {

@@ -1,0 +1,58 @@
+# 📋 **Checklist de features a construir**
+
+## Personalización y configuración global, esenciales para la identidad visual y la experiencia del usuario:
+- [x] **Theming** - Soporte para temas claros y oscuros, con personalización de colores, tipografía y estilos globales.
+- [x] **Layout** - Estructura y disposición de los componentes en la interfaz.
+- [x] **Sidebar (hibrid mode)** - Navegación lateral adaptable a diferentes tamaños de pantalla y configurable (flotante y push).
+- [ ] **AI Frendly** - Componentes amigables con inteligencia artificial.
+
+## Components UI esenciales para la mayoría de las aplicaciones, priorizados por su impacto en la experiencia del usuario y la frecuencia de uso:
+- [x] **Button** - Interacciones primarias (enviar, cancelar, acciones principales)
+- [x] **Input** - Interacciones primarias (formularios, búsqueda)
+- [x] **Checkbox** -  Interacciones primarias (selección de opciones)
+- [x] **Checkbox Group** - Agrupación de checkboxes relacionados
+- [x] **Divider** - Separador visual de contenido
+- [x] **Modal** - Interacciones críticas (confirmaciones, formularios en contexto)
+- [x] **Alert** - Notificaciones importantes (errores, advertencias, información)
+- [ ] **Card** - Contenedor fundamental para agrupar contenido
+- [ ] **Dropdown** - Navegación y acciones contextuales
+- [ ] **Tooltip** - Ayuda contextual sin ocupar espacio
+- [ ] **Tabs** - Organización de contenido en secciones
+- [ ] **Select** - Selección en formularios
+- [ ] **Switch** - Alternativas binarias visuales (toggle)
+- [ ] **Radio Group** - Selección exclusiva en formularios
+- [ ] **Form** - Wrapper con validación y manejo de estado
+- [ ] **Textarea** - Entrada de texto multilínea
+- [ ] **Number Input** - Entrada numérica con controles
+- [ ] **Date Input** - Base para selección de fechas
+- [ ] **Slider** - Selección de rangos
+- [ ] **Spinner** - Estados de carga
+- [ ] **Progress** - Indicador de progreso
+- [ ] **Skeleton** - Placeholders durante carga
+- [ ] **Navbar** - Barra de navegación principal
+- [ ] **Breadcrumbs** - Navegación jerárquica
+- [ ] **Pagination** - Navegación en listas largas
+- [ ] **Drawer** - Paneles laterales
+- [ ] **Accordion** - Secciones colapsables
+- [ ] **Avatar** - Representación de usuarios
+- [ ] **Badge** - Indicadores y contadores
+- [ ] **Chip** - Etiquetas interactivas
+- [ ] **Table** - Datos tabulares
+- [ ] **Listbox** - Listas seleccionables
+- [ ] **Calendar** - Visualización de fechas
+- [ ] **Date Picker** - Selección de fecha completa
+- [ ] **Date Range Picker** - Rangos de fechas
+- [ ] **Range Calendar** - Calendario con rangos
+- [ ] **Image** - Manejo de imágenes
+- [ ] **Code** - Visualización de código
+- [ ] **Snippet** - Fragmentos de código copiables
+- [ ] **Autocomplete** - Búsqueda con sugerencias
+- [ ] **Circular Progress** - Progreso circular
+- [ ] **Input OTP** - Códigos de verificación
+- [ ] **Kbd** - Atajos de teclado
+- [ ] **Popover** - Superposición contextual
+- [ ] **Scroll Shadow** - Indicador de scroll
+- [ ] **Spacer** - Espaciado simple
+- [ ] **Time Input** - Entrada de hora
+- [ ] **Toast** - Notificaciones
+- [ ] **User** - Perfil de usuario

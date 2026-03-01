@@ -18,6 +18,7 @@ import { CheckboxPage } from './pages/CheckboxPage';
 import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
+import { AlertPage } from './pages/AlertPage';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
           <Route path="checkbox-group" element={<CheckboxGroupPage />} />
           <Route path="divider" element={<DividerPage />} />
           <Route path="modal" element={<ModalPage />} />
+          <Route path="alert" element={<AlertPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

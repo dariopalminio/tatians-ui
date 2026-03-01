@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/014-alert-component`
 **Created**: February 19, 2026
-**Status**: Draft
+**Status**: implemented
 
 ## Contexto y Propósito
 El objetivo es crear un componente `Alert` que son las notificaciones temporales que brindan información concisa sobre una acción o evento. La forma de uso es:

@@ -51,4 +51,47 @@
   --ui-status-warning:    var(--ui-palette-warning-500);
   --ui-status-error:      var(--ui-palette-error-500);
   --ui-status-info:       var(--ui-palette-brand-400);
+
+  /* Alert colors --------------------------------------------------------- */
+  --ui-alert-default-solid-bg:   var(--ui-palette-neutral-500);
+  --ui-alert-default-solid-fg:   #ffffff;
+  --ui-alert-default-flat-bg:    var(--ui-palette-neutral-100);
+  --ui-alert-default-faded-bg:   var(--ui-palette-neutral-50);
+  --ui-alert-default-fg:         var(--ui-palette-neutral-700);
+  --ui-alert-default-border:     var(--ui-palette-neutral-300);
+
+  --ui-alert-primary-solid-bg:   var(--ui-palette-brand-500);
+  --ui-alert-primary-solid-fg:   #ffffff;
+  --ui-alert-primary-flat-bg:    var(--ui-palette-brand-100);
+  --ui-alert-primary-faded-bg:   var(--ui-palette-brand-50);
+  --ui-alert-primary-fg:         var(--ui-palette-brand-700);
+  --ui-alert-primary-border:     var(--ui-palette-brand-300);
+
+  --ui-alert-secondary-solid-bg: var(--ui-palette-neutral-600);
+  --ui-alert-secondary-solid-fg: #ffffff;
+  --ui-alert-secondary-flat-bg:  var(--ui-palette-neutral-100);
+  --ui-alert-secondary-faded-bg: var(--ui-palette-neutral-50);
+  --ui-alert-secondary-fg:       var(--ui-palette-neutral-700);
+  --ui-alert-secondary-border:   var(--ui-palette-neutral-300);
+
+  --ui-alert-success-solid-bg:   var(--ui-palette-success-500);
+  --ui-alert-success-solid-fg:   #ffffff;
+  --ui-alert-success-flat-bg:    var(--ui-palette-success-100);
+  --ui-alert-success-faded-bg:   var(--ui-palette-success-50);
+  --ui-alert-success-fg:         var(--ui-palette-success-700);
+  --ui-alert-success-border:     var(--ui-palette-success-300);
+
+  --ui-alert-warning-solid-bg:   var(--ui-palette-warning-500);
+  --ui-alert-warning-solid-fg:   #ffffff;
+  --ui-alert-warning-flat-bg:    var(--ui-palette-warning-100);
+  --ui-alert-warning-faded-bg:   var(--ui-palette-warning-50);
+  --ui-alert-warning-fg:         var(--ui-palette-warning-700);
+  --ui-alert-warning-border:     var(--ui-palette-warning-300);
+
+  --ui-alert-danger-solid-bg:    var(--ui-palette-error-500);
+  --ui-alert-danger-solid-fg:    #ffffff;
+  --ui-alert-danger-flat-bg:     var(--ui-palette-error-100);
+  --ui-alert-danger-faded-bg:    var(--ui-palette-error-50);
+  --ui-alert-danger-fg:          var(--ui-palette-error-700);
+  --ui-alert-danger-border:      var(--ui-palette-error-300);
 }

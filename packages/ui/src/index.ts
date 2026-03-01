@@ -103,6 +103,16 @@ export {
   type DividerOrientation,
 } from "./components/Divider";
 
+export {
+  Alert,
+  type AlertProps,
+  type AlertSlots,
+  type AlertColor,
+  type AlertVariant,
+  type AlertRadius,
+  type AlertSlotName,
+} from "./components/Alert";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,
