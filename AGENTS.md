@@ -1,170 +1,133 @@
-# AGENTS Guidelines for This Repository
+# AGENTS
 
-## 📋 Repository Overview
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-This is a **React/Next.js component library monorepo** built with:
-- **Turborepo** for build orchestration
-- **pnpm** as package manager
-- **TypeScript** with strict mode
-- **CSS variables + zero-runtime styling** (no CSS-in-JS)
-- **Spec-driven development** using GitHub Spec Kit as standard for feature specifications, planning, and task management
+## Language
 
-## 🧠 Context for AI Agents
+The user communicates in Spanish. Respond in Spanish. Code, props, file names, and commit messages follow English conventions.
 
-This repository has a `.specify/memory/constitution.md` file that serves as the **single source of truth** for AI agents. The constitution defines:
+## Commands
 
-- 📋 **Global standards**: Naming conventions, file structure, coding patterns
-- 🏗️ **Architecture decisions**: How components should be built
-- 📁 **File paths**: Where to read/write specifications
-- 🎯 **Feature structure**: How to organize feature directories (`{{ID}}-{{name}}`)
-- 🚫 **Prohibited patterns**: What NOT to do
-- ✅ **Definition of Done**: When a feature is complete
+```bash
+# Install dependencies
+pnpm install
 
-### 🔍 How to use the constitution
+# Development (all packages in watch mode)
+pnpm dev
 
-1. **Always read** `.specify/memory/constitution.md` first for context
-2. **Follow its rules** for all code generation and file operations
-3. **Refer to it** when unsure about conventions
-4. **Do not override** unless explicitly instructed
+# Build all packages
+pnpm build
 
-# Instructions for AI Agents (Copilot, Claude, Cursor)
+# Run unit tests (Vitest, packages/ui)
+pnpm test
 
-## 📁 Spec-Driven Development (SDD) Structure
+# Run a single unit test file
+cd packages/ui && pnpm vitest run src/components/Button/Button.test.tsx
 
-This project uses **Spec Kit** with a custom directory structure. Please follow these rules for all `/speckit.*` commands:
+# Unit tests in watch mode
+cd packages/ui && pnpm test:watch
 
-### 📂 Specification Files Location
+# Unit test coverage
+cd packages/ui && pnpm test:coverage
 
-- **Feature directory**: `.specify/specs/{SPEC_NAME}/`
-- **Spec file**: `.specify/specs/{SPEC_NAME}/spec.md`
-- **Plan file**: `.specify/specs/{SPEC_NAME}/plan.md`
-- **Tasks file**: `.specify/specs/{SPEC_NAME}/tasks.md`
-- **Research file**: `.specify/specs/{SPEC_NAME}/research.md`
-- **Contracts directory**: `.specify/specs/{SPEC_NAME}/contracts/`
+# E2E tests (Playwright, from apps/demo)
+pnpm test:e2e  # from root (not available — run from apps/demo)
+cd apps/demo && pnpm test:e2e
 
-### 📄 Memory and Configuration Files
+# Run a specific E2E spec
+cd apps/demo && npx playwright test e2e/specs/components/button.spec.ts
+cd apps/demo && npx playwright test --project=chromium --grep @input
 
-- **Constitution**: `.specify/memory/constitution.md`
-- **Templates**: `.specify/templates/`
+# Lint
+pnpm lint
 
-### 🚫 Prohibited Actions
+# Format
+pnpm format
 
-- **DO NOT** use the default path `specs/feat/`
-- **DO NOT** create files in the project root
-- **DO NOT** modify PowerShell scripts without confirmation
+# Storybook
+cd apps/storybook && pnpm dev  # runs on port 6006
+```
 
-### 🔍 Current Feature Example
+## Architecture
 
-If the current branch is `feat/008-layout-sidebar-hibrid`:
-- ID = `008`
-- name = `layout-sidebar-hibrid`
-- SPEC_NAME = {{ID}}-{{name}} = `008-layout-sidebar-hibrid`
-- Full path = `.specify/specs/008-layout-sidebar-hibrid/`
+This is a **Turborepo + pnpm workspaces** monorepo:
 
-#### 🛠️ Spec Workflow
+```
+packages/ui/        — Core component library (published as @tatians-react-ui-lib/ui)
+apps/demo/          — Vite + React app consuming the library (port 5173)
+apps/storybook/     — Storybook 7 documentation (port 6006)
+```
 
-#### Specifying & Planning Workflow
+### packages/ui structure
 
-When executing `/speckit.specify`, `/speckit.plan`, or `/speckit.tasks`:
-1. Extract ID and name from current branch (`feat/{SPEC_NAME}`) or ID-name (XXX-name) passed in the prompt
-2. Build path: `.specify/specs/{SPEC_NAME}/`
-3. Check if directory exists; create if needed
-4. Save/write files to that location
+```
+src/
+├── components/       — UI components (Button, Input, Checkbox, icons, ThemeProvider…)
+├── layout/           — Layout system (AppLayout, Sidebar, Topbar, Content, Footer)
+├── tokens/           — CSS token files (primitives, semantic-light, semantic-dark, spacing…)
+├── styles.css        — Single CSS entry point (@imports all token files)
+└── index.ts          — Public API (all exports)
+```
 
-#### Implementation Workflow
+Build output (via **tsup**): `dist/index.js` (ESM), `dist/index.cjs` (CJS), `dist/index.d.ts`, `dist/styles.css`.
 
-When executing `/speckit.implement` or the activity es implementation you must do the following.
-The user must pass the ID-name or SPEC_NAME (XXX-name) in the prompt, you cannot extract it from the branch name.
+### Component structure (mandatory)
 
-**PHASE 1 – Analysis**
-- Read and analyze file .specify\memory\constitution.md
-- Parse .specify\specs\{SPEC_NAME}\spec.md
-- Read and analyze all files within the directory .specify\specs\{SPEC_NAME}
-- Extract acceptance criteria as checklist
-- Parse plan.md
-- Extract architecture constraints
-- Read data-model.md
-- Read files in contracts folders
-- Read \checklists\requirements.md
-- Parse tasks.md
-- Build ordered execution graph
+Each component lives in its own directory:
 
-**PHASE 2 – Git Branching**
-Implementations of a spec should always be done in a spec feat/{SPEC_NAME} branch.
-If we are not on the spec branch (we are on master or develop) we must create the spec branch: 
-- Create branch feat/{SPEC_NAME}
-- Checkout to feat/{SPEC_NAME}
-- Work on feat/{SPEC_NAME}
+```
+components/ComponentName/
+├── ComponentName.tsx          # Main component (no React.FC — use plain functions)
+├── ComponentName.css          # Plain CSS with BEM classes (ui-component, ui-component--modifier)
+├── ComponentName.stories.tsx  # Storybook stories
+├── ComponentName.test.tsx     # Vitest unit tests
+└── index.ts                   # Re-export with "use client" directive
+```
 
-**PHASE 3 – Implementation**
-1. Execute ordered execution graph 
-2. For each task:
-- Implement code
-- Run static reasoning validation
-- Validate against spec acceptance criteria
-- Create/update tests
-- Mark task complete
+Complex components may add `types.ts`, `use*.ts` hooks, or utility files.
 
-**PHASE 4 – Validation**
-- Ensure 100% acceptance criteria coverage
-- Ensure no failing tests
-- Ensure no unused code
-- Ensure no TODOs remain
+### Design Token system
 
-If a requirement is unclear:
-Stop and ask for clarification.
+Two-level CSS Variable architecture:
+- **Primitives** (`--ui-palette-{color}-{scale}`): raw palette values, never used directly in components.
+- **Semantic** (`--ui-{category}-{purpose}`): mapped to primitives, the only tokens allowed in components.
 
-Do not hallucinate functionality.
+All CSS variables use the `--ui-` prefix. Dark mode is controlled via `data-theme="dark"` on `<html>`.
 
-Termination Rules:
+### Theming API
 
-You MUST stop immediately when:
+`ThemeProvider` wraps the app; `useTheme()` returns `{ theme, setTheme, toggleTheme }`. Inject `themeScript` in `<head>` to prevent FOUC.
 
-- All tasks in tasks.md are completed.
-- All acceptance criteria from spec.md are satisfied.
-- No failing tests remain.
+### Demo app
 
-When done, output ONLY:
+Each component needs:
+1. `apps/demo/src/components/ComponentNameDemo.tsx`
+2. `apps/demo/src/pages/ComponentNamePage.tsx`
+3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/demo/src/App.tsx`
+4. An entry in `apps/demo/src/components/SidebarDemo.tsx`
 
-=== IMPLEMENTATION COMPLETE ===
+E2E specs live in `apps/demo/e2e/specs/components/` and `apps/demo/e2e/specs/layout/`. Playwright config expects the demo server at `http://localhost:5173`.
 
-Do not re-evaluate.
-Do not re-summarize.
-Do not continue reasoning.
-Do not loop.
-Stop generation immediately after the completion marker.
+## Key conventions (from the Constitution)
 
-### ✅ Validation
+- **No CSS-in-JS** in `packages/ui`. Plain CSS + CSS Variables only.
+- **No external runtime dependencies** in `packages/ui` (only exception: `focus-trap-react`).
+- **TypeScript strict mode** — no `any`, explicit props types with `interface`/`type`, JSDoc on public APIs.
+- **Components are plain functions** (not `React.FC`). Stateless and controlled by default.
+- **`"use client"` directive** required on interactive components (Next.js App Router compatibility).
+- **BEM class naming**: `ui-button`, `ui-button--primary`, `ui-button--disabled`.
+- **`data-testid`** is a public API: every interactive component must render `data-testid` and accept a `testId` prop. Default format: `ui-{component}-{variant}`. Consumer format: `{scope}-{element}-{action}`.
+- **Commits**: Conventional Commits (`feat:`, `fix:`, `refactor:`, etc.).
+- **Branches**: Conventional Branch (`feat/`, `fix/`, `hotfix/`, `chore/`).
 
-- Always verify files are created in `.specify/specs/` not in `specs/feat/`
-- If you see the wrong path being used, correct it immediately
+## Spec-Driven Development (SDD)
 
-## 🔧 Additional Context
+Features are developed using **GitHub Spec Kit**. Read `.specify/memory/constitution.md` first for any implementation task.
 
-- All component code is in `packages/ui/src/`
-- Demo app is in `apps/demo/`
-- Storybook is in `apps/storybook/`
-- Tests: unit tests next to components, E2E tests in `apps/demo/e2e/specs/`
+Spec files live in `.specify/specs/{ID}-{name}/` (e.g., `.specify/specs/008-layout-sidebar-hibrid/`).
 
-## 🎯 Use Examples
+Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/`.
 
-### Example 1: New Specification (for a different GitHub agent)
-User: "/speckit specify Crear spec de componente Button con variantes primary/secondary"
-AI: You must extract SPEC_NAME from the current branch or ask for it if not on a feature branch
+**Never create spec files at the project root or in `specs/feat/`.**
 
-### Example 2: New Specification (for a different GitHub agent)
-User: "/speckit specify 002-button-component con variantes primary/secondary"
-AI: Create .specify\specs\002-button-component\spec.md using .specify\templates\spec-template.md as template, replacing placeholders with the provided information.
-
-### Example 3: Implementation (for a different GitHub agent)
-User: "/speckit phase:implement 008-layout-sidebar-hibrid"
-AI: Use SPEC_NAME = "008-layout-sidebar-hibrid" → .specify/specs/008-layout-sidebar-hibrid/ → branch feat/008-layout-sidebar-hibrid → execute implementation following previous instructions.
-
-### **Error Handling**❗ Special Situations Handling
-
-- **If SPEC_NAME is not provided**: Ask explicitly "Which specification do you want to implement? (format: XXX-name)"
-- **If the branch does not exist**: Create it before implementing
-- **If any required file is missing**: Stop and report: "Missing file {file} in .specify/specs/{SPEC_NAME}/"
-
-### Skill required
-Use spec-kit-skill
+Implementation branches must match the spec: `feat/{ID}-{name}`.

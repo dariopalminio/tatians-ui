@@ -1,13 +1,133 @@
-# AGENTS Guidelines for This Repository
+# CLAUDE.md
 
-## Idioma
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-El usuario habla español, así que debes responder en español. Sin embargo, los nombres de archivos, comandos y convenciones de código deben seguir el formato en inglés definido en la constitución.
+## Language
 
-## Skills
+The user communicates in Spanish. Respond in Spanish. Code, props, file names, and commit messages follow English conventions.
 
-Obten los skills en .agents/skills folder. Estos skills definen tus capacidades, limitaciones y cómo debes interactuar con el entorno.
+## Commands
 
-## Instrucciones
+```bash
+# Install dependencies
+pnpm install
 
-Puedes encontrar las instrucciones de en el archivo AGENTS.md. Estas instrucciones te guiarán sobre cómo interactuar con el repositorio, cómo usar los comandos de Spec Kit y cómo seguir las convenciones definidas en la constitución.
+# Development (all packages in watch mode)
+pnpm dev
+
+# Build all packages
+pnpm build
+
+# Run unit tests (Vitest, packages/ui)
+pnpm test
+
+# Run a single unit test file
+cd packages/ui && pnpm vitest run src/components/Button/Button.test.tsx
+
+# Unit tests in watch mode
+cd packages/ui && pnpm test:watch
+
+# Unit test coverage
+cd packages/ui && pnpm test:coverage
+
+# E2E tests (Playwright, from apps/demo)
+pnpm test:e2e  # from root (not available — run from apps/demo)
+cd apps/demo && pnpm test:e2e
+
+# Run a specific E2E spec
+cd apps/demo && npx playwright test e2e/specs/components/button.spec.ts
+cd apps/demo && npx playwright test --project=chromium --grep @input
+
+# Lint
+pnpm lint
+
+# Format
+pnpm format
+
+# Storybook
+cd apps/storybook && pnpm dev  # runs on port 6006
+```
+
+## Architecture
+
+This is a **Turborepo + pnpm workspaces** monorepo:
+
+```
+packages/ui/        — Core component library (published as @tatians-react-ui-lib/ui)
+apps/demo/          — Vite + React app consuming the library (port 5173)
+apps/storybook/     — Storybook 7 documentation (port 6006)
+```
+
+### packages/ui structure
+
+```
+src/
+├── components/       — UI components (Button, Input, Checkbox, icons, ThemeProvider…)
+├── layout/           — Layout system (AppLayout, Sidebar, Topbar, Content, Footer)
+├── tokens/           — CSS token files (primitives, semantic-light, semantic-dark, spacing…)
+├── styles.css        — Single CSS entry point (@imports all token files)
+└── index.ts          — Public API (all exports)
+```
+
+Build output (via **tsup**): `dist/index.js` (ESM), `dist/index.cjs` (CJS), `dist/index.d.ts`, `dist/styles.css`.
+
+### Component structure (mandatory)
+
+Each component lives in its own directory:
+
+```
+components/ComponentName/
+├── ComponentName.tsx          # Main component (no React.FC — use plain functions)
+├── ComponentName.css          # Plain CSS with BEM classes (ui-component, ui-component--modifier)
+├── ComponentName.stories.tsx  # Storybook stories
+├── ComponentName.test.tsx     # Vitest unit tests
+└── index.ts                   # Re-export with "use client" directive
+```
+
+Complex components may add `types.ts`, `use*.ts` hooks, or utility files.
+
+### Design Token system
+
+Two-level CSS Variable architecture:
+- **Primitives** (`--ui-palette-{color}-{scale}`): raw palette values, never used directly in components.
+- **Semantic** (`--ui-{category}-{purpose}`): mapped to primitives, the only tokens allowed in components.
+
+All CSS variables use the `--ui-` prefix. Dark mode is controlled via `data-theme="dark"` on `<html>`.
+
+### Theming API
+
+`ThemeProvider` wraps the app; `useTheme()` returns `{ theme, setTheme, toggleTheme }`. Inject `themeScript` in `<head>` to prevent FOUC.
+
+### Demo app
+
+Each component needs:
+1. `apps/demo/src/components/ComponentNameDemo.tsx`
+2. `apps/demo/src/pages/ComponentNamePage.tsx`
+3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/demo/src/App.tsx`
+4. An entry in `apps/demo/src/components/SidebarDemo.tsx`
+
+E2E specs live in `apps/demo/e2e/specs/components/` and `apps/demo/e2e/specs/layout/`. Playwright config expects the demo server at `http://localhost:5173`.
+
+## Key conventions (from the Constitution)
+
+- **No CSS-in-JS** in `packages/ui`. Plain CSS + CSS Variables only.
+- **No external runtime dependencies** in `packages/ui` (only exception: `focus-trap-react`).
+- **TypeScript strict mode** — no `any`, explicit props types with `interface`/`type`, JSDoc on public APIs.
+- **Components are plain functions** (not `React.FC`). Stateless and controlled by default.
+- **`"use client"` directive** required on interactive components (Next.js App Router compatibility).
+- **BEM class naming**: `ui-button`, `ui-button--primary`, `ui-button--disabled`.
+- **`data-testid`** is a public API: every interactive component must render `data-testid` and accept a `testId` prop. Default format: `ui-{component}-{variant}`. Consumer format: `{scope}-{element}-{action}`.
+- **Commits**: Conventional Commits (`feat:`, `fix:`, `refactor:`, etc.).
+- **Branches**: Conventional Branch (`feat/`, `fix/`, `hotfix/`, `chore/`).
+
+## Spec-Driven Development (SDD)
+
+Features are developed using **GitHub Spec Kit**. Read `.specify/memory/constitution.md` first for any implementation task.
+
+Spec files live in `.specify/specs/{ID}-{name}/` (e.g., `.specify/specs/008-layout-sidebar-hibrid/`).
+
+Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/`.
+
+**Never create spec files at the project root or in `specs/feat/`.**
+
+Implementation branches must match the spec: `feat/{ID}-{name}`.
