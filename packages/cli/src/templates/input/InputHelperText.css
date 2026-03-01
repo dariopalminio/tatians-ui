@@ -1,0 +1,14 @@
+/* ===========================================================================
+   InputHelperText Component Styles
+   ========================================================================== */
+
+.ui-helper-text {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ui-fg-muted);
+  line-height: 1.4;
+}
+
+.ui-helper-text--error {
+  color: var(--ui-palette-error-700, #a82424);
+}

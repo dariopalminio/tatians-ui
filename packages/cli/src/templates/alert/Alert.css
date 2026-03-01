@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Alert Component
+   BEM: ui-alert, ui-alert--{modifier}, ui-alert__{element}
+   ========================================================================== */
+
+/* --- Base ---------------------------------------------------------------- */
+
+.ui-alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Color palette (sets component-scoped custom props) ------------------ */
+
+.ui-alert--color-default {
+  --_alert-solid-bg:   var(--ui-alert-default-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-default-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-default-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-default-faded-bg);
+  --_alert-fg:         var(--ui-alert-default-fg);
+  --_alert-border:     var(--ui-alert-default-border);
+}
+
+.ui-alert--color-primary {
+  --_alert-solid-bg:   var(--ui-alert-primary-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-primary-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-primary-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-primary-faded-bg);
+  --_alert-fg:         var(--ui-alert-primary-fg);
+  --_alert-border:     var(--ui-alert-primary-border);
+}
+
+.ui-alert--color-secondary {
+  --_alert-solid-bg:   var(--ui-alert-secondary-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-secondary-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-secondary-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-secondary-faded-bg);
+  --_alert-fg:         var(--ui-alert-secondary-fg);
+  --_alert-border:     var(--ui-alert-secondary-border);
+}
+
+.ui-alert--color-success {
+  --_alert-solid-bg:   var(--ui-alert-success-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-success-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-success-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-success-faded-bg);
+  --_alert-fg:         var(--ui-alert-success-fg);
+  --_alert-border:     var(--ui-alert-success-border);
+}
+
+.ui-alert--color-warning {
+  --_alert-solid-bg:   var(--ui-alert-warning-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-warning-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-warning-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-warning-faded-bg);
+  --_alert-fg:         var(--ui-alert-warning-fg);
+  --_alert-border:     var(--ui-alert-warning-border);
+}
+
+.ui-alert--color-danger {
+  --_alert-solid-bg:   var(--ui-alert-danger-solid-bg);
+  --_alert-solid-fg:   var(--ui-alert-danger-solid-fg);
+  --_alert-flat-bg:    var(--ui-alert-danger-flat-bg);
+  --_alert-faded-bg:   var(--ui-alert-danger-faded-bg);
+  --_alert-fg:         var(--ui-alert-danger-fg);
+  --_alert-border:     var(--ui-alert-danger-border);
+}
+
+/* --- Visual variants ----------------------------------------------------- */
+
+.ui-alert--variant-solid {
+  background-color: var(--_alert-solid-bg);
+  color: var(--_alert-solid-fg);
+  border: none;
+}
+
+.ui-alert--variant-bordered {
+  background-color: transparent;
+  color: var(--_alert-fg);
+  border: 1.5px solid var(--_alert-border);
+}
+
+.ui-alert--variant-flat {
+  background-color: var(--_alert-flat-bg);
+  color: var(--_alert-fg);
+  border: none;
+}
+
+.ui-alert--variant-faded {
+  background-color: var(--_alert-faded-bg);
+  color: var(--_alert-fg);
+  border: 1px solid var(--_alert-border);
+}
+
+/* --- Border radius ------------------------------------------------------- */
+
+.ui-alert--radius-none { border-radius: var(--ui-radius-none); }
+.ui-alert--radius-sm   { border-radius: var(--ui-radius-sm); }
+.ui-alert--radius-md   { border-radius: var(--ui-radius-md); }
+.ui-alert--radius-lg   { border-radius: var(--ui-radius-lg); }
+.ui-alert--radius-full { border-radius: var(--ui-radius-full); }
+
+/* --- Elements ------------------------------------------------------------ */
+
+.ui-alert__icon-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.ui-alert__icon {
+  display: block;
+}
+
+.ui-alert__main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-alert__title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.ui-alert__description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.ui-alert__close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--ui-space-xs);
+  border-radius: var(--ui-radius-sm);
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 150ms ease, background-color 150ms ease;
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.ui-alert__close-button:hover {
+  opacity: 1;
+  background-color: rgb(0 0 0 / 0.08);
+}
+
+.ui-alert__close-button:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}

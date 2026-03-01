@@ -1,0 +1,46 @@
+/* ===========================================================================
+   InputLabel Component Styles
+   ========================================================================== */
+
+.ui-label {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ui-fg-default);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.ui-label__required {
+  color: var(--ui-palette-error-700, #a82424);
+  margin-left: 4px;
+}
+
+.ui-label--outside { display: block; margin-bottom: 4px; }
+.ui-label--outside-top { display: block; margin-bottom: 8px; }
+.ui-label--outside-left { display: inline-flex; align-items: center; margin-right: 12px; margin-bottom: 0; }
+
+.ui-label--inside {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), font-size 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  background: var(--ui-bg-surface-raised, #ffffff);
+  padding: 0 4px;
+  font-size: 1rem;
+  color: var(--ui-fg-muted);
+  margin: 0;
+}
+
+.ui-label--inside.ui-label--floating {
+  top: 0;
+  transform: translateY(-50%) scale(0.75);
+  color: var(--ui-border-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-label--inside { transition: none; }
+}

@@ -5,9 +5,6 @@
  *
  * Commands:
  *   add <component>   Copy an AI-friendly component into ./components/ui/{component}/
- *
- * Supported components:
- *   button            AI-friendly stateless Button (variant, size, loading, disabled)
  */
 
 import { addCommand } from "./commands/add";
@@ -64,15 +61,31 @@ COMMANDS
 
 OPTIONS
   --name <Name>     Custom component name (any casing). Renames files and
-                    replaces "Button" tokens in the output. Default: "Button".
+                    replaces tokens in the output.
 
 COMPONENTS
   button            Stateless Button with variant, size, loading, disabled
+  button-group      Groups Button components horizontally (requires: button)
+  alert             Dismissible Alert with color, variant, slots
+  checkbox          Controlled Checkbox with size, color, radius
+  checkbox-group    Groups Checkbox items with shared state (requires: checkbox)
+  divider           Horizontal/vertical separator line
+  input             Input with variant, size, icons, loading, password toggle
+  modal             Focus-trapped Modal dialog (requires: focus-trap-react)
+  theme-provider    ThemeProvider + useTheme + anti-FOUC script
+  theme-toggle      Light/dark theme toggle button (requires: theme-provider)
+  close-icon        ✕ close / dismiss SVG icon
+  add-icon          + add / plus SVG icon
+  edit-icon         Pencil / edit SVG icon
+  trash-icon        Trash / delete SVG icon
+  menu-bar-icon     Hamburger menu SVG icon
 
 EXAMPLES
   npx tatians-ui add button
   npx tatians-ui add button --name MyButton
-  npx tatians-ui add button --name IconButton
+  npx tatians-ui add modal --name Dialog
+  npx tatians-ui add input --name SearchField
+  npx tatians-ui add close-icon --name XMark
   npx tatians-ui --help
   npx tatians-ui --version
 `);
