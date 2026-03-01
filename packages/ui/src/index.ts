@@ -79,6 +79,25 @@ export {
 } from "./components/CheckboxGroup";
 
 export {
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  useDisclosure,
+  type ModalProps,
+  type ModalContentProps,
+  type ModalHeaderProps,
+  type ModalBodyProps,
+  type ModalFooterProps,
+  type ModalSize,
+  type ModalPlacement,
+  type ModalScrollBehavior,
+  type ModalBackdrop,
+  type UseDisclosureReturn,
+} from "./components/Modal";
+
+export {
   Divider,
   type DividerProps,
   type DividerOrientation,

@@ -13,6 +13,7 @@ const navItems = [
   { path: '/checkbox', label: 'Checkbox', icon: '✅' },
   { path: '/checkbox-group', label: 'CheckboxGroup', icon: '☑️' },
   { path: '/divider', label: 'Divider', icon: '➖' },
+  { path: '/modal', label: 'Modal', icon: '🪟' },
 ];
 
 export function SidebarDemo() {
