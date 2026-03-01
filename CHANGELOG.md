@@ -5,6 +5,59 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-01 — feat/013-modal-component
+
+### Added
+
+- **Modal Component** (Feature 013): Accessible, composable dialog system built with `focus-trap-react`
+  - **5-piece composition API**: `Modal`, `ModalContent`, `ModalHeader`, `ModalBody`, `ModalFooter` — each exported individually from `@tatians-react-ui-lib/ui`
+  - **`isOpen` / `onOpenChange`**: Fully controlled pattern, consistent with the rest of the design system
+  - **Focus trap**: Uses `focus-trap-react` to confine keyboard navigation inside the dialog while it is open; returns focus to the trigger element on close
+  - **Inert background**: Wrapper overlay blocks pointer interaction with content behind the modal
+  - **10 sizes**: `xs` (320px) · `sm` (384px) · `md` (448px, default) · `lg` (512px) · `xl` (576px) · `2xl` (672px) · `3xl` (800px) · `4xl` (896px) · `5xl` (1024px) · `full`
+  - **6 placement options**: `auto` (center on desktop, bottom drawer on mobile) · `top` · `bottom` · `center` · `top-center` · `bottom-center`
+  - **3 backdrop variants**: `opaque` (default, semi-transparent dark) · `transparent` · `blur` (`backdrop-filter: blur`)
+  - **2 scroll behaviors**: `outside` (default — dialog grows naturally, wrapper scrolls) · `inside` (dialog is height-capped, `ModalBody` scrolls internally)
+  - **`isDismissable` prop**: Enables closing the modal by clicking outside (default `true`)
+  - **`isKeyboardDismissDisabled` prop**: Disables Escape-key dismissal when `true`
+  - **`testId` prop**: Default `data-testid="ui-modal"` on the wrapper and `"ui-modal-backdrop"` on the backdrop; both overridable
+  - **`ModalContent` render prop**: `children: (onClose: () => void) => ReactNode` — passes `onClose` to child components without prop drilling
+  - **Dev-mode validation**: Console warnings for invalid `size`, `placement`, `scrollBehavior`, or `backdrop` values, with safe fallbacks to defaults
+  - **Body scroll lock**: `document.body.style.overflow = "hidden"` while modal is open; restored on close
+  - **Accessibility (WCAG 2.2 AA)**:  `role="dialog"`, `aria-modal="true"` on the dialog; `aria-hidden="true"` on the backdrop; Escape key handling; focus returned to trigger on close
+  - **BEM CSS**: `.ui-modal-backdrop`, `.ui-modal-wrapper`, `.ui-modal`, `.ui-modal__header`, `.ui-modal__body`, `.ui-modal__footer` with size, placement, and scroll-behavior modifiers — zero CSS-in-JS, all tokens semantic
+  - **`prefers-reduced-motion`**: Disables transitions and animations on the backdrop and dialog
+  - **Next.js App Router compatible**: `"use client"` directive on all interactive files
+
+- **`useDisclosure` hook**: Lightweight state helper for toggling open/close UI — `{ isOpen, onOpen, onClose, onOpenChange, onToggle }` — exported from the package public API
+
+- **TypeScript types**: `ModalProps`, `ModalContentProps`, `ModalHeaderProps`, `ModalBodyProps`, `ModalFooterProps`, `ModalSize`, `ModalPlacement`, `ModalScrollBehavior`, `ModalBackdrop`, `UseDisclosureReturn`
+
+- **Storybook Documentation**: 6 stories — Default, Sizes, Placements, BackdropVariants, NonDismissable, ScrollInside
+
+- **Unit Tests**: 49 Vitest + React Testing Library tests
+  - Rendering: open/closed state, portal output, testId (default and custom)
+  - Accessibility: `role="dialog"`, `aria-modal`, `aria-hidden` on backdrop
+  - Dismissal: Escape key, outside click, `isDismissable=false`, `isKeyboardDismissDisabled=true`, `onClose` render prop
+  - Size variants: all 10 sizes + invalid fallback
+  - Placement variants: all 6 placements + invalid fallback
+  - Scroll behavior: `inside` class applied / not applied
+  - Backdrop variants: all 3 + invalid fallback
+  - `ModalContent` render prop, custom `className`
+  - `ModalHeader`, `ModalBody`, `ModalFooter`: BEM classes, custom `className`
+  - `useDisclosure`: all 5 returned functions
+
+- **Demo App**: New `/modal` route with 6 interactive sections — Basic, Sizes, Placements, Backdrop variants, Scroll behavior, Non-dismissable
+
+### Fixed
+
+- **Modal `scrollBehavior="outside"` — content escaping dialog frame**: The `.ui-modal` base rule had `max-height: calc(100vh - ...)` without `overflow: hidden`. With `scrollBehavior="outside"`, the dialog's flex children (header, body, footer) overflowed visually beyond the modal's border and background box, rendering directly over the browser window
+  - **Fix**: Removed `max-height` from `.ui-modal` base — the dialog now grows to its natural content height for `scroll-outside`
+  - **Fix**: Moved `max-height` + `overflow: hidden` exclusively to `.ui-modal--scroll-inside`, which is the only mode that requires a height-capped dialog
+  - **Fix**: Added `min-height: 0` to `.ui-modal--scroll-inside .ui-modal__body` — required for a flex child to shrink below its intrinsic content size in all browsers
+
+---
+
 ## [Unreleased] — 2026-03-01 — feat/012-divider-component
 
 ### Added
