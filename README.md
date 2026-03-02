@@ -72,8 +72,8 @@ pnpm storybook
 
 - **Monorepo**: Turborepo + pnpm workspaces
 - **Build**: tsup (library) + Vite (apps)
-- **Testing**: Vitest (unit) + Cypress (e2e)
-- **Documentation**: Storybook 7
+- **Testing**: Vitest (unit) + Playwright (e2e)
+- **Documentation**: Storybook
 - **Styling**: CSS Modules + CSS Variables
 - **Language**: TypeScript (strict mode)
 - **Accessibility**: WCAG 2.1 AA ready
