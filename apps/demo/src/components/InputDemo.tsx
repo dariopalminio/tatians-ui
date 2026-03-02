@@ -11,7 +11,41 @@ export function InputDemo() {
   const [search, setSearch] = useState("");
 
   return (
-    <section style={SECTION_STYLE} data-testid="input-demo-section">
+    <>
+      {/* AI-friendly micro guide */}
+      <section style={SECTION_STYLE} data-testid="ai-friendly-demo">
+        <h2>🤖 AI-friendly Input</h2>
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy a standalone <strong>Input</strong> into your project — no library
+            dependency needed. Edit freely with plain CSS and TypeScript.
+          </p>
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
+            <code>npx tatians-ui@latest add input</code>
+          </pre>
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Copies to <code style={{ fontSize: '0.8125rem' }}>./components/ui/input/</code>
+            {' '}· existing files are preserved on re-run.
+          </p>
+        </div>
+      </section>
+
+      <section style={SECTION_STYLE} data-testid="input-demo-section">
       <h2>Input Component</h2>
 
       <h3 style={{ marginTop: "1.5rem" }}>Basic Input</h3>
@@ -180,5 +214,6 @@ export function InputDemo() {
         <Input radius="full" placeholder="Full radius (pill)" aria-label="Full radius input" testId="demo-input-radius-full" />
       </div>
     </section>
+    </>
   );
 }

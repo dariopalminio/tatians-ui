@@ -15,6 +15,41 @@ const ROW_STYLE: React.CSSProperties = {
 export function MenuBarIconDemo() {
   return (
     <>
+      {/* AI-friendly micro guide */}
+      <section style={SECTION_STYLE} data-testid="ai-friendly-demo">
+        <h2>🤖 AI-friendly Icons</h2>
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy any of these standalone SVG icons into your project — no library dependency needed.
+          </p>
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
+            <code>{`npx tatians-ui@latest add add-icon
+npx tatians-ui@latest add edit-icon
+npx tatians-ui@latest add trash-icon
+npx tatians-ui@latest add close-icon
+npx tatians-ui@latest add menu-bar-icon`}</code>
+          </pre>
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Each icon copies to its own folder · rename with <code style={{ fontSize: '0.8125rem' }}>--name MyIcon</code>
+          </p>
+        </div>
+      </section>
+
       {/* Standalone Icons */}
       <section style={SECTION_STYLE} data-testid="menubar-icon-standalone-demo">
         <h2>MenuBarIcon — Standalone</h2>

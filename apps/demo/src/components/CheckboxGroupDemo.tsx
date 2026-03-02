@@ -14,6 +14,38 @@ export function CheckboxGroupDemo() {
 
   return (
     <div className="space-y-8 p-6">
+      {/* AI-friendly micro guide */}
+      <section data-testid="ai-friendly-demo">
+        <h2>🤖 AI-friendly CheckboxGroup</h2>
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy a standalone <strong>CheckboxGroup</strong> into your project. Requires the Checkbox component.
+          </p>
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
+            <code>npx tatians-ui@latest add checkbox-group</code>
+          </pre>
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Copies to <code style={{ fontSize: '0.8125rem' }}>./components/ui/checkbox-group/</code>
+            {' '}· run <code style={{ fontSize: '0.8125rem' }}>npx tatians-ui add checkbox</code> first.
+          </p>
+        </div>
+      </section>
+
       {/* Interactive Playground */}
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Interactive Playground</h2>

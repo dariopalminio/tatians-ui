@@ -65,6 +65,38 @@ const AlignRightIcon = () => (
 export function ButtonGroupDemo() {
   return (
     <>
+      {/* AI-friendly micro guide */}
+      <section style={SECTION_STYLE} data-testid="ai-friendly-demo">
+        <h2>🤖 AI-friendly ButtonGroup</h2>
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy a standalone <strong>ButtonGroup</strong> into your project. Requires the Button component.
+          </p>
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
+            <code>npx tatians-ui@latest add button-group</code>
+          </pre>
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Copies to <code style={{ fontSize: '0.8125rem' }}>./components/ui/button-group/</code>
+            {' '}· run <code style={{ fontSize: '0.8125rem' }}>npx tatians-ui add button</code> first.
+          </p>
+        </div>
+      </section>
+
       {/* Text Button Groups */}
       <section style={SECTION_STYLE} data-testid="section-button-group-text-demo">
         <h2>ButtonGroup — Text Buttons</h2>

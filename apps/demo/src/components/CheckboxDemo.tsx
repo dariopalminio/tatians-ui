@@ -11,6 +11,39 @@ export function CheckboxDemo() {
 
   return (
     <div className="space-y-8 p-6">
+      {/* AI-friendly micro guide */}
+      <section data-testid="ai-friendly-demo">
+        <h2>🤖 AI-friendly Checkbox</h2>
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy a standalone <strong>Checkbox</strong> into your project — no library
+            dependency needed. Edit freely with plain CSS and TypeScript.
+          </p>
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
+            <code>npx tatians-ui@latest add checkbox</code>
+          </pre>
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Copies to <code style={{ fontSize: '0.8125rem' }}>./components/ui/checkbox/</code>
+            {' '}· existing files are preserved on re-run.
+          </p>
+        </div>
+      </section>
+
       <div className="space-y-4">
         <h2 className="text-xl font-bold">Interactive Playground</h2>
         <div className="flex gap-4 p-4 border rounded-lg items-center bg-white dark:bg-zinc-900">

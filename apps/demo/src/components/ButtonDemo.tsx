@@ -15,31 +15,35 @@ const ROW_STYLE: React.CSSProperties = {
 export function ButtonDemo() {
   return (
     <>
-      {/* Color variants */}
-      <section style={SECTION_STYLE} data-testid="color-variants-demo">
+      {/* AI-friendly micro guide */}
+      <section style={SECTION_STYLE} data-testid="ai-friendly-demo">
         <h2>🤖 AI-friendly Button</h2>
-        <div style={ROW_STYLE}>
-          <p style={{ color: 'var(--ui-fg-muted)', marginBottom: '0.75rem', fontSize: '0.875rem' }}>
-            A standalone, editable Button component you can copy into your project with one CLI command. No library dependency required — customize freely with plain CSS and TypeScript.
+        <div style={{
+          marginTop: '0.75rem',
+          padding: '0.875rem 1rem',
+          background: 'var(--ui-bg-muted)',
+          border: '1px solid var(--ui-border-default)',
+          borderRadius: '8px',
+          fontSize: '0.875rem',
+        }}>
+          <p style={{ margin: 0, color: 'var(--ui-fg-muted)' }}>
+            Copy a standalone <strong>Button</strong> into your project — no library
+            dependency needed. Edit freely with plain CSS and TypeScript.
           </p>
-          <p style={{ color: 'var(--ui-fg-muted)', marginBottom: '0.75rem', fontSize: '0.875rem' }}>
-            Run the following command in your project to copy the AI-friendly Button:
-          </p>
-          <pre
-            style={{
-              background: 'var(--ui-bg-muted)',
-              border: '1px solid var(--ui-border-default)',
-              borderRadius: '8px',
-              padding: '1rem',
-              fontSize: '0.875rem',
-              overflowX: 'auto',
-            }}
-          >
+          <pre style={{
+            margin: '0.625rem 0 0',
+            padding: '0.5rem 0.75rem',
+            background: 'var(--ui-bg-surface-raised)',
+            border: '1px solid var(--ui-border-subtle)',
+            borderRadius: '6px',
+            fontSize: '0.875rem',
+            overflowX: 'auto',
+          }}>
             <code>npx tatians-ui@latest add button</code>
           </pre>
-          <p style={{ color: 'var(--ui-fg-muted)', marginTop: '0.75rem', fontSize: '0.875rem' }}>
-            Files are copied to <code>./components/ui/button/</code>. Existing files are preserved —
-            safe to re-run after updates.
+          <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
+            Copies to <code style={{ fontSize: '0.8125rem' }}>./components/ui/button/</code>
+            {' '}· existing files are preserved on re-run.
           </p>
         </div>
       </section>
