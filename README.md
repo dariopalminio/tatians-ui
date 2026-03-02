@@ -74,7 +74,7 @@ pnpm storybook
 - **Build**: tsup (library) + Vite (apps)
 - **Testing**: Vitest (unit) + Playwright (e2e)
 - **Documentation**: Storybook
-- **Styling**: CSS Modules + CSS Variables
+- **Styling**: CSS Plano + CSS Variables
 - **Language**: TypeScript (strict mode)
 - **Accessibility**: WCAG 2.1 AA ready
 
