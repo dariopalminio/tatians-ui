@@ -15,8 +15,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Conversiones de case** automáticas: cualquier formato de entrada (`my-card`, `myCard`, `MyCard`) se normaliza a PascalCase + kebab-case
   - **Merge strategy**: si un archivo ya existe, se omite; seguro de re-ejecutar sin sobrescribir customizaciones
   - **Validación**: nombre vacío o inválido (no PascalCase) termina con error descriptivo + `exit(1)`
-  - **Template `Button`**: componente AI-friendly stateless con `variant`, `size`, `loading`, `disabled`, `testId`, compatible con Next.js App Router (`"use client"`)
   - Sin dependencias runtime nuevas — usa solo `fs` y `String.prototype.replace`
+
+- **Templates AI-friendly para todos los componentes** (`packages/ui/src/templates/`): cada componente del sistema de diseño tiene ahora su template copiable vía CLI
+  - `npx tatians-ui@latest add alert` → `components/ui/alert/`
+  - `npx tatians-ui@latest add button` → `components/ui/button/`
+  - `npx tatians-ui@latest add button-group` → `components/ui/button-group/` (requires: `button`)
+  - `npx tatians-ui@latest add checkbox` → `components/ui/checkbox/`
+  - `npx tatians-ui@latest add checkbox-group` → `components/ui/checkbox-group/` (requires: `checkbox`)
+  - `npx tatians-ui@latest add divider` → `components/ui/divider/`
+  - `npx tatians-ui@latest add input` → `components/ui/input/`
+  - `npx tatians-ui@latest add modal` → `components/ui/modal/` (requires: `npm install focus-trap-react`)
+  - `npx tatians-ui@latest add add-icon` · `edit-icon` · `trash-icon` · `close-icon` · `menu-bar-icon` → cada icono en su propia carpeta; soporta `--name MyIcon`
+
+- **Demo app — AI-friendly micro guide** (`apps/demo/`): sección compacta `data-testid="ai-friendly-demo"` en todas las páginas de componentes
+  - Tarjeta contenida con `background: var(--ui-bg-muted)` y borde sutil
+  - Bloque `<pre>` diferenciado con `var(--ui-bg-surface-raised)` y padding reducido
+  - Nota de footer en línea única: ruta de destino y dependencias cuando aplica
+  - Cubre 9 rutas: `/button` · `/alert` · `/button-group` · `/checkbox` · `/checkbox-group` · `/divider` · `/input` · `/modal` · `/icons`
 
 ### Fixed
 
