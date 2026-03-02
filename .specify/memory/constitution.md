@@ -1,4 +1,4 @@
-﻿# Tatians React UI Library Constitution
+﻿# Tatians UI - Library Constitution
 
 ## 📜 Purpose
 
