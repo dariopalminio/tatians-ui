@@ -313,12 +313,12 @@ git checkout -b feat/xxx-feature
 ### 🔄 Flujo de Trabajo: Los "Slash Commands"
 
 El flujo de trabajo con SDD es el siguiente:
-
+```
 📝 SPEC (qué)      →  🧠 PLAN (cómo)    →  ✅ TASKS (desglose)    →  💻 IMPLEMENTACIÓN
      ↑                      ↑                        ↑                          ↑
      └── Tú escribes        └── IA planifica        └── IA desglosa            └── IA ejecuta
           (historias)            (arquitectura)          (tareas atómicas)          (código)
-
+```
 Una vez inicializado, abrirás tu chat de IA (ej. GitHub Copilot Chat en VS Code) y usarás los siguientes comandos en orden.
 ⚠️ Nota Importante sobre Rutas: Como discutimos, para evitar que la IA cree archivos en lugares incorrectos (ej. /specs/feat/), asegúrate de tener abierto el archivo relevante en tu editor o ser explícito en el prompt: "Usa la estructura estándar en .specify/specs/" [Contexto de conversación].
 
