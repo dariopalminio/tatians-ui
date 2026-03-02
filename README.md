@@ -6,7 +6,7 @@ Librería de componentes React y Next Js, diseñada como punto de partida para u
 ## 📦 Estructura
 
 ```
-tatians-react-ui-lib/
+tatians-ui/
 ├── packages/
 │   └── ui/                    # Main UI component library
 │       ├── src/
