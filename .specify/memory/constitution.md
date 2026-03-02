@@ -298,6 +298,30 @@ components/: Componentes pequeños y reutilizables (Button, Input, Icon)
 layout/: Componentes que definen la arquitectura de la página (AppLayout, Sidebar)
 hooks/: Lógica reutilizable
 
+### 🧠 AI-Friendly Templates System
+
+Para copiado de componentes se adopta la estrategia de **archivos físicos** + **string replacement ligero**.
+
+#### 📁 Filosofía
+
+Los templates de componentes utilizan **archivos físicos** (`.tsx`, `.css`, `.test.tsx`) en lugar de strings embebidos en código o Handlebars. Esto garantiza:
+
+- ✅ **Syntax highlighting** nativo en el IDE
+- ✅ **Type checking** durante el desarrollo de templates
+- ✅ **Legibilidad por IA** (el código es TypeScript/CSS real, no texto con interpolación)
+- ✅ **Cero dependencias** (sin motores de templates como Handlebars)
+- ✅ **Alineación con shadcn/ui** (estándar de la industria)
+
+#### 📂 Estructura de Templates
+
+```
+packages/cli/src/templates/component-name/
+├── {{componentName}}.tsx.template      ← Archivo TypeScript real
+├── {{componentName}}.css.template       ← CSS real
+├── {{componentName}}.test.tsx.template  ← Test real
+└── index.ts.template                    ← Barrel export real
+```
+
 ### Demostración en la demo app
 
 Garantizar que todos los componentes de la librería tengan una demostración funcional y accesible en la aplicación demo, facilitando su prueba, documentación y validación visual.

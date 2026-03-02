@@ -4,6 +4,7 @@ Librería de componentes React y Next Js, diseñada como punto de partida para u
 
 
 ## 📦 Estructura
+La estructura principal del proyecto es la siguiente:
 
 ```
 tatians-ui/
