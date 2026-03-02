@@ -1,6 +1,41 @@
 # Tatians UI
 
-Librería de componentes React y Next Js, diseñada como punto de partida para una librería de componentes para aplicaciones web.
+Librería de componentes React y Next Js, diseñada como punto de partida para una librería de componentes para aplicaciones web y AI-Friendly.
+
+**Visión**:
+"Las librerías UI tradicionales fueron diseñadas para humanos, no para IA. Tatians UI rediseña la relación entre desarrollador, librería e IA, haciendo que el código sea visible, editable y comprensible por agentes autónomos."
+
+## ❌ **El Problemas**
+
+- **Código invisible** – Componentes en `node_modules` (minificados). La IA no puede ver su funcionamiento interno.
+
+- **APIs complejas** – Cientos de props por componente que la IA debe "adivinar".
+
+- **CSS-in-JS runtime** – Estilos que dependen de lógica en ejecución. La IA no puede optimizarlos.
+
+- **Código "alquilado"** – El código es de la librería, no del desarrollador. La IA no puede modificarlo directamente.
+
+- **IA no aprende** – La IA solo ve patrones de *uso*, no patrones de *implementación*.
+
+- **Overrides complejos** – Modificar componentes requiere luchar contra estilos encapsulados.
+
+- **Tree-shaking ineficiente** – La IA no puede optimizar código que no entiende.
+
+- **🐢 Pérdida de tiempo en UI** – Desarrolladores invierten horas en ajustar, overridear y luchar contra librerías en lugar de construir valor de negocio.
+
+
+## ✅ **La Solución**
+
+| Problema | Solución |
+|----------|----------|
+| Código invisible | Archivos fuente visibles y editables |
+| APIs complejas | API mínima y predecible |
+| CSS-in-JS runtime | CSS plano + tokens (zero runtime) |
+| Código "alquilado" | Componentes copiables (`npx tatians-ui add`) |
+| IA no aprende | IA puede leer implementación real |
+| Overrides complejos | Edición directa del código fuente |
+| Tree-shaking ineficiente | Código optimizable por IA |
+| 🐢 Tiempo perdido en UI | El desarrollador se enfoca en negocio, no en luchar con la librería |
 
 
 ## 📦 Estructura
