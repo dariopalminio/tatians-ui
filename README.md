@@ -1,4 +1,4 @@
-# Tatians React UI Library — Production Monorepo
+# Tatians UI
 
 Librería de componentes React y Next Js, diseñada como punto de partida para una librería de componentes para aplicaciones web.
 
