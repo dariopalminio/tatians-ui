@@ -268,16 +268,16 @@ Cada workspace tiene su propio package.json, tsconfig.json, scripts.
 ### Component Structure Standardized
 
 Cada componente DEBE seguir esta estructura base:
-
+```
     components/ComponentName/
     ├── ComponentName.tsx          # Componente principal
     ├── ComponentName.css          # Estilos (si aplica)
     ├── ComponentName.stories.tsx  # Storybook docs
     ├── ComponentName.test.tsx     # Vitest tests
     └── index.ts                   # Exportación con "use client"
-
+```
 Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), se permiten archivos adicionales:
-
+```
     components/ComponentName/
     ├── ComponentName.tsx          # Componente principal
     ├── ComponentName.css          # Estilos (si aplica)
@@ -287,7 +287,7 @@ Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), s
     ├── use*.ts                    # Hooks relacionados (opcional)
     ├── *.ts                       # Utilidades asociadas (opcional)
     └── index.ts                   # Exportación con "use client"
-
+```
 Para componentes simples, los tipos pueden vivir dentro del `.tsx` principal. Los archivos adicionales se justifican cuando mejoran la legibilidad y la reutilización.
 
 Para hooks de la librería que no están acoplados a un componente específico, se pueden organizar en una carpeta `hooks/` dentro de `packages/ui/src/`.
@@ -304,6 +304,7 @@ Garantizar que todos los componentes de la librería tengan una demostración fu
 
 Cada componente nuevo ComponentName DEBE tener una demostración implementada en `apps/demo/src/components/`, una página dedicada en `apps/demo/src/pages/` para mostrar su uso y una entrada 'Route' en apps/demo/src/App.tsx.
 
+```
 apps/demo/src/
 ├── components/
 │   └── ComponentNameDemo.tsx      # Componente de demostración
@@ -311,7 +312,7 @@ apps/demo/src/
 ├── pages/
 │   ├── ComponentNamePage.tsx # Página de demostración
 ├── App.tsx              # Rutas y menú lateral
-
+```
 
 Requisitos:
 * Cada componente tiene una entrada única en el menú lateral (una entrada 'Route' en `apps/demo/src/App.tsx`) que apunta a su página de demostración.
@@ -333,7 +334,7 @@ Build output generado por tsup:
 - Styles: `dist/styles.css` (todos los tokens y estilos de componentes)
 
 ### Feature directory structure (as defined in constitution) for Spec Driven Development
-
+```
 .specify/specs/{{ID}}-{{name}}/
 ├── spec.md # Requirements and user stories
 ├── plan.md # Technical plan
@@ -342,7 +343,7 @@ Build output generado por tsup:
 └── contracts/ # TypeScript interfaces
 ├── ComponentProps.ts
 └── ComponentClasses.ts
-
+```
 ## Development Workflow
 
 ### Code Quality Gates
