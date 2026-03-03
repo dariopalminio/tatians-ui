@@ -117,6 +117,7 @@ export {
 export {
   AppLayout,
   type AppLayoutProps,
+  type SidebarMode,
   useLayoutContext,
   type LayoutContextValue,
   type Breakpoint,
