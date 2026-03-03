@@ -1,6 +1,6 @@
 # Tasks: Refactor de Layout y Sidebar por Composición
 
-**Input**: Design documents from `.specify/specs/feat/018-refactor-layout-sidebar/`  
+**Input**: Design documents from `.specify/specs/018-refactor-layout-sidebar/`  
 **Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/layout-sidebar-api.yaml`
 
 **Tests**: Incluidos porque el spec y la constitución exigen validación de comportamiento, accesibilidad y regresión.
@@ -18,7 +18,7 @@
 **Purpose**: Alinear baseline y estructura de trabajo para el refactor.
 
 - [X] T001 Crear branch baseline de cambios de layout y snapshot de comportamiento actual en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx` y `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [X] T002 Actualizar documentación de alcance en `.specify/specs/feat/018-refactor-layout-sidebar/spec.md` (confirmar `dropdown` fuera de scope en cada iteración).
+- [X] T002 Actualizar documentación de alcance en `.specify/feat/018-refactor-layout-sidebar/spec.md` (confirmar `dropdown` fuera de scope en cada iteración).
 - [X] T003 [P] Preparar esqueleto de carpetas por modo en `packages/ui/src/layout/Sidebar/modes/` (`SidebarPush/`, `SidebarOverlay/`, `SidebarIcon/`, `SidebarNone/`).
 
 ---
@@ -109,7 +109,7 @@
 
 - [X] T034 [US3] Incorporar adaptador temporal de compatibilidad en `packages/ui/src/layout/AppLayout/AppLayout.tsx` y `packages/ui/src/layout/AppLayout/types.ts`.
 - [X] T035 [US3] Implementar canal de diagnóstico interno y hook/adaptador de logger en `packages/ui/src/layout/diagnostics/diagnostics.ts` y `packages/ui/src/layout/AppLayout/AppLayout.tsx`.
-- [X] T036 [US3] Documentar migración de breaking changes en `.specify/specs/feat/018-refactor-layout-sidebar/quickstart.md` y `CHANGELOG.md`.
+- [X] T036 [US3] Documentar migración de breaking changes en `.specify/specs/018-refactor-layout-sidebar/quickstart.md` y `CHANGELOG.md`.
 - [X] T037 [US3] Alinear documentación técnica en `doc/architecture/layout-system.md` con arquitectura final sin dropdown en 018.
 
 **Checkpoint**: Todas las historias completas, independientes y mantenibles.

@@ -1,7 +1,7 @@
 # Implementation Plan: Refactor de Layout y Sidebar por Composición
 
 **Branch**: `feat/018-refactor-layout-sidebar` | **Date**: 2026-03-03 | **Spec**: [spec.md](./spec.md)
-**Input**: Feature specification from `.specify/specs/feat/018-refactor-layout-sidebar/spec.md`
+**Input**: Feature specification from `.specify/specs/018-refactor-layout-sidebar/spec.md`
 
 **Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
 
@@ -47,7 +47,7 @@ Refactorizar el sistema actual de layout/sidebar hacia arquitectura por composic
 ### Documentation (this feature)
 
 ```text
-.specify/specs/feat/018-refactor-layout-sidebar/
+.specify/specs/018-refactor-layout-sidebar/
 ├── plan.md
 ├── spec.md
 ├── research.md

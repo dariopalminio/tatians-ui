@@ -79,7 +79,7 @@ Como mantenedor de la librería, quiero separar responsabilidades entre orquesta
 - **FR-004**: Los usuarios MUST poder abrir y cerrar la navegación en todos los modos donde aplique, mediante un mecanismo de interacción consistente.
 - **FR-005**: El sistema MUST aplicar cierre contextual únicamente en los modos que lo requieren, evitando cierres inesperados en modos no contextuales.
 - **FR-006**: El sistema MUST soportar expansión temporal de navegación únicamente para el modo `icon`.
-- **FR-007**: El sistema MAY introducir breaking changes en el contrato público del layout cuando exista mejora arquitectónica justificada, siempre que incluya guía de migración y ruta de transición verificable.
+- **FR-007**: El sistema MAY introducir breaking changes en el contrato público del layout cuando exista mejora arquitectónica justificada, siempre que incluya guía de migración y ruta de transición verificable (siempre se busca simplicidad para el consumidor).
 - **FR-008**: El sistema MUST garantizar que cada modo pueda validarse de forma independiente, con criterios de aceptación claros por flujo principal.
 - **FR-009**: El sistema MUST mantener una experiencia de navegación estable cuando el sidebar no está presente (`none`) o está oculto por estado.
 - **FR-010**: El sistema MUST establecer reglas de transición de estado determinísticas para evitar ambigüedad en interacciones concurrentes o rápidas.
