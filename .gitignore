@@ -34,12 +34,14 @@ storybook-static/
 .env
 .env.local
 .env.*.local
+.env*
 
 # Test coverage - Reportes de cobertura de tests
 coverage/
 
 # Temporary files
 temp_constitution.txt
+*.tmp
 
 # Playwright - archivos generados
 apps/demo/e2e/test-results/

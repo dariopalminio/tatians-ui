@@ -322,6 +322,31 @@ describe("AppLayout Component", () => {
     expect(screen.getByTestId("layout-invalid")).not.toHaveClass("ui-app-layout--has-sider");
   });
 
+  it("keeps compatibility testId contracts for layout and sidebar", () => {
+    render(
+      <AppLayout hasSider sidebarMode="push" testId="layout-contract">
+        <Sidebar testId="sidebar-contract">Contract Content</Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    expect(screen.getByTestId("layout-contract")).toBeInTheDocument();
+    expect(screen.getByTestId("sidebar-contract")).toBeInTheDocument();
+    expect(screen.getByTestId("sidebar-contract")).toHaveClass('ui-sidebar--push');
+  });
+
+  it("maps legacy mode values through temporary compatibility adapter", () => {
+    render(
+      <AppLayout hasSider sidebarMode={"persistent" as SidebarMode} testId="layout-legacy-mode">
+        <Sidebar testId="sidebar-legacy-mode">Legacy Content</Sidebar>
+      </AppLayout>
+    );
+
+    const sidebar = screen.getByTestId('sidebar-legacy-mode');
+    expect(sidebar).toBeInTheDocument();
+    expect(sidebar).toHaveClass('ui-sidebar--push');
+  });
+
   it("keeps sidebar closed/open actions as no-op when mode is none", () => {
     let captured: LayoutContextValue | null = null;
 

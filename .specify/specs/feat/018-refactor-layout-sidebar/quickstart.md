@@ -31,3 +31,10 @@
 - Tests de `packages/ui` en verde para layout/sidebar.
 - Demo funcional en los 4 modos del alcance.
 - Nota de migración actualizada cuando aplique breaking change.
+
+## 6) Migración (breaking-aware)
+- `dropdown` no forma parte de este feature: si se usaba experimentalmente, migrar temporalmente a `overlay` o `none`.
+- Para instrumentación de diagnósticos, usar `diagnosticSink` en `AppLayout` cuando se requiera observabilidad personalizada.
+- Validar integraciones consumidoras tras el refactor con:
+  - `sidebarMode` en conjunto soportado (`none`, `push`, `overlay`, `icon`)
+  - test IDs contractuales (`testId`) sin cambios de selector.

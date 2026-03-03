@@ -5,20 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — 2026-03-02 — feat/017-sidebar-refactor_sidebar_mode
+## [Unreleased] — 2026-03-03 — feat/018-refactor-layout-sidebar
+
+### Added
+
+- **Layout** (Feature 018): Added foundational composition primitives for sidebar architecture:
+  - `resolveSidebarMode` resolver to normalize requested mode and responsive effective mode.
+  - `useSidebar` shared hook for deterministic sidebar state transitions.
+  - Internal diagnostics channel (`UI001_INVALID_SIDEBAR_MODE`, `UI002_LEGACY_SIDEBAR_MODE`) with optional `diagnosticSink` adapter.
+  - Temporary compatibility adapter for legacy mode aliases (`persistent`, `floating`, `mini`) mapped to (`push`, `overlay`, `icon`).
+  - Mode-specific sidebar component scaffolds: `SidebarPush`, `SidebarOverlay`, `SidebarIcon`, `SidebarNone`.
+  - New layout E2E specs for mode switching and contextual interaction flows in demo app.
+
+### Changed
+
+- **Layout** (Feature 018): `AppLayout` now routes mode normalization and diagnostics through resolver/sink while preserving safe fallback to `none`.
+- **Layout** (Feature 018): Contextual closing behavior was consolidated with explicit contract (`supportsContextClose` + `closeSidebarContextual`) to scope `Escape`/outside-close only to contextual modes.
+- **Layout** (Feature 018): Public layout exports now include `resolveSidebarMode`, `useSidebar`, `DiagnosticEvent`, and `DiagnosticSink`.
+- **Docs** (Feature 018): Updated architecture documentation to keep `dropdown` out of scope for this feature iteration.
+- **Tests** (Feature 018): Stabilized layout E2E selectors and cleaned Sidebar test output noise related to React `act(...)` warnings.
 
 ### Breaking Changes
 
-- **Layout** (Feature 017): Renamed `sidebarMode` values in `AppLayout`:
+- **Layout** (Feature 018): Renamed `sidebarMode` values in `AppLayout`:
   - `"persistent"` → `"push"`
   - `"floating"` → `"overlay"`
   - `"mini"` → `"icon"`
   - `"none"` → `"none"` (sin cambios)
-- **Layout** (Feature 017): Runtime non-typed invalid values now fallback to `"none"`.
-
-### Changed
-
-- **Layout**: Updated `SidebarMode` contract, AppLayout/Sidebar/Topbar behavior, CSS modifiers, stories, tests, and demo selectors/content to use only `"push" | "overlay" | "icon" | "none"`.
+- **Layout** (Feature 018): Runtime non-typed invalid values now fallback to `"none"`.
+- **Layout** (Feature 018): `sidebarMode` contract in active APIs and demos is now `"push" | "overlay" | "icon" | "none"`.
 
 ## [2.0.0] — 2026-03-02 — feat/016-sidebar-modes
 

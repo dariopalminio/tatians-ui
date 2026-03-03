@@ -49,7 +49,6 @@ AppLayout (orquestador)
 │  │    case 'push':     → <SidebarPush sidebar={sidebar} />               │ │
 │  │    case 'overlay':  → <SidebarOverlay sidebar={sidebar} />            │ │
 │  │    case 'icon':     → <SidebarIcon sidebar={sidebar} />               │ │
-│  │    case 'dropdown': → <SidebarDropdown sidebar={sidebar} />           │ │
 │  │    case 'none':     → <SidebarNone />                                 │ │
 │  │  }                                                                     │ │
 │  └───────────────────────────────────────────────────────────────────────┘ │
@@ -99,13 +98,13 @@ AppLayout (orquestador)
 │  │                    COMPONENTES ESPECÍFICOS POR MODO                             ││
 │  ├─────────────────────────────────────────────────────────────────────────────────┤│
 │  │                                                                                   ││
-│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────┐ ││
-│  │  │ SidebarPush  │  │SidebarOverlay│  │  SidebarIcon │  │SidebarDropdown│  │None│ ││
-│  │  │              │  │              │  │              │  │              │  │    │ ││
-│  │  │  • Desplaza  │  │  • Flotante  │  │  • Compacto  │  │ • Menú desde │  │ N/A │ ││
-│  │  │  • Push      │  │  • Overlay   │  │  • Hover     │  │   topbar     │  │    │ ││
-│  │  │  • 280px     │  │  • Escape    │  │  • Tooltips  │  │ • Dropdown   │  │    │ ││
-│  │  └──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘  └────┘ ││
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────┐                 ││
+│  │  │ SidebarPush  │  │SidebarOverlay│  │  SidebarIcon │  │None│                 ││
+│  │  │              │  │              │  │              │  │    │                 ││
+│  │  │  • Desplaza  │  │  • Flotante  │  │  • Compacto  │  │ N/A│                 ││
+│  │  │  • Push      │  │  • Overlay   │  │  • Hover     │  │    │                 ││
+│  │  │  • 280px     │  │  • Escape    │  │  • Tooltips  │  │    │                 ││
+│  │  └──────────────┘  └──────────────┘  └──────────────┘  └────┘                 ││
 │  │                                                                                   ││
 │  └─────────────────────────────────────────────────────────────────────────────────┘│
 │                                           │                                           │
@@ -126,8 +125,8 @@ AppLayout (orquestador)
 │  │  │  • expandTemporarily() / collapseTemporarily()                              │││
 │  │  │                                                                              │││
 │  │  │  Eventos:                                                                    │││
-│  │  │  • Escape → close() (en overlay/dropdown)                                   │││
-│  │  │  • Clic fuera → close() (en overlay/dropdown)                               │││
+│  │  │  • Escape → close() (en overlay)                                             │││
+│  │  │  • Clic fuera → close() (en overlay)                                         │││
 │  │  └─────────────────────────────────────────────────────────────────────────────┘││
 │  └─────────────────────────────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────────────────────────────┘
@@ -222,7 +221,6 @@ AppLayout (orquestador)
 │  │  sidebarMode = 'overlay'→ <SidebarOverlay isOpen={isOpen}>       │ │
 │  │  sidebarMode = 'icon'   → <SidebarIcon isOpen={isOpen}           │ │
 │  │                              isExpanded={isExpanded}>             │ │
-│  │  sidebarMode = 'dropdown'→ <SidebarDropdown isOpen={isOpen}>     │ │
 │  │  sidebarMode = 'none'   → <SidebarNone />                        │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -251,7 +249,6 @@ packages/ui/src/layout/
 ├── 📁 SidebarPush                     # Modo push
 ├── 📁 SidebarOverlay                   # Modo overlay
 ├── 📁 SidebarIcon                      # Modo icon
-├── 📁 SidebarDropdown                  # Modo dropdown
 ├── 📁 SidebarNone                     # Modo none
 ├── 📁 hooks/
 │   ├── 📄 useSidebar.ts                       # Hook de lógica central
@@ -265,7 +262,7 @@ packages/ui/src/layout/
 |------|-----------------|---------|
 | **`useSidebar`** | Lógica de estado, apertura/cierre, eventos globales (Escape, clicks fuera) | `const { isOpen, open, close, toggle } = useSidebar()` |
 | **`SidebarBase`** | Estructura común a todos los sidebars (botón de cierre, contenedor) | `<SidebarBase mode="push" isOpen={isOpen}>` |
-| **`Sidebar{Mode}`** | Implementación específica del modo (push, overlay, icon, dropdown, none) | `<SidebarPush />`, `<SidebarOverlay />` |
+| **`Sidebar{Mode}`** | Implementación específica del modo (push, overlay, icon, none) | `<SidebarPush />`, `<SidebarOverlay />` |
 | **`AppLayout`** | Orquestador que une todo y expone API simple al usuario | `<AppLayout sidebarMode="push">` |
 
 ---
@@ -278,7 +275,7 @@ packages/ui/src/layout/
 | **2** | `push` | Sidebar desplaza el contenido | Dashboards, apps de productividad (Jira, Asana) |
 | **3** | `overlay` | Sidebar flotante sobre contenido | Mobile, paneles contextuales (ChatGPT, Notion móvil) |
 | **4** | `icon` | Sidebar colapsado a íconos con expansión hover | Editores (VS Code, Figma) |
-| **5** | `dropdown` | Menú desplegable desde topbar | Navegación simple, sitios con poco espacio |
+> Nota: `dropdown` se planifica en un feature independiente y queda fuera de alcance en la iteración 018.
 
 ---
 
@@ -315,12 +312,12 @@ interface UseSidebarReturn {
 
 ### Comportamiento por Modo
 
-| Método | `push` | `overlay` | `icon` | `dropdown` | `none` |
-|--------|--------|-----------|--------|------------|--------|
-| **open/close** | ✅ | ✅ | ✅ | ✅ | N/A |
-| **expandTemporarily** | ❌ | ❌ | ✅ | ❌ | N/A |
-| **Escape** | ❌ | ✅ | ❌ | ✅ | N/A |
-| **Clic fuera** | ❌ | ✅ | ❌ | ✅ | N/A |
+| Método | `push` | `overlay` | `icon` | `none` |
+|--------|--------|-----------|--------|--------|
+| **open/close** | ✅ | ✅ | ✅ | N/A |
+| **expandTemporarily** | ❌ | ❌ | ✅ | N/A |
+| **Escape** | ❌ | ✅ | ❌ | N/A |
+| **Clic fuera** | ❌ | ✅ | ❌ | N/A |
 
 ---
 
@@ -352,14 +349,6 @@ export const SidebarNone = () => null;
 // Se expande temporalmente por hover
 ```
 
-### 5. **SidebarDropdown**
-```tsx
-// Menú desplegable desde topbar
-// Similar a overlay pero en posición top
-```
-
----
-
 ## 🏢 **Componente `AppLayout` (API Pública)**
 
 El componente principal que expone la funcionalidad al usuario final.
@@ -369,7 +358,7 @@ El componente principal que expone la funcionalidad al usuario final.
 ```tsx
 interface AppLayoutProps {
   /** Modo de comportamiento del sidebar */
-  sidebarMode?: 'none' | 'push' | 'overlay' | 'icon' | 'dropdown';
+  sidebarMode?: 'none' | 'push' | 'overlay' | 'icon';
   
   /** Estado inicial (solo aplica en modos con sidebar) */
   defaultSidebarOpen?: boolean;
@@ -416,8 +405,8 @@ interface AppLayoutProps {
   <CodeEditor />
 </AppLayout>
 
-// Sitio con menú dropdown
-<AppLayout sidebarMode="dropdown">
+// Sitio sin sidebar
+<AppLayout sidebarMode="none">
   <PublicContent />
 </AppLayout>
 ```
@@ -434,7 +423,6 @@ El sistema transforma automáticamente los modos según el viewport para optimiz
 | **push** | push | push* | overlay |
 | **overlay** | overlay | overlay | overlay |
 | **icon** | icon | overlay | overlay |
-| **dropdown** | dropdown | dropdown | overlay |
 
 *`push*` en tablet: comportamiento configurable según preferencia de contenido
 
@@ -459,7 +447,7 @@ export const SidebarNuevoModo = ({ sidebar, children }) => {
 };
 
 // Paso 2: Actualizar tipo
-export type SidebarMode = 'none' | 'push' | 'overlay' | 'icon' | 'dropdown' | 'nuevo';
+export type SidebarMode = 'none' | 'push' | 'overlay' | 'icon' | 'nuevo';
 
 // Paso 3: Actualizar switch
 const renderSidebar = () => {

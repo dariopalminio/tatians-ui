@@ -160,6 +160,16 @@
   overflow-y: auto;
 }
 
+.ui-sidebar-mode {
+  min-height: 100%;
+}
+
+.ui-sidebar-mode--push,
+.ui-sidebar-mode--overlay,
+.ui-sidebar-mode--icon {
+  display: block;
+}
+
 /* ========== MOBILE DRAWER MODE ========== */
 
 .ui-sidebar--drawer {

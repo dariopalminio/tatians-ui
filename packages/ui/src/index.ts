@@ -129,5 +129,9 @@ export {
   type TopbarProps,
   Footer,
   type FooterProps,
+  resolveSidebarMode,
+  useSidebar,
+  type DiagnosticEvent,
+  type DiagnosticSink,
 } from "./layout";
 

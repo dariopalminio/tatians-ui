@@ -17,9 +17,9 @@
 
 **Purpose**: Alinear baseline y estructura de trabajo para el refactor.
 
-- [ ] T001 Crear branch baseline de cambios de layout y snapshot de comportamiento actual en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx` y `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [ ] T002 Actualizar documentación de alcance en `.specify/specs/feat/018-refactor-layout-sidebar/spec.md` (confirmar `dropdown` fuera de scope en cada iteración).
-- [ ] T003 [P] Preparar esqueleto de carpetas por modo en `packages/ui/src/layout/Sidebar/modes/` (`SidebarPush/`, `SidebarOverlay/`, `SidebarIcon/`, `SidebarNone/`).
+- [X] T001 Crear branch baseline de cambios de layout y snapshot de comportamiento actual en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx` y `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
+- [X] T002 Actualizar documentación de alcance en `.specify/specs/feat/018-refactor-layout-sidebar/spec.md` (confirmar `dropdown` fuera de scope en cada iteración).
+- [X] T003 [P] Preparar esqueleto de carpetas por modo en `packages/ui/src/layout/Sidebar/modes/` (`SidebarPush/`, `SidebarOverlay/`, `SidebarIcon/`, `SidebarNone/`).
 
 ---
 
@@ -29,15 +29,15 @@
 
 **⚠️ CRITICAL**: No iniciar US1/US2/US3 hasta cerrar esta fase.
 
-- [ ] T004 Definir tipos base de orquestación y reglas de modo en `packages/ui/src/layout/AppLayout/types.ts` (solo `none|push|overlay|icon`).
-- [ ] T005 [P] Implementar resolvedor puro `requestedMode -> effectiveMode` en `packages/ui/src/layout/AppLayout/resolveSidebarMode.ts`.
-- [ ] T006 [P] Implementar pruebas unitarias de resolvedor en `packages/ui/src/layout/AppLayout/resolveSidebarMode.test.ts`.
-- [ ] T007 Crear hook compartido de estado/transiciones en `packages/ui/src/layout/hooks/useSidebar.ts`.
-- [ ] T008 [P] Implementar pruebas unitarias de `useSidebar` (open/close/toggle/last-valid-action) en `packages/ui/src/layout/hooks/useSidebar.test.ts`.
-- [ ] T009 Integrar `useSidebar` y `resolveSidebarMode` en `packages/ui/src/layout/AppLayout/AppLayout.tsx` preservando compatibilidad interna.
-- [ ] T010 [P] Definir interfaz de diagnóstico interno en `packages/ui/src/layout/diagnostics/diagnostics.ts` (evento, severidad, code, env).
-- [ ] T011 [P] Implementar pruebas de diagnóstico/fallback en `packages/ui/src/layout/AppLayout/AppLayout.diagnostics.test.tsx`.
-- [ ] T012 Ajustar exports públicos en `packages/ui/src/layout/index.ts` y `packages/ui/src/layout/AppLayout/index.ts`.
+- [X] T004 Definir tipos base de orquestación y reglas de modo en `packages/ui/src/layout/AppLayout/types.ts` (solo `none|push|overlay|icon`).
+- [X] T005 [P] Implementar resolvedor puro `requestedMode -> effectiveMode` en `packages/ui/src/layout/AppLayout/resolveSidebarMode.ts`.
+- [X] T006 [P] Implementar pruebas unitarias de resolvedor en `packages/ui/src/layout/AppLayout/resolveSidebarMode.test.ts`.
+- [X] T007 Crear hook compartido de estado/transiciones en `packages/ui/src/layout/hooks/useSidebar.ts`.
+- [X] T008 [P] Implementar pruebas unitarias de `useSidebar` (open/close/toggle/last-valid-action) en `packages/ui/src/layout/hooks/useSidebar.test.ts`.
+- [X] T009 Integrar `useSidebar` y `resolveSidebarMode` en `packages/ui/src/layout/AppLayout/AppLayout.tsx` preservando compatibilidad interna.
+- [X] T010 [P] Definir interfaz de diagnóstico interno en `packages/ui/src/layout/diagnostics/diagnostics.ts` (evento, severidad, code, env).
+- [X] T011 [P] Implementar pruebas de diagnóstico/fallback en `packages/ui/src/layout/AppLayout/AppLayout.diagnostics.test.tsx`.
+- [X] T012 Ajustar exports públicos en `packages/ui/src/layout/index.ts` y `packages/ui/src/layout/AppLayout/index.ts`.
 
 **Checkpoint**: Base lista para implementar historias en paralelo.
 
@@ -51,20 +51,20 @@
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Agregar/actualizar pruebas de composición por modo en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
-- [ ] T014 [P] [US1] Agregar pruebas de clases/estados visuales por modo en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [ ] T015 [P] [US1] Añadir smoke E2E de cambio de modo y render base en `apps/demo/e2e/specs/layout/layout-modes.spec.ts`.
+- [X] T013 [P] [US1] Agregar/actualizar pruebas de composición por modo en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
+- [X] T014 [P] [US1] Agregar pruebas de clases/estados visuales por modo en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
+- [X] T015 [P] [US1] Añadir smoke E2E de cambio de modo y render base en `apps/demo/e2e/specs/layout/layout-modes.spec.ts`.
 
 ### Implementation for User Story 1
 
-- [ ] T016 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarPush/SidebarPush.tsx` + `index.ts`.
-- [ ] T017 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarOverlay/SidebarOverlay.tsx` + `index.ts`.
-- [ ] T018 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarIcon/SidebarIcon.tsx` + `index.ts`.
-- [ ] T019 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarNone/SidebarNone.tsx` + `index.ts`.
-- [ ] T020 [US1] Refactorizar `packages/ui/src/layout/Sidebar/Sidebar.tsx` para orquestar/renderizar componentes por modo (eliminar condicionales monolíticas redundantes).
-- [ ] T021 [US1] Ajustar estilos compartidos y por modo en `packages/ui/src/layout/Sidebar/Sidebar.css` y archivos CSS por modo si aplica.
-- [ ] T022 [US1] Actualizar demo de selector de modos en `apps/demo/src/pages/LayoutPage.tsx` para 4 modos (sin dropdown).
-- [ ] T023 [US1] Actualizar composición demo en `apps/demo/src/components/Layout.tsx` y `apps/demo/src/components/SidebarDemo.tsx`.
+- [X] T016 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarPush/SidebarPush.tsx` + `index.ts`.
+- [X] T017 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarOverlay/SidebarOverlay.tsx` + `index.ts`.
+- [X] T018 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarIcon/SidebarIcon.tsx` + `index.ts`.
+- [X] T019 [P] [US1] Implementar componente específico `packages/ui/src/layout/Sidebar/modes/SidebarNone/SidebarNone.tsx` + `index.ts`.
+- [X] T020 [US1] Refactorizar `packages/ui/src/layout/Sidebar/Sidebar.tsx` para orquestar/renderizar componentes por modo (eliminar condicionales monolíticas redundantes).
+- [X] T021 [US1] Ajustar estilos compartidos y por modo en `packages/ui/src/layout/Sidebar/Sidebar.css` y archivos CSS por modo si aplica.
+- [X] T022 [US1] Actualizar demo de selector de modos en `apps/demo/src/pages/LayoutPage.tsx` para 4 modos (sin dropdown).
+- [X] T023 [US1] Actualizar composición demo en `apps/demo/src/components/Layout.tsx` y `apps/demo/src/components/SidebarDemo.tsx`.
 
 **Checkpoint**: MVP funcional con 4 modos y sin dropdown.
 
@@ -78,17 +78,17 @@
 
 ### Tests for User Story 2
 
-- [ ] T024 [P] [US2] Añadir pruebas de cierre contextual (`Escape`, click fuera) en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
-- [ ] T025 [P] [US2] Añadir pruebas de interacción temporal `icon` en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [ ] T026 [P] [US2] Añadir prueba de ráfagas “última acción válida gana” en `packages/ui/src/layout/hooks/useSidebar.test.ts`.
-- [ ] T027 [P] [US2] Añadir E2E de interacciones contextuales en `apps/demo/e2e/specs/layout/sidebar-interactions.spec.ts`.
+- [X] T024 [P] [US2] Añadir pruebas de cierre contextual (`Escape`, click fuera) en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
+- [X] T025 [P] [US2] Añadir pruebas de interacción temporal `icon` en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
+- [X] T026 [P] [US2] Añadir prueba de ráfagas “última acción válida gana” en `packages/ui/src/layout/hooks/useSidebar.test.ts`.
+- [X] T027 [P] [US2] Añadir E2E de interacciones contextuales en `apps/demo/e2e/specs/layout/sidebar-interactions.spec.ts`.
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Consolidar listeners de cierre contextual en `packages/ui/src/layout/hooks/useSidebar.ts` y/o `packages/ui/src/layout/Sidebar/Sidebar.tsx` según diseño final.
-- [ ] T029 [US2] Garantizar activación de cierre contextual solo cuando `supportsContextClose=true` en `packages/ui/src/layout/AppLayout/resolveSidebarMode.ts` y `packages/ui/src/layout/hooks/useSidebar.ts`.
-- [ ] T030 [US2] Implementar regla determinística de ráfagas en `packages/ui/src/layout/hooks/useSidebar.ts`.
-- [ ] T031 [US2] Alinear apertura/cierre desde topbar en `packages/ui/src/layout/Topbar/Topbar.tsx`.
+- [X] T028 [US2] Consolidar listeners de cierre contextual en `packages/ui/src/layout/hooks/useSidebar.ts` y/o `packages/ui/src/layout/Sidebar/Sidebar.tsx` según diseño final.
+- [X] T029 [US2] Garantizar activación de cierre contextual solo cuando `supportsContextClose=true` en `packages/ui/src/layout/AppLayout/resolveSidebarMode.ts` y `packages/ui/src/layout/hooks/useSidebar.ts`.
+- [X] T030 [US2] Implementar regla determinística de ráfagas en `packages/ui/src/layout/hooks/useSidebar.ts`.
+- [X] T031 [US2] Alinear apertura/cierre desde topbar en `packages/ui/src/layout/Topbar/Topbar.tsx`.
 
 **Checkpoint**: US1 + US2 funcionales e independientes.
 
@@ -102,15 +102,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T032 [P] [US3] Añadir pruebas de aislamiento por modo en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [ ] T033 [P] [US3] Añadir pruebas de compatibilidad de API pública (testIds + contratos) en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
+- [X] T032 [P] [US3] Añadir pruebas de aislamiento por modo en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
+- [X] T033 [P] [US3] Añadir pruebas de compatibilidad de API pública (testIds + contratos) en `packages/ui/src/layout/AppLayout/AppLayout.test.tsx`.
 
 ### Implementation for User Story 3
 
-- [ ] T034 [US3] Incorporar adaptador temporal de compatibilidad en `packages/ui/src/layout/AppLayout/AppLayout.tsx` y `packages/ui/src/layout/AppLayout/types.ts`.
-- [ ] T035 [US3] Implementar canal de diagnóstico interno y hook/adaptador de logger en `packages/ui/src/layout/diagnostics/diagnostics.ts` y `packages/ui/src/layout/AppLayout/AppLayout.tsx`.
-- [ ] T036 [US3] Documentar migración de breaking changes en `.specify/specs/feat/018-refactor-layout-sidebar/quickstart.md` y `CHANGELOG.md`.
-- [ ] T037 [US3] Alinear documentación técnica en `doc/architecture/layout-system.md` con arquitectura final sin dropdown en 018.
+- [X] T034 [US3] Incorporar adaptador temporal de compatibilidad en `packages/ui/src/layout/AppLayout/AppLayout.tsx` y `packages/ui/src/layout/AppLayout/types.ts`.
+- [X] T035 [US3] Implementar canal de diagnóstico interno y hook/adaptador de logger en `packages/ui/src/layout/diagnostics/diagnostics.ts` y `packages/ui/src/layout/AppLayout/AppLayout.tsx`.
+- [X] T036 [US3] Documentar migración de breaking changes en `.specify/specs/feat/018-refactor-layout-sidebar/quickstart.md` y `CHANGELOG.md`.
+- [X] T037 [US3] Alinear documentación técnica en `doc/architecture/layout-system.md` con arquitectura final sin dropdown en 018.
 
 **Checkpoint**: Todas las historias completas, independientes y mantenibles.
 
@@ -120,11 +120,11 @@
 
 **Purpose**: Cierre de calidad transversal.
 
-- [ ] T038 [P] Ejecutar suite de tests layout unit/integration: `cd packages/ui && pnpm vitest run src/layout/**`.
-- [ ] T039 [P] Ejecutar E2E de layout en demo: `cd apps/demo && npx playwright test e2e/specs/layout`.
-- [ ] T040 Validar build de paquetes: `pnpm build`.
-- [ ] T041 Verificar accesibilidad base en flujos críticos de sidebar (focus trap/keyboard) en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
-- [ ] T042 Limpieza final de código/documentación y verificación de exports públicos en `packages/ui/src/index.ts`.
+- [X] T038 [P] Ejecutar suite de tests layout unit/integration: `cd packages/ui && pnpm vitest run src/layout/**`.
+- [X] T039 [P] Ejecutar E2E de layout en demo: `cd apps/demo && npx playwright test e2e/specs/layout`.
+- [X] T040 Validar build de paquetes: `pnpm build`.
+- [X] T041 Verificar accesibilidad base en flujos críticos de sidebar (focus trap/keyboard) en `packages/ui/src/layout/Sidebar/Sidebar.test.tsx`.
+- [X] T042 Limpieza final de código/documentación y verificación de exports públicos en `packages/ui/src/index.ts`.
 
 ---
 

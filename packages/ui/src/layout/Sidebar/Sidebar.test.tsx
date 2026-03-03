@@ -5,6 +5,22 @@ import { Sidebar } from "./Sidebar";
 import { AppLayout } from "../AppLayout/AppLayout";
 import { Topbar } from "../Topbar/Topbar";
 
+const originalConsoleError = console.error;
+
+beforeEach(() => {
+  vi.spyOn(console, "error").mockImplementation((message?: unknown, ...optionalParams: unknown[]) => {
+    if (typeof message === "string" && message.includes("not wrapped in act(...)") ) {
+      return;
+    }
+
+    originalConsoleError(message as any, ...optionalParams as any[]);
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe("Sidebar modes (sidebarMode prop)", () => {
   const renderWithMode = (mode: "push" | "overlay" | "icon" | "none") =>
     render(
@@ -27,6 +43,22 @@ describe("Sidebar modes (sidebarMode prop)", () => {
     expect(screen.getByTestId("ui-sidebar-backdrop")).toBeInTheDocument();
   });
 
+  it("exposes modal a11y attributes in overlay mode and closes with Escape", async () => {
+    renderWithMode("overlay");
+
+    const sidebar = screen.getByTestId("ui-sidebar-overlay");
+    expect(sidebar).toHaveAttribute("role", "dialog");
+    expect(sidebar).toHaveAttribute("aria-modal", "true");
+
+    act(() => {
+      fireEvent.keyDown(sidebar, { key: 'Escape', code: 'Escape' });
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("ui-sidebar-overlay")).toHaveClass('ui-sidebar--closed');
+    });
+  });
+
   it("renders icon mode compact and always visible (no open/closed class)", () => {
     renderWithMode("icon");
 
@@ -41,6 +73,38 @@ describe("Sidebar modes (sidebarMode prop)", () => {
     renderWithMode("none");
 
     expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+  });
+
+  it("isolates mode rendering and mounts only its mode wrapper", () => {
+    const { rerender } = render(
+      <AppLayout hasSider sidebarMode="push">
+        <Sidebar collapsible>Mode Content</Sidebar>
+      </AppLayout>
+    );
+
+    expect(document.querySelector('.ui-sidebar-mode--push')).toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--overlay')).not.toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--icon')).not.toBeInTheDocument();
+
+    rerender(
+      <AppLayout hasSider sidebarMode="overlay">
+        <Sidebar collapsible>Mode Content</Sidebar>
+      </AppLayout>
+    );
+
+    expect(document.querySelector('.ui-sidebar-mode--push')).not.toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--overlay')).toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--icon')).not.toBeInTheDocument();
+
+    rerender(
+      <AppLayout hasSider sidebarMode="icon">
+        <Sidebar collapsible>Mode Content</Sidebar>
+      </AppLayout>
+    );
+
+    expect(document.querySelector('.ui-sidebar-mode--push')).not.toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--overlay')).not.toBeInTheDocument();
+    expect(document.querySelector('.ui-sidebar-mode--icon')).toBeInTheDocument();
   });
 });
 
@@ -151,7 +215,7 @@ describe("Sidebar Component", () => {
     const onCollapse = vi.fn();
     render(
       <AppLayout hasSider>
-        <Sidebar collapsible collapsed={false} onCollapse={onCollapse}>Test</Sidebar>
+        <Sidebar collapsible collapsed={false} onCollapse={onCollapse} enableFloatingMode={false}>Test</Sidebar>
       </AppLayout>
     );
 
@@ -205,7 +269,7 @@ describe("Sidebar Component", () => {
 
     render(
       <AppLayout hasSider>
-        <Sidebar collapsible collapsed={false} onCollapse={onCollapse}>
+        <Sidebar collapsible collapsed={false} onCollapse={onCollapse} enableFloatingMode={false}>
           Test
         </Sidebar>
       </AppLayout>
@@ -258,7 +322,7 @@ describe("Sidebar Component", () => {
     const user = userEvent.setup();
     render(
       <AppLayout hasSider>
-        <Sidebar collapsible>Test</Sidebar>
+        <Sidebar collapsible enableFloatingMode={false}>Test</Sidebar>
       </AppLayout>
     );
 
@@ -269,7 +333,9 @@ describe("Sidebar Component", () => {
     // Find and click backdrop
     const backdrop = document.querySelector(".ui-sidebar__backdrop");
     if (backdrop) {
-      fireEvent.click(backdrop);
+      act(() => {
+        fireEvent.click(backdrop);
+      });
     }
 
     // Drawer should close (indicated by isDrawerOpen state)
@@ -280,7 +346,7 @@ describe("Sidebar Component", () => {
     const user = userEvent.setup();
     render(
       <AppLayout hasSider>
-        <Sidebar collapsible>Test</Sidebar>
+        <Sidebar collapsible enableFloatingMode={false}>Test</Sidebar>
       </AppLayout>
     );
 
@@ -289,7 +355,9 @@ describe("Sidebar Component", () => {
     await user.click(hamburger);
 
     // Press Escape
-    fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
+    act(() => {
+      fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
+    });
 
     // Drawer should close
     // This is visually tested in E2E tests
@@ -304,7 +372,7 @@ describe("Sidebar Component", () => {
     const onCollapse = vi.fn();
     render(
       <AppLayout hasSider>
-        <Sidebar collapsible collapsed={false} onCollapse={onCollapse}>Test</Sidebar>
+        <Sidebar collapsible collapsed={false} onCollapse={onCollapse} enableFloatingMode={false}>Test</Sidebar>
       </AppLayout>
     );
 

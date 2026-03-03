@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import type { DiagnosticSink } from '../diagnostics/diagnostics';
 
 /**
  * Sidebar display mode for AppLayout.
@@ -47,6 +48,11 @@ export interface AppLayoutProps {
    * Overrides the `--ui-sidebar-mini-width` CSS variable for this layout instance.
    */
   sidebarMiniWidth?: string | number;
+  /**
+   * Optional diagnostic sink to observe non-fatal runtime events (e.g. invalid sidebar mode fallback).
+   * When omitted, diagnostics use the default internal sink.
+   */
+  diagnosticSink?: DiagnosticSink;
 }
 
 export interface LayoutContextValue {
@@ -72,6 +78,8 @@ export interface LayoutContextValue {
   toggleSidebar: () => void;
   /** Closes the sidebar explicitly. No-op when `sidebarMode` is `"none"`. */
   closeSidebar: () => void;
+  /** Closes the sidebar only for contextual modes (e.g. overlay). */
+  closeSidebarContextual: () => void;
   /** Opens the sidebar explicitly. No-op when `sidebarMode` is `"none"`. */
   openSidebar: () => void;
   /**

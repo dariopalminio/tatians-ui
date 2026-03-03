@@ -10,13 +10,14 @@
 
 "use client";
 
-import { useState, useMemo, useCallback, useEffect, useRef, type CSSProperties } from 'react';
+import { useMemo, useEffect, type CSSProperties } from 'react';
 import { LayoutContext } from './LayoutContext';
 import { useBreakpoint } from './useBreakpoint';
-import { type AppLayoutProps, type SidebarMode } from './types';
+import { type AppLayoutProps } from './types';
+import { resolveSidebarMode } from './resolveSidebarMode';
+import { useSidebar } from '../hooks/useSidebar';
+import { defaultDiagnosticSink } from '../diagnostics/diagnostics';
 import './AppLayout.css';
-
-const ALLOWED_SIDEBAR_MODES: SidebarMode[] = ['push', 'overlay', 'icon', 'none'];
 
 /**
  * AppLayout - Root layout container with context provider
@@ -30,87 +31,42 @@ export function AppLayout({
   sidebarDefaultOpen = true,
   sidebarWidth,
   sidebarMiniWidth,
+  diagnosticSink,
 }: AppLayoutProps) {
-  const sidebarMode: SidebarMode = ALLOWED_SIDEBAR_MODES.includes(sidebarModeInput)
-    ? sidebarModeInput
-    : 'none';
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== 'development') {
-      return;
-    }
-
-    if (!ALLOWED_SIDEBAR_MODES.includes(sidebarModeInput)) {
-      console.warn(
-        `AppLayout: invalid sidebarMode "${String(sidebarModeInput)}". Falling back to "none".`
-      );
-    }
-  }, [sidebarModeInput]);
-
   // Detect current responsive breakpoint
   const breakpoint = useBreakpoint();
+  const modeResolution = useMemo(() => {
+    return resolveSidebarMode({
+      requestedMode: String(sidebarModeInput),
+      breakpoint,
+    });
+  }, [breakpoint, sidebarModeInput]);
+
+  const sidebarMode = modeResolution.resolvedMode;
   const hasActiveSidebar = hasSider && sidebarMode !== 'none';
 
-  const initialOpen = sidebarMode === 'icon' ? false : sidebarDefaultOpen;
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(hasActiveSidebar ? initialOpen : false);
-  const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(false);
-
-  // Reset open/expanded state when sidebar is disabled
-  useEffect(() => {
-    if (!hasActiveSidebar) {
-      setSidebarOpen(false);
-      setSidebarExpanded(false);
-    }
-  }, [hasActiveSidebar]);
-
-  const setSiderCollapsedCallback = useCallback((collapsed: boolean) => {
-    setSidebarOpen(!collapsed);
-  }, []);
-
-  const toggleSidebar = useCallback(() => {
-    if (!hasActiveSidebar) return;
-    setSidebarOpen((open) => !open);
-  }, [hasActiveSidebar]);
-
-  const closeSidebar = useCallback(() => {
-    if (!hasActiveSidebar) return;
-    setSidebarOpen(false);
-  }, [hasActiveSidebar]);
-
-  const openSidebar = useCallback(() => {
-    if (!hasActiveSidebar) return;
-    setSidebarOpen(true);
-  }, [hasActiveSidebar]);
-
-  // Close when mode is none; when returning from none, apply default open
-  const prevHasActiveRef = useRef(hasActiveSidebar);
+  const {
+    sidebarOpen,
+    sidebarExpanded,
+    toggleSidebar,
+    closeSidebar,
+    closeSidebarContextual,
+    openSidebar,
+    setSidebarExpanded,
+    setSiderCollapsed,
+  } = useSidebar({
+    hasActiveSidebar,
+    sidebarMode,
+    sidebarDefaultOpen,
+    supportsContextClose: modeResolution.supportsContextClose,
+  });
 
   useEffect(() => {
-    if (!hasActiveSidebar) {
-      setSidebarOpen(false);
-      setSidebarExpanded(false);
-    } else if (!prevHasActiveRef.current && hasActiveSidebar) {
-      const nextOpen = sidebarMode === 'icon' ? false : sidebarDefaultOpen;
-      setSidebarOpen(nextOpen);
-      setSidebarExpanded(false);
-    }
-    prevHasActiveRef.current = hasActiveSidebar;
-  }, [hasActiveSidebar, sidebarDefaultOpen, sidebarMode]);
-
-  // Close overlay sidebar with Escape key (US2)
-  useEffect(() => {
-    const shouldHandleEscape = hasActiveSidebar && (sidebarMode === 'overlay' || breakpoint === 'mobile');
-    if (!shouldHandleEscape || !sidebarOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSidebarOpen(false);
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [hasActiveSidebar, sidebarMode, breakpoint, sidebarOpen]);
+    const sink = diagnosticSink ?? defaultDiagnosticSink;
+    modeResolution.diagnostics.forEach((diagnostic) => {
+      sink(diagnostic);
+    });
+  }, [diagnosticSink, modeResolution.diagnostics]);
 
   const inlineStyles = useMemo(() => {
     const styles: Record<string, string> = {};
@@ -128,24 +84,26 @@ export function AppLayout({
   
   const contextValue = useMemo(() => ({
     siderCollapsed: hasActiveSidebar ? !sidebarOpen : null,
-    setSiderCollapsed: setSiderCollapsedCallback,
+    setSiderCollapsed,
     hasSider: hasActiveSidebar,
     breakpoint,
     sidebarMode,
     sidebarOpen,
     toggleSidebar,
     closeSidebar,
+    closeSidebarContextual,
     openSidebar,
     sidebarExpanded,
     setSidebarExpanded,
   }), [
     hasActiveSidebar,
     sidebarOpen,
-    setSiderCollapsedCallback,
+    setSiderCollapsed,
     breakpoint,
     sidebarMode,
     toggleSidebar,
     closeSidebar,
+    closeSidebarContextual,
     openSidebar,
     sidebarExpanded,
     setSidebarExpanded,

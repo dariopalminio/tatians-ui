@@ -10,3 +10,5 @@ export * from './Content';
 export * from './Footer';
 export * from './Sidebar';
 export * from './Topbar';
+export * from './hooks/useSidebar';
+export * from './diagnostics/diagnostics';

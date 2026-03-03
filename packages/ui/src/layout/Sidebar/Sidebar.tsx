@@ -16,6 +16,9 @@ import { useLayoutContext } from '../AppLayout/useLayoutContext';
 import { useSidebarFloating } from '../hooks/useSidebarFloating';
 import { Button } from '../../components/Button';
 import { CloseIcon, MenuBarIcon } from '../../components/icons';
+import { SidebarPush } from './modes/SidebarPush';
+import { SidebarOverlay } from './modes/SidebarOverlay';
+import { SidebarIcon } from './modes/SidebarIcon';
 import './Sidebar.css';
 
 export interface SidebarProps {
@@ -92,6 +95,7 @@ export function Sidebar({
         sidebarMode,
         sidebarOpen,
         closeSidebar,
+        closeSidebarContextual,
         sidebarExpanded,
         setSidebarExpanded,
     } = useLayoutContext();
@@ -223,16 +227,30 @@ export function Sidebar({
     };
 
     const handleBackdropClick = () => {
-        handleClose();
+        closeFloating();
+        closeSidebarContextual();
     };
 
     const handleEscapeKey = (e: React.KeyboardEvent) => {
         if (e.key === 'Escape' && isOpen) {
-            handleClose();
+            closeFloating();
+            closeSidebarContextual();
         }
     };
 
     const isCoarsePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
+    const renderModeContent = (content: ReactNode) => {
+        if (sidebarMode === 'overlay') {
+            return <SidebarOverlay>{content}</SidebarOverlay>;
+        }
+
+        if (sidebarMode === 'icon') {
+            return <SidebarIcon>{content}</SidebarIcon>;
+        }
+
+        return <SidebarPush>{content}</SidebarPush>;
+    };
 
     // Handle clicks inside sidebar
     const handleSidebarClick = (e: React.MouseEvent) => {
@@ -332,7 +350,7 @@ export function Sidebar({
                 {showFloatingBackdrop && (
                     <div
                         className="ui-sidebar__backdrop"
-                        onClick={() => setCollapsed(true)}
+                        onClick={handleBackdropClick}
                         aria-hidden="true"
                         data-testid="ui-sidebar-backdrop"
                     />
@@ -377,7 +395,7 @@ export function Sidebar({
                     <div className="ui-sidebar__content">
                         {closeButton}
                         <div className="ui-sidebar__body">
-                            {children}
+                            {renderModeContent(children)}
                         </div>
                     </div>
                 </aside>
@@ -408,7 +426,7 @@ export function Sidebar({
                     <div className="ui-sidebar__content">
                         {closeButton}
                         <div className="ui-sidebar__body">
-                            {children}
+                            {renderModeContent(children)}
                         </div>
                     </div>
                 </aside>
@@ -460,7 +478,7 @@ export function Sidebar({
                     <div className="ui-sidebar__content">
                         {closeButton}
                         <div className="ui-sidebar__body">
-                            {children}
+                            {renderModeContent(children)}
                         </div>
                     </div>
                 </aside>
