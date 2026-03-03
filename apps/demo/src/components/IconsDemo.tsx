@@ -12,7 +12,7 @@ const ROW_STYLE: React.CSSProperties = {
   marginTop: "0.75rem",
 };
 
-export function MenuBarIconDemo() {
+export function IconsDemo() {
   return (
     <>
       {/* AI-friendly micro guide */}

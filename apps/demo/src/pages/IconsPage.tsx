@@ -1,5 +1,5 @@
-import { MenuBarIconDemo } from '../components/MenuBarIconDemo';
+import { IconsDemo } from '../components/IconsDemo';
 
 export function IconsPage() {
-  return <MenuBarIconDemo />;
+  return <IconsDemo />;
 }
