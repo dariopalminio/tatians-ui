@@ -30,6 +30,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docs**: JSDoc annotations on all new props and `useLayoutContext()` return values.
 - **Storybook**: Stories for all 4 sidebar modes (`PersistentMode`, `FloatingMode`, `MiniMode`, `NoneMode`) and a `MigrationGuide` story.
 
+### Fixed
+
+- **Layout (Feature 016)**: Exported `SidebarMode` type from main package exports (`@tatians-react-ui-lib/ui`) for downstream consumption.
+- **E2E Tests**: Added `data-testid` attributes to checkbox demo controls (`checkbox-demo-control-disable`, `checkbox-demo-control-line-through`) to improve selector stability.
+- **E2E Tests**: Updated `CheckboxPage` page object to use `getByTestId()` instead of `nth()` selectors, improving robustness and maintainability.
+- **E2E Tests**: Fixed flaky test state management in `checkbox.spec.ts` — disable toggle now properly reset before each test case.
+- **Storybook**: Fixed TypeScript compilation errors in `AppLayout.stories.tsx` by adding required `children` prop to story `args` (Feature 016).
+
 ## [Unreleased] — 2026-03-01 — feat/015-ai-friendly-button
 
 ### Added

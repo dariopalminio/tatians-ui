@@ -1,15 +1,15 @@
-# Feature Specification: Modos de Sidebar en Layout - Push + None
+# Feature Specification: Modos de Sidebar en Layout - persistent + None
 
-**Feature Branch**: `016-sidebar-push-none`
+**Feature Branch**: `feat/016-sidebar-none-persistent-floating-modes`
 **Created**: 2026-03-02
-**Status**: Draft
-**Input**: Implementación inicial de modos de sidebar, comenzando con los casos más comunes: `push` (desplazamiento) y `none` (sin sidebar).
+**Status**: implemented
+**Input**: Implementación inicial de modos de sidebar, comenzando con los casos más comunes: `persistent` (desplazamiento) y `none` (sin sidebar) y `floating` básico.
 
 ---
 
 ## 🎯 **Visión General**
 
-Implementar los modos `push` y `none` para el sistema de Layout, estableciendo la base sobre la cual se construirán posteriormente los modos `overlay` e `icon`. Esta primera fase refactoriza el sistema actual eliminando el concepto `sidebarFloatingPinned` y estableciendo una API limpia y extensible.
+Implementar los modos `persistent` y `none` para el sistema de Layout, estableciendo la base sobre la cual se construirán posteriormente los modos `overlay` e `icon`. Esta primera fase refactoriza el sistema actual eliminando el concepto `sidebarFloatingPinned` y estableciendo una API limpia y extensible.
 
 ---
 
@@ -17,7 +17,7 @@ Implementar los modos `push` y `none` para el sistema de Layout, estableciendo l
 
 | Modo | Nombre Técnico | Descripción | Casos de Uso |
 |------|----------------|-------------|--------------|
-| **1** | `push` | Sidebar desplaza el contenido principal | Dashboards administrativos, apps de productividad (Jira, Asana) |
+| **1** | `persistent` | Sidebar desplaza el contenido principal | Dashboards administrativos, apps de productividad (Jira, Asana) |
 | **2** | `none` | Sin sidebar | Landing pages, sitios públicos, apps con navegación solo en topbar |
 
 *Los modos `overlay` e `icon` serán implementados en fases posteriores.*
@@ -26,9 +26,9 @@ Implementar los modos `push` y `none` para el sistema de Layout, estableciendo l
 
 ## 🧩 **Comportamiento Esperado**
 
-### **Modo `push` (Desplazamiento)**
+### **Modo `persistent` (Desplazamiento)**
 ```tsx
-<Layout sidebarMode="push">
+<Layout sidebarMode="persistent">
 ```
 
 **Apertura:**
@@ -65,7 +65,7 @@ Implementar los modos `push` y `none` para el sistema de Layout, estableciendo l
 
 ## 🔄 **Matriz de Interacciones**
 
-| Interacción | `push` | `none` |
+| Interacción | `persistent` | `none` |
 |-------------|--------|--------|
 | **Clic en ☰** | Abre sidebar | N/A |
 | **Botón ✕ en sidebar** | Cierra sidebar | N/A |
@@ -79,16 +79,16 @@ Implementar los modos `push` y `none` para el sistema de Layout, estableciendo l
 ```tsx
 interface LayoutProps {
   /** Modo de comportamiento del sidebar */
-  sidebarMode?: 'push' | 'none';
+  sidebarMode?: 'persistent' | 'none';
   
-  /** Estado inicial (abierto/cerrado) - solo aplica si sidebarMode='push' */
+  /** Estado inicial (abierto/cerrado) - solo aplica si sidebarMode='persistent' */
   defaultSidebarOpen?: boolean;
   
-  /** Control externo del estado - solo aplica si sidebarMode='push' */
+  /** Control externo del estado - solo aplica si sidebarMode='persistent' */
   sidebarOpen?: boolean;
   onSidebarOpenChange?: (open: boolean) => void;
   
-  /** Ancho del sidebar en modo push (default: 280px) */
+  /** Ancho del sidebar en modo persistent (default: 280px) */
   sidebarWidth?: number;
 }
 ```
@@ -96,8 +96,8 @@ interface LayoutProps {
 ### **Ejemplos de Uso**
 
 ```tsx
-// Dashboard con sidebar push
-<Layout sidebarMode="push" defaultSidebarOpen={true}>
+// Dashboard con sidebar persistent
+<Layout sidebarMode="persistent" defaultSidebarOpen={true}>
   <App />
 </Layout>
 
@@ -108,7 +108,7 @@ interface LayoutProps {
 
 // Dashboard con control externo
 <Layout 
-  sidebarMode="push"
+  sidebarMode="persistent"
   sidebarOpen={isOpen}
   onSidebarOpenChange={setIsOpen}
   sidebarWidth={320}
@@ -121,13 +121,13 @@ interface LayoutProps {
 
 ## 📱 **Comportamiento Responsive**
 
-| Breakpoint | `push` | `none` |
+| Breakpoint | `persistent` | `none` |
 |------------|--------|--------|
-| **Desktop (>1024px)** | push normal | none |
-| **Tablet (768-1024px)** | push normal* | none |
-| **Mobile (<768px)** | push normal* | none |
+| **Desktop (>1024px)** | persistent normal | none |
+| **Tablet (768-1024px)** | persistent normal* | none |
+| **Mobile (<768px)** | persistent normal* | none |
 
-*En futuras fases, el modo `push` podría convertirse automáticamente a `overlay` en móvil. Por ahora, se mantiene el comportamiento push en todos los tamaños.
+*En futuras fases, el modo `persistent` podría convertirse automáticamente a `overlay` en móvil. Por ahora, se mantiene el comportamiento persistent en todos los tamaños.
 
 ---
 
@@ -135,13 +135,13 @@ interface LayoutProps {
 
 ### **Fase 1: Estructura Base y Refactor**
 - [ ] Eliminar `sidebarFloatingPinned` y cualquier test asociado
-- [ ] Crear tipo `SidebarMode = 'push' | 'none'` (extensible para futuros modos)
+- [ ] Crear tipo `SidebarMode = 'persistent' | 'none'` (extensible para futuros modos)
 - [ ] Actualizar `LayoutContext` para manejar el nuevo estado
 - [ ] Migrar ejemplos en Storybook/demo a usar `sidebarMode`
 
-### **Fase 2: Modo `push`**
+### **Fase 2: Modo `persistent`**
 - [ ] Implementar desplazamiento de contenido mediante CSS (`flex` o `grid`)
-- [ ] Crear botón ☰ en topbar (condicional a modo `push`)
+- [ ] Crear botón ☰ en topbar (condicional a modo `persistent`)
 - [ ] Crear botón ✕ dentro del sidebar (esquina superior izquierda)
 - [ ] Implementar lógica de apertura/cierre controlada y no-controlada
 - [ ] Añadir prop `sidebarWidth` configurable
@@ -154,7 +154,7 @@ interface LayoutProps {
 
 ### **Fase 4: Testing y Documentación**
 - [ ] Tests unitarios para ambos modos (>80% cobertura)
-- [ ] Actualizar Storybook con ejemplos de `push` y `none`
+- [ ] Actualizar Storybook con ejemplos de `persistent` y `none`
 - [ ] Actualizar demo app con selector de modo
 - [ ] Documentar API y patrones de uso
 
@@ -162,7 +162,7 @@ interface LayoutProps {
 
 ## ✅ **Criterios de Aceptación**
 
-### **Para modo `push`:**
+### **Para modo `persistent`:**
 - [ ] Al hacer clic en ☰, sidebar se abre y contenido se desplaza
 - [ ] Al hacer clic en ✕, sidebar se cierra y contenido recupera espacio
 - [ ] El estado abierto/cerrado se puede controlar externamente
@@ -200,7 +200,7 @@ interface LayoutProps {
 
 | Concepto Anterior | Nuevo Concepto | Estado |
 |-------------------|----------------|--------|
-| `persistent` | `push` | ✅ Implementado |
+| `persistent` | `persistent` | ✅ Implementado |
 | `floating` | `overlay` | ⏱️ Futuro (spec 017) |
 | `mini` | `icon` | ⏱️ Futuro (spec 018) |
 | `none` | `none` | ✅ Implementado |
@@ -210,7 +210,7 @@ interface LayoutProps {
 
 ## 📈 **Métricas de Éxito**
 
-- **SC-001**: Usuarios pueden configurar layout con `sidebarMode="push"` o `sidebarMode="none"` mediante una única prop
+- **SC-001**: Usuarios pueden configurar layout con `sidebarMode="persistent"` o `sidebarMode="none"` mediante una única prop
 - **SC-002**: 0 referencias a `sidebarFloatingPinned` en el código publicado
 - **SC-003**: Todos los ejemplos en Storybook usan la nueva API
 - **SC-004**: Tests unitarios con >80% cobertura para la lógica de modos
@@ -223,7 +223,7 @@ interface LayoutProps {
 
 ```diff
 - <Layout persistent sidebarFloatingPinned={...}>
-+ <Layout sidebarMode="push" sidebarOpen={...} onSidebarOpenChange={...}>
++ <Layout sidebarMode="persistent" sidebarOpen={...} onSidebarOpenChange={...}>
 ```
 
 ```diff
@@ -237,7 +237,7 @@ interface LayoutProps {
 
 | Modo | Estado | Tiempo estimado |
 |------|--------|-----------------|
-| `push` | ✅ A implementar | 3-4 días |
+| `persistent` | ✅ A implementar | 3-4 días |
 | `none` | ✅ A implementar | 1 día |
 | **Total** | | **4-5 días** |
 
