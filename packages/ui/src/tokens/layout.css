@@ -17,14 +17,23 @@
   --ui-topbar-height: 64px;
   --ui-footer-height: 48px;
   
-  /* Z-Index Layering (prevents stacking conflicts) */
+  /* Z-Index Layering (prevents stacking conflicts)
+   *
+   * Stacking order (low → high):
+   *   content (0) < sidebar-inline (90) < topbar (100)
+   *   < backdrop (250) < floating-sidebar (300) < drawer (400)
+   *
+   * Backdrop must be above topbar so modal-like overlays darken the full page.
+   * Floating sidebar must be above backdrop so sidebar content is reachable.
+   * Mobile drawer must be above backdrop for same reason.
+   */
   --ui-z-index-sidebar: 90;
   --ui-z-index-topbar: 100;
-  --ui-z-index-backdrop: 150;
-  --ui-z-index-drawer: 200;
-  
-  /* Z-Index for Floating Sidebar (Feature 008) */
-  --ui-sidebar-floating-z: 50;
+  --ui-z-index-backdrop: 250;
+  --ui-z-index-drawer: 400;
+
+  /* Z-Index for Floating Sidebar (Feature 008) — must be > topbar and > backdrop */
+  --ui-sidebar-floating-z: 300;
   
   /* Transitions (smooth animations for collapse/expand) */
   --ui-layout-transition-duration: 300ms;

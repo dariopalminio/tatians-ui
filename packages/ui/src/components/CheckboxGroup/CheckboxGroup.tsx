@@ -73,7 +73,7 @@ export function CheckboxGroup({
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
 
-  const defaultTestId = `generated-ui-checkbox-group-${color}-${orientation}`; 
+  const defaultTestId = "ui-checkbox-group";
 
   const toggleValue = useCallback(
     (checkboxValue: string) => {

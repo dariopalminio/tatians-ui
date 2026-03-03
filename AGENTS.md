@@ -124,10 +124,31 @@ E2E specs live in `apps/demo/e2e/specs/components/` and `apps/demo/e2e/specs/lay
 
 Features are developed using **GitHub Spec Kit**. Read `.specify/memory/constitution.md` first for any implementation task.
 
-Spec files live in `.specify/specs/{ID}-{name}/` (e.g., `.specify/specs/008-layout-sidebar-hibrid/`).
+### ⚠️ MANDATORY: Feature Creation Workflow
+
+**ALWAYS execute `create-new-feature.ps1` FIRST** before starting any spec work:
+
+```powershell
+# Step 1: Create feature with auto-incremented ID
+.\.\.specify\scripts\powershell\create-new-feature.ps1 -Json "feature description"
+
+# Step 2: Continue with /speckit.specify workflow
+```
+
+This script automatically:
+- ✅ Detects next consecutive ID by scanning all branches and `.specify/specs/` directories
+- ✅ Creates branch with correct format: `NNN-feature-name`
+- ✅ Creates directory: `.specify/specs/NNN-feature-name/`
+- ✅ Initializes `spec.md` from template
+
+**DO NOT manually create directories or guess feature IDs** - this causes ID conflicts.
+
+### Directory Structure
+
+Spec files live in `.specify/specs/{ID}-{name}/` (e.g., `.specify/specs/016-sidebar-modes/`).
 
 Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/`.
 
 **Never create spec files at the project root or in `specs/feat/`.**
 
-Implementation branches must match the spec: `feat/{ID}-{name}`.
+Implementation branches must match the spec: `feat/{ID}-{name}` or `{ID}-{name}`.

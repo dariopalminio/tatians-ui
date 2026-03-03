@@ -50,8 +50,9 @@ describe("useLayoutContext Hook", () => {
     expect(result.current.breakpoint).toBeDefined();
     expect(result.current.siderCollapsed).toBeDefined();
     expect(result.current.setSiderCollapsed).toBeDefined();
-    expect(result.current.sidebarFloating).toBeDefined();
-    expect(result.current.setSidebarFloating).toBeDefined();
+    expect(result.current.sidebarMode).toBeDefined();
+    expect(result.current.sidebarOpen).toBeDefined();
+    expect(result.current.toggleSidebar).toBeDefined();
     expect(result.current.hasSider).toBe(true);
   });
 
@@ -66,14 +67,14 @@ describe("useLayoutContext Hook", () => {
     expect(['mobile', 'tablet', 'desktop']).toContain(result.current.breakpoint);
   });
 
-  it("provides initial siderCollapsed as true (default collapsed)", () => {
+  it("provides initial siderCollapsed as false (default open)", () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AppLayout hasSider>{children}</AppLayout>
     );
 
     const { result } = renderHook(() => useLayoutContext(), { wrapper });
 
-    expect(result.current.siderCollapsed).toBe(true);
+    expect(result.current.siderCollapsed).toBe(false);
   });
 
   it("reflects hasSider prop value", () => {
@@ -106,13 +107,15 @@ describe("useLayoutContext Hook", () => {
     expect(typeof result.current.setSiderCollapsed).toBe("function");
   });
 
-  it("provides setSidebarFloating function", () => {
+  it("provides sidebar toggle functions", () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
       <AppLayout hasSider>{children}</AppLayout>
     );
 
     const { result } = renderHook(() => useLayoutContext(), { wrapper });
 
-    expect(typeof result.current.setSidebarFloating).toBe("function");
+    expect(typeof result.current.toggleSidebar).toBe("function");
+    expect(typeof result.current.openSidebar).toBe("function");
+    expect(typeof result.current.closeSidebar).toBe("function");
   });
 });

@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] — 2026-03-02 — feat/016-sidebar-modes
+
+### Breaking Changes
+
+- **Layout** (Feature 016): Removed props `sidebarFloating` and `sidebarFloatingPinned` from `AppLayoutProps`.
+  Use the new `sidebarMode` prop instead. Migration mapping:
+  - `sidebarFloating={false}` → `sidebarMode="persistent"`
+  - `sidebarFloating={true}` → `sidebarMode="floating"`
+  - `sidebarFloating={true} sidebarFloatingPinned={true}` → `sidebarMode="floating" sidebarDefaultOpen={true}`
+- **Layout** (Feature 016): Removed `sidebarFloating` and `sidebarFloatingPinned` keys from `useLayoutContext()` return value.
+  Use `sidebarMode` and `sidebarOpen` respectively.
+- **Tests**: Removed E2E test suite for `sidebarFloatingPinned` (now obsolete).
+
+### Added
+
+- **Layout** (Feature 016): New `sidebarMode` prop on `AppLayout` accepting `"persistent" | "floating" | "mini" | "none"` as the single source of truth for sidebar behaviour.
+- **Layout** (Feature 016): New sidebar mode `"mini"` — compact sidebar (icons only) that expands on hover (desktop) or tap (touch). Navigation with keyboard triggers expansion via `:focus-within`.
+- **Layout** (Feature 016): New sidebar mode `"none"` — no sidebar rendered; main content uses full width; toggle controls hidden automatically.
+- **Layout** (Feature 016): Automatic responsive transformation on mobile viewports (<768px): `"persistent"` and `"mini"` modes become `"floating"` to preserve content space.
+- **Layout** (Feature 016): Enhanced accessibility — Escape key closes `"floating"` sidebar; `focus-trap-react` manages focus when floating sidebar is open; `aria-expanded` on toggle button.
+- **Layout** (Feature 016): New props `sidebarWidth` and `sidebarMiniWidth` on `AppLayout` to override `--ui-sidebar-width` and `--ui-sidebar-mini-width` CSS variables per instance.
+- **Layout** (Feature 016): New exports `SidebarMode` type from `@tatians-react-ui-lib/ui`.
+- **Docs**: JSDoc annotations on all new props and `useLayoutContext()` return values.
+- **Storybook**: Stories for all 4 sidebar modes (`PersistentMode`, `FloatingMode`, `MiniMode`, `NoneMode`) and a `MigrationGuide` story.
+
 ## [Unreleased] — 2026-03-01 — feat/015-ai-friendly-button
 
 ### Added

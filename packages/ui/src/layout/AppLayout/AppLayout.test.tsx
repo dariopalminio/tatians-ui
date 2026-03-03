@@ -1,10 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act } from "react-dom/test-utils";
+import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { AppLayout } from "./AppLayout";
 import { Content } from "../Content/Content";
 import { Sidebar } from "../Sidebar/Sidebar";
 import { Topbar } from "../Topbar/Topbar";
 import { Footer } from "../Footer/Footer";
+import type { SidebarMode, LayoutContextValue } from "./types";
+import { useLayoutContext } from "./useLayoutContext";
 
 describe("AppLayout Component", () => {
   // ---------------------------------------------------------------------------
@@ -161,5 +165,146 @@ describe("AppLayout Component", () => {
     // Both sidebars should render independently
     const sidebars = screen.getAllByText(/Sidebar/);
     expect(sidebars).toHaveLength(2);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Sidebar Modes (US1)
+  // ---------------------------------------------------------------------------
+
+  const renderWithMode = (mode: SidebarMode, probe?: (value: LayoutContextValue | null) => void) => {
+    let captured: LayoutContextValue | null = null;
+
+    const Probe = () => {
+      captured = useLayoutContext();
+      return null;
+    };
+
+    render(
+      <AppLayout hasSider sidebarMode={mode} testId={`layout-${mode}`}>
+        <Probe />
+        <Sidebar collapsible testId={`sidebar-${mode}`}>
+          <nav>Navigation {mode}</nav>
+        </Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    if (probe) {
+      probe(captured);
+    }
+  };
+
+  it("renders persistent mode with sidebar visible and content layout", () => {
+    renderWithMode("persistent");
+
+    const sidebar = screen.getByTestId("sidebar-persistent");
+    expect(sidebar).toHaveClass("ui-sidebar");
+    expect(sidebar).toBeInTheDocument();
+
+    const layout = screen.getByTestId("layout-persistent");
+    expect(layout).toHaveClass("ui-app-layout--has-sider");
+  });
+
+  it("renders floating mode and exposes closeSidebar handler in context", () => {
+    renderWithMode("floating", (ctx) => {
+      expect(ctx?.sidebarMode).toBe("floating");
+      expect(typeof ctx?.closeSidebar).toBe("function");
+      act(() => ctx?.closeSidebar());
+    });
+
+    const sidebar = screen.getByTestId("sidebar-floating");
+    expect(sidebar).toBeInTheDocument();
+  });
+
+  it("renders mini mode and keeps sidebar present (compact state)", () => {
+    renderWithMode("mini");
+
+    const sidebar = screen.getByTestId("sidebar-mini");
+    expect(sidebar).toBeInTheDocument();
+    expect(sidebar).toHaveClass("ui-sidebar");
+  });
+
+  it("does not render sidebar when mode is none", () => {
+    renderWithMode("none");
+
+    expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+    const layout = screen.getByTestId("layout-none");
+    expect(layout).not.toHaveClass("ui-app-layout--has-sider");
+  });
+
+  // -------------------------------------------------------------------------
+  // User Story 2: Interacción abrir/cerrar (Escape, backdrop, reflow)
+  // -------------------------------------------------------------------------
+
+  it("closes floating sidebar when pressing Escape", async () => {
+    let captured: LayoutContextValue | null = null;
+
+    const Probe = () => {
+      captured = useLayoutContext();
+      return null;
+    };
+
+    render(
+      <AppLayout hasSider sidebarMode="floating" testId="layout-floating">
+        <Probe />
+        <Sidebar collapsible testId="sidebar-floating">
+          <nav>Navigation floating</nav>
+        </Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    expect(captured?.sidebarOpen).toBe(true);
+
+    await act(async () => {
+      await userEvent.keyboard("{Escape}");
+    });
+
+    expect(captured?.sidebarOpen).toBe(false);
+    expect(screen.getByTestId("layout-floating")).toHaveClass("ui-app-layout--sidebar-closed");
+  });
+
+  it("closes floating sidebar when clicking backdrop", () => {
+    render(
+      <AppLayout hasSider sidebarMode="floating" testId="layout-floating">
+        <Sidebar collapsible testId="sidebar-floating">
+          <nav>Navigation floating</nav>
+        </Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    const backdrop = screen.getByTestId("ui-sidebar-backdrop");
+    fireEvent.click(backdrop);
+
+    expect(screen.getByTestId("layout-floating")).toHaveClass("ui-app-layout--sidebar-closed");
+    expect(screen.queryByTestId("ui-sidebar-backdrop")).not.toBeInTheDocument();
+  });
+
+  it("toggles persistent mode and updates layout state (content reflow)", () => {
+    let captured: LayoutContextValue | null = null;
+
+    const Probe = () => {
+      captured = useLayoutContext();
+      return null;
+    };
+
+    render(
+      <AppLayout hasSider sidebarMode="persistent" testId="layout-persistent">
+        <Probe />
+        <Sidebar collapsible testId="sidebar-persistent">
+          <nav>Navigation persistent</nav>
+        </Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    const layout = screen.getByTestId("layout-persistent");
+    expect(layout).toHaveClass("ui-app-layout--sidebar-open");
+
+    act(() => captured?.toggleSidebar());
+
+    expect(captured?.sidebarOpen).toBe(false);
+    expect(layout).toHaveClass("ui-app-layout--sidebar-closed");
   });
 });

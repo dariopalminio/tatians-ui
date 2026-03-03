@@ -13,7 +13,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { FocusTrap } from 'focus-trap-react';
 import { useLayoutContext } from '../AppLayout/useLayoutContext';
-import type { SidebarOpenType } from '../AppLayout/LayoutContext';
 import { useSidebarFloating } from '../hooks/useSidebarFloating';
 import { Button } from '../../components/Button';
 import { CloseIcon, MenuBarIcon } from '../../components/icons';
@@ -66,13 +65,6 @@ export interface SidebarProps {
      */
     hoverCloseDelay?: number;
 
-    /**
-     * How the sidebar opens when clicking "Open sidebar" (Feature 009)
-     * - 'push': expands displacing content (default, current behavior)
-     * - 'float': opens as floating overlay without displacing content
-     * @default 'push'
-     */
-    openType?: SidebarOpenType;
 }
 
 /**
@@ -81,7 +73,7 @@ export interface SidebarProps {
 export function Sidebar({
     children,
     collapsible = false,
-    collapsed = true,  // Default to collapsed for floating mode (Feature 008)
+    collapsed,
     onCollapse,
     width,
     collapsedWidth,
@@ -91,86 +83,42 @@ export function Sidebar({
     enableFloatingMode = true,
     hoverOpenDelay = 150,
     hoverCloseDelay = 300,
-    openType = 'push',
 }: SidebarProps) {
-    const defaultTestId = `generated-ui-sidebar-layout`;
     const {
         breakpoint,
         setSiderCollapsed,
         siderCollapsed: contextCollapsed,
-        setSidebarFloating,
-        setSidebarHoverHandlers,
-        setSidebarOpenType,
-        sidebarFloatingPinned,
-        setSidebarFloatingPinned,
+        hasSider,
+        sidebarMode,
+        sidebarOpen,
+        closeSidebar,
+        sidebarExpanded,
+        setSidebarExpanded,
     } = useLayoutContext();
-    const lastPropCollapsed = useRef(collapsed);
 
-    // Feature 008: Floating hover mode
-    const { isFloating, isDesktop, handleMouseEnter, handleMouseLeave } = useSidebarFloating({
-        collapsed,
-        enableFloatingMode,
+    const defaultTestId = `ui-sidebar-${sidebarMode}`;
+
+    if (!hasSider || sidebarMode === 'none') {
+        return null;
+    }
+
+    const isMiniMode = sidebarMode === 'mini';
+    const isMobile = breakpoint === 'mobile';
+    const effectiveMode = sidebarMode === 'floating' || isMobile ? 'floating' : sidebarMode;
+    const resolvedCollapsed = isMiniMode ? false : (collapsed ?? !sidebarOpen);
+    const isMiniExpanded = isMiniMode && (sidebarOpen || sidebarExpanded);
+    const lastPropCollapsed = useRef(collapsed);
+    // Ref used as FocusTrap fallbackFocus (prevents "no tabbable nodes" error)
+    const sidebarRef = useRef<HTMLElement>(null);
+
+    // Feature 008: Floating hover mode — only active when effectiveMode is 'floating'
+    const enableActualFloating = enableFloatingMode && effectiveMode === 'floating';
+    const { isFloating, isDesktop, handleMouseEnter, handleMouseLeave, closeFloating } = useSidebarFloating({
+        collapsed: resolvedCollapsed,
+        enableFloatingMode: enableActualFloating,
         hoverOpenDelay,
         hoverCloseDelay,
     });
-
-    const isMobile = breakpoint === 'mobile';
-
-    // Feature 009: Propagate openType prop to LayoutContext (T005)
-    useEffect(() => {
-        setSidebarOpenType(openType ?? 'push');
-    }, [openType, setSidebarOpenType]);
-
-    // Feature 009: Validate openType in development (T012)
-    useEffect(() => {
-        if (process.env.NODE_ENV === 'development') {
-            if (openType && openType !== 'push' && openType !== 'float') {
-                console.warn(
-                    `Sidebar: Invalid openType "${openType}". ` +
-                    'Supported values are "push" and "float". Falling back to "push".'
-                );
-            }
-        }
-    }, [openType]);
-
-    // Feature 009: Reset floatingPinned when sidebar expands persistently (T011)
-    useEffect(() => {
-        if (!collapsed && sidebarFloatingPinned) {
-            setSidebarFloatingPinned(false);
-        }
-    }, [collapsed, sidebarFloatingPinned, setSidebarFloatingPinned]);
-
-    // Feature 009: Close sidebar if openType changes dynamically while open (T042)
-    const prevOpenType = useRef(openType);
-    useEffect(() => {
-        if (prevOpenType.current !== openType) {
-            // If sidebar is in any open/floating state, collapse it
-            if (sidebarFloatingPinned) {
-                setSidebarFloatingPinned(false);
-                onCollapse?.(true);
-            } else if (!collapsed) {
-                onCollapse?.(true);
-            }
-            prevOpenType.current = openType;
-        }
-    }, [openType, collapsed, sidebarFloatingPinned, setSidebarFloatingPinned, onCollapse]);
-
-    // Expose hover handlers to LayoutContext for Topbar button (Feature 008)
-    useEffect(() => {
-        if (setSidebarHoverHandlers) {
-            setSidebarHoverHandlers({
-                handleMouseEnter,
-                handleMouseLeave,
-            });
-        }
-
-        // Cleanup on unmount
-        return () => {
-            if (setSidebarHoverHandlers) {
-                setSidebarHoverHandlers({});
-            }
-        };
-    }, [handleMouseEnter, handleMouseLeave, setSidebarHoverHandlers]);
 
     // Debug logging (T061: Enhanced Dev Mode Logging)
     useEffect(() => {
@@ -191,18 +139,20 @@ export function Sidebar({
         }
     }, [collapsed, isFloating, isDesktop, isMobile, breakpoint, enableFloatingMode, contextCollapsed]);
 
-    // Sync floating state to context
+    // Mini mode expansion (hover/focus) state sync
     useEffect(() => {
-        setSidebarFloating(isFloating);
-    }, [isFloating, setSidebarFloating]);
+        if (isMiniMode) {
+            setSidebarExpanded(isMiniExpanded);
+        }
+    }, [isMiniExpanded, isMiniMode, setSidebarExpanded]);
 
     // Sync prop to context when prop changes
     useEffect(() => {
-        if (collapsed !== lastPropCollapsed.current) {
-            lastPropCollapsed.current = collapsed;
-            setSiderCollapsed(collapsed);
+        if (resolvedCollapsed !== lastPropCollapsed.current) {
+            lastPropCollapsed.current = resolvedCollapsed;
+            setSiderCollapsed(resolvedCollapsed);
         }
-    }, [collapsed, setSiderCollapsed]);
+    }, [resolvedCollapsed, setSiderCollapsed]);
 
     // Notify parent when context changes (from Topbar)
     useEffect(() => {
@@ -245,20 +195,30 @@ export function Sidebar({
         }
     }, [hoverOpenDelay, hoverCloseDelay]);
 
-    const isOpen = !collapsed || sidebarFloatingPinned;
+    const isOpen = isMiniMode ? sidebarOpen : !resolvedCollapsed;
 
-    // T027: Handle close/toggle button clicks (updated for Feature 009: T010)
-    const handleClose = () => {
-        if (sidebarFloatingPinned) {
-            // Feature 009: Close pinned float → collapse directly
-            setSidebarFloatingPinned(false);
-            onCollapse?.(true);
-        } else if (isFloating) {
-            // Feature 008: convert hover-float to persistent expanded
-            onCollapse?.(false); // false = expanded persistently
+    // Visual open state: sidebar should appear open (either click-opened or hover-floating)
+    // Mini mode is always "open" at compact width — expansion is handled via --expanded class
+    const isVisuallyOpen = isMiniMode
+        ? false  // mini never uses --open/--closed; always shows at compact width
+        : (isOpen || (effectiveMode === 'floating' && isFloating));
+
+    const setCollapsed = (next: boolean) => {
+        if (onCollapse) {
+            onCollapse(next);
         } else {
-            // Default: collapse expanded sidebar
-            onCollapse?.(true); // true = collapsed/closed
+            setSiderCollapsed(next);
+        }
+    };
+
+    // T027: Handle close/toggle button clicks
+    const handleClose = () => {
+        // Always reset hover-floating state immediately (in case sidebar was hover-opened)
+        closeFloating();
+        if (onCollapse) {
+            onCollapse(true);
+        } else {
+            closeSidebar();
         }
     };
 
@@ -267,33 +227,42 @@ export function Sidebar({
     };
 
     const handleEscapeKey = (e: React.KeyboardEvent) => {
-        if (e.key === 'Escape' && (isOpen || isFloating)) {
+        if (e.key === 'Escape' && isOpen) {
             handleClose();
         }
     };
 
-    // Feature 008: Handle clicks inside floating sidebar (navigation items)
+    const isCoarsePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
+    // Handle clicks inside sidebar
     const handleSidebarClick = (e: React.MouseEvent) => {
-        // If floating (hover or pinned) and user clicks a navigation item, collapse immediately
-        if ((isFloating || sidebarFloatingPinned) && e.target !== e.currentTarget) {
-            // Check if click target is a link or button (navigation item)
+        if (isMiniMode && isCoarsePointer && !sidebarOpen) {
+            setSidebarExpanded(true);
+            setCollapsed(false);
+            return;
+        }
+
+        if ((isFloating || effectiveMode === 'floating') && e.target !== e.currentTarget) {
             const target = e.target as HTMLElement;
             const isNavigationClick = target.closest('a, button:not(.ui-sidebar__header button)');
 
             if (isNavigationClick) {
-                if (sidebarFloatingPinned) {
-                    setSidebarFloatingPinned(false);
-                }
-                onCollapse?.(true); // Collapse sidebar immediately
+                setCollapsed(true);
             }
         }
     };
 
     const sidebarClasses = [
         'ui-sidebar',
-        collapsed && !isMobile && !sidebarFloatingPinned && 'ui-sidebar--collapsed',
-        (isFloating || sidebarFloatingPinned) && 'ui-sidebar--floating',
-        sidebarFloatingPinned && 'ui-sidebar--floating-pinned',
+        `ui-sidebar--${effectiveMode}`,
+        // Mini mode never uses --open/--closed; its compact/expanded states are handled by --expanded and CSS :hover
+        !isMiniMode && isVisuallyOpen && 'ui-sidebar--open',
+        !isMiniMode && !isVisuallyOpen && 'ui-sidebar--closed',
+        isMiniExpanded && 'ui-sidebar--expanded',
+        // --collapsed only for persistent (not mini/floating): hidden off-screen when closed
+        !isMiniMode && resolvedCollapsed && !isMobile && effectiveMode !== 'floating' && 'ui-sidebar--collapsed',
+        // --floating only when effectiveMode is actually floating (not leaked from persistent hover)
+        effectiveMode === 'floating' && 'ui-sidebar--floating',
         isMobile && 'ui-sidebar--drawer',
         isMobile && isOpen && 'ui-sidebar--open',
         className,
@@ -322,16 +291,29 @@ export function Sidebar({
         </div>
     ) : null;
 
+    // Backdrop only for click-opened floating sidebar (not hover-temporary)
+    const showFloatingBackdrop = effectiveMode === 'floating' && isOpen;
+
     // Desktop mode: regular sidebar (with optional floating backdrop)
     if (!isMobile) {
         return (
             <>
-                {/* Floating trigger area - wider detection zone when collapsed */}
-                {collapsed && isDesktop && enableFloatingMode && !sidebarFloatingPinned && (
+                {/* Floating trigger area - only visible when sidebar is fully closed (not during hover-open) */}
+                {!isVisuallyOpen && isDesktop && enableActualFloating && (
                     <div
                         className="ui-sidebar__floating-detector"
-                        onMouseEnter={handleMouseEnter}
-                        onMouseLeave={handleMouseLeave}
+                        onMouseEnter={(e) => {
+                            handleMouseEnter();
+                            if (isMiniMode) {
+                                setSidebarExpanded(true);
+                            }
+                        }}
+                        onMouseLeave={(e) => {
+                            handleMouseLeave();
+                            if (isMiniMode) {
+                                setSidebarExpanded(false);
+                            }
+                        }}
                         aria-hidden="true"
                     >
                         <button
@@ -346,29 +328,50 @@ export function Sidebar({
                     </div>
                 )}
 
-                {/* Floating mode backdrop - transparent, collapses on click (Feature 008 + 009) */}
-                {(isFloating || sidebarFloatingPinned) && (
+                {/* Floating mode backdrop */}
+                {showFloatingBackdrop && (
                     <div
-                        className={`ui-sidebar__floating-backdrop${sidebarFloatingPinned ? ' ui-sidebar__floating-backdrop--pinned' : ''}`}
-                        onClick={() => {
-                            if (sidebarFloatingPinned) {
-                                setSidebarFloatingPinned(false);
-                            }
-                            onCollapse?.(true);
-                        }}
+                        className="ui-sidebar__backdrop"
+                        onClick={() => setCollapsed(true)}
                         aria-hidden="true"
-                        data-testid={sidebarFloatingPinned ? "sidebar-floating-backdrop-pinned" : "sidebar-floating-backdrop"}
+                        data-testid="ui-sidebar-backdrop"
                     />
                 )}
 
+                {effectiveMode === 'floating' && isOpen ? (
+                <FocusTrap
+                    active={true}
+                    focusTrapOptions={{
+                        escapeDeactivates: true,
+                        clickOutsideDeactivates: true,
+                        allowOutsideClick: true,
+                        fallbackFocus: () => sidebarRef.current as HTMLElement,
+                    }}
+                >
                 <aside
+                    ref={sidebarRef}
+                    tabIndex={-1}
                     className={sidebarClasses}
                     style={customStyles}
                     aria-label={ariaLabel}
                     data-testid={testId || defaultTestId}
+                    role="dialog"
+                    aria-modal="true"
                     onKeyDown={handleEscapeKey}
-                    onMouseEnter={(collapsed && enableFloatingMode && isDesktop && !sidebarFloatingPinned) ? handleMouseEnter : undefined}
-                    onMouseLeave={(collapsed && enableFloatingMode && isDesktop && !sidebarFloatingPinned) ? handleMouseLeave : undefined}
+                    onFocus={(isMiniMode ? () => setSidebarExpanded(true) : undefined)}
+                    onBlur={(isMiniMode ? (event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                            setSidebarExpanded(false);
+                        }
+                    } : undefined)}
+                    onMouseEnter={(resolvedCollapsed && enableActualFloating && isDesktop) ? () => {
+                        handleMouseEnter();
+                        if (isMiniMode) setSidebarExpanded(true);
+                    } : undefined}
+                    onMouseLeave={(resolvedCollapsed && enableActualFloating && isDesktop) ? () => {
+                        handleMouseLeave();
+                        if (isMiniMode) setSidebarExpanded(false);
+                    } : undefined}
                     onClick={handleSidebarClick}
                 >
                     <div className="ui-sidebar__content">
@@ -378,6 +381,38 @@ export function Sidebar({
                         </div>
                     </div>
                 </aside>
+                </FocusTrap>
+                ) : (
+                <aside
+                    className={sidebarClasses}
+                    style={customStyles}
+                    aria-label={ariaLabel}
+                    data-testid={testId || defaultTestId}
+                    onKeyDown={handleEscapeKey}
+                    onFocus={(isMiniMode ? () => setSidebarExpanded(true) : undefined)}
+                    onBlur={(isMiniMode ? (event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                            setSidebarExpanded(false);
+                        }
+                    } : undefined)}
+                    onMouseEnter={(resolvedCollapsed && enableActualFloating && isDesktop) ? () => {
+                        handleMouseEnter();
+                        if (isMiniMode) setSidebarExpanded(true);
+                    } : undefined}
+                    onMouseLeave={(resolvedCollapsed && enableActualFloating && isDesktop) ? () => {
+                        handleMouseLeave();
+                        if (isMiniMode) setSidebarExpanded(false);
+                    } : undefined}
+                    onClick={handleSidebarClick}
+                >
+                    <div className="ui-sidebar__content">
+                        {closeButton}
+                        <div className="ui-sidebar__body">
+                            {children}
+                        </div>
+                    </div>
+                </aside>
+                )}
             </>
         );
     }
@@ -391,7 +426,7 @@ export function Sidebar({
                     className="ui-sidebar__backdrop"
                     onClick={handleBackdropClick}
                     aria-hidden="true"
-                    data-testid="sidebar-backdrop"
+                    data-testid="ui-sidebar-backdrop"
                 />
             )}
 
@@ -402,9 +437,12 @@ export function Sidebar({
                     escapeDeactivates: true,
                     clickOutsideDeactivates: true,
                     allowOutsideClick: true,
+                    fallbackFocus: () => sidebarRef.current as HTMLElement,
                 }}
             >
                 <aside
+                    ref={sidebarRef}
+                    tabIndex={-1}
                     className={sidebarClasses}
                     style={customStyles}
                     aria-label={ariaLabel}
@@ -412,6 +450,12 @@ export function Sidebar({
                     role="dialog"
                     aria-modal="true"
                     onKeyDown={handleEscapeKey}
+                    onFocus={(isMiniMode ? () => setSidebarExpanded(true) : undefined)}
+                    onBlur={(isMiniMode ? (event) => {
+                        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                            setSidebarExpanded(false);
+                        }
+                    } : undefined)}
                 >
                     <div className="ui-sidebar__content">
                         {closeButton}

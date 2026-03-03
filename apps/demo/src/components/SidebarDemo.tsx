@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { Sidebar } from '@tatians-react-ui-lib/ui';
@@ -19,33 +18,19 @@ const navItems = [
 ];
 
 export function SidebarDemo() {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
-  const { floatingModeEnabled, sidebarOpenType } = useLayoutContext();
-
-  // Debug: log initial state
-  useEffect(() => {
-    console.log('[Layout] Initial sidebarCollapsed:', sidebarCollapsed);
-  }, []);
-
-  useEffect(() => {
-    console.log('[Layout] sidebarCollapsed changed to:', sidebarCollapsed);
-  }, [sidebarCollapsed]);
+  const { closeSidebar, breakpoint } = useLayoutContext();
 
   const handleNavClick = () => {
     // Close sidebar on mobile after navigation
-    if (window.innerWidth < 768) {
-      setSidebarCollapsed(true);
+    if (breakpoint === 'mobile') {
+      closeSidebar();
     }
   };
 
   return (
     <Sidebar
       collapsible
-      collapsed={sidebarCollapsed}
-      onCollapse={setSidebarCollapsed}
       aria-label="Demo navigation"
-      enableFloatingMode={floatingModeEnabled}
-      openType={sidebarOpenType}
       testId='main-left-sidebar'
     >
       <nav>

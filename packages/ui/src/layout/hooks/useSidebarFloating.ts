@@ -37,6 +37,8 @@ export interface UseSidebarFloatingReturn {
   handleMouseEnter: () => void;
   /** Handler for mouse leaving the sidebar */
   handleMouseLeave: () => void;
+  /** Immediately closes the floating state (e.g. when user explicitly clicks close) */
+  closeFloating: () => void;
 }
 
 /**
@@ -235,10 +237,24 @@ export function useSidebarFloating({
     };
   }, []);
 
+  // Immediately closes floating state (no delay) — used when user explicitly closes the sidebar
+  const closeFloating = useCallback(() => {
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsFloating(false);
+  }, []);
+
   return {
     isFloating,
     isDesktop,
     handleMouseEnter,
     handleMouseLeave,
+    closeFloating,
   };
 }

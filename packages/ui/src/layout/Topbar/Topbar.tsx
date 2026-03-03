@@ -45,31 +45,29 @@ export function Topbar({
   const {
     hasSider,
     breakpoint,
-    setSiderCollapsed,
-    siderCollapsed,
-    handleSidebarMouseEnter,
-    handleSidebarMouseLeave,
-    sidebarOpenType,
-    setSidebarFloatingPinned,
-    sidebarFloatingPinned,
+    sidebarOpen,
+    sidebarMode,
+    toggleSidebar,
+    openSidebar,
   } = useLayoutContext();
 
   const defaultTestId = `generated-ui-topbar-layout`;
 
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
-  const showOpenButton = hasSider && !isMobile && siderCollapsed && !sidebarFloatingPinned;
+  // Show open button when sidebar can be explicitly opened:
+  // - persistent: sidebar collapses to 0 width when closed, button needed to reopen
+  // - floating: sidebar hides off-screen when closed, button needed to open it
+  // - mini: compact icon rail; button pins it to full-width expanded state
+  // - none: no sidebar, no button
+  const showOpenButton = hasSider && !isMobile && sidebarMode !== 'none' && !sidebarOpen;
 
   const handleHamburgerClick = () => {
-    setSiderCollapsed(!(siderCollapsed ?? false));
+    toggleSidebar();
   };
 
   const handleOpenSidebar = () => {
-    if (sidebarOpenType === 'float') {
-      setSidebarFloatingPinned(true);
-    } else {
-      setSiderCollapsed(false);
-    }
+    openSidebar();
   };
 
   const classes = [
@@ -94,8 +92,8 @@ export function Topbar({
             size="sm"
             isIconOnly
             onClick={handleHamburgerClick}
-            aria-label={siderCollapsed ? 'Open menu' : 'Close menu'}
-            aria-expanded={!siderCollapsed}
+            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={sidebarOpen}
             className="ui-topbar__hamburger"
             testId="sidebar-mobile-toggle"
           >
@@ -109,8 +107,6 @@ export function Topbar({
             size="sm"
             isIconOnly
             onClick={handleOpenSidebar}
-            onMouseEnter={handleSidebarMouseEnter}
-            onMouseLeave={handleSidebarMouseLeave}
             aria-label="Open sidebar"
             className="ui-topbar__open-sidebar"
             testId="sidebar-open-btn"

@@ -1,11 +1,25 @@
+import { createContext, useContext, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
+import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 import { SidebarDemo } from './SidebarDemo';
 
+// Demo-only context for sidebar mode selection
+interface DemoModeContextValue {
+  sidebarMode: SidebarMode;
+  setSidebarMode: (mode: SidebarMode) => void;
+}
+
+const DemoModeContext = createContext<DemoModeContextValue>({
+  sidebarMode: 'persistent',
+  setSidebarMode: () => {},
+});
+
+export const useDemoMode = () => useContext(DemoModeContext);
+
 function LayoutContent() {
-  // T058: Access floating mode state from context
-  const { sidebarFloating, sidebarFloatingPinned } = useLayoutContext();
+  const { sidebarMode, sidebarOpen } = useLayoutContext();
 
   return (
     <>
@@ -16,38 +30,30 @@ function LayoutContent() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Library Demo</h1>
-              {/* T060: Visual indicator when floating mode is active */}
-              {sidebarFloating && (
-                <span 
-                  style={{
-                    padding: '0.25rem 0.5rem',
-                    borderRadius: '4px',
-                    backgroundColor: 'var(--ui-color-primary, #2196f3)',
-                    color: 'white',
-                    fontSize: '0.75rem',
-                    fontWeight: 500,
-                    animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
-                  }}
-                  title="Sidebar is currently in floating preview mode"
-                >
-                  🎯 Floating
-                </span>
-              )}
-              {sidebarFloatingPinned && (
-                <span 
-                  style={{
-                    padding: '0.25rem 0.5rem',
-                    borderRadius: '4px',
-                    backgroundColor: 'var(--ui-color-success, #4caf50)',
-                    color: 'white',
-                    fontSize: '0.75rem',
-                    fontWeight: 500,
-                  }}
-                  title="Sidebar is pinned in floating mode (click-opened)"
-                >
-                  📌 Pinned Float
-                </span>
-              )}
+              <span
+                style={{
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '4px',
+                  backgroundColor: 'var(--ui-bg-surface-secondary)',
+                  color: 'var(--ui-fg-default)',
+                  fontSize: '0.75rem',
+                  fontWeight: 500,
+                }}
+              >
+                Mode: {sidebarMode}
+              </span>
+              <span
+                style={{
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '4px',
+                  backgroundColor: sidebarOpen ? 'var(--ui-color-success, #4caf50)' : 'var(--ui-bg-surface-secondary)',
+                  color: sidebarOpen ? 'white' : 'var(--ui-fg-default)',
+                  fontSize: '0.75rem',
+                  fontWeight: 500,
+                }}
+              >
+                {sidebarOpen ? 'Open' : 'Closed'}
+              </span>
             </div>
             <ThemeToggle testId='theme-toggle'/>
           </div>
@@ -70,9 +76,18 @@ function LayoutContent() {
 }
 
 export function Layout() {
+  const [sidebarMode, setSidebarMode] = useState<SidebarMode>('persistent');
+
   return (
-    <AppLayout hasSider testId="demo-layout">
-      <LayoutContent />
-    </AppLayout>
+    <DemoModeContext.Provider value={{ sidebarMode, setSidebarMode }}>
+      <AppLayout
+        hasSider={sidebarMode !== 'none'}
+        sidebarMode={sidebarMode}
+        sidebarDefaultOpen={false}
+        testId="demo-layout"
+      >
+        <LayoutContent />
+      </AppLayout>
+    </DemoModeContext.Provider>
   );
 }

@@ -149,7 +149,8 @@ try {
 
 Set-Location $repoRoot
 
-$specsDir = Join-Path $repoRoot 'specs'
+$specifyDir = Join-Path $repoRoot '.specify'
+$specsDir = Join-Path $specifyDir 'specs'
 New-Item -ItemType Directory -Path $specsDir -Force | Out-Null
 
 # Function to generate branch name with stop word filtering and length filtering

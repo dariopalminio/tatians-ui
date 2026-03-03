@@ -28,6 +28,24 @@
   flex-direction: row;
 }
 
+.ui-app-layout--sidebar-floating,
+.ui-app-layout--sidebar-none {
+  flex-direction: column;
+}
+
+/*
+ * No margin-left offsets needed for any sidebar mode.
+ *
+ * persistent / mini  → flex-direction: row (.ui-app-layout--has-sider).
+ *   Sidebar is position: relative (in flex flow). Content uses flex: 1.
+ *   The sidebar width naturally pushes the content; margin-left would double-count.
+ *
+ * floating / none    → flex-direction: column (see below).
+ *   Sidebar is position: fixed (out of flex flow). Content fills full width.
+ *
+ * mobile (all modes) → Sidebar becomes a drawer (position: fixed). Content fills full width.
+ */
+
 /* Feature 008: When sidebar is collapsed on desktop, layout reverts to column 
    (collapsed sidebar is position: fixed, so it's out of flex flow) */
 .ui-app-layout--has-sider.ui-app-layout--sidebar-collapsed {

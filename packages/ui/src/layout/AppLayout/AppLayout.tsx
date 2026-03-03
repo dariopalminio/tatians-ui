@@ -10,24 +10,11 @@
 
 "use client";
 
-import { useState, useMemo, useCallback, type ReactNode } from 'react';
-import { LayoutContext, type SidebarOpenType } from './LayoutContext';
+import { useState, useMemo, useCallback, useEffect, useRef, type CSSProperties } from 'react';
+import { LayoutContext } from './LayoutContext';
 import { useBreakpoint } from './useBreakpoint';
+import { type AppLayoutProps } from './types';
 import './AppLayout.css';
-
-export interface AppLayoutProps {
-  /** Children components (Sidebar, Topbar, Content, Footer, or nested AppLayout) */
-  children: ReactNode;
-  
-  /** Whether layout includes a sidebar (changes flex direction to row) */
-  hasSider?: boolean;
-  
-  /** Optional CSS class name for container customization */
-  className?: string;
-  
-  /** Test ID for E2E testing (default: 'app-layout') */
-  testId?: string;
-}
 
 /**
  * AppLayout - Root layout container with context provider
@@ -37,87 +24,121 @@ export function AppLayout({
   hasSider = false,
   className = '',
   testId,
+  sidebarMode = 'persistent',
+  sidebarDefaultOpen = true,
+  sidebarWidth,
+  sidebarMiniWidth,
 }: AppLayoutProps) {
   // Detect current responsive breakpoint
   const breakpoint = useBreakpoint();
-  
-  // Manage sidebar collapse state (uncontrolled mode) - default to collapsed (Feature 008)
-  const [siderCollapsed, setSiderCollapsed] = useState<boolean>(true);
-  
-  // Feature 008: Manage floating sidebar state
-  const [sidebarFloating, setSidebarFloating] = useState<boolean>(false);
-  const [floatingModeEnabled, setFloatingModeEnabled] = useState<boolean>(true);
+  const hasActiveSidebar = hasSider && sidebarMode !== 'none';
 
-  // Feature 009: Manage sidebar open type and floating pinned state
-  const [sidebarOpenType, setSidebarOpenTypeRaw] = useState<SidebarOpenType>('push');
-  const [sidebarFloatingPinned, setSidebarFloatingPinnedRaw] = useState(false);
-  const [sidebarHoverHandlers, setSidebarHoverHandlers] = useState<{
-    handleMouseEnter?: () => void;
-    handleMouseLeave?: () => void;
-  }>({});
-  
-  // Memoize setSiderCollapsed function (outside of useMemo)
+  const initialOpen = sidebarMode === 'mini' ? false : sidebarDefaultOpen;
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(hasActiveSidebar ? initialOpen : false);
+  const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(false);
+
+  // Reset open/expanded state when sidebar is disabled
+  useEffect(() => {
+    if (!hasActiveSidebar) {
+      setSidebarOpen(false);
+      setSidebarExpanded(false);
+    }
+  }, [hasActiveSidebar]);
+
   const setSiderCollapsedCallback = useCallback((collapsed: boolean) => {
-    setSiderCollapsed(collapsed);
-  }, []);
-  
-  // Memoize setSidebarFloating function
-  const setSidebarFloatingCallback = useCallback((floating: boolean) => {
-    setSidebarFloating(floating);
-  }, []);
-  
-  // Memoize setFloatingModeEnabled function
-  const setFloatingModeEnabledCallback = useCallback((enabled: boolean) => {
-    setFloatingModeEnabled(enabled);
-  }, []);
-  
-  // Memoize setSidebarHoverHandlers function (Feature 008)
-  const setSidebarHoverHandlersCallback = useCallback((handlers: { handleMouseEnter?: () => void; handleMouseLeave?: () => void }) => {
-    setSidebarHoverHandlers(handlers);
+    setSidebarOpen(!collapsed);
   }, []);
 
-  // Feature 009: Memoize sidebar open type and floating pinned setters
-  const setSidebarOpenType = useCallback((t: SidebarOpenType) => setSidebarOpenTypeRaw(t), []);
-  const setSidebarFloatingPinned = useCallback((p: boolean) => setSidebarFloatingPinnedRaw(p), []);
+  const toggleSidebar = useCallback(() => {
+    if (!hasActiveSidebar) return;
+    setSidebarOpen((open) => !open);
+  }, [hasActiveSidebar]);
+
+  const closeSidebar = useCallback(() => {
+    if (!hasActiveSidebar) return;
+    setSidebarOpen(false);
+  }, [hasActiveSidebar]);
+
+  const openSidebar = useCallback(() => {
+    if (!hasActiveSidebar) return;
+    setSidebarOpen(true);
+  }, [hasActiveSidebar]);
+
+  // Close when mode is none; when returning from none, apply default open
+  const prevHasActiveRef = useRef(hasActiveSidebar);
+
+  useEffect(() => {
+    if (!hasActiveSidebar) {
+      setSidebarOpen(false);
+      setSidebarExpanded(false);
+    } else if (!prevHasActiveRef.current && hasActiveSidebar) {
+      const nextOpen = sidebarMode === 'mini' ? false : sidebarDefaultOpen;
+      setSidebarOpen(nextOpen);
+      setSidebarExpanded(false);
+    }
+    prevHasActiveRef.current = hasActiveSidebar;
+  }, [hasActiveSidebar, sidebarDefaultOpen, sidebarMode]);
+
+  // Close floating sidebar with Escape key (US2)
+  useEffect(() => {
+    const shouldHandleEscape = hasActiveSidebar && (sidebarMode === 'floating' || breakpoint === 'mobile');
+    if (!shouldHandleEscape || !sidebarOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [hasActiveSidebar, sidebarMode, breakpoint, sidebarOpen]);
+
+  const inlineStyles = useMemo(() => {
+    const styles: Record<string, string> = {};
+
+    if (sidebarWidth !== undefined) {
+      styles['--ui-sidebar-width'] = typeof sidebarWidth === 'number' ? `${sidebarWidth}px` : sidebarWidth;
+    }
+
+    if (sidebarMiniWidth !== undefined) {
+      styles['--ui-sidebar-mini-width'] = typeof sidebarMiniWidth === 'number' ? `${sidebarMiniWidth}px` : sidebarMiniWidth;
+    }
+
+    return styles as CSSProperties;
+  }, [sidebarMiniWidth, sidebarWidth]);
   
-  // Memoize context value (Constitution requirement: prevent unnecessary re-renders)
   const contextValue = useMemo(() => ({
-    siderCollapsed: hasSider ? siderCollapsed : null,
+    siderCollapsed: hasActiveSidebar ? !sidebarOpen : null,
     setSiderCollapsed: setSiderCollapsedCallback,
-    hasSider,
+    hasSider: hasActiveSidebar,
     breakpoint,
-    sidebarFloating,
-    setSidebarFloating: setSidebarFloatingCallback,
-    floatingModeEnabled,
-    setFloatingModeEnabled: setFloatingModeEnabledCallback,
-    handleSidebarMouseEnter: sidebarHoverHandlers.handleMouseEnter,
-    handleSidebarMouseLeave: sidebarHoverHandlers.handleMouseLeave,
-    setSidebarHoverHandlers: setSidebarHoverHandlersCallback,
-    sidebarOpenType,
-    setSidebarOpenType,
-    sidebarFloatingPinned,
-    setSidebarFloatingPinned,
+    sidebarMode,
+    sidebarOpen,
+    toggleSidebar,
+    closeSidebar,
+    openSidebar,
+    sidebarExpanded,
+    setSidebarExpanded,
   }), [
-    siderCollapsed,
-    hasSider,
-    breakpoint,
-    sidebarFloating,
-    floatingModeEnabled,
+    hasActiveSidebar,
+    sidebarOpen,
     setSiderCollapsedCallback,
-    setSidebarFloatingCallback,
-    setFloatingModeEnabledCallback,
-    sidebarHoverHandlers,
-    setSidebarHoverHandlersCallback,
-    sidebarOpenType,
-    setSidebarOpenType,
-    sidebarFloatingPinned,
-    setSidebarFloatingPinned,
+    breakpoint,
+    sidebarMode,
+    toggleSidebar,
+    closeSidebar,
+    openSidebar,
+    sidebarExpanded,
+    setSidebarExpanded,
   ]);
   
   const classes = [
     'ui-app-layout',
-    hasSider && 'ui-app-layout--has-sider',
+    hasActiveSidebar && 'ui-app-layout--has-sider',
     `ui-app-layout--${breakpoint}`,
+    hasActiveSidebar && `ui-app-layout--sidebar-${sidebarMode}`,
+    hasActiveSidebar && (sidebarOpen ? 'ui-app-layout--sidebar-open' : 'ui-app-layout--sidebar-closed'),
     className,
   ].filter(Boolean).join(' ');
   
@@ -125,7 +146,7 @@ export function AppLayout({
 
   return (
     <LayoutContext.Provider value={contextValue}>
-      <div className={classes} data-testid={testId || defaultTestId}>
+      <div className={classes} data-testid={testId || defaultTestId} style={inlineStyles}>
         {children}
       </div>
     </LayoutContext.Provider>

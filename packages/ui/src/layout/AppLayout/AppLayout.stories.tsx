@@ -6,6 +6,7 @@ import { Topbar } from "../Topbar/Topbar";
 import { Content } from "../Content/Content";
 import { Footer } from "../Footer/Footer";
 import { useLayoutContext } from "./useLayoutContext";
+import type { SidebarMode } from "./types";
 
 const meta = {
   title: "Layout/AppLayout",
@@ -14,7 +15,33 @@ const meta = {
     layout: "fullscreen",
     docs: {
       description: {
-        component: "Root layout container that manages layout state and provides context for child components. Supports responsive breakpoints, collapsible sidebar, and theme integration.",
+        component: `
+Root layout container that manages layout state and provides context for child components.
+Supports responsive breakpoints, collapsible sidebar, and theme integration.
+
+## Sidebar Modes
+
+Configure the sidebar behaviour via the \`sidebarMode\` prop:
+
+| Mode | Behaviour |
+|------|-----------|
+| \`"persistent"\` | Sidebar pushes the main content when open (no overlay). Transforms to \`floating\` on mobile. |
+| \`"floating"\` | Sidebar overlays content with a backdrop. Closes on **Escape** or backdrop click. |
+| \`"mini"\` | Compact sidebar (icons only) that expands on hover/focus. Transforms to \`floating\` on mobile. |
+| \`"none"\` | No sidebar rendered; main content uses full width. |
+
+## Migration from \`sidebarFloating\` / \`sidebarFloatingPinned\` (v1 → v2)
+
+\`\`\`tsx
+// v1 — old API (removed in v2.0.0)
+<AppLayout sidebarFloating={false}>…</AppLayout>
+<AppLayout sidebarFloating={true} sidebarFloatingPinned={true}>…</AppLayout>
+
+// v2 — new API
+<AppLayout sidebarMode="persistent">…</AppLayout>
+<AppLayout sidebarMode="floating" sidebarDefaultOpen={true}>…</AppLayout>
+\`\`\`
+        `,
       },
     },
   },
@@ -110,6 +137,96 @@ export const WithSidebar: Story = {
       </div>
     </AppLayout>
   ),
+};
+
+// ---------------------------------------------------------------------------
+// Sidebar Modes (persistent, floating, mini, none)
+// ---------------------------------------------------------------------------
+
+function SidebarNav() {
+  return (
+    <nav>
+      <h3 style={{ marginBottom: "1rem" }}>Navigation</h3>
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        <li style={{ marginBottom: "0.5rem" }}>
+          <a href="#home" style={{ color: "inherit", textDecoration: "none" }}>Home</a>
+        </li>
+        <li style={{ marginBottom: "0.5rem" }}>
+          <a href="#about" style={{ color: "inherit", textDecoration: "none" }}>About</a>
+        </li>
+        <li style={{ marginBottom: "0.5rem" }}>
+          <a href="#contact" style={{ color: "inherit", textDecoration: "none" }}>Contact</a>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+function ModeLayout({ mode }: { mode: SidebarMode }) {
+  const hasSidebar = mode !== "none";
+
+  return (
+    <AppLayout hasSider={hasSidebar} sidebarMode={mode}>
+      {hasSidebar && (
+        <Sidebar collapsible>
+          <div style={{ padding: "1rem" }}>
+            <h3 style={{ marginBottom: "0.5rem" }}>Mode: {mode}</h3>
+            <p style={{ marginTop: 0, color: "var(--ui-fg-muted)" }}>
+              {mode === "persistent" && "Sidebar empuja el contenido cuando está abierto."}
+              {mode === "floating" && "Sidebar overlay con backdrop y cierre por fuera."}
+              {mode === "mini" && "Sidebar compacto (íconos), expande al hover/focus."}
+            </p>
+            <SidebarNav />
+          </div>
+        </Sidebar>
+      )}
+
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <Topbar>
+          <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Sidebar mode: {mode}</h1>
+        </Topbar>
+        <Content padding="lg">
+          <h2>{mode === "none" ? "No sidebar" : `Modo ${mode}`}</h2>
+          <p style={{ maxWidth: "60ch" }}>
+            {mode === "none"
+              ? "El contenido usa todo el ancho; no se renderiza sidebar."
+              : "Interactúa con la sidebar: abre/cierra, hover/focus en mini, o revisa el overlay en floating."}
+          </p>
+        </Content>
+        <Footer>
+          <span>© 2026 Example App</span>
+        </Footer>
+      </div>
+    </AppLayout>
+  );
+}
+
+export const PersistentMode: Story = {
+  args: {
+    hasSider: true,
+  },
+  render: () => <ModeLayout mode="persistent" />,
+};
+
+export const FloatingMode: Story = {
+  args: {
+    hasSider: true,
+  },
+  render: () => <ModeLayout mode="floating" />,
+};
+
+export const MiniMode: Story = {
+  args: {
+    hasSider: true,
+  },
+  render: () => <ModeLayout mode="mini" />,
+};
+
+export const NoneMode: Story = {
+  args: {
+    hasSider: false,
+  },
+  render: () => <ModeLayout mode="none" />,
 };
 
 // ---------------------------------------------------------------------------
@@ -434,6 +551,79 @@ export const MobileViewport: Story = {
         </Content>
         <Footer>
           <span>Mobile Footer</span>
+        </Footer>
+      </div>
+    </AppLayout>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Migration Guide (v1 → v2)
+// ---------------------------------------------------------------------------
+
+/**
+ * This story documents the migration path from the removed
+ * `sidebarFloating` / `sidebarFloatingPinned` props to the new `sidebarMode` API.
+ */
+export const MigrationGuide: Story = {
+  args: { hasSider: true },
+  parameters: {
+    docs: {
+      description: {
+        story: `
+**Breaking Change in v2.0.0**: The props \`sidebarFloating\` and \`sidebarFloatingPinned\` have been **removed**.
+Use the unified \`sidebarMode\` prop instead.
+
+### Mapping table
+
+| v1 props | v2 equivalent |
+|---|---|
+| _(no floating props)_ | \`sidebarMode="persistent"\` |
+| \`sidebarFloating={true}\` | \`sidebarMode="floating"\` |
+| \`sidebarFloating={true} sidebarFloatingPinned={true}\` | \`sidebarMode="floating" sidebarDefaultOpen={true}\` |
+| — _(new in v2)_ | \`sidebarMode="mini"\` |
+| — _(new in v2)_ | \`sidebarMode="none"\` |
+
+### \`useLayoutContext\` changes
+
+\`\`\`tsx
+// v1
+const { sidebarFloating, sidebarFloatingPinned } = useLayoutContext();
+
+// v2
+const { sidebarMode, sidebarOpen, toggleSidebar, closeSidebar, openSidebar } = useLayoutContext();
+\`\`\`
+        `,
+      },
+    },
+  },
+  render: () => (
+    <AppLayout hasSider sidebarMode="persistent" sidebarDefaultOpen>
+      <Sidebar collapsible>
+        <div style={{ padding: "1rem" }}>
+          <h3 style={{ marginBottom: "0.5rem" }}>v2 Persistent Mode</h3>
+          <p style={{ fontSize: "0.875rem", color: "var(--ui-fg-muted)", marginTop: 0 }}>
+            Replaces: <code>sidebarFloating={"{false}"}</code>
+          </p>
+        </div>
+      </Sidebar>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <Topbar>
+          <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Migration Guide Demo</h1>
+        </Topbar>
+        <Content padding="lg">
+          <h2>Migration from v1 → v2</h2>
+          <p>
+            This layout uses <code>sidebarMode="persistent"</code>, the v2 equivalent of the old
+            default (no floating props).
+          </p>
+          <p>
+            See the story description above for the full mapping table and
+            <code> useLayoutContext</code> changes.
+          </p>
+        </Content>
+        <Footer>
+          <span>© 2026 Example App</span>
         </Footer>
       </div>
     </AppLayout>

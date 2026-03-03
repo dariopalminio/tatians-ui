@@ -37,7 +37,7 @@ export function ThemeToggle({
     onThemeChange?.(next);
   };
 
-  const defaultTestId = `generated-ui-theme-toggle`;
+  const defaultTestId = "theme-toggle";
   
   return (
     <button

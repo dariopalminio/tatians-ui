@@ -1,0 +1,24 @@
+# Prevent publishing workspace artifacts
+node_modules/
+build/
+dist/
+coverage/
+storybook-static/
+apps/demo/
+apps/storybook/
+.pnpm-store/
+.turbo/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.tmp
+.env
+.env.*
+.git/
+.github/
+.specify/
+pnpm-lock.yaml
+temp_constitution.txt
+packages/**/dist/
+packages/**/coverage/
