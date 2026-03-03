@@ -194,32 +194,32 @@ describe("AppLayout Component", () => {
     }
   };
 
-  it("renders persistent mode with sidebar visible and content layout", () => {
-    renderWithMode("persistent");
+  it("renders push mode with sidebar visible and content layout", () => {
+    renderWithMode("push");
 
-    const sidebar = screen.getByTestId("sidebar-persistent");
+    const sidebar = screen.getByTestId("sidebar-push");
     expect(sidebar).toHaveClass("ui-sidebar");
     expect(sidebar).toBeInTheDocument();
 
-    const layout = screen.getByTestId("layout-persistent");
+    const layout = screen.getByTestId("layout-push");
     expect(layout).toHaveClass("ui-app-layout--has-sider");
   });
 
-  it("renders floating mode and exposes closeSidebar handler in context", () => {
-    renderWithMode("floating", (ctx) => {
-      expect(ctx?.sidebarMode).toBe("floating");
+  it("renders overlay mode and exposes closeSidebar handler in context", () => {
+    renderWithMode("overlay", (ctx) => {
+      expect(ctx?.sidebarMode).toBe("overlay");
       expect(typeof ctx?.closeSidebar).toBe("function");
       act(() => ctx?.closeSidebar());
     });
 
-    const sidebar = screen.getByTestId("sidebar-floating");
+    const sidebar = screen.getByTestId("sidebar-overlay");
     expect(sidebar).toBeInTheDocument();
   });
 
-  it("renders mini mode and keeps sidebar present (compact state)", () => {
-    renderWithMode("mini");
+  it("renders icon mode and keeps sidebar present (compact state)", () => {
+    renderWithMode("icon");
 
-    const sidebar = screen.getByTestId("sidebar-mini");
+    const sidebar = screen.getByTestId("sidebar-icon");
     expect(sidebar).toBeInTheDocument();
     expect(sidebar).toHaveClass("ui-sidebar");
   });
@@ -236,7 +236,7 @@ describe("AppLayout Component", () => {
   // User Story 2: Interacción abrir/cerrar (Escape, backdrop, reflow)
   // -------------------------------------------------------------------------
 
-  it("closes floating sidebar when pressing Escape", async () => {
+  it("closes overlay sidebar when pressing Escape", async () => {
     let captured: LayoutContextValue | null = null;
 
     const Probe = () => {
@@ -245,10 +245,10 @@ describe("AppLayout Component", () => {
     };
 
     render(
-      <AppLayout hasSider sidebarMode="floating" testId="layout-floating">
+      <AppLayout hasSider sidebarMode="overlay" testId="layout-overlay">
         <Probe />
-        <Sidebar collapsible testId="sidebar-floating">
-          <nav>Navigation floating</nav>
+        <Sidebar collapsible testId="sidebar-overlay">
+          <nav>Navigation overlay</nav>
         </Sidebar>
         <Content>Main Content</Content>
       </AppLayout>
@@ -261,14 +261,14 @@ describe("AppLayout Component", () => {
     });
 
     expect(captured?.sidebarOpen).toBe(false);
-    expect(screen.getByTestId("layout-floating")).toHaveClass("ui-app-layout--sidebar-closed");
+    expect(screen.getByTestId("layout-overlay")).toHaveClass("ui-app-layout--sidebar-closed");
   });
 
-  it("closes floating sidebar when clicking backdrop", () => {
+  it("closes overlay sidebar when clicking backdrop", () => {
     render(
-      <AppLayout hasSider sidebarMode="floating" testId="layout-floating">
-        <Sidebar collapsible testId="sidebar-floating">
-          <nav>Navigation floating</nav>
+      <AppLayout hasSider sidebarMode="overlay" testId="layout-overlay">
+        <Sidebar collapsible testId="sidebar-overlay">
+          <nav>Navigation overlay</nav>
         </Sidebar>
         <Content>Main Content</Content>
       </AppLayout>
@@ -277,11 +277,11 @@ describe("AppLayout Component", () => {
     const backdrop = screen.getByTestId("ui-sidebar-backdrop");
     fireEvent.click(backdrop);
 
-    expect(screen.getByTestId("layout-floating")).toHaveClass("ui-app-layout--sidebar-closed");
+    expect(screen.getByTestId("layout-overlay")).toHaveClass("ui-app-layout--sidebar-closed");
     expect(screen.queryByTestId("ui-sidebar-backdrop")).not.toBeInTheDocument();
   });
 
-  it("toggles persistent mode and updates layout state (content reflow)", () => {
+  it("toggles push mode and updates layout state (content reflow)", () => {
     let captured: LayoutContextValue | null = null;
 
     const Probe = () => {
@@ -290,21 +290,60 @@ describe("AppLayout Component", () => {
     };
 
     render(
-      <AppLayout hasSider sidebarMode="persistent" testId="layout-persistent">
+      <AppLayout hasSider sidebarMode="push" testId="layout-push">
         <Probe />
-        <Sidebar collapsible testId="sidebar-persistent">
-          <nav>Navigation persistent</nav>
+        <Sidebar collapsible testId="sidebar-push">
+          <nav>Navigation push</nav>
         </Sidebar>
         <Content>Main Content</Content>
       </AppLayout>
     );
 
-    const layout = screen.getByTestId("layout-persistent");
+    const layout = screen.getByTestId("layout-push");
     expect(layout).toHaveClass("ui-app-layout--sidebar-open");
 
     act(() => captured?.toggleSidebar());
 
     expect(captured?.sidebarOpen).toBe(false);
     expect(layout).toHaveClass("ui-app-layout--sidebar-closed");
+  });
+
+  it("falls back to none when sidebarMode is invalid at runtime", () => {
+    render(
+      <AppLayout hasSider sidebarMode={"legacy-mode" as SidebarMode} testId="layout-invalid">
+        <Sidebar collapsible testId="sidebar-invalid">
+          <nav>Navigation invalid</nav>
+        </Sidebar>
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    expect(screen.queryByTestId("sidebar-invalid")).not.toBeInTheDocument();
+    expect(screen.getByTestId("layout-invalid")).not.toHaveClass("ui-app-layout--has-sider");
+  });
+
+  it("keeps sidebar closed/open actions as no-op when mode is none", () => {
+    let captured: LayoutContextValue | null = null;
+
+    const Probe = () => {
+      captured = useLayoutContext();
+      return null;
+    };
+
+    render(
+      <AppLayout hasSider sidebarMode="none" testId="layout-none-noop">
+        <Probe />
+        <Content>Main Content</Content>
+      </AppLayout>
+    );
+
+    act(() => {
+      captured?.openSidebar();
+      captured?.toggleSidebar();
+      captured?.closeSidebar();
+    });
+
+    expect(captured?.sidebarOpen).toBe(false);
+    expect(screen.getByTestId("layout-none-noop")).not.toHaveClass("ui-app-layout--has-sider");
   });
 });

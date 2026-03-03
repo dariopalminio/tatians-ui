@@ -12,7 +12,7 @@ interface DemoModeContextValue {
 }
 
 const DemoModeContext = createContext<DemoModeContextValue>({
-  sidebarMode: 'persistent',
+  sidebarMode: 'push',
   setSidebarMode: () => {},
 });
 
@@ -76,7 +76,7 @@ function LayoutContent() {
 }
 
 export function Layout() {
-  const [sidebarMode, setSidebarMode] = useState<SidebarMode>('persistent');
+  const [sidebarMode, setSidebarMode] = useState<SidebarMode>('push');
 
   return (
     <DemoModeContext.Provider value={{ sidebarMode, setSidebarMode }}>

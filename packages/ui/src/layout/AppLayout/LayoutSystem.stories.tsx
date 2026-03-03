@@ -39,7 +39,7 @@ A comprehensive, accessible layout system for React applications with responsive
 2. **Use semantic padding**: Content component accepts 0-5 or token names (none, xs, sm, md, lg, xl)
 3. **Enable sticky topbar**: Improves UX for scrollable content
 4. **Provide accessible labels**: Add aria-label to Sidebar for screen readers
-5. **Control sidebar externally**: Use controlled pattern for persistent state
+5. **Control sidebar externally**: Use controlled pattern for open/closed state
 6. **Test responsiveness**: Verify behavior at mobile, tablet, and desktop breakpoints
         `,
       },

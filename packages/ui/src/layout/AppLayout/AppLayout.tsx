@@ -13,8 +13,10 @@
 import { useState, useMemo, useCallback, useEffect, useRef, type CSSProperties } from 'react';
 import { LayoutContext } from './LayoutContext';
 import { useBreakpoint } from './useBreakpoint';
-import { type AppLayoutProps } from './types';
+import { type AppLayoutProps, type SidebarMode } from './types';
 import './AppLayout.css';
+
+const ALLOWED_SIDEBAR_MODES: SidebarMode[] = ['push', 'overlay', 'icon', 'none'];
 
 /**
  * AppLayout - Root layout container with context provider
@@ -24,16 +26,32 @@ export function AppLayout({
   hasSider = false,
   className = '',
   testId,
-  sidebarMode = 'persistent',
+  sidebarMode: sidebarModeInput = 'push',
   sidebarDefaultOpen = true,
   sidebarWidth,
   sidebarMiniWidth,
 }: AppLayoutProps) {
+  const sidebarMode: SidebarMode = ALLOWED_SIDEBAR_MODES.includes(sidebarModeInput)
+    ? sidebarModeInput
+    : 'none';
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'development') {
+      return;
+    }
+
+    if (!ALLOWED_SIDEBAR_MODES.includes(sidebarModeInput)) {
+      console.warn(
+        `AppLayout: invalid sidebarMode "${String(sidebarModeInput)}". Falling back to "none".`
+      );
+    }
+  }, [sidebarModeInput]);
+
   // Detect current responsive breakpoint
   const breakpoint = useBreakpoint();
   const hasActiveSidebar = hasSider && sidebarMode !== 'none';
 
-  const initialOpen = sidebarMode === 'mini' ? false : sidebarDefaultOpen;
+  const initialOpen = sidebarMode === 'icon' ? false : sidebarDefaultOpen;
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(hasActiveSidebar ? initialOpen : false);
   const [sidebarExpanded, setSidebarExpanded] = useState<boolean>(false);
 
@@ -72,16 +90,16 @@ export function AppLayout({
       setSidebarOpen(false);
       setSidebarExpanded(false);
     } else if (!prevHasActiveRef.current && hasActiveSidebar) {
-      const nextOpen = sidebarMode === 'mini' ? false : sidebarDefaultOpen;
+      const nextOpen = sidebarMode === 'icon' ? false : sidebarDefaultOpen;
       setSidebarOpen(nextOpen);
       setSidebarExpanded(false);
     }
     prevHasActiveRef.current = hasActiveSidebar;
   }, [hasActiveSidebar, sidebarDefaultOpen, sidebarMode]);
 
-  // Close floating sidebar with Escape key (US2)
+  // Close overlay sidebar with Escape key (US2)
   useEffect(() => {
-    const shouldHandleEscape = hasActiveSidebar && (sidebarMode === 'floating' || breakpoint === 'mobile');
+    const shouldHandleEscape = hasActiveSidebar && (sidebarMode === 'overlay' || breakpoint === 'mobile');
     if (!shouldHandleEscape || !sidebarOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {

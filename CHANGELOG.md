@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-03 — feat/017-sidebar-refactor_sidebar_mode
+
+### Breaking Changes
+
+- **Layout** (Feature 017): Renamed `sidebarMode` values in `AppLayout`:
+  - `"persistent"` → `"push"`
+  - `"floating"` → `"overlay"`
+  - `"mini"` → `"icon"`
+  - `"none"` → `"none"` (sin cambios)
+- **Layout** (Feature 017): Runtime non-typed invalid values now fallback to `"none"`.
+
+### Changed
+
+- **Layout**: Updated `SidebarMode` contract, AppLayout/Sidebar/Topbar behavior, CSS modifiers, stories, tests, and demo selectors/content to use only `"push" | "overlay" | "icon" | "none"`.
+
 ## [2.0.0] — 2026-03-02 — feat/016-sidebar-modes
 
 ### Breaking Changes

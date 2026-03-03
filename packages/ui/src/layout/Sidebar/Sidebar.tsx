@@ -102,17 +102,17 @@ export function Sidebar({
         return null;
     }
 
-    const isMiniMode = sidebarMode === 'mini';
+    const isMiniMode = sidebarMode === 'icon';
     const isMobile = breakpoint === 'mobile';
-    const effectiveMode = sidebarMode === 'floating' || isMobile ? 'floating' : sidebarMode;
+    const effectiveMode = sidebarMode === 'overlay' || isMobile ? 'overlay' : sidebarMode;
     const resolvedCollapsed = isMiniMode ? false : (collapsed ?? !sidebarOpen);
     const isMiniExpanded = isMiniMode && (sidebarOpen || sidebarExpanded);
     const lastPropCollapsed = useRef(collapsed);
     // Ref used as FocusTrap fallbackFocus (prevents "no tabbable nodes" error)
     const sidebarRef = useRef<HTMLElement>(null);
 
-    // Feature 008: Floating hover mode — only active when effectiveMode is 'floating'
-    const enableActualFloating = enableFloatingMode && effectiveMode === 'floating';
+    // Feature 008: Floating hover mode — only active when effectiveMode is 'overlay'
+    const enableActualFloating = enableFloatingMode && effectiveMode === 'overlay';
     const { isFloating, isDesktop, handleMouseEnter, handleMouseLeave, closeFloating } = useSidebarFloating({
         collapsed: resolvedCollapsed,
         enableFloatingMode: enableActualFloating,
@@ -201,7 +201,7 @@ export function Sidebar({
     // Mini mode is always "open" at compact width — expansion is handled via --expanded class
     const isVisuallyOpen = isMiniMode
         ? false  // mini never uses --open/--closed; always shows at compact width
-        : (isOpen || (effectiveMode === 'floating' && isFloating));
+        : (isOpen || (effectiveMode === 'overlay' && isFloating));
 
     const setCollapsed = (next: boolean) => {
         if (onCollapse) {
@@ -242,7 +242,7 @@ export function Sidebar({
             return;
         }
 
-        if ((isFloating || effectiveMode === 'floating') && e.target !== e.currentTarget) {
+        if ((isFloating || effectiveMode === 'overlay') && e.target !== e.currentTarget) {
             const target = e.target as HTMLElement;
             const isNavigationClick = target.closest('a, button:not(.ui-sidebar__header button)');
 
@@ -259,10 +259,10 @@ export function Sidebar({
         !isMiniMode && isVisuallyOpen && 'ui-sidebar--open',
         !isMiniMode && !isVisuallyOpen && 'ui-sidebar--closed',
         isMiniExpanded && 'ui-sidebar--expanded',
-        // --collapsed only for persistent (not mini/floating): hidden off-screen when closed
-        !isMiniMode && resolvedCollapsed && !isMobile && effectiveMode !== 'floating' && 'ui-sidebar--collapsed',
-        // --floating only when effectiveMode is actually floating (not leaked from persistent hover)
-        effectiveMode === 'floating' && 'ui-sidebar--floating',
+        // --collapsed only for push (not icon/overlay): hidden off-screen when closed
+        !isMiniMode && resolvedCollapsed && !isMobile && effectiveMode !== 'overlay' && 'ui-sidebar--collapsed',
+        // --overlay only when effectiveMode is actually overlay (not leaked from push hover)
+        effectiveMode === 'overlay' && 'ui-sidebar--overlay',
         isMobile && 'ui-sidebar--drawer',
         isMobile && isOpen && 'ui-sidebar--open',
         className,
@@ -291,8 +291,8 @@ export function Sidebar({
         </div>
     ) : null;
 
-    // Backdrop only for click-opened floating sidebar (not hover-temporary)
-    const showFloatingBackdrop = effectiveMode === 'floating' && isOpen;
+    // Backdrop only for click-opened overlay sidebar (not hover-temporary)
+    const showFloatingBackdrop = effectiveMode === 'overlay' && isOpen;
 
     // Desktop mode: regular sidebar (with optional floating backdrop)
     if (!isMobile) {
@@ -328,7 +328,7 @@ export function Sidebar({
                     </div>
                 )}
 
-                {/* Floating mode backdrop */}
+                {/* Overlay mode backdrop */}
                 {showFloatingBackdrop && (
                     <div
                         className="ui-sidebar__backdrop"
@@ -338,7 +338,7 @@ export function Sidebar({
                     />
                 )}
 
-                {effectiveMode === 'floating' && isOpen ? (
+                {effectiveMode === 'overlay' && isOpen ? (
                 <FocusTrap
                     active={true}
                     focusTrapOptions={{

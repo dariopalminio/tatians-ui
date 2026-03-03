@@ -25,9 +25,9 @@ Configure the sidebar behaviour via the \`sidebarMode\` prop:
 
 | Mode | Behaviour |
 |------|-----------|
-| \`"persistent"\` | Sidebar pushes the main content when open (no overlay). Transforms to \`floating\` on mobile. |
-| \`"floating"\` | Sidebar overlays content with a backdrop. Closes on **Escape** or backdrop click. |
-| \`"mini"\` | Compact sidebar (icons only) that expands on hover/focus. Transforms to \`floating\` on mobile. |
+| \`"push"\` | Sidebar pushes the main content when open (no overlay). Transforms to \`overlay\` on mobile. |
+| \`"overlay"\` | Sidebar overlays content with a backdrop. Closes on **Escape** or backdrop click. |
+| \`"icon"\` | Compact sidebar (icons only) that expands on hover/focus. Transforms to \`overlay\` on mobile. |
 | \`"none"\` | No sidebar rendered; main content uses full width. |
 
 ## Migration from \`sidebarFloating\` / \`sidebarFloatingPinned\` (v1 → v2)
@@ -38,8 +38,8 @@ Configure the sidebar behaviour via the \`sidebarMode\` prop:
 <AppLayout sidebarFloating={true} sidebarFloatingPinned={true}>…</AppLayout>
 
 // v2 — new API
-<AppLayout sidebarMode="persistent">…</AppLayout>
-<AppLayout sidebarMode="floating" sidebarDefaultOpen={true}>…</AppLayout>
+<AppLayout sidebarMode="push">…</AppLayout>
+<AppLayout sidebarMode="overlay" sidebarDefaultOpen={true}>…</AppLayout>
 \`\`\`
         `,
       },
@@ -142,7 +142,7 @@ export const WithSidebar: Story = {
 };
 
 // ---------------------------------------------------------------------------
-// Sidebar Modes (persistent, floating, mini, none)
+// Sidebar Modes (push, overlay, icon, none)
 // ---------------------------------------------------------------------------
 
 function SidebarNav() {
@@ -174,9 +174,9 @@ function ModeLayout({ mode }: { mode: SidebarMode }) {
           <div style={{ padding: "1rem" }}>
             <h3 style={{ marginBottom: "0.5rem" }}>Mode: {mode}</h3>
             <p style={{ marginTop: 0, color: "var(--ui-fg-muted)" }}>
-              {mode === "persistent" && "Sidebar empuja el contenido cuando está abierto."}
-              {mode === "floating" && "Sidebar overlay con backdrop y cierre por fuera."}
-              {mode === "mini" && "Sidebar compacto (íconos), expande al hover/focus."}
+              {mode === "push" && "Sidebar empuja el contenido cuando está abierto."}
+              {mode === "overlay" && "Sidebar overlay con backdrop y cierre por fuera."}
+              {mode === "icon" && "Sidebar compacto (íconos), expande al hover/focus."}
             </p>
             <SidebarNav />
           </div>
@@ -192,7 +192,7 @@ function ModeLayout({ mode }: { mode: SidebarMode }) {
           <p style={{ maxWidth: "60ch" }}>
             {mode === "none"
               ? "El contenido usa todo el ancho; no se renderiza sidebar."
-              : "Interactúa con la sidebar: abre/cierra, hover/focus en mini, o revisa el overlay en floating."}
+              : "Interactúa con la sidebar: abre/cierra, hover/focus en icon, o revisa el comportamiento overlay."}
           </p>
         </Content>
         <Footer>
@@ -203,28 +203,28 @@ function ModeLayout({ mode }: { mode: SidebarMode }) {
   );
 }
 
-export const PersistentMode: Story = {
+export const PushMode: Story = {
   args: {
     children: <div />,
     hasSider: true,
   },
-  render: () => <ModeLayout mode="persistent" />,
+  render: () => <ModeLayout mode="push" />,
 };
 
-export const FloatingMode: Story = {
+export const OverlayMode: Story = {
   args: {
     children: <div />,
     hasSider: true,
   },
-  render: () => <ModeLayout mode="floating" />,
+  render: () => <ModeLayout mode="overlay" />,
 };
 
-export const MiniMode: Story = {
+export const IconMode: Story = {
   args: {
     children: <div />,
     hasSider: true,
   },
-  render: () => <ModeLayout mode="mini" />,
+  render: () => <ModeLayout mode="icon" />,
 };
 
 export const NoneMode: Story = {
@@ -593,10 +593,10 @@ Use the unified \`sidebarMode\` prop instead.
 
 | v1 props | v2 equivalent |
 |---|---|
-| _(no floating props)_ | \`sidebarMode="persistent"\` |
-| \`sidebarFloating={true}\` | \`sidebarMode="floating"\` |
-| \`sidebarFloating={true} sidebarFloatingPinned={true}\` | \`sidebarMode="floating" sidebarDefaultOpen={true}\` |
-| — _(new in v2)_ | \`sidebarMode="mini"\` |
+| _(no floating props)_ | \`sidebarMode="push"\` |
+| \`sidebarFloating={true}\` | \`sidebarMode="overlay"\` |
+| \`sidebarFloating={true} sidebarFloatingPinned={true}\` | \`sidebarMode="overlay" sidebarDefaultOpen={true}\` |
+| — _(new in v2)_ | \`sidebarMode="icon"\` |
 | — _(new in v2)_ | \`sidebarMode="none"\` |
 
 ### \`useLayoutContext\` changes
@@ -613,10 +613,10 @@ const { sidebarMode, sidebarOpen, toggleSidebar, closeSidebar, openSidebar } = u
     },
   },
   render: () => (
-    <AppLayout hasSider sidebarMode="persistent" sidebarDefaultOpen>
+    <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen>
       <Sidebar collapsible>
         <div style={{ padding: "1rem" }}>
-          <h3 style={{ marginBottom: "0.5rem" }}>v2 Persistent Mode</h3>
+          <h3 style={{ marginBottom: "0.5rem" }}>v2 Push Mode</h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ui-fg-muted)", marginTop: 0 }}>
             Replaces: <code>sidebarFloating={"{false}"}</code>
           </p>
@@ -629,7 +629,7 @@ const { sidebarMode, sidebarOpen, toggleSidebar, closeSidebar, openSidebar } = u
         <Content padding="lg">
           <h2>Migration from v1 → v2</h2>
           <p>
-            This layout uses <code>sidebarMode="persistent"</code>, the v2 equivalent of the old
+            This layout uses <code>sidebarMode="push"</code>, the v2 equivalent of the old
             default (no floating props).
           </p>
           <p>

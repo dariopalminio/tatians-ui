@@ -46,3 +46,19 @@
 - **Alternatives considered**:
   - No generar contrato (rechazado por requerimiento del flujo plan fase 1).
   - Contrato solo narrativo en markdown (rechazado por menor capacidad de validación automática).
+
+## Initial Inventory (T002)
+
+- Referencias legacy detectadas inicialmente en:
+  - `packages/ui/src/layout/AppLayout/**` (tipos, lógica, stories, tests, estilos)
+  - `packages/ui/src/layout/Sidebar/**` (lógica, estilos, tests)
+  - `packages/ui/src/layout/Topbar/**` (comentarios y ramas de decisión)
+  - `apps/demo/src/components/Layout.tsx`
+  - `apps/demo/src/components/LayoutInfoDemo.tsx`
+  - `apps/demo/src/pages/LayoutPage.tsx`
+
+## Editable Sources Audit (T034 / T035)
+
+- Búsqueda final sobre fuentes editables de layout/demo con patrón de literales exactos legacy (`"persistent"|"floating"|"mini"`).
+- Resultado: **0 coincidencias** en `packages/ui/src/layout/**` y `apps/demo/src/**`.
+- Nota: se mantienen referencias históricas en documentación de migración/changelog donde corresponden como contexto de breaking changes.

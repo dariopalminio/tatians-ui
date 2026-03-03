@@ -6,33 +6,33 @@ import { AppLayout } from "../AppLayout/AppLayout";
 import { Topbar } from "../Topbar/Topbar";
 
 describe("Sidebar modes (sidebarMode prop)", () => {
-  const renderWithMode = (mode: "persistent" | "floating" | "mini" | "none") =>
+  const renderWithMode = (mode: "push" | "overlay" | "icon" | "none") =>
     render(
       <AppLayout hasSider sidebarMode={mode}>
         <Sidebar collapsible>Mode Content</Sidebar>
       </AppLayout>
     );
 
-  it("renders persistent mode with classes and test id", () => {
-    renderWithMode("persistent");
+  it("renders push mode with classes and test id", () => {
+    renderWithMode("push");
 
-    const sidebar = screen.getByTestId("ui-sidebar-persistent");
-    expect(sidebar).toHaveClass("ui-sidebar", "ui-sidebar--persistent", "ui-sidebar--open");
+    const sidebar = screen.getByTestId("ui-sidebar-push");
+    expect(sidebar).toHaveClass("ui-sidebar", "ui-sidebar--push", "ui-sidebar--open");
   });
 
-  it("renders floating mode with backdrop when open", () => {
-    renderWithMode("floating");
+  it("renders overlay mode with backdrop when open", () => {
+    renderWithMode("overlay");
 
-    expect(screen.getByTestId("ui-sidebar-floating")).toHaveClass("ui-sidebar--floating", "ui-sidebar--open");
+    expect(screen.getByTestId("ui-sidebar-overlay")).toHaveClass("ui-sidebar--overlay", "ui-sidebar--open");
     expect(screen.getByTestId("ui-sidebar-backdrop")).toBeInTheDocument();
   });
 
-  it("renders mini mode compact and always visible (no open/closed class)", () => {
-    renderWithMode("mini");
+  it("renders icon mode compact and always visible (no open/closed class)", () => {
+    renderWithMode("icon");
 
-    const sidebar = screen.getByTestId("ui-sidebar-mini");
-    expect(sidebar).toHaveClass("ui-sidebar--mini");
-    // Mini mode never uses --open/--closed; always shown at compact width
+    const sidebar = screen.getByTestId("ui-sidebar-icon");
+    expect(sidebar).toHaveClass("ui-sidebar--icon");
+    // Icon mode never uses --open/--closed; always shown at compact width
     expect(sidebar).not.toHaveClass("ui-sidebar--open");
     expect(sidebar).not.toHaveClass("ui-sidebar--closed");
   });
@@ -432,22 +432,22 @@ describe("Sidebar Component", () => {
   });
 
   // -------------------------------------------------------------------------
-  // User Story 2: keyboard focus expands mini sidebar
+  // User Story 2: keyboard focus expands icon sidebar
   // -------------------------------------------------------------------------
 
-  it("expands mini sidebar on keyboard focus", () => {
+  it("expands icon sidebar on keyboard focus", () => {
     render(
-      <AppLayout hasSider sidebarMode="mini">
-        <Sidebar testId="ui-sidebar-mini">
+      <AppLayout hasSider sidebarMode="icon">
+        <Sidebar testId="ui-sidebar-icon">
           <a href="#home">Home</a>
         </Sidebar>
       </AppLayout>
     );
 
-    const sidebar = screen.getByTestId("ui-sidebar-mini");
+    const sidebar = screen.getByTestId("ui-sidebar-icon");
     const link = screen.getByRole("link", { name: "Home" });
 
-    expect(sidebar).toHaveClass("ui-sidebar--mini");
+    expect(sidebar).toHaveClass("ui-sidebar--icon");
 
     act(() => {
       link.focus();
@@ -457,10 +457,10 @@ describe("Sidebar Component", () => {
   });
 
   // ---------------------------------------------------------------------------
-  // Floating Mode Integration Tests (T023-T024b)
+  // Overlay Mode Integration Tests (T023-T024b)
   // ---------------------------------------------------------------------------
 
-  describe.skip("Floating Mode", () => {
+  describe.skip("Overlay Mode", () => {
     let originalMatchMedia: ((query: string) => MediaQueryList) | undefined;
 
     beforeEach(() => {
@@ -490,8 +490,8 @@ describe("Sidebar Component", () => {
       vi.useRealTimers();
     });
 
-    // T023: Floating class applied on hover
-    it("should render with ui-sidebar--floating class when hovering collapsed sidebar (desktop)", async () => {
+    // T023: Overlay class applied on hover
+    it("should render with ui-sidebar--overlay class when hovering collapsed sidebar (desktop)", async () => {
       vi.useFakeTimers();
       
       render(
@@ -504,9 +504,9 @@ describe("Sidebar Component", () => {
 
       const sidebar = screen.getByRole("complementary");
       
-      // Initially collapsed, no floating class
+      // Initially collapsed, no overlay class
       expect(sidebar).toHaveClass("ui-sidebar--collapsed");
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
 
       // Find the floating detector area (wraps the trigger button)
       const detector = document.querySelector(".ui-sidebar__floating-detector");
@@ -524,15 +524,15 @@ describe("Sidebar Component", () => {
         vi.advanceTimersByTime(150);
       });
 
-      // Should now have floating class
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      // Should now have overlay class
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
       expect(sidebar).toHaveClass("ui-sidebar--collapsed");
 
       vi.useRealTimers();
     });
 
     // T024a: Navigate item click collapses immediately
-    it("should collapse immediately when clicking navigation item inside floating sidebar", async () => {
+    it("should collapse immediately when clicking navigation item inside overlay sidebar", async () => {
       vi.useFakeTimers();
       
       render(
@@ -558,8 +558,8 @@ describe("Sidebar Component", () => {
         vi.advanceTimersByTime(150); // Hover delay
       });
       
-      // Should have floating class after delay
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      // Should have overlay class after delay
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // Click on navigation link
       const homeLink = screen.getByText("Home");
@@ -600,8 +600,8 @@ describe("Sidebar Component", () => {
         vi.advanceTimersByTime(150); // Hover delay
       });
       
-      // Should have floating class after delay
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      // Should have overlay class after delay
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // Click on backdrop (outside sidebar)
       const backdrop = document.querySelector(".ui-sidebar__floating-backdrop");
@@ -639,22 +639,22 @@ describe("Sidebar Component", () => {
         vi.advanceTimersByTime(150);
       });
       
-      // Should have floating class
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      // Should have overlay class
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // Mouse leave sidebar
       fireEvent.mouseLeave(sidebar);
 
-      // Still floating immediately after leave
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      // Still overlay immediately after leave
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // Advance by close delay
       await act(async () => {
         vi.advanceTimersByTime(300);
       });
 
-      // Should no longer be floating
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      // Should no longer be overlay
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
 
       vi.useRealTimers();
     });
@@ -715,8 +715,8 @@ describe("Sidebar Component", () => {
         vi.advanceTimersByTime(150);
       }
 
-      // Should not have floating class on mobile
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      // Should not have overlay class on mobile
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
 
       vi.useRealTimers();
     });
@@ -746,7 +746,7 @@ describe("Sidebar Component", () => {
       fireEvent.mouseEnter(detector!);
       await act(async () => { vi.advanceTimersByTime(150); });
       
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // Click the collapse/expand toggle button inside the sidebar
       const toggleButton = screen.getByRole("button", { name: /close sidebar/i });
@@ -781,7 +781,7 @@ describe("Sidebar Component", () => {
     });
 
     // T040: No floating on keyboard focus
-    it("should not add ui-sidebar--floating class when focusing with keyboard", async () => {
+    it("should not add ui-sidebar--overlay class when focusing with keyboard", async () => {
       const user = userEvent.setup();
       
       // Mock desktop viewport for this specific test
@@ -817,7 +817,7 @@ describe("Sidebar Component", () => {
       expect(openButton).toHaveFocus();
 
       // Sidebar should not become floating from keyboard focus alone
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
     });
 
     // T052: Custom delay props
@@ -840,19 +840,19 @@ describe("Sidebar Component", () => {
       fireEvent.mouseEnter(detector!);
       
       await act(async () => { vi.advanceTimersByTime(499); });
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
       
       await act(async () => { vi.advanceTimersByTime(1); });
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       // --- Test Close Delay ---
       fireEvent.mouseLeave(sidebar);
       
       await act(async () => { vi.advanceTimersByTime(999); });
-      expect(sidebar).toHaveClass("ui-sidebar--floating");
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
 
       await act(async () => { vi.advanceTimersByTime(1); });
-      expect(sidebar).not.toHaveClass("ui-sidebar--floating");
+      expect(sidebar).not.toHaveClass("ui-sidebar--overlay");
 
       vi.useRealTimers();
     });

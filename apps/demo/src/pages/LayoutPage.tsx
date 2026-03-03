@@ -5,18 +5,18 @@ import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 
 const SIDEBAR_MODES: { mode: SidebarMode; label: string; description: string }[] = [
   {
-    mode: 'persistent',
-    label: 'Persistent',
+    mode: 'push',
+    label: 'Push',
     description: 'El sidebar empuja el contenido cuando está abierto. Sin superposición.',
   },
   {
-    mode: 'floating',
-    label: 'Floating',
+    mode: 'overlay',
+    label: 'Overlay',
     description: 'El sidebar se superpone con un backdrop. Cierra con Escape o click fuera.',
   },
   {
-    mode: 'mini',
-    label: 'Mini',
+    mode: 'icon',
+    label: 'Icon',
     description: 'Sidebar compacto (íconos). Expande al hover en desktop o tap en touch.',
   },
   {

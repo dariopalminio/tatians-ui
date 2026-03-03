@@ -6,7 +6,7 @@ Aplicar el cambio breaking de `sidebarMode` (`persistent|floating|mini|none` →
 
 ## Prerequisites
 
-- Rama activa: `017-sidebar-refactor-sidebar-mode`
+- Rama activa: `feat/017-sidebar-refactor_sidebar_mode`
 - Dependencias instaladas: `pnpm install`
 
 ## Implementation Steps
@@ -48,3 +48,10 @@ Ejecutar búsqueda sobre fuentes editables para asegurar eliminación de residua
 - No hay referencias legacy en fuentes oficiales editables.
 - Tests/build/lint relevantes pasan.
 - Demo y storybook reflejan nomenclatura nueva.
+
+## Execution Status
+
+- ✅ Refactor aplicado en `packages/ui/src/layout/**` (tipos, lógica, estilos, stories, tests).
+- ✅ Refactor aplicado en `apps/demo/src/**` (selector/modos/copy).
+- ✅ Contrato y modelo (`contracts/openapi.yaml`, `data-model.md`) alineados a `push|overlay|icon|none`.
+- ✅ Suite dirigida de layout ejecutada: `Topbar`, `AppLayout`, `Sidebar` (todas pasan).

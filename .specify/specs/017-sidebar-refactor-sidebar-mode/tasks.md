@@ -11,9 +11,9 @@
 
 **Purpose**: Preparar baseline de migración y scope de edición.
 
-- [ ] T001 Confirmar scope editable y exclusiones de artefactos generados en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
-- [ ] T002 [P] Registrar inventario inicial de referencias legacy (`persistent|floating|mini`) en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
-- [ ] T003 [P] Verificar archivos objetivo del refactor en .specify/specs/017-sidebar-refactor-sidebar-mode/plan.md
+- [x] T001 Confirmar scope editable y exclusiones de artefactos generados en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
+- [x] T002 [P] Registrar inventario inicial de referencias legacy (`persistent|floating|mini`) en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
+- [x] T003 [P] Verificar archivos objetivo del refactor en .specify/specs/017-sidebar-refactor-sidebar-mode/plan.md
 
 ---
 
@@ -23,16 +23,16 @@
 
 **⚠️ CRITICAL**: No iniciar historias hasta completar esta fase.
 
-- [ ] T004 Actualizar tipo canónico `SidebarMode` en packages/ui/src/layout/AppLayout/types.ts
-- [ ] T005 [P] Actualizar exportaciones de tipos de layout en packages/ui/src/index.ts
-- [ ] T006 [P] Alinear exportaciones de layout en packages/ui/src/layout/index.ts
-- [ ] T007 Implementar normalización strict allowlist + fallback `none` en packages/ui/src/layout/AppLayout/AppLayout.tsx
-- [ ] T008 [P] Renombrar ramas/comentarios de modos en packages/ui/src/layout/Topbar/Topbar.tsx
-- [ ] T009 [P] Renombrar ramas/comportamiento de modos en packages/ui/src/layout/Sidebar/Sidebar.tsx
-- [ ] T010 Alinear clases/modificadores por modo en packages/ui/src/layout/Sidebar/Sidebar.css
-- [ ] T011 [P] Alinear clases/estados de layout por modo en packages/ui/src/layout/AppLayout/AppLayout.css
-- [ ] T012 Actualizar valores y tipos de contexto para modos nuevos en packages/ui/src/layout/AppLayout/LayoutContext.tsx
-- [ ] T013 [P] Alinear helpers/consumo de contexto en packages/ui/src/layout/AppLayout/useLayoutContext.ts
+- [x] T004 Actualizar tipo canónico `SidebarMode` en packages/ui/src/layout/AppLayout/types.ts
+- [x] T005 [P] Actualizar exportaciones de tipos de layout en packages/ui/src/index.ts
+- [x] T006 [P] Alinear exportaciones de layout en packages/ui/src/layout/index.ts
+- [x] T007 Implementar normalización strict allowlist + fallback `none` en packages/ui/src/layout/AppLayout/AppLayout.tsx
+- [x] T008 [P] Renombrar ramas/comentarios de modos en packages/ui/src/layout/Topbar/Topbar.tsx
+- [x] T009 [P] Renombrar ramas/comportamiento de modos en packages/ui/src/layout/Sidebar/Sidebar.tsx
+- [x] T010 Alinear clases/modificadores por modo en packages/ui/src/layout/Sidebar/Sidebar.css
+- [x] T011 [P] Alinear clases/estados de layout por modo en packages/ui/src/layout/AppLayout/AppLayout.css
+- [x] T012 Actualizar valores y tipos de contexto para modos nuevos en packages/ui/src/layout/AppLayout/LayoutContext.tsx
+- [x] T013 [P] Alinear helpers/consumo de contexto en packages/ui/src/layout/AppLayout/useLayoutContext.ts
 
 **Checkpoint**: Contrato base listo; historias pueden ejecutarse.
 
@@ -46,17 +46,17 @@
 
 ### Tests for User Story 1
 
-- [ ] T014 [P] [US1] Actualizar casos de aceptación de modos nuevos en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
-- [ ] T015 [P] [US1] Actualizar pruebas de comportamiento por modo en packages/ui/src/layout/Sidebar/Sidebar.test.tsx
-- [ ] T016 [P] [US1] Actualizar pruebas de interacción topbar según modos nuevos en packages/ui/src/layout/Topbar/Topbar.test.tsx
+- [x] T014 [P] [US1] Actualizar casos de aceptación de modos nuevos en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
+- [x] T015 [P] [US1] Actualizar pruebas de comportamiento por modo en packages/ui/src/layout/Sidebar/Sidebar.test.tsx
+- [x] T016 [P] [US1] Actualizar pruebas de interacción topbar según modos nuevos en packages/ui/src/layout/Topbar/Topbar.test.tsx
 
 ### Implementation for User Story 1
 
-- [ ] T017 [US1] Reemplazar decisiones de modo en packages/ui/src/layout/AppLayout/AppLayout.tsx para `push|overlay|icon|none`
-- [ ] T018 [US1] Ajustar rendering condicional de sidebar en packages/ui/src/layout/Sidebar/Sidebar.tsx
-- [ ] T019 [US1] Ajustar reglas de botones/controles según modo en packages/ui/src/layout/Topbar/Topbar.tsx
-- [ ] T020 [US1] Actualizar controles/args de modos en packages/ui/src/layout/AppLayout/AppLayout.stories.tsx
-- [ ] T021 [US1] Actualizar ejemplos de sistema de layout en packages/ui/src/layout/AppLayout/LayoutSystem.stories.tsx
+- [x] T017 [US1] Reemplazar decisiones de modo en packages/ui/src/layout/AppLayout/AppLayout.tsx para `push|overlay|icon|none`
+- [x] T018 [US1] Ajustar rendering condicional de sidebar en packages/ui/src/layout/Sidebar/Sidebar.tsx
+- [x] T019 [US1] Ajustar reglas de botones/controles según modo en packages/ui/src/layout/Topbar/Topbar.tsx
+- [x] T020 [US1] Actualizar controles/args de modos en packages/ui/src/layout/AppLayout/AppLayout.stories.tsx
+- [x] T021 [US1] Actualizar ejemplos de sistema de layout en packages/ui/src/layout/AppLayout/LayoutSystem.stories.tsx
 
 **Checkpoint**: US1 funcional e independiente.
 
@@ -70,16 +70,16 @@
 
 ### Tests for User Story 2
 
-- [ ] T022 [P] [US2] Agregar pruebas de fallback runtime para valores inválidos en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
-- [ ] T023 [P] [US2] Agregar pruebas de no-regresión para modo `none` en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
-- [ ] T024 [P] [US2] Validar contrato de normalización legacy→fallback en .specify/specs/017-sidebar-refactor-sidebar-mode/contracts/openapi.yaml
+- [x] T022 [P] [US2] Agregar pruebas de fallback runtime para valores inválidos en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
+- [x] T023 [P] [US2] Agregar pruebas de no-regresión para modo `none` en packages/ui/src/layout/AppLayout/AppLayout.test.tsx
+- [x] T024 [P] [US2] Validar contrato de normalización legacy→fallback en .specify/specs/017-sidebar-refactor-sidebar-mode/contracts/openapi.yaml
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] Eliminar referencias legacy residuales en lógica de AppLayout en packages/ui/src/layout/AppLayout/AppLayout.tsx
-- [ ] T026 [US2] Eliminar referencias legacy residuales en lógica de Sidebar en packages/ui/src/layout/Sidebar/Sidebar.tsx
-- [ ] T027 [US2] Eliminar referencias legacy residuales en lógica de Topbar en packages/ui/src/layout/Topbar/Topbar.tsx
-- [ ] T028 [US2] Actualizar reglas de validación del modelo de dominio en .specify/specs/017-sidebar-refactor-sidebar-mode/data-model.md
+- [x] T025 [US2] Eliminar referencias legacy residuales en lógica de AppLayout en packages/ui/src/layout/AppLayout/AppLayout.tsx
+- [x] T026 [US2] Eliminar referencias legacy residuales en lógica de Sidebar en packages/ui/src/layout/Sidebar/Sidebar.tsx
+- [x] T027 [US2] Eliminar referencias legacy residuales en lógica de Topbar en packages/ui/src/layout/Topbar/Topbar.tsx
+- [x] T028 [US2] Actualizar reglas de validación del modelo de dominio en .specify/specs/017-sidebar-refactor-sidebar-mode/data-model.md
 
 **Checkpoint**: US2 funcional e independiente.
 
@@ -93,12 +93,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Actualizar selector y descripciones de modos en apps/demo/src/pages/LayoutPage.tsx
-- [ ] T030 [US3] Actualizar copy explicativo de modos en apps/demo/src/components/LayoutInfoDemo.tsx
-- [ ] T031 [P] [US3] Alinear documentación de AppLayout stories en packages/ui/src/layout/AppLayout/AppLayout.stories.tsx
-- [ ] T032 [P] [US3] Alinear documentación de sistema de layout en packages/ui/src/layout/AppLayout/LayoutSystem.stories.tsx
-- [ ] T033 [US3] Actualizar notas de cambio breaking en CHANGELOG.md
-- [ ] T034 [US3] Auditar y registrar estado de fuentes editables de Storybook en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
+- [x] T029 [US3] Actualizar selector y descripciones de modos en apps/demo/src/pages/LayoutPage.tsx
+- [x] T030 [US3] Actualizar copy explicativo de modos en apps/demo/src/components/LayoutInfoDemo.tsx
+- [x] T031 [P] [US3] Alinear documentación de AppLayout stories en packages/ui/src/layout/AppLayout/AppLayout.stories.tsx
+- [x] T032 [P] [US3] Alinear documentación de sistema de layout en packages/ui/src/layout/AppLayout/LayoutSystem.stories.tsx
+- [x] T033 [US3] Actualizar notas de cambio breaking en CHANGELOG.md
+- [x] T034 [US3] Auditar y registrar estado de fuentes editables de Storybook en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
 
 **Checkpoint**: US3 funcional e independiente.
 
@@ -108,10 +108,10 @@
 
 **Purpose**: Validaciones finales multi-historia.
 
-- [ ] T035 [P] Ejecutar búsqueda final de literales legacy y registrar resultado en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
-- [ ] T036 Ejecutar validación de build/lint/tests definidos en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
-- [ ] T037 [P] Verificar consistencia final entre contrato y modelo en .specify/specs/017-sidebar-refactor-sidebar-mode/contracts/openapi.yaml
-- [ ] T038 Cerrar checklist de ejecución y DoD en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
+- [x] T035 [P] Ejecutar búsqueda final de literales legacy y registrar resultado en .specify/specs/017-sidebar-refactor-sidebar-mode/research.md
+- [x] T036 Ejecutar validación de build/lint/tests definidos en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
+- [x] T037 [P] Verificar consistencia final entre contrato y modelo en .specify/specs/017-sidebar-refactor-sidebar-mode/contracts/openapi.yaml
+- [x] T038 Cerrar checklist de ejecución y DoD en .specify/specs/017-sidebar-refactor-sidebar-mode/quickstart.md
 
 ---
 

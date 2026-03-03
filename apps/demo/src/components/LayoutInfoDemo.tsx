@@ -23,14 +23,14 @@ export function LayoutInfoDemo() {
         <p>This demo showcases the complete layout system with:</p>
         <ul>
             <li><strong>Collapsible Sidebar</strong>: Click the ✕ button at the top-left to close, then click "☰ Open Sidebar" to open</li>
-            <li><strong>Sidebar Modes</strong>: Choose between <code>persistent</code>, <code>floating</code>, <code>mini</code> and <code>none</code></li>
-            <li><strong>Mobile Drawer</strong>: Resize your window beloHover over collapsedw 768px to see the sidebar become a drawer</li>
+            <li><strong>Sidebar Modes</strong>: Choose between <code>push</code>, <code>overlay</code>, <code>icon</code> and <code>none</code></li>
+            <li><strong>Mobile Drawer</strong>: Resize your window below 768px to see the sidebar become a drawer</li>
             <li><strong>Sticky Topbar</strong>: Scroll down to see the header stay in place</li>
             <li><strong>Responsive Breakpoints</strong>: Mobile (&lt;768px), Tablet (768-1024px), Desktop (≥1024px)</li>
             <li><strong>Theme Integration</strong>: Works with light/dark mode automatically</li>
         </ul>
 
-        {/* T059: Display current floating state */}
+        {/* T059: Display current sidebar state */}
         <div style={{
             marginTop: '1.5rem',
             padding: '1rem',
@@ -47,7 +47,7 @@ export function LayoutInfoDemo() {
                     {sidebarOpen ? '📂 Open' : '📦 Closed'}
                 </dd>
 
-                <dt style={{ fontWeight: 600 }}>Mini Expanded:</dt>
+                <dt style={{ fontWeight: 600 }}>Icon Expanded:</dt>
                 <dd style={{ margin: 0 }}>
                     {sidebarExpanded ? '✅ Yes' : '⚪ No'}
                 </dd>
@@ -68,7 +68,7 @@ export function LayoutInfoDemo() {
             <li>On mobile, click the hamburger menu to open the drawer</li>
             <li>Press ESC to close the mobile drawer</li>
             <li>Scroll down to see the sticky topbar in action</li>
-            <li>Try the <code>mini</code> mode to see hover/focus expansion behavior</li>
+            <li>Try the <code>icon</code> mode to see hover/focus expansion behavior</li>
         </ol>
 
         <div style={{ height: '100vh', marginTop: '2rem', padding: '2rem', background: 'rgba(0,0,0,0.03)', borderRadius: '8px' }}>

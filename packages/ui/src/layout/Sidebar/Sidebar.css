@@ -59,7 +59,7 @@
 }
 
 /* Desktop: Floating hover mode (Feature 008) */
-.ui-sidebar--floating {
+.ui-sidebar--overlay {
   position: fixed !important;
   top: 0;
   left: 0;
@@ -79,7 +79,7 @@
 }
 
 /* Desktop: Floating pinned mode - click-opened float needs to be above topbar (Feature 009) */
-.ui-sidebar--floating.ui-sidebar--floating-pinned {
+.ui-sidebar--overlay.ui-sidebar--overlay-pinned {
   z-index: calc(var(--ui-z-index-topbar) + 10);
 }
 
@@ -188,14 +188,14 @@
   visibility: hidden;
 }
 
-/* Mode: Persistent (default) - in flex flow, no fixed positioning */
-.ui-sidebar--persistent {
+/* Mode: Push (default) - in flex flow, no fixed positioning */
+.ui-sidebar--push {
   position: relative;
   /* Width and visibility controlled by open/closed modifier classes */
 }
 
-/* Persistent + open: full width, in flex flow */
-.ui-sidebar--persistent.ui-sidebar--open {
+/* Push + open: full width, in flex flow */
+.ui-sidebar--push.ui-sidebar--open {
   width: var(--sidebar-width);
   transform: translateX(0);
   overflow-y: auto;
@@ -203,8 +203,8 @@
   border-right: 1px solid var(--ui-border-default);
 }
 
-/* Persistent + closed: collapse to zero width within flex flow */
-.ui-sidebar--persistent.ui-sidebar--closed {
+/* Push + closed: collapse to zero width within flex flow */
+.ui-sidebar--push.ui-sidebar--closed {
   width: 0;
   min-width: 0;
   overflow: hidden;
@@ -212,8 +212,8 @@
   transform: none;
 }
 
-/* Mode: Mini (compact icon rail — always visible, expands as floating overlay on hover) */
-.ui-sidebar--mini {
+/* Mode: Icon (compact icon rail — always visible, expands as overlay on hover) */
+.ui-sidebar--icon {
   position: relative;
   width: var(--sidebar-mini-width);
   min-width: var(--sidebar-mini-width);
@@ -225,7 +225,7 @@
 }
 
 /* Mini: inner content acts as the expanding overlay */
-.ui-sidebar--mini > .ui-sidebar__content {
+.ui-sidebar--icon > .ui-sidebar__content {
   position: absolute;
   top: 0;
   left: 0;
@@ -240,36 +240,36 @@
 }
 
 /* Mini: hover/focus/expanded — overlay expands over content without pushing it */
-.ui-sidebar--mini:hover > .ui-sidebar__content,
-.ui-sidebar--mini:focus-within > .ui-sidebar__content,
-.ui-sidebar--mini.ui-sidebar--expanded > .ui-sidebar__content {
+.ui-sidebar--icon:hover > .ui-sidebar__content,
+.ui-sidebar--icon:focus-within > .ui-sidebar__content,
+.ui-sidebar--icon.ui-sidebar--expanded > .ui-sidebar__content {
   width: var(--sidebar-width);
   overflow-y: auto;
   box-shadow: var(--ui-shadow-lg);
 }
 
 /* Mini compact: hide close button (only show in expanded state) */
-.ui-sidebar--mini .ui-sidebar__header {
+.ui-sidebar--icon .ui-sidebar__header {
   display: none;
 }
 
 /* Mini expanded (hover, focus, or click-pinned): show close button */
-.ui-sidebar--mini:hover .ui-sidebar__header,
-.ui-sidebar--mini:focus-within .ui-sidebar__header,
-.ui-sidebar--mini.ui-sidebar--expanded .ui-sidebar__header {
+.ui-sidebar--icon:hover .ui-sidebar__header,
+.ui-sidebar--icon:focus-within .ui-sidebar__header,
+.ui-sidebar--icon.ui-sidebar--expanded .ui-sidebar__header {
   display: flex;
 }
 
 /* Touch: hover doesn't expand, so header stays hidden */
 @media (pointer: coarse) {
-  .ui-sidebar--mini:hover .ui-sidebar__header {
+  .ui-sidebar--icon:hover .ui-sidebar__header {
     display: none;
   }
 }
 
 /* Touch devices: no hover expansion for mini */
 @media (pointer: coarse) {
-  .ui-sidebar--mini:hover > .ui-sidebar__content {
+  .ui-sidebar--icon:hover > .ui-sidebar__content {
     width: var(--sidebar-mini-width);
     overflow: hidden;
     box-shadow: none;
@@ -321,9 +321,9 @@
   will-change: transform;
 }
 
-/* Responsive: persistent behaves like a drawer on mobile */
+/* Responsive: push behaves like a drawer on mobile */
 @media (max-width: 767px) {
-  .ui-sidebar--persistent {
+  .ui-sidebar--push {
     position: fixed;
     top: 0;
     left: 0;
@@ -333,12 +333,12 @@
     z-index: var(--ui-sidebar-floating-z);
   }
 
-  .ui-sidebar--persistent.ui-sidebar--open {
+  .ui-sidebar--push.ui-sidebar--open {
     transform: translateX(0);
   }
 
-  /* Mini on mobile: reset overlay approach, behave as regular drawer */
-  .ui-sidebar--mini {
+  /* Icon on mobile: reset overlay approach, behave as regular drawer */
+  .ui-sidebar--icon {
     position: fixed;
     top: 0;
     left: 0;
@@ -349,12 +349,12 @@
     z-index: var(--ui-sidebar-floating-z);
   }
 
-  .ui-sidebar--mini.ui-sidebar--open {
+  .ui-sidebar--icon.ui-sidebar--open {
     transform: translateX(0);
   }
 
-  /* Mini on mobile: reset inner content overlay to normal flow */
-  .ui-sidebar--mini > .ui-sidebar__content {
+  /* Icon on mobile: reset inner content overlay to normal flow */
+  .ui-sidebar--icon > .ui-sidebar__content {
     position: relative;
     width: 100%;
     height: auto;

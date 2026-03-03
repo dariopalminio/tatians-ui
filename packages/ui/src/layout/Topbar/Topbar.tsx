@@ -56,9 +56,9 @@ export function Topbar({
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
   // Show open button when sidebar can be explicitly opened:
-  // - persistent: sidebar collapses to 0 width when closed, button needed to reopen
-  // - floating: sidebar hides off-screen when closed, button needed to open it
-  // - mini: compact icon rail; button pins it to full-width expanded state
+  // - push: sidebar collapses to 0 width when closed, button needed to reopen
+  // - overlay: sidebar hides off-screen when closed, button needed to open it
+  // - icon: compact icon rail; button pins it to full-width expanded state
   // - none: no sidebar, no button
   const showOpenButton = hasSider && !isMobile && sidebarMode !== 'none' && !sidebarOpen;
 
