@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: Sidebar Mode Refactor Contract
+  version: 1.0.0
+  description: |
+    Contracto de referencia para validación funcional del cambio de nomenclatura
+    de sidebar modes en AppLayout. Este contrato documenta valores permitidos,
+    normalización y fallback esperado para integraciones no tipadas.
+servers:
+  - url: https://contract.local
+paths:
+  /sidebar-modes:
+    get:
+      summary: List allowed sidebar modes
+      operationId: listSidebarModes
+      responses:
+        '200':
+          description: Allowed modes for current contract
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [modes]
+                properties:
+                  modes:
+                    type: array
+                    minItems: 4
+                    maxItems: 4
+                    items:
+                      $ref: '#/components/schemas/SidebarMode'
+              examples:
+                default:
+                  value:
+                    modes: [push, overlay, icon, none]
+  /sidebar-mode/normalize:
+    post:
+      summary: Normalize input mode to canonical SidebarMode
+      operationId: normalizeSidebarMode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestedMode]
+              properties:
+                requestedMode:
+                  type: string
+            examples:
+              valid:
+                value:
+                  requestedMode: overlay
+              invalid:
+                value:
+                  requestedMode: floating
+      responses:
+        '200':
+          description: Normalized mode result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NormalizationResult'
+              examples:
+                valid:
+                  value:
+                    requestedMode: overlay
+                    normalizedMode: overlay
+                    fallbackApplied: false
+                    reason: allowed-value
+                invalid:
+                  value:
+                    requestedMode: floating
+                    normalizedMode: none
+                    fallbackApplied: true
+                    reason: invalid-value-fallback-to-none
+  /migration/sidebar-mode-map:
+    get:
+      summary: Get historical mapping old to new mode names
+      operationId: getModeMigrationMap
+      responses:
+        '200':
+          description: Legacy-to-current mapping table
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mappings]
+                properties:
+                  mappings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/MigrationMapping'
+              examples:
+                default:
+                  value:
+                    mappings:
+                      - from: persistent
+                        to: push
+                      - from: floating
+                        to: overlay
+                      - from: mini
+                        to: icon
+                      - from: none
+                        to: none
+components:
+  schemas:
+    SidebarMode:
+      type: string
+      enum: [push, overlay, icon, none]
+    MigrationMapping:
+      type: object
+      required: [from, to]
+      properties:
+        from:
+          type: string
+          enum: [persistent, floating, mini, none]
+        to:
+          $ref: '#/components/schemas/SidebarMode'
+    NormalizationResult:
+      type: object
+      required: [requestedMode, normalizedMode, fallbackApplied, reason]
+      properties:
+        requestedMode:
+          type: string
+        normalizedMode:
+          $ref: '#/components/schemas/SidebarMode'
+        fallbackApplied:
+          type: boolean
+        reason:
+          type: string
+          enum:
+            - allowed-value
+            - invalid-value-fallback-to-none

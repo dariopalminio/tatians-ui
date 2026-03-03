@@ -22,6 +22,7 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (no requiere almacenamiento) (015-ai-friendly-button)
 - TypeScript 5.x + React 18.2+ + React (peer dependency), zero runtime dependencies en packages/ui (Zero External Dependencies policy) (016-sidebar-modes)
 - N/A (componentes UI sin estado persistente) (016-sidebar-modes)
+- TypeScript 5.x + React 18.x + React, Vitest, Testing Library, Storybook 7, Playwright (apps/demo) (017-sidebar-refactor-sidebar-mode)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -41,9 +42,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- 017-sidebar-refactor-sidebar-mode: Added TypeScript 5.x + React 18.x + React, Vitest, Testing Library, Storybook 7, Playwright (apps/demo)
 - 016-sidebar-modes: Added TypeScript 5.x + React 18.2+ + React (peer dependency), zero runtime dependencies en packages/ui (Zero External Dependencies policy)
 - 015-ai-friendly-button: Added TypeScript 5.x, React 18.2+ + Ninguna (Zero External Dependencies, salvo excepciones mínimas como focus-trap-react si aplica)
-- 014-alert: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
 
 <!-- MANUAL ADDITIONS START -->
