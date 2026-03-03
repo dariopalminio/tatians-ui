@@ -1,32 +1,32 @@
-# Feature Specification: Modos de Sidebar en Layout
+# Feature Specification: Modos de Sidebar en Layout - Push + None
 
-**Feature Branch**: `016-sidebar-modes`  
-**Created**: 2026-03-02  
-**Status**: Draft  
-**Input**: User description: "Refactorizar el sistema actual de Layout y Sidebar hacia un sistema de modos `sidebarMode` con 4 valores: push (persistent), overlay (floating), icon (mini), none (none). Cada modo tiene comportamientos específicos de apertura/cierre, interacción y responsive. Eliminar `sidebarFloatingPinned` si quedan rastros (código legacy) y reemplazarlo por esta nueva configuración más flexible y semántica."
-Los nombres persistent,  floating, mini, none deben ser reemplazado por push, overlay, icon, none respectivamente para alinearse con la nomenclatura estándar de la industria y evitar confusiones semánticas. El modo `push` es el equivalente al actual `persistent`, `overlay` al actual `floating`, `icon` al actual `mini`, y `none` se mantiene igual.
+**Feature Branch**: `016-sidebar-push-none`
+**Created**: 2026-03-02
+**Status**: Draft
+**Input**: Implementación inicial de modos de sidebar, comenzando con los casos más comunes: `push` (desplazamiento) y `none` (sin sidebar).
+
 ---
 
 ## 🎯 **Visión General**
 
-Refactorizar el sistema actual basado en `sidebarFloatingPinned` y modos `persistent`, `floating`, `mini`, `icon`, hacia un sistema de modos `sidebarMode` con 4 valores semánticos que cubren los patrones de navegación más comunes en aplicaciones web modernas: push, overlay, icon, none.
+Implementar los modos `push` y `none` para el sistema de Layout, estableciendo la base sobre la cual se construirán posteriormente los modos `overlay` e `icon`. Esta primera fase refactoriza el sistema actual eliminando el concepto `sidebarFloatingPinned` y estableciendo una API limpia y extensible.
 
 ---
 
-## 📋 **Definición de Modos (Nomenclatura Estándar)**
+## 📋 **Definición de Modos (Primera Fase)**
 
 | Modo | Nombre Técnico | Descripción | Casos de Uso |
 |------|----------------|-------------|--------------|
 | **1** | `push` | Sidebar desplaza el contenido principal | Dashboards administrativos, apps de productividad (Jira, Asana) |
-| **2** | `overlay` | Sidebar flotante con overlay | Aplicaciones mobile-first, paneles contextuales (ChatGPT, Notion en móvil) |
-| **3** | `icon` | Sidebar colapsado a íconos con expansión hover | Editores de código (VS Code), apps de diseño (Figma) |
-| **4** | `none` | Sin sidebar | Landing pages, sitios públicos, apps con navegación solo en topbar |
+| **2** | `none` | Sin sidebar | Landing pages, sitios públicos, apps con navegación solo en topbar |
+
+*Los modos `overlay` e `icon` serán implementados en fases posteriores.*
 
 ---
 
-## 🧩 **Comportamiento Esperado por Modo**
+## 🧩 **Comportamiento Esperado**
 
-### **Modo `push` (Persistente)**
+### **Modo `push` (Desplazamiento)**
 ```tsx
 <Layout sidebarMode="push">
 ```
@@ -35,7 +35,7 @@ Refactorizar el sistema actual basado en `sidebarFloatingPinned` y modos `persis
 - ✅ Al hacer clic en botón ☰ (topbar izquierdo)
 - ✅ Sidebar se expande y **desplaza contenido principal** hacia la derecha
 - ✅ Transición fluida, sin superposición
-- ✅ Contenido principal se reajusta dinámicamente
+- ✅ Contenido principal se reajusta dinámicamente ocupando el espacio restante
 
 **Cierre:**
 - ✅ Botón ✕ dentro del sidebar (esquina superior izquierda)
@@ -43,54 +43,10 @@ Refactorizar el sistema actual basado en `sidebarFloatingPinned` y modos `persis
 - ✅ Contenido principal recupera ancho completo
 - ✅ Botón ☰ reaparece en topbar
 
----
-
-### **Modo `overlay` (Flotante)**
-```tsx
-<Layout sidebarMode="overlay">
-```
-
-**Apertura por clic:**
-- ✅ Al hacer clic en botón ☰, sidebar se abre como capa flotante
-- ✅ Se superpone al contenido principal SIN desplazarlo
-- ✅ Aparece overlay semitransparente oscureciendo el fondo
-
-**Apertura por hover (cuando cerrado):**
-- ✅ Al pasar mouse cerca del borde izquierdo o botón ☰
-- ✅ Sidebar flotante temporal MIENTRAS el mouse está en foco
-- ✅ Se cierra al salir del foco (sin clic)
-
-**Cierre:**
-- ✅ Botón ✕ dentro del sidebar
-- ✅ Clic fuera del sidebar (en overlay)
-- ✅ Tecla Escape
-- ✅ Al salir del foco (si fue abierto por hover)
-
----
-
-### **Modo `icon` (Mini)**
-```tsx
-<Layout sidebarMode="icon">
-```
-
-**Estado cerrado:**
-- ✅ Sidebar visible pero compacto (solo íconos, ancho ~60-80px)
-- ✅ Botón ☰ en topbar (para expandir por clic si se desea)
-
-**Expansión temporal (hover):**
-- ✅ Al pasar mouse sobre sidebar compacto, se expande completamente
-- ✅ Muestra íconos + etiquetas + opciones completas
-- ✅ Expansión flotante (no push, superposición)
-- ✅ Al salir del foco, vuelve a estado compacto
-
-**Expansión permanente (clic):**
-- ✅ Al hacer clic en botón ☰ del topbar
-- ✅ Sidebar se expande permanentemente (modo `push` temporal)
-- ✅ Botón ✕ dentro del sidebar para volver a compacto
-
-**Touch devices:**
-- ✅ Tap en sidebar compacto → expansión temporal
-- ✅ Tap fuera → vuelve a compacto
+**Consideraciones:**
+- Ancho del sidebar configurable vía token (default: 280px)
+- El contenido principal debe usar `flex: 1` o `calc(100% - {sidebar-width})`
+- El botón ☰ debe alternar entre visible/oculto según estado
 
 ---
 
@@ -99,37 +55,22 @@ Refactorizar el sistema actual basado en `sidebarFloatingPinned` y modos `persis
 <Layout sidebarMode="none">
 ```
 
-- ❌ Sidebar no se renderiza
-- ❌ Botón ☰ oculto en topbar
-- ✅ Contenido principal ocupa 100% ancho
+- ❌ Sidebar no se renderiza (ni siquiera oculto)
+- ❌ Botón ☰ no se muestra en topbar
+- ✅ Contenido principal ocupa 100% ancho disponible
 - ✅ Navegación exclusiva por topbar/menús desplegables
+- ✅ El layout ignora cualquier prop relacionada con sidebar
 
 ---
 
-## 🔄 **Matriz de Interacciones por Modo**
+## 🔄 **Matriz de Interacciones**
 
-| Interacción | `push` | `overlay` | `icon` | `none` |
-|-------------|--------|-----------|--------|--------|
-| **Clic en ☰** | Abre push | Abre overlay | Expande permanente | N/A |
-| **Hover en zona sidebar** | N/A | Abre temporal | Expande temporal | N/A |
-| **Botón ✕ en sidebar** | Cierra | Cierra | Vuelve a compacto | N/A |
-| **Clic fuera** | N/A | Cierra | N/A | N/A |
-| **Escape** | N/A | Cierra | N/A | N/A |
-| **Botón ☰ visible** | ✅ Sí | ✅ Sí | ✅ Sí | ❌ No |
-
----
-
-## 📱 **Comportamiento Responsive**
-
-| Breakpoint | `push` | `overlay` | `icon` | `none` |
-|------------|--------|-----------|--------|--------|
-| **Desktop (>1024px)** | push | overlay | icon | none |
-| **Tablet (768-1024px)** | push* | overlay | overlay* | none |
-| **Mobile (<768px)** | overlay | overlay | overlay | none |
-
-**Notas:**
-- `push*` en tablet: Opcional, depende del contenido
-- `icon*` en tablet: Automáticamente se convierte en overlay para mejor UX táctil
+| Interacción | `push` | `none` |
+|-------------|--------|--------|
+| **Clic en ☰** | Abre sidebar | N/A |
+| **Botón ✕ en sidebar** | Cierra sidebar | N/A |
+| **Botón ☰ visible** | ✅ Sí | ❌ No |
+| **Sidebar renderizado** | ✅ Sí | ❌ No |
 
 ---
 
@@ -138,98 +79,168 @@ Refactorizar el sistema actual basado en `sidebarFloatingPinned` y modos `persis
 ```tsx
 interface LayoutProps {
   /** Modo de comportamiento del sidebar */
-  sidebarMode?: 'push' | 'overlay' | 'icon' | 'none';
+  sidebarMode?: 'push' | 'none';
   
-  /** Estado inicial (abierto/cerrado) */
+  /** Estado inicial (abierto/cerrado) - solo aplica si sidebarMode='push' */
   defaultSidebarOpen?: boolean;
   
-  /** Control externo del estado */
+  /** Control externo del estado - solo aplica si sidebarMode='push' */
   sidebarOpen?: boolean;
   onSidebarOpenChange?: (open: boolean) => void;
   
-  /** Breakpoint para conversión responsive (default: 768px) */
-  responsiveBreakpoint?: number;
+  /** Ancho del sidebar en modo push (default: 280px) */
+  sidebarWidth?: number;
 }
+```
+
+### **Ejemplos de Uso**
+
+```tsx
+// Dashboard con sidebar push
+<Layout sidebarMode="push" defaultSidebarOpen={true}>
+  <App />
+</Layout>
+
+// Landing page sin sidebar
+<Layout sidebarMode="none">
+  <PublicPage />
+</Layout>
+
+// Dashboard con control externo
+<Layout 
+  sidebarMode="push"
+  sidebarOpen={isOpen}
+  onSidebarOpenChange={setIsOpen}
+  sidebarWidth={320}
+>
+  <App />
+</Layout>
 ```
 
 ---
 
-## 📊 **Comparativa con Nomenclatura Anterior**
+## 📱 **Comportamiento Responsive**
 
-| Término Anterior | Término Nuevo | Equivalencia Semántica |
-|------------------|---------------|------------------------|
-| `persistent` | `push` | Más estándar en la industria |
-| `floating` | `overlay` | Más preciso técnicamente |
-| `mini` | `icon` | Describe mejor el estado visual |
-| `none` | `none` | Se mantiene |
+| Breakpoint | `push` | `none` |
+|------------|--------|--------|
+| **Desktop (>1024px)** | push normal | none |
+| **Tablet (768-1024px)** | push normal* | none |
+| **Mobile (<768px)** | push normal* | none |
 
----
-
-## ✅ **Criterios de Aceptación Adicionales**
-
-### **Para modo `icon`:**
-- [ ] Ancho compacto configurable vía token (default: 72px)
-- [ ] Íconos centrados vertical/horizontalmente
-- [ ] Tooltips en hover sobre íconos (cuando está compacto)
-- [ ] Transiciones suaves entre estados
-
-### **Para modo `overlay`:**
-- [ ] Overlay con opacidad configurable (default: 0.5)
-- [ ] Clic en overlay cierra sidebar
-- [ ] Escape cierra sidebar (cuando está abierto por clic)
-
-### **Para modo `push`:**
-- [ ] Ancho del sidebar configurable (default: 280px)
-- [ ] Contenido principal usa `flex: 1` o `calc(100% - ancho)`
-
-### **Generales:**
-- [ ] Persistencia de estado al cambiar modo dinámicamente
-- [ ] Animaciones respetan `prefers-reduced-motion`
-- [ ] ARIA attributes correctos según modo (`aria-expanded`, `aria-hidden`)
+*En futuras fases, el modo `push` podría convertirse automáticamente a `overlay` en móvil. Por ahora, se mantiene el comportamiento push en todos los tamaños.
 
 ---
 
 ## 🔧 **Tareas de Implementación**
 
-1. **Fase 1: Estructura Base**
-   - [ ] Eliminar `sidebarFloatingPinned` y tests asociados
-   - [ ] Crear tipo `SidebarMode = 'push' | 'overlay' | 'icon' | 'none'`
-   - [ ] Actualizar `LayoutContext` con nuevo estado
+### **Fase 1: Estructura Base y Refactor**
+- [ ] Eliminar `sidebarFloatingPinned` y cualquier test asociado
+- [ ] Crear tipo `SidebarMode = 'push' | 'none'` (extensible para futuros modos)
+- [ ] Actualizar `LayoutContext` para manejar el nuevo estado
+- [ ] Migrar ejemplos en Storybook/demo a usar `sidebarMode`
 
-2. **Fase 2: Modo `push`**
-   - [ ] Implementar desplazamiento de contenido
-   - [ ] Botones de apertura/cierre
+### **Fase 2: Modo `push`**
+- [ ] Implementar desplazamiento de contenido mediante CSS (`flex` o `grid`)
+- [ ] Crear botón ☰ en topbar (condicional a modo `push`)
+- [ ] Crear botón ✕ dentro del sidebar (esquina superior izquierda)
+- [ ] Implementar lógica de apertura/cierre controlada y no-controlada
+- [ ] Añadir prop `sidebarWidth` configurable
+- [ ] Transiciones suaves entre estados
 
-3. **Fase 3: Modo `overlay`**
-   - [ ] Implementar overlay semitransparente
-   - [ ] Hover preview en zona izquierda
-   - [ ] Cierre con Escape y clic fuera
+### **Fase 3: Modo `none`**
+- [ ] Condicionalmente no renderizar sidebar
+- [ ] Ocultar botón ☰ en topbar
+- [ ] Asegurar que contenido principal ocupa 100%
 
-4. **Fase 4: Modo `icon`**
-   - [ ] Estado compacto con íconos
-   - [ ] Expansión hover/tap
-   - [ ] Tooltips
+### **Fase 4: Testing y Documentación**
+- [ ] Tests unitarios para ambos modos (>80% cobertura)
+- [ ] Actualizar Storybook con ejemplos de `push` y `none`
+- [ ] Actualizar demo app con selector de modo
+- [ ] Documentar API y patrones de uso
 
-5. **Fase 5: Modo `none`**
-   - [ ] Ocultar sidebar y botón ☰
+---
 
-6. **Fase 6: Responsive**
-   - [ ] Breakpoints y conversiones automáticas
-   - [ ] Tests en diferentes viewports
+## ✅ **Criterios de Aceptación**
 
-7. **Fase 7: Documentación**
-   - [ ] Actualizar Storybook con ejemplos de cada modo
-   - [ ] Guía de migración para usuarios
+### **Para modo `push`:**
+- [ ] Al hacer clic en ☰, sidebar se abre y contenido se desplaza
+- [ ] Al hacer clic en ✕, sidebar se cierra y contenido recupera espacio
+- [ ] El estado abierto/cerrado se puede controlar externamente
+- [ ] `sidebarWidth` es respetado (default 280px)
+- [ ] Transiciones suaves (CSS)
+- [ ] Botón ☰ visible solo cuando sidebar está cerrado
+- [ ] Botón ✕ visible solo cuando sidebar está abierto
+
+### **Para modo `none`:**
+- [ ] Sidebar no se renderiza (inspeccionar DOM)
+- [ ] Botón ☰ no está presente en topbar
+- [ ] Contenido principal ocupa 100% ancho
+
+### **Generales:**
+- [ ] 0 referencias a `sidebarFloatingPinned` en código base
+- [ ] Tipos TypeScript estrictos sin `any`
+- [ ] Tests unitarios pasan
+- [ ] Build exitoso sin errores
+
+---
+
+## 🚫 **No-Alcance (Futuras Fases)**
+
+| Funcionalidad | Futuro Spec |
+|---------------|--------------|
+| Modo `overlay` (flotante) | `017-sidebar-overlay` |
+| Modo `icon` (compacto) | `018-sidebar-icon` |
+| Hover preview | `017-sidebar-overlay` |
+| Conversión responsive automática | `017-sidebar-overlay` |
+| Tooltips en modo icon | `018-sidebar-icon` |
+
+---
+
+## 📊 **Comparativa con Sistema Anterior**
+
+| Concepto Anterior | Nuevo Concepto | Estado |
+|-------------------|----------------|--------|
+| `persistent` | `push` | ✅ Implementado |
+| `floating` | `overlay` | ⏱️ Futuro (spec 017) |
+| `mini` | `icon` | ⏱️ Futuro (spec 018) |
+| `none` | `none` | ✅ Implementado |
+| `sidebarFloatingPinned` | `sidebarMode` | 🗑️ Eliminado |
 
 ---
 
 ## 📈 **Métricas de Éxito**
 
-- [ ] **SC-001**: 100% de los modos implementados según especificación
-- [ ] **SC-002**: 0 referencias a `sidebarFloatingPinned` en código base
-- [ ] **SC-003**: Todos los modos documentados con ejemplos interactivos
-- [ ] **SC-004**: Tests unitarios >80% cobertura para lógica de modos
+- **SC-001**: Usuarios pueden configurar layout con `sidebarMode="push"` o `sidebarMode="none"` mediante una única prop
+- **SC-002**: 0 referencias a `sidebarFloatingPinned` en el código publicado
+- **SC-003**: Todos los ejemplos en Storybook usan la nueva API
+- **SC-004**: Tests unitarios con >80% cobertura para la lógica de modos
 
 ---
 
+## 📝 **Guía de Migración para Usuarios**
 
+### **Si usabas el sistema anterior:**
+
+```diff
+- <Layout persistent sidebarFloatingPinned={...}>
++ <Layout sidebarMode="push" sidebarOpen={...} onSidebarOpenChange={...}>
+```
+
+```diff
+- <Layout noSidebar>
++ <Layout sidebarMode="none">
+```
+
+---
+
+## 🎯 **Resumen**
+
+| Modo | Estado | Tiempo estimado |
+|------|--------|-----------------|
+| `push` | ✅ A implementar | 3-4 días |
+| `none` | ✅ A implementar | 1 día |
+| **Total** | | **4-5 días** |
+
+---
+
+**¿Este spec reducido se ajusta a lo que necesitas para comenzar la implementación?**

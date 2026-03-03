@@ -83,7 +83,7 @@ export function ButtonGroup({
   });
 
   const classNames = ["ui-button-group", className].filter(Boolean).join(" ");
-  const defaultTestId = `generated-ui-button-group-${isDisabled}`;
+  const defaultTestId = "button-group";
 
   return (
     <div className={classNames} data-testid={testId || defaultTestId}>

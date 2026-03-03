@@ -54,8 +54,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const safeColor = VALID_COLORS.includes(color) ? color : "primary";
     const safeRadius = VALID_RADII.includes(radius) ? radius : "md";
 
-    const defaultTestId = `generated-ui-checkbox-${safeColor}-${safeSize}-${safeRadius}`;
-
+    const defaultTestId = "ui-checkbox";
 
     if (process.env.NODE_ENV !== "production") {
       if (size !== safeSize) {

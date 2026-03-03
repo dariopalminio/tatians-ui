@@ -68,6 +68,7 @@ type Story = StoryObj<typeof meta>;
 
 export const BasicLayout: Story = {
   args: {
+    children: <div />,
     hasSider: false,
   },
   render: (args) => (
@@ -90,6 +91,7 @@ export const BasicLayout: Story = {
 
 export const WithSidebar: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: (args) => (
@@ -203,6 +205,7 @@ function ModeLayout({ mode }: { mode: SidebarMode }) {
 
 export const PersistentMode: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: () => <ModeLayout mode="persistent" />,
@@ -210,6 +213,7 @@ export const PersistentMode: Story = {
 
 export const FloatingMode: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: () => <ModeLayout mode="floating" />,
@@ -217,6 +221,7 @@ export const FloatingMode: Story = {
 
 export const MiniMode: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: () => <ModeLayout mode="mini" />,
@@ -224,6 +229,7 @@ export const MiniMode: Story = {
 
 export const NoneMode: Story = {
   args: {
+    children: <div />,
     hasSider: false,
   },
   render: () => <ModeLayout mode="none" />,
@@ -235,6 +241,7 @@ export const NoneMode: Story = {
 
 export const LightTheme: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   parameters: {
@@ -267,6 +274,7 @@ export const LightTheme: Story = {
 
 export const DarkTheme: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   parameters: {
@@ -365,6 +373,7 @@ function CollapsedStateIndicator() {
 
 export const ContextUsage: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: (args) => (
@@ -402,6 +411,7 @@ export const ContextUsage: Story = {
 
 export const NestedLayout: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   render: (args) => (
@@ -469,6 +479,10 @@ export const NestedLayout: Story = {
 // ---------------------------------------------------------------------------
 
 export const ControlledSidebar: Story = {
+  args: {
+    children: <div />,
+    hasSider: true,
+  },
   render: () => {
     const [collapsed, setCollapsed] = useState(false);
     
@@ -525,6 +539,7 @@ export const ControlledSidebar: Story = {
 
 export const MobileViewport: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   parameters: {
@@ -566,7 +581,7 @@ export const MobileViewport: Story = {
  * `sidebarFloating` / `sidebarFloatingPinned` props to the new `sidebarMode` API.
  */
 export const MigrationGuide: Story = {
-  args: { hasSider: true },
+  args: { children: <div />, hasSider: true },
   parameters: {
     docs: {
       description: {
@@ -632,6 +647,7 @@ const { sidebarMode, sidebarOpen, toggleSidebar, closeSidebar, openSidebar } = u
 
 export const TabletViewport: Story = {
   args: {
+    children: <div />,
     hasSider: true,
   },
   parameters: {

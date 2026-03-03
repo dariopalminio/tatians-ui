@@ -60,6 +60,7 @@ export function CheckboxDemo() {
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
+              data-testid="checkbox-demo-control-disable"
               checked={isDisabled}
               onChange={(e) => setIsDisabled(e.target.checked)}
             />
@@ -68,6 +69,7 @@ export function CheckboxDemo() {
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
+              data-testid="checkbox-demo-control-line-through"
               checked={isLineThrough}
               onChange={(e) => setIsLineThrough(e.target.checked)}
             />
