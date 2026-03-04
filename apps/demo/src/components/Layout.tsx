@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { createContext, useContext, useState, useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
@@ -19,7 +19,17 @@ const DemoModeContext = createContext<DemoModeContextValue>({
 export const useDemoMode = () => useContext(DemoModeContext);
 
 function LayoutContent() {
-  const { sidebarMode, sidebarOpen } = useLayoutContext();
+  const { sidebarMode, sidebarOpen, closeSidebar } = useLayoutContext();
+  const location = useLocation();
+
+  // Close sidebar on navigation (FR-009: cierre automático por navegación en overlay)
+  // Only trigger on pathname change, not on sidebarOpen change
+  useEffect(() => {
+    if (sidebarMode === 'overlay' && sidebarOpen) {
+      closeSidebar();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   return (
     <>

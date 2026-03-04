@@ -74,6 +74,21 @@ export interface LayoutContextValue {
    * Always `false` when `sidebarMode` is `"none"`.
    */
   sidebarOpen: boolean;
+  /**
+   * Whether the sidebar is visually present on screen.
+   * 
+   * Derived state that unifies explicit open (`sidebarOpen`) and temporary expansion (`sidebarExpanded` in icon mode).
+   * 
+   * **Formula**: `sidebarOpen OR (effectiveMode === "icon" AND sidebarExpanded)`
+   * 
+   * Use this for:
+   * - Determining control visibility (☰ vs ✕)
+   * - Contextual close logic (Escape, backdrop click)
+   * - Accessibility announcements
+   * 
+   * @since Feature 019: Sidebar Overlay UX
+   */
+  isVisuallyOpen: boolean;
   /** Toggles the sidebar between open and closed. No-op when `sidebarMode` is `"none"`. */
   toggleSidebar: () => void;
   /** Closes the sidebar explicitly. No-op when `sidebarMode` is `"none"`. */

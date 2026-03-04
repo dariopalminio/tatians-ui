@@ -46,6 +46,7 @@ export function Topbar({
     hasSider,
     breakpoint,
     sidebarOpen,
+    isVisuallyOpen,
     sidebarMode,
     toggleSidebar,
     openSidebar,
@@ -55,12 +56,9 @@ export function Topbar({
 
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
-  // Show open button when sidebar can be explicitly opened:
-  // - push: sidebar collapses to 0 width when closed, button needed to reopen
-  // - overlay: sidebar hides off-screen when closed, button needed to open it
-  // - icon: compact icon rail; button pins it to full-width expanded state
-  // - none: no sidebar, no button
-  const showOpenButton = hasSider && !isMobile && sidebarMode !== 'none' && !sidebarOpen;
+  // Feature 019 - FR-003: Show open button when sidebar is NOT visually present
+  // Hide button when isVisuallyOpen (either sidebarOpen OR temporary expanded in icon mode)
+  const showOpenButton = hasSider && !isMobile && sidebarMode !== 'none' && !isVisuallyOpen;
 
   const handleHamburgerClick = () => {
     toggleSidebar();
@@ -109,7 +107,7 @@ export function Topbar({
             onClick={handleOpenSidebar}
             aria-label="Open sidebar"
             className="ui-topbar__open-sidebar"
-            testId="sidebar-open-btn"
+            testId="sidebar-toggle-open"
           >
             <MenuBarIcon />
           </Button>

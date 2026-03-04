@@ -11,6 +11,14 @@ export interface UseSidebarOptions {
 export interface UseSidebarResult {
   sidebarOpen: boolean;
   sidebarExpanded: boolean;
+  /**
+   * Whether the sidebar is visually present (open OR temporarily expanded in icon mode).
+   * 
+   * **Formula**: `sidebarOpen OR (sidebarMode === "icon" AND sidebarExpanded)`
+   * 
+   * @since Feature 019: Sidebar Overlay UX
+   */
+  isVisuallyOpen: boolean;
   toggleSidebar: () => void;
   openSidebar: () => void;
   closeSidebar: () => void;
@@ -94,9 +102,16 @@ export function useSidebar({
     setSidebarOpen(!collapsed);
   }, [hasActiveSidebar]);
 
+  // Feature 019: Calculate derived visual state
+  // isVisuallyOpen = sidebarOpen OR (icon mode AND sidebarExpanded)
+  const isVisuallyOpen = useMemo(() => {
+    return sidebarOpen || (sidebarMode === 'icon' && sidebarExpanded);
+  }, [sidebarOpen, sidebarMode, sidebarExpanded]);
+
   return useMemo(() => ({
     sidebarOpen,
     sidebarExpanded,
+    isVisuallyOpen,
     toggleSidebar,
     openSidebar,
     closeSidebar,
@@ -110,6 +125,7 @@ export function useSidebar({
     setSiderCollapsed,
     sidebarExpanded,
     sidebarOpen,
+    isVisuallyOpen,
     toggleSidebar,
   ]);
 }

@@ -371,4 +371,355 @@ describe("AppLayout Component", () => {
     expect(captured?.sidebarOpen).toBe(false);
     expect(screen.getByTestId("layout-none-noop")).not.toHaveClass("ui-app-layout--has-sider");
   });
-});
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: isVisuallyOpen Derived State (T009)
+  // ---------------------------------------------------------------------------
+
+  describe("isVisuallyOpen derived state", () => {
+    it("is true when sidebarOpen is true (overlay mode)", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(true);
+    });
+
+    it("is true when sidebarExpanded is true in icon mode", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="icon">
+          <Probe />
+        </AppLayout>
+      );
+
+      // Icon mode: sidebarOpen is false by default, sidebar collapsed
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+
+      // Expand sidebar temporarily (simulates hover in icon mode)
+      act(() => {
+        captured?.setSidebarExpanded(true);
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+    });
+
+    it("is false when both sidebarOpen and sidebarExpanded are false", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+
+    it("is true when sidebarOpen is true regardless of sidebarExpanded (push mode)", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      // Setting sidebarExpanded should not affect isVisuallyOpen in push mode
+      act(() => {
+        captured?.setSidebarExpanded(true);
+      });
+
+      expect(captured?.isVisuallyOpen).toBe(true);
+    });
+
+    it("updates when sidebarOpen changes", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.isVisuallyOpen).toBe(false);
+
+      act(() => {
+        captured?.openSidebar();
+      });
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      act(() => {
+        captured?.closeSidebar();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: US2 - Cierre sincronizado (T019)
+  // ---------------------------------------------------------------------------
+
+  describe("close synchronization across states", () => {
+    it("closeSidebar resets both sidebarOpen and sidebarExpanded", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="icon">
+          <Probe />
+        </AppLayout>
+      );
+
+      // Icon mode: sidebarOpen false, expand temporarily
+      act(() => {
+        captured?.setSidebarExpanded(true);
+      });
+
+      expect(captured?.sidebarExpanded).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      // Call closeSidebar (should reset expanded too)
+      act(() => {
+        captured?.closeSidebar();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+
+    it("closeSidebarContextual works only in overlay mode", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      // Test in overlay mode
+      const { rerender } = render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+
+      act(() => {
+        captured?.closeSidebarContextual();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+
+      // Test in push mode (contextual close is no-op)
+      rerender(
+        <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+
+      act(() => {
+        captured?.closeSidebarContextual();
+      });
+
+      // Should remain open in push mode
+      expect(captured?.sidebarOpen).toBe(true);
+    });
+
+    it("toggleSidebar maintains state consistency", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+
+      act(() => {
+        captured?.toggleSidebar();
+      });
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      act(() => {
+        captured?.toggleSidebar();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: US2 - Context close accessibility (T038)
+  // ---------------------------------------------------------------------------
+
+  describe("contextual close accessibility", () => {
+    it("closeSidebarContextual maintains focus management", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      // Call contextual close (simulates Escape or backdrop click)
+      act(() => {
+        captured?.closeSidebarContextual();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+
+    it("context provides consistent state after close", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      // Close sidebar
+      act(() => {
+        captured?.closeSidebar();
+      });
+
+      // All state should be consistent
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+  });
+  // ---------------------------------------------------------------------------
+  // Feature 019: US2 - Context close accessibility (T038)
+  // ---------------------------------------------------------------------------
+
+  describe("contextual close accessibility", () => {
+    it("closeSidebarContextual maintains focus management", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      expect(captured?.sidebarOpen).toBe(true);
+      expect(captured?.isVisuallyOpen).toBe(true);
+
+      // Call contextual close (simulates Escape or backdrop click)
+      act(() => {
+        captured?.closeSidebarContextual();
+      });
+
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+
+    it("context provides consistent state after close", () => {
+      let captured: LayoutContextValue | null = null;
+
+      const Probe = () => {
+        captured = useLayoutContext();
+        return null;
+      };
+
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Probe />
+        </AppLayout>
+      );
+
+      // Close sidebar
+      act(() => {
+        captured?.closeSidebar();
+      });
+
+      // All state should be consistent
+      expect(captured?.sidebarOpen).toBe(false);
+      expect(captured?.sidebarExpanded).toBe(false);
+      expect(captured?.isVisuallyOpen).toBe(false);
+    });
+  });});

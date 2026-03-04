@@ -94,6 +94,7 @@ export function Sidebar({
         hasSider,
         sidebarMode,
         sidebarOpen,
+        isVisuallyOpen: contextIsVisuallyOpen,
         closeSidebar,
         closeSidebarContextual,
         sidebarExpanded,
@@ -115,11 +116,13 @@ export function Sidebar({
     // Ref used as FocusTrap fallbackFocus (prevents "no tabbable nodes" error)
     const sidebarRef = useRef<HTMLElement>(null);
 
-    // Feature 008: Floating hover mode — only active when effectiveMode is 'overlay'
-    const enableActualFloating = enableFloatingMode && effectiveMode === 'overlay';
+    // Feature 019 - FR-007: Floating hover mode restricted to icon mode only
+    // enableActualFloating MUST be false when effectiveMode is overlay
+    const enableActualFloating = enableFloatingMode && effectiveMode === 'icon';
     const { isFloating, isDesktop, handleMouseEnter, handleMouseLeave, closeFloating } = useSidebarFloating({
         collapsed: resolvedCollapsed,
         enableFloatingMode: enableActualFloating,
+        sidebarMode: effectiveMode,
         hoverOpenDelay,
         hoverCloseDelay,
     });
@@ -231,8 +234,10 @@ export function Sidebar({
         closeSidebarContextual();
     };
 
+    // Feature 019 - FR-004: Escape closes sidebar when isVisuallyOpen (not just isOpen)
+    // This ensures consistent close behavior for both explicit open and temporary expansion
     const handleEscapeKey = (e: React.KeyboardEvent) => {
-        if (e.key === 'Escape' && isOpen) {
+        if (e.key === 'Escape' && contextIsVisuallyOpen) {
             closeFloating();
             closeSidebarContextual();
         }
@@ -309,8 +314,8 @@ export function Sidebar({
         </div>
     ) : null;
 
-    // Backdrop only for click-opened overlay sidebar (not hover-temporary)
-    const showFloatingBackdrop = effectiveMode === 'overlay' && isOpen;
+    // Feature 019 - FR-006: Backdrop ONLY for explicit open (sidebarOpen), NOT for hover temporary (isFloating)
+    const showFloatingBackdrop = effectiveMode === 'overlay' && sidebarOpen;
 
     // Desktop mode: regular sidebar (with optional floating backdrop)
     if (!isMobile) {

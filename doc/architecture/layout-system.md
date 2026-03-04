@@ -279,6 +279,59 @@ packages/ui/src/layout/
 
 ---
 
+## 🎯 **Feature 019: Mejoras UX Críticas del Sidebar Modo Overlay**
+
+### Estado Visual Derivado: `isVisuallyOpen`
+
+A partir de Feature 019, el sistema introduce un **estado visual consolidado** que determina si el sidebar está visualmente presente (abierto o expandido):
+
+```typescript
+isVisuallyOpen = sidebarOpen || (sidebarMode === 'icon' && sidebarExpanded)
+```
+
+Este estado derivado es utilizado por Topbar y otros componentes para sincronizar la visibilidad de controles (☰, ✕) de forma consistente en todos los modos.
+
+### Functional Requirements Implementados
+
+| FR | Descripción | Componente Afectado |
+|----|-------------|---------------------|
+| **FR-001** | Apertura explícita por clic en ☰ | `Topbar.tsx`, `useSidebar.ts` |
+| **FR-003** | Visibilidad de ☰ sincronizada con `isVisuallyOpen` | `Topbar.tsx` |
+| **FR-004** | Cierre contextual por Escape (verifica `isVisuallyOpen`) | `Sidebar.tsx`, `AppLayout.tsx` |
+| **FR-005** | Cierre por clic en backdrop | `Sidebar.tsx` |
+| **FR-006** | Backdrop solo con `sidebarOpen` (NO con hover/floating) | `Sidebar.tsx` |
+| **FR-007** | Floating/hover deshabilitado en overlay (solo en icon) | `useSidebarFloating.ts`, `Sidebar.tsx` |
+| **FR-008** | Cierre consistente por ✕, Escape, backdrop | `Sidebar.tsx` |
+| **FR-009** | Cierre automático en navegación (overlay only) | `Layout.tsx` (demo), implementación del consumidor |
+| **FR-010** | Limpieza de estados al cerrar (`sidebarOpen`, `sidebarExpanded`, `isFloating`) | `useSidebar.ts` |
+
+### Cambios en Modo Overlay
+
+#### Antes (Feature 018)
+- Hover en ☰ o zona lateral podía abrir el sidebar temporalmente
+- Backdrop aparecía con cualquier expansión (`isFloating` o `sidebarOpen`)
+- Comportamiento inconsistente entre apertura explícita y temporal
+
+#### Después (Feature 019)
+- **Apertura solo por clic explícito**: Hover NO activa el sidebar en overlay
+- **Backdrop exclusivo para apertura explícita**: `showBackdrop = effectiveMode === 'overlay' && sidebarOpen`
+- **Floating detector NO se renderiza**: En overlay mode, el elemento `.ui-sidebar__floating-detector` no existe en el DOM
+- **Cierre unificado**: ✕, Escape, backdrop, y navegación funcionan consistentemente
+- **Accesibilidad mejorada**: `role="dialog" aria-modal="true"` cuando overlay está abierto, backdrop con `aria-hidden="true"`
+
+### Tabla de Soporte de Context Close
+
+| Modo | Desktop | Tablet | Mobile | Backdrop | Escape Key | Close Button |
+|------|---------|--------|--------|----------|------------|--------------|
+| `overlay` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `push` | ❌ | ❌ | ✅ (→overlay) | ❌ | ❌ | ✅ |
+| `icon` | ❌ | ❌ | ✅ (→overlay) | ❌ | ❌ | ✅ |
+| `none` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+> **Nota**: En mobile (<1024px), los modos `push` e `icon` se convierten automáticamente a `overlay` y heredan su comportamiento de context close.
+
+---
+
 ## 🧠 **Hook `useSidebar` (Lógica Compartida)**
 
 El hook centraliza toda la lógica de estado e interacción, permitiendo que cada componente específico se enfoque solo en la presentación.

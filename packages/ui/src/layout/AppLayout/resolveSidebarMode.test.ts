@@ -47,4 +47,145 @@ describe('resolveSidebarMode', () => {
     expect(result.diagnostics).toHaveLength(1);
     expect(result.diagnostics[0]?.code).toBe('UI002_LEGACY_SIDEBAR_MODE');
   });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: Context Close Support (T010)
+  // ---------------------------------------------------------------------------
+
+  describe('supportsContextClose flag', () => {
+    it('is true for overlay mode on desktop', () => {
+      const result = resolveSidebarMode({
+        requestedMode: 'overlay',
+        breakpoint: 'desktop',
+      });
+
+      expect(result.resolvedMode).toBe('overlay');
+      expect(result.supportsContextClose).toBe(true);
+    });
+
+    it('is true for overlay mode on tablet', () => {
+      const result = resolveSidebarMode({
+        requestedMode: 'overlay',
+        breakpoint: 'tablet',
+      });
+
+      expect(result.resolvedMode).toBe('overlay');
+      expect(result.supportsContextClose).toBe(true);
+    });
+
+    it('is true when push/icon are converted to overlay on mobile', () => {
+      const pushResult = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'mobile',
+      });
+      const iconResult = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'mobile',
+      });
+
+      expect(pushResult.resolvedMode).toBe('overlay');
+      expect(pushResult.supportsContextClose).toBe(true);
+
+      expect(iconResult.resolvedMode).toBe('overlay');
+      expect(iconResult.supportsContextClose).toBe(true);
+    });
+
+    it('is false for push mode on desktop', () => {
+      const result = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'desktop',
+      });
+
+      expect(result.resolvedMode).toBe('push');
+      expect(result.supportsContextClose).toBe(false);
+    });
+
+    it('is false for icon mode on desktop', () => {
+      const result = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'desktop',
+      });
+
+      expect(result.resolvedMode).toBe('icon');
+      expect(result.supportsContextClose).toBe(false);
+    });
+
+    it('is false for none mode', () => {
+      const result = resolveSidebarMode({
+        requestedMode: 'none',
+        breakpoint: 'desktop',
+      });
+
+      expect(result.resolvedMode).toBe('none');
+      expect(result.supportsContextClose).toBe(false);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: Contract Validation (T024)
+  // Validates alignment with contracts/sidebar-overlay-behavior.yaml
+  // ---------------------------------------------------------------------------
+
+  describe('overlay mode contract behaviors', () => {
+    it('overlay always supports context close (backdrop + escape) per contract', () => {
+      // Contract: /layout/sidebar/context-close endpoint requires overlay to support
+      // all close triggers: escape, backdropClick, closeButton, routeNavigation
+      const desktopOverlay = resolveSidebarMode({
+        requestedMode: 'overlay',
+        breakpoint: 'desktop',
+      });
+      const tabletOverlay = resolveSidebarMode({
+        requestedMode: 'overlay',
+        breakpoint: 'tablet',
+      });
+      const mobileOverlay = resolveSidebarMode({
+        requestedMode: 'overlay',
+        breakpoint: 'mobile',
+      });
+
+      expect(desktopOverlay.supportsContextClose).toBe(true);
+      expect(tabletOverlay.supportsContextClose).toBe(true);
+      expect(mobileOverlay.supportsContextClose).toBe(true);
+    });
+
+    it('mobile conversion to overlay inherits context close support', () => {
+      // Contract: When push/icon convert to overlay on mobile, they must support
+      // the same contextual close behavior as explicit overlay
+      const pushMobile = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'mobile',
+      });
+      const iconMobile = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'mobile',
+      });
+
+      expect(pushMobile.resolvedMode).toBe('overlay');
+      expect(pushMobile.supportsContextClose).toBe(true);
+
+      expect(iconMobile.resolvedMode).toBe('overlay');
+      expect(iconMobile.supportsContextClose).toBe(true);
+    });
+
+    it('non-overlay modes reject context close contract', () => {
+      // Contract: Push and icon modes on desktop do NOT implement
+      // /layout/sidebar/context-close endpoint (backdrop disabled)
+      const push = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'desktop',
+      });
+      const icon = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'desktop',
+      });
+      const none = resolveSidebarMode({
+        requestedMode: 'none',
+        breakpoint: 'desktop',
+      });
+
+      expect(push.supportsContextClose).toBe(false);
+      expect(icon.supportsContextClose).toBe(false);
+      expect(none.supportsContextClose).toBe(false);
+    });
+  });
 });

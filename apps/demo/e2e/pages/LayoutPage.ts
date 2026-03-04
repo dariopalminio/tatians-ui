@@ -21,7 +21,8 @@ export class LayoutPage {
     this.topbar = page.getByTestId("main-topbar");
     this.footer = page.getByTestId("main-footer");
     this.modeSelect = page.locator("#mode-select");
-    this.sidebarOpenButton = page.getByTestId("sidebar-open-btn");
+    // Feature 019: Updated testId to match Topbar component
+    this.sidebarOpenButton = page.getByTestId("sidebar-toggle-open");
     this.sidebarCloseButton = page.getByTestId("sidebar-close-btn");
     this.sidebarMobileToggle = page.getByTestId("sidebar-mobile-toggle");
   }

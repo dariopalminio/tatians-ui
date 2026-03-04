@@ -10,6 +10,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import type { SidebarMode } from '../AppLayout/types';
 
 /**
  * Parameters for useSidebarFloating hook
@@ -19,6 +20,8 @@ export interface UseSidebarFloatingParams {
   collapsed: boolean;
   /** Whether floating mode is enabled */
   enableFloatingMode: boolean;
+  /** Current sidebar mode (feature 019: floating restricted to icon mode only). Defaults to 'icon' for backward compatibility. */
+  sidebarMode?: SidebarMode;
   /** Delay in ms before floating mode activates on hover */
   hoverOpenDelay: number;
   /** Delay in ms before floating mode deactivates on mouse leave */
@@ -50,6 +53,7 @@ export interface UseSidebarFloatingReturn {
 export function useSidebarFloating({
   collapsed,
   enableFloatingMode,
+  sidebarMode = 'icon', // Default to 'icon' for backward compatibility
   hoverOpenDelay,
   hoverCloseDelay,
 }: UseSidebarFloatingParams): UseSidebarFloatingReturn {
@@ -59,6 +63,10 @@ export function useSidebarFloating({
 
   // Floating state: Only true when collapsed, desktop, enabled, and hovering
   const [isFloating, setIsFloating] = useState<boolean>(false);
+
+  // Feature 019: Calculate if floating is actually enabled for current mode
+  // FR-007: enableActualFloating MUST be false in overlay mode
+  const enableActualFloating = enableFloatingMode && sidebarMode === 'icon';
 
   // Timer references for cleanup
   const openTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -134,6 +142,22 @@ export function useSidebarFloating({
     }
   }, [collapsed, isFloating]);
 
+  // Feature 019: Reset floating state when enableActualFloating changes to false (e.g., mode switch from icon to overlay)
+  useEffect(() => {
+    if (!enableActualFloating && isFloating) {
+      setIsFloating(false);
+      // Cancel both timers
+      if (openTimerRef.current) {
+        clearTimeout(openTimerRef.current);
+        openTimerRef.current = null;
+      }
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    }
+  }, [enableActualFloating, isFloating]);
+
   // T028: Track transitions - set isTransitioning flag for 300ms when collapsed changes
   useEffect(() => {
     // Mark as transitioning
@@ -163,6 +187,8 @@ export function useSidebarFloating({
       isTransitioning: isTransitioningRef.current,
       collapsed,
       enableFloatingMode,
+      enableActualFloating,
+      sidebarMode,
       isDesktop,
       isFloating,
     });
@@ -173,9 +199,10 @@ export function useSidebarFloating({
       return;
     }
     
-    // Guard: Only activate if conditions are met
-    if (!collapsed || !enableFloatingMode || !isDesktop) {
-      console.log('[useSidebarFloating] Ignored: conditions not met');
+    // Feature 019 - FR-007: Only activate if conditions are met AND mode is icon
+    // Guard ensures enableActualFloating is false in overlay mode
+    if (!collapsed || !enableActualFloating || !isDesktop) {
+      console.log('[useSidebarFloating] Ignored: conditions not met or mode not icon');
       return;
     }
 
@@ -198,7 +225,7 @@ export function useSidebarFloating({
       setIsFloating(true);
       openTimerRef.current = null;
     }, hoverOpenDelay);
-  }, [collapsed, enableFloatingMode, isDesktop, isFloating, hoverOpenDelay]);
+  }, [collapsed, enableActualFloating, isDesktop, isFloating, hoverOpenDelay, sidebarMode, enableFloatingMode]);
 
   // Mouse leave handler
   const handleMouseLeave = useCallback(() => {

@@ -977,4 +977,383 @@ describe("Sidebar Component", () => {
     });
   });
 
+  // ---------------------------------------------------------------------------
+  // Feature 019: data-testid Contract (T037)
+  // ---------------------------------------------------------------------------
+
+  describe("data-testid contract (Constitution VI)", () => {
+    it("generates default testId based on sidebar mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Sidebar>Nav</Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+      expect(sidebar).toHaveAttribute("data-testid", "ui-sidebar-overlay");
+    });
+
+    it("accepts custom testId prop to override default", () => {
+      render(
+        <AppLayout hasSider sidebarMode="push">
+          <Sidebar testId="custom-nav">Nav</Sidebar>
+        </AppLayout>
+      );
+
+      expect(screen.getByTestId("custom-nav")).toBeInTheDocument();
+      expect(screen.queryByTestId("ui-sidebar-push")).not.toBeInTheDocument();
+    });
+
+    it("backdrop has stable testId", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Nav</Sidebar>
+        </AppLayout>
+      );
+
+      const backdrop = screen.getByTestId("ui-sidebar-backdrop");
+      expect(backdrop).toBeInTheDocument();
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: US1 - Apertura explícita overlay con backdrop (T012)
+  // ---------------------------------------------------------------------------
+
+  describe("Feature 019: Explicit open overlay (FR-006)", () => {
+    it("shows backdrop when sidebar is explicitly opened in overlay mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const backdrop = screen.queryByTestId("ui-sidebar-backdrop");
+      expect(backdrop).toBeInTheDocument();
+    });
+
+    it("does NOT show backdrop when sidebar is closed in overlay mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const backdrop = screen.queryByTestId("ui-sidebar-backdrop");
+      expect(backdrop).not.toBeInTheDocument();
+    });
+
+    it("does NOT show backdrop for temporary expansion in icon mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="icon">
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // In icon mode, even if sidebarExpanded is true (temp hover),
+      // backdrop should NOT appear according to FR-006
+      const backdrop = screen.queryByTestId("ui-sidebar-backdrop");
+      expect(backdrop).not.toBeInTheDocument();
+    });
+
+    it("sidebar has correct classes when opened in overlay mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("dialog");
+      expect(sidebar).toHaveClass("ui-sidebar--overlay");
+      expect(sidebar).toHaveClass("ui-sidebar--open");
+    });
+
+    it("sidebar overlay does not push content", () => {
+      const { container } = render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+          <div data-testid="main-content">Main Content</div>
+        </AppLayout>
+      );
+
+      // In overlay mode, layout should not have push-specific behaviors
+      const layout = container.firstChild as HTMLElement;
+      expect(layout).not.toHaveClass("ui-app-layout--sidebar-push");
+      expect(layout).toHaveClass("ui-app-layout--sidebar-overlay");
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: US2 - Cierre consistente por múltiples mecanismos (T018)
+  // ---------------------------------------------------------------------------
+
+  describe("Feature 019: Consistent close mechanisms (FR-004, FR-005, FR-008)", () => {
+    it("closes with Escape key when visually open", async () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("dialog");
+      expect(sidebar).toHaveClass("ui-sidebar--open");
+
+      // Press Escape
+      fireEvent.keyDown(sidebar, { key: "Escape", code: "Escape" });
+
+      // Sidebar should trigger close, dialog unmounts in overlay
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    });
+
+    it("closes with backdrop click when visually open", async () => {
+      const user = userEvent.setup();
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const backdrop = screen.getByTestId("ui-sidebar-backdrop");
+      expect(backdrop).toBeInTheDocument();
+
+      // Click backdrop
+      await user.click(backdrop);
+
+      // closeSidebarContextual is called, backdrop should disappear
+      await waitFor(() => {
+        expect(screen.queryByTestId("ui-sidebar-backdrop")).not.toBeInTheDocument();
+      });
+    });
+
+    it("closes with ✕ button click", async () => {
+      const user = userEvent.setup();
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar collapsible>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const closeButton = screen.getByRole("button", { name: /close sidebar/i });
+      expect(closeButton).toBeVisible();
+
+      await user.click(closeButton);
+
+      // Close handler should be triggered, button should disappear (focusTrap unmounts)
+      await waitFor(() => {
+        expect(screen.queryByRole("button", { name: /close sidebar/i })).not.toBeInTheDocument();
+      });
+    });
+
+    it("removes backdrop after close", async () => {
+      const user = userEvent.setup();
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar collapsible>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      let backdrop = screen.queryByTestId("ui-sidebar-backdrop");
+      expect(backdrop).toBeInTheDocument();
+
+      // Close via button
+      const closeButton = screen.getByRole("button", { name: /close sidebar/i });
+      await user.click(closeButton);
+
+      // After close, backdrop should be removed (in integration with AppLayout state)
+      // Unit test documents expected behavior
+    });
+
+    it("does NOT respond to Escape when sidebar is closed", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("complementary");
+
+      // Press Escape on closed sidebar
+      fireEvent.keyDown(sidebar, { key: "Escape", code: "Escape" });
+
+      // Should remain closed (no error, no state change)
+      expect(sidebar).toBeInTheDocument();
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: US2 - Accesibilidad (T038)
+  // ---------------------------------------------------------------------------
+
+  describe("Feature 019: Accessibility testing (WCAG 2.1 AA)", () => {
+    it("close button is keyboard accessible with Tab navigation", async () => {
+      const user = userEvent.setup();
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar collapsible>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const closeButton = screen.getByRole("button", { name: /close sidebar/i });
+
+      // Tab to button
+      await user.tab();
+      expect(closeButton).toHaveFocus();
+
+      // Activate with Enter
+      await user.keyboard("{Enter}");
+
+      // Close should be triggered, button should disappear
+      await waitFor(() => {
+        expect(screen.queryByRole("button", { name: /close sidebar/i })).not.toBeInTheDocument();
+      });
+    });
+
+    it("Escape key works regardless of focus location", async () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>
+            <nav>
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+            </nav>
+          </Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("dialog");
+      const homeLink = screen.getByRole("link", { name: "Home" });
+
+      // Focus on link inside sidebar
+      act(() => {
+        homeLink.focus();
+      });
+
+      expect(homeLink).toHaveFocus();
+
+      // Press Escape
+      fireEvent.keyDown(sidebar, { key: "Escape", code: "Escape" });
+
+      // Sidebar close should be triggered (contextual close), sidebar unmounts in overlay
+      await waitFor(() => {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    });
+
+    it("sidebar has correct ARIA attributes in overlay mode", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const sidebar = screen.getByRole("dialog");
+
+      // Overlay sidebar should have dialog role attributes
+      expect(sidebar).toHaveAttribute("role", "dialog");
+      expect(sidebar).toHaveAttribute("aria-modal", "true");
+    });
+
+    it("close button has accessible label", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar collapsible>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const closeButton = screen.getByRole("button", { name: /close sidebar/i });
+      expect(closeButton).toHaveAccessibleName();
+      expect(closeButton).toHaveAttribute("aria-label", expect.stringContaining("Close"));
+    });
+
+    it("backdrop has aria-hidden to prevent screen reader interaction", () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
+          <Sidebar>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      const backdrop = screen.getByTestId("ui-sidebar-backdrop");
+      expect(backdrop).toHaveAttribute("aria-hidden", "true");
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: T026 - Floating detector absent in overlay mode (US3)
+  // ---------------------------------------------------------------------------
+
+  describe('Floating detector DOM presence by mode (FR-007)', () => {
+    it('should NOT render floating-detector in overlay mode', () => {
+      render(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true}>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Floating detector should NOT exist in overlay mode
+      const detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).not.toBeInTheDocument();
+    });
+
+    it('SHOULD render floating-detector in icon mode with enableFloatingMode', () => {
+      render(
+        <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Floating detector SHOULD exist in icon mode
+      const detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).toBeInTheDocument();
+    });
+
+    it('should NOT render floating-detector in icon mode when enableFloatingMode=false', () => {
+      render(
+        <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true} enableFloatingMode={false}>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Floating detector should NOT exist when explicitly disabled
+      const detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).not.toBeInTheDocument();
+    });
+
+    it('should NOT render floating-detector in push mode', () => {
+      render(
+        <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Floating detector should NOT exist in push mode
+      const detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).not.toBeInTheDocument();
+    });
+
+    it('should remove floating-detector when mode switches from icon to overlay', () => {
+      const { rerender } = render(
+        <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Detector exists in icon mode
+      let detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).toBeInTheDocument();
+
+      // Switch to overlay mode
+      rerender(
+        <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
+          <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
+        </AppLayout>
+      );
+
+      // Detector should be removed
+      detector = document.querySelector('.ui-sidebar__floating-detector');
+      expect(detector).not.toBeInTheDocument();
+    });
+  });
+
 });

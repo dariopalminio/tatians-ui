@@ -48,6 +48,7 @@ export function AppLayout({
   const {
     sidebarOpen,
     sidebarExpanded,
+    isVisuallyOpen,
     toggleSidebar,
     closeSidebar,
     closeSidebarContextual,
@@ -89,6 +90,7 @@ export function AppLayout({
     breakpoint,
     sidebarMode,
     sidebarOpen,
+    isVisuallyOpen,
     toggleSidebar,
     closeSidebar,
     closeSidebarContextual,
@@ -98,6 +100,7 @@ export function AppLayout({
   }), [
     hasActiveSidebar,
     sidebarOpen,
+    isVisuallyOpen,
     setSiderCollapsed,
     breakpoint,
     sidebarMode,

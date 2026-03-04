@@ -11,20 +11,21 @@ El layout está compuesto por:
 
 ## Comportamiento
 
-* El sidebar al abrirse se superpone encima del contenido.
-* El layout base no se modifica estructuralmente.
-* Botón ☰ visible solo cuando sidebar está cerrado
+* El sidebar al abrirse se superpone encima del contenido con un backdrop semi-transparente
+* El layout base no se modifica estructuralmente
+* **Estado visual derivado**: `isVisuallyOpen = sidebarOpen || (sidebarMode === 'icon' && sidebarExpanded)`
+* Botón ☰ visible solo cuando `!isVisuallyOpen` (FR-003)
 * Botón ✕ visible solo cuando sidebar está abierto
-* Clic en ☰ Abre overlay
-* Hover en ☰ no hace nada (no se expande)
-* Hover en zona sidebar Abre overlay temporalmente
-* Clic fuera de sidebar o tecla Escape Cierra overlay
+* **Apertura explícita**: Clic en ☰ abre overlay y muestra backdrop (FR-001)
+* **Hover deshabilitado**: Hover en ☰ o zona lateral NO abre el sidebar (FR-007)
+* **Cierre múltiple**: Clic en ✕, Escape, backdrop, o navegación cierra overlay (FR-004, FR-005, FR-008, FR-009)
+* **Backdrop**: Solo aparece con apertura explícita (`sidebarOpen === true`), NO con hover temporal (FR-006)
 * Transiciones suaves (CSS)
-* Botón ✕ en sidebar cierra overlay
+* Detector de floating NO se renderiza en modo overlay (T030)
 * Breakpoint:
-  - Desktop (>1024px): overlay
-  - Tablet (768-1024px): overlay
-  - Mobile (<768px): overlay
+  - Desktop (>1024px): overlay soporta context close
+  - Tablet (768-1024px): overlay soporta context close
+  - Mobile (<768px): push/icon se convierten a overlay con context close
 
 ## Diagrama ASCII
 
@@ -46,18 +47,32 @@ Estado: Cerrado
 Estado: Abierto (Overlay)
 
 ```
-+---------------+----------------------------------+
-| [X] Sidebar   | Topbar                           |
-|               +----------------------------------+
-| [ ] Menu 01   | t                         |
-| [ ] Menu 02   |                                  |
-| [ ] Menu 03   |   +---------+   +---------+      |
-| [ ] Menu 04   |   |    2    |   |    3    |      |
-|               |   +---------+   +---------+      |
-| [ ] Menu n    |                                  |
-|               |                                  |
-+---------------+                                  |
-+--------------------------------------------------+
++---------------+==================================+
+| [X] Sidebar   |░░░░░ Backdrop (Dimmed) ░░░░░░░░░|
+|               |░░                              ░░|
+| [ ] Menu 01   |░░  Topbar                      ░░|
+| [ ] Menu 02   |░░                              ░░|
+| [ ] Menu 03   |░░  +---------+   +---------+   ░░|
+| [ ] Menu 04   |░░  |    2    |   |    3    |   ░░|
+|               |░░  +---------+   +---------+   ░░|
+| [ ] Menu n    |░░                              ░░|
+|               |░░                              ░░|
++---------------+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░|
++=================================================+
 | Footer                                           |
 +--------------------------------------------------+
 ```
+
+**Leyenda**:
+- `[≡]`: Botón hamburger (abre overlay)
+- `[X]`: Botón close (cierra overlay)
+- `░░`: Backdrop semi-transparente (clickeable para cerrar)
+
+**Roles ARIA**:
+- Sidebar: `role="dialog" aria-modal="true"` (cuando overlay está abierto)
+- Backdrop: `aria-hidden="true"` (decorativo)
+- Close button: `aria-label="Close sidebar"`
+
+**Estados visuales**:
+- `isVisuallyOpen = false`: ☰ visible, sidebar oculto, sin backdrop
+- `isVisuallyOpen = true`: ☰ oculto, sidebar visible, backdrop presente (solo si `sidebarOpen === true`)

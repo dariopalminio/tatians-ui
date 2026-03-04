@@ -754,4 +754,158 @@ describe("useSidebarFloating Hook", () => {
     
     vi.useRealTimers();
   });
+
+  // ---------------------------------------------------------------------------
+  // Feature 019: T025 - Hover disabled in overlay mode (US3)
+  // ---------------------------------------------------------------------------
+
+  describe('Floating disabled in overlay mode (FR-007)', () => {
+    it('should NOT activate floating in overlay mode even with enableFloatingMode=true', () => {
+      vi.useFakeTimers();
+      window.matchMedia = createMatchMediaMock(true) as any;
+
+      const params: UseSidebarFloatingParams = {
+        collapsed: true,
+        enableFloatingMode: true,
+        sidebarMode: 'overlay', // FR-007: Floating disabled in overlay
+        hoverOpenDelay: 150,
+        hoverCloseDelay: 300,
+      };
+
+      const { result } = renderHook(() => useSidebarFloating(params));
+      
+      // Wait for transition guard
+      act(() => { vi.advanceTimersByTime(300); });
+      
+      // Attempt to trigger floating
+      act(() => { result.current.handleMouseEnter(); });
+      act(() => { vi.advanceTimersByTime(500); }); // Wait longer than hoverOpenDelay
+
+      // Should remain false in overlay mode
+      expect(result.current.isFloating).toBe(false);
+      
+      vi.useRealTimers();
+    });
+
+    it('SHOULD activate floating in icon mode when enableFloatingMode=true', () => {
+      vi.useFakeTimers();
+      window.matchMedia = createMatchMediaMock(true) as any;
+
+      const params: UseSidebarFloatingParams = {
+        collapsed: true,
+        enableFloatingMode: true,
+        sidebarMode: 'icon', // FR-007: Floating allowed in icon mode
+        hoverOpenDelay: 150,
+        hoverCloseDelay: 300,
+      };
+
+      const { result } = renderHook(() => useSidebarFloating(params));
+      
+      // Wait for transition guard
+      act(() => { vi.advanceTimersByTime(300); });
+      
+      // Trigger floating
+      act(() => { result.current.handleMouseEnter(); });
+      act(() => { vi.advanceTimersByTime(150); }); // Wait hoverOpenDelay
+
+      // Should become true in icon mode
+      expect(result.current.isFloating).toBe(true);
+      
+      vi.useRealTimers();
+    });
+
+    it('should NOT activate floating in push mode', () => {
+      vi.useFakeTimers();
+      window.matchMedia = createMatchMediaMock(true) as any;
+
+      const params: UseSidebarFloatingParams = {
+        collapsed: true,
+        enableFloatingMode: true,
+        sidebarMode: 'push', // Push mode doesn't support floating
+        hoverOpenDelay: 150,
+        hoverCloseDelay: 300,
+      };
+
+      const { result } = renderHook(() => useSidebarFloating(params));
+      
+      // Wait for transition guard
+      act(() => { vi.advanceTimersByTime(300); });
+      
+      // Attempt to trigger floating
+      act(() => { result.current.handleMouseEnter(); });
+      act(() => { vi.advanceTimersByTime(500); });
+
+      // Should remain false in push mode
+      expect(result.current.isFloating).toBe(false);
+      
+      vi.useRealTimers();
+    });
+
+    it('should NOT activate floating in none mode', () => {
+      vi.useFakeTimers();
+      window.matchMedia = createMatchMediaMock(true) as any;
+
+      const params: UseSidebarFloatingParams = {
+        collapsed: true,
+        enableFloatingMode: true,
+        sidebarMode: 'none', // None mode has no sidebar
+        hoverOpenDelay: 150,
+        hoverCloseDelay: 300,
+      };
+
+      const { result } = renderHook(() => useSidebarFloating(params));
+      
+      // Wait for transition guard
+      act(() => { vi.advanceTimersByTime(300); });
+      
+      // Attempt to trigger floating
+      act(() => { result.current.handleMouseEnter(); });
+      act(() => { vi.advanceTimersByTime(500); });
+
+      // Should remain false in none mode
+      expect(result.current.isFloating).toBe(false);
+      
+      vi.useRealTimers();
+    });
+
+    it('should handle mode change from icon to overlay and disable floating', () => {
+      vi.useFakeTimers();
+      window.matchMedia = createMatchMediaMock(true) as any;
+
+      const { result, rerender } = renderHook(
+        (props: UseSidebarFloatingParams) => useSidebarFloating(props),
+        {
+          initialProps: {
+            collapsed: true,
+            enableFloatingMode: true,
+            sidebarMode: 'icon' as const,
+            hoverOpenDelay: 150,
+            hoverCloseDelay: 300,
+          },
+        }
+      );
+      
+      // Wait for transition guard and activate floating in icon mode
+      act(() => { vi.advanceTimersByTime(300); });
+      act(() => { result.current.handleMouseEnter(); });
+      act(() => { vi.advanceTimersByTime(150); });
+      expect(result.current.isFloating).toBe(true);
+
+      // Switch to overlay mode
+      act(() => {
+        rerender({
+          collapsed: true,
+          enableFloatingMode: true,
+          sidebarMode: 'overlay' as const,
+          hoverOpenDelay: 150,
+          hoverCloseDelay: 300,
+        });
+      });
+
+      // Floating should be disabled immediately when switching to overlay
+      expect(result.current.isFloating).toBe(false);
+      
+      vi.useRealTimers();
+    });
+  });
 });
