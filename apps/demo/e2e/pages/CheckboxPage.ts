@@ -1,4 +1,5 @@
 import { type Page, type Locator } from "@playwright/test";
+import { gotoWithRetry } from "../utils/navigation";
 
 export class CheckboxPage {
   readonly page: Page;
@@ -44,7 +45,8 @@ export class CheckboxPage {
   }
 
   async goto() {
-    await this.page.goto("/checkbox");
+    await gotoWithRetry(this.page, "/checkbox");
+    await this.interactiveCheckbox.waitFor({ state: "visible", timeout: 5000 });
   }
 
   async toggleInteractiveCheckbox() {
@@ -52,7 +54,8 @@ export class CheckboxPage {
   }
 
   async focusAndPressSpace(checkbox: Locator) {
-    await checkbox.focus();
+    const input = checkbox.locator('input[type="checkbox"]');
+    await input.focus();
     await this.page.keyboard.press("Space");
   }
 

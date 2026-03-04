@@ -24,6 +24,10 @@ test.describe("Checkbox Component", () => {
   });
 
   test("toggles on Space key press", async () => {
+    await expect(checkboxPage.interactiveCheckbox).toBeVisible();
+    await expect(checkboxPage.interactiveCheckbox).toBeEnabled();
+    await expect(checkboxPage.interactiveCheckbox).not.toBeChecked();
+
     // Focus and press Space
     await checkboxPage.focusAndPressSpace(checkboxPage.interactiveCheckbox);
     await expect(checkboxPage.interactiveCheckbox).toBeChecked();
@@ -51,6 +55,8 @@ test.describe("Checkbox Component", () => {
   });
 
   test("renders checked state with colors", async () => {
+    await expect(checkboxPage.primaryColorCheckbox).toBeVisible();
+    await expect(checkboxPage.primaryColorCheckbox).toBeEnabled();
     await expect(checkboxPage.primaryColorCheckbox).toBeChecked();
     // Visual validation would be snapshot testing, but here we just check functional state
   });

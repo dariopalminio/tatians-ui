@@ -1,4 +1,5 @@
 import { type Page, type Locator } from "@playwright/test";
+import { gotoWithRetry } from "../utils/navigation";
 
 export class ButtonPage {
   readonly page: Page;
@@ -22,7 +23,8 @@ export class ButtonPage {
   }
 
   async goto() {
-    await this.page.goto("/button");
+    await gotoWithRetry(this.page, "/button");
+    await this.primaryButton.waitFor({ state: "visible", timeout: 5000 });
   }
 
   getButtonByVariant(variant: string): Locator {

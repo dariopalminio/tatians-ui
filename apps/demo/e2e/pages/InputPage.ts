@@ -1,4 +1,5 @@
 import { type Page, type Locator } from "@playwright/test";
+import { gotoWithRetry } from "../utils/navigation";
 
 export class InputPage {
   readonly page: Page;
@@ -60,6 +61,7 @@ export class InputPage {
   }
 
   async goto() {
-    await this.page.goto("/input");
+    await gotoWithRetry(this.page, "/input");
+    await this.outlineInput.waitFor({ state: "visible", timeout: 5000 });
   }
 }
