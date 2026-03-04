@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/018-refactor-layout-sidebar`  
 **Created**: 2026-03-03  
-**Status**: Draft  
+**Status**: implemented  
 **Input**: User description: "Escribe el spec para refactorizar el sistema de layout y sidebar actual en función de implementar la Arquitectura: Composición con Hook + Componentes Específicos indicada en el archivo assets/diagrams/sidebar-modes-overview.md. Esta arquitectura es la base para terminar la implementación del sistema de sidebar descrito en el archivo doc/architecture/layout-system.md."
 
 ## Clarifications

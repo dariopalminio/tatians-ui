@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Temporary compatibility adapter for legacy mode aliases (`persistent`, `floating`, `mini`) mapped to (`push`, `overlay`, `icon`).
   - Mode-specific sidebar component scaffolds: `SidebarPush`, `SidebarOverlay`, `SidebarIcon`, `SidebarNone`.
   - New layout E2E specs for mode switching and contextual interaction flows in demo app.
+- **E2E Tests** (Feature 018): Added `apps/demo/e2e/specs/layout/sidebar-none-mode.spec.ts` covering Sidebar `none` mode critical flows:
+  - Initial render in `none` mode (no sidebar in DOM, no topbar open button, full-width content).
+  - Dynamic transition from `push` to `none` without residual UI artifacts.
+  - Responsive behavior in mobile/tablet/desktop breakpoints with `none` mode active.
+- **Docs**: Added `apps/demo/README.md` with local run/build/E2E commands and directory structure sections for main app code and E2E testing folders.
 
 ### Changed
 
@@ -24,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Layout** (Feature 018): Public layout exports now include `resolveSidebarMode`, `useSidebar`, `DiagnosticEvent`, and `DiagnosticSink`.
 - **Docs** (Feature 018): Updated architecture documentation to keep `dropdown` out of scope for this feature iteration.
 - **Tests** (Feature 018): Stabilized layout E2E selectors and cleaned Sidebar test output noise related to React `act(...)` warnings.
+- **Tests** (Feature 018): Refined `none` transition assertion flow to open `push` mode sidebar before switching to `none`, ensuring deterministic cross-browser E2E behavior.
 
 ### Breaking Changes
 
