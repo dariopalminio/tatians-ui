@@ -1,16 +1,29 @@
 import { expect, test } from '@playwright/test';
+import { LayoutPage } from '@/e2e/pages/LayoutPage';
 
 test.describe('Sidebar interactions', () => {
+  let layoutPage: LayoutPage;
+
+  test.beforeEach(async ({ page }) => {
+    layoutPage = new LayoutPage(page);
+  });
+
   test('closes overlay mode with Escape key', async ({ page }) => {
-    await page.goto('/');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await layoutPage.goto('/');
 
-    const modeSelect = page.locator('#mode-select');
+    const modeSelect = layoutPage.modeSelect;
     await modeSelect.selectOption('overlay');
+    await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-overlay/);
+    await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-closed/);
+    await expect(page.getByText('Mode: overlay')).toBeVisible();
 
-    await page.getByRole('button', { name: '☰ Open Sidebar' }).click();
-    await expect(page.getByTestId('demo-layout')).toHaveClass(/ui-app-layout--sidebar-open/);
+    await expect(layoutPage.sidebarOpenButton).toBeVisible();
+    await expect(layoutPage.sidebarOpenButton).toBeEnabled();
+    await layoutPage.sidebarOpenButton.dispatchEvent('click');
+    await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-open/);
     await page.keyboard.press('Escape');
 
-    await expect(page.getByTestId('demo-layout')).toHaveClass(/ui-app-layout--sidebar-closed/);
+    await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-closed/);
   });
 });

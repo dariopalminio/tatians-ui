@@ -268,6 +268,7 @@ Cada workspace tiene su propio package.json, tsconfig.json, scripts.
 ### Component Structure Standardized
 
 Cada componente DEBE seguir esta estructura base:
+
 ```
     components/ComponentName/
     ├── ComponentName.tsx          # Componente principal
@@ -276,7 +277,9 @@ Cada componente DEBE seguir esta estructura base:
     ├── ComponentName.test.tsx     # Vitest tests
     └── index.ts                   # Exportación con "use client"
 ```
+
 Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), se permiten archivos adicionales:
+
 ```
     components/ComponentName/
     ├── ComponentName.tsx          # Componente principal
@@ -288,6 +291,7 @@ Para componentes complejos (con hooks, tipos extensos o utilidades asociadas), s
     ├── *.ts                       # Utilidades asociadas (opcional)
     └── index.ts                   # Exportación con "use client"
 ```
+
 Para componentes simples, los tipos pueden vivir dentro del `.tsx` principal. Los archivos adicionales se justifican cuando mejoran la legibilidad y la reutilización.
 
 Para hooks de la librería que no están acoplados a un componente específico, se pueden organizar en una carpeta `hooks/` dentro de `packages/ui/src/`.
