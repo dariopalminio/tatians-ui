@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type MenuMode = "inline";
 
 export type MenuItemType = "item" | "group" | "divider";
@@ -6,7 +8,8 @@ export interface MenuItem {
   key: string;
   label: string;
   href?: string;
-  icon?: string;
+  startContent?: ReactNode;
+  endContent?: ReactNode;
   disabled?: boolean;
   type?: MenuItemType;
   children?: MenuItem[];

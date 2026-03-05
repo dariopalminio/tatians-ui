@@ -118,6 +118,22 @@ describe("Menu", () => {
     expect(screen.getByTestId("ui-menu-toggle-components")).toBeInTheDocument();
   });
 
+  it("renders startContent and endContent", () => {
+    const contentItems: MenuItem[] = [
+      {
+        key: "with-slots",
+        label: "With Slots",
+        startContent: <span data-testid="start-slot">S</span>,
+        endContent: <span data-testid="end-slot">E</span>,
+      },
+    ];
+
+    render(<Menu items={contentItems} />);
+
+    expect(screen.getByTestId("start-slot")).toBeInTheDocument();
+    expect(screen.getByTestId("end-slot")).toBeInTheDocument();
+  });
+
   it("ignores duplicated keys after first occurrence", () => {
     const duplicateItems: MenuItem[] = [
       { key: "dup", label: "First" },

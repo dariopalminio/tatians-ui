@@ -257,6 +257,9 @@ export function Menu({
         .filter(Boolean)
         .join(" ");
 
+      const startContent = item.startContent;
+      const endContent = item.endContent;
+
       const content = hasChildren ? (
         <button
           type="button"
@@ -268,8 +271,9 @@ export function Menu({
           onClick={() => toggleSubmenu(item)}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
         >
-          {item.icon ? <span className="ui-menu__icon" aria-hidden="true">{item.icon}</span> : null}
+          {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>
+          {endContent ? <span className="ui-menu__meta">{endContent}</span> : null}
           <span className="ui-menu__arrow" aria-hidden="true">{open ? "v" : ">"}</span>
         </button>
       ) : item.href ? (
@@ -296,8 +300,9 @@ export function Menu({
           }}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
         >
-          {item.icon ? <span className="ui-menu__icon" aria-hidden="true">{item.icon}</span> : null}
+          {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>
+          {endContent ? <span className="ui-menu__meta">{endContent}</span> : null}
         </a>
       ) : (
         <button
@@ -309,8 +314,9 @@ export function Menu({
           onClick={() => handleSelect(item, keyPath, "mouse")}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
         >
-          {item.icon ? <span className="ui-menu__icon" aria-hidden="true">{item.icon}</span> : null}
+          {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>
+          {endContent ? <span className="ui-menu__meta">{endContent}</span> : null}
         </button>
       );
 

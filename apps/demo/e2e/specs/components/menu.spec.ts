@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { gotoWithRetry } from "../../utils/navigation";
 
 async function ensureMenuVisible(page: Page) {
   const menu = page.getByTestId("ui-menu");
@@ -21,7 +22,7 @@ async function ensureMenuVisible(page: Page) {
 
 test.describe("Menu component", () => {
   test("renders menu in sidebar and supports expand/collapse", async ({ page }) => {
-    await page.goto("/");
+    await gotoWithRetry(page, "/");
 
     await ensureMenuVisible(page);
     await expect(page.getByTestId("ui-menu")).toBeVisible();
@@ -34,7 +35,7 @@ test.describe("Menu component", () => {
   });
 
   test("supports data-testid contract", async ({ page }) => {
-    await page.goto("/");
+    await gotoWithRetry(page, "/");
 
     await ensureMenuVisible(page);
     await expect(page.getByTestId("ui-menu")).toBeVisible();

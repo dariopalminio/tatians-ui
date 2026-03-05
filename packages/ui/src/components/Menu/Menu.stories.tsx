@@ -3,13 +3,30 @@ import { Menu } from "./Menu";
 import type { MenuItem } from "./Menu.types";
 
 const items: MenuItem[] = [
-  { key: "layout", label: "Layout", href: "/" },
+  {
+    key: "layout",
+    label: "Layout",
+    href: "/",
+    startContent: <span aria-hidden="true">🏠</span>,
+  },
   {
     key: "forms",
     label: "Forms",
+    startContent: <span aria-hidden="true">🧩</span>,
     children: [
-      { key: "input", label: "Input", href: "/input" },
-      { key: "checkbox", label: "Checkbox", href: "/checkbox" },
+      {
+        key: "input",
+        label: "Input",
+        href: "/input",
+        startContent: <span aria-hidden="true">📝</span>,
+      },
+      {
+        key: "checkbox",
+        label: "Checkbox",
+        href: "/checkbox",
+        startContent: <span aria-hidden="true">☑️</span>,
+        endContent: <span aria-hidden="true">⌘K</span>,
+      },
     ],
   },
   { key: "divider-1", label: "", type: "divider" },
