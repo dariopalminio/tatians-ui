@@ -137,7 +137,7 @@ Features are developed using **GitHub Spec Kit**. Read `.specify/memory/constitu
 
 This script automatically:
 - ✅ Detects next consecutive ID by scanning all branches and `.specify/specs/` directories
-- ✅ Creates branch with correct format: `NNN-feature-name`
+- ✅ Creates branch with correct format: `feat/NNN-feature-name`
 - ✅ Creates directory: `.specify/specs/NNN-feature-name/`
 - ✅ Initializes `spec.md` from template
 

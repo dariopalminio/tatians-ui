@@ -219,15 +219,16 @@ if ($Number -eq 0) {
 }
 
 $featureNum = ('{0:000}' -f $Number)
-$branchName = "$featureNum-$branchSuffix"
+$featureSlug = "$featureNum-$branchSuffix"
+$branchName = "feat/$featureSlug"
 
 # GitHub enforces a 244-byte limit on branch names
 # Validate and truncate if necessary
 $maxBranchLength = 244
 if ($branchName.Length -gt $maxBranchLength) {
     # Calculate how much we need to trim from suffix
-    # Account for: feature number (3) + hyphen (1) = 4 chars
-    $maxSuffixLength = $maxBranchLength - 4
+    # Account for: "feat/" (5) + feature number (3) + hyphen (1) = 9 chars
+    $maxSuffixLength = $maxBranchLength - 9
     
     # Truncate suffix
     $truncatedSuffix = $branchSuffix.Substring(0, [Math]::Min($branchSuffix.Length, $maxSuffixLength))
@@ -235,7 +236,8 @@ if ($branchName.Length -gt $maxBranchLength) {
     $truncatedSuffix = $truncatedSuffix -replace '-$', ''
     
     $originalBranchName = $branchName
-    $branchName = "$featureNum-$truncatedSuffix"
+    $featureSlug = "$featureNum-$truncatedSuffix"
+    $branchName = "feat/$featureSlug"
     
     Write-Warning "[specify] Branch name exceeded GitHub's 244-byte limit"
     Write-Warning "[specify] Original: $originalBranchName ($($originalBranchName.Length) bytes)"
@@ -252,7 +254,7 @@ if ($hasGit) {
     Write-Warning "[specify] Warning: Git repository not detected; skipped branch creation for $branchName"
 }
 
-$featureDir = Join-Path $specsDir $branchName
+$featureDir = Join-Path $specsDir $featureSlug
 New-Item -ItemType Directory -Path $featureDir -Force | Out-Null
 
 $template = Join-Path $repoRoot '.specify/templates/spec-template.md'
@@ -261,6 +263,14 @@ if (Test-Path $template) {
     Copy-Item $template $specFile -Force 
 } else { 
     New-Item -ItemType File -Path $specFile | Out-Null 
+}
+
+# Pre-fill the feature branch line in spec template for consistency
+if (Test-Path $specFile) {
+    $specContent = Get-Content -Path $specFile -Raw
+    $branchHeader = "**Feature Branch**: ``$branchName``"
+    $specContent = $specContent -replace '\*\*Feature Branch\*\*: `\[###-feature-name\]`', $branchHeader
+    Set-Content -Path $specFile -Value $specContent
 }
 
 # Set the SPECIFY_FEATURE environment variable for the current session

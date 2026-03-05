@@ -79,17 +79,45 @@ function Test-FeatureBranch {
         return $true
     }
     
-    if ($Branch -notmatch '^[0-9]{3}-') {
+    if ($Branch -match '^feat/[0-9]{3}-') {
+        return $true
+    }
+
+    if ($Branch -match '^[0-9]{3}-') {
+        Write-Warning "[specify] Branch '$Branch' usa formato legacy; se recomienda 'feat/$Branch'"
+        return $true
+    }
+
+    if ($Branch -notmatch '^feat/[0-9]{3}-' -and $Branch -notmatch '^[0-9]{3}-') {
         Write-Output "ERROR: Not on a feature branch. Current branch: $Branch"
-        Write-Output "Feature branches should be named like: 001-feature-name"
+        Write-Output "Feature branches should be named like: feat/001-feature-name"
         return $false
     }
     return $true
 }
 
+function Get-FeatureSlugFromBranch {
+    param([string]$Branch)
+
+    if ($Branch -match '^feat/([0-9]{3}-.+)$') {
+        return $matches[1]
+    }
+
+    if ($Branch -match '^[0-9]{3}-.+$') {
+        return $Branch
+    }
+
+    if ($Branch -match '.*/([0-9]{3}-.+)$') {
+        return $matches[1]
+    }
+
+    return $Branch
+}
+
 function Get-FeatureDir {
     param([string]$RepoRoot, [string]$Branch)
-    Join-Path $RepoRoot ".specify/specs/$Branch"
+    $featureSlug = Get-FeatureSlugFromBranch -Branch $Branch
+    Join-Path $RepoRoot ".specify/specs/$featureSlug"
 }
 
 function Get-FeaturePathsEnv {
