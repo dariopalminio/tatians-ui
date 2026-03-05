@@ -284,6 +284,14 @@ export function Menu({
               event.preventDefault();
               return;
             }
+
+            // Keep SPA navigation when consumer handles routing with onSelect.
+            const hasModifiedIntent =
+              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+            if (onSelect && !hasModifiedIntent) {
+              event.preventDefault();
+            }
+
             handleSelect(item, keyPath, "mouse");
           }}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}

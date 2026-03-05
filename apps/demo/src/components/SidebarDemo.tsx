@@ -33,7 +33,7 @@ function pathToMenuKey(pathname: string): string {
 }
 
 export function SidebarDemo() {
-  const { closeSidebar, breakpoint } = useLayoutContext();
+  const { closeSidebar, sidebarMode } = useLayoutContext();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -41,8 +41,8 @@ export function SidebarDemo() {
   const defaultOpenKeys = useMemo(() => ['components'], []);
 
   const handleNavClick = () => {
-    // Close sidebar on mobile after navigation
-    if (breakpoint === 'mobile') {
+    // Navigation closes the sidebar only in overlay mode.
+    if (sidebarMode === 'overlay') {
       closeSidebar();
     }
   };

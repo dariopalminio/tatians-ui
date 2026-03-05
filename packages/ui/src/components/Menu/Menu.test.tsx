@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { createEvent, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { Menu } from "./Menu";
@@ -45,6 +45,19 @@ describe("Menu", () => {
         keyPath: ["layout"],
       }),
     );
+  });
+
+  it("prevents native navigation when onSelect handles href items", () => {
+    const onSelect = vi.fn();
+
+    render(<Menu items={items} onSelect={onSelect} />);
+
+    const link = screen.getByTestId("ui-menu-item-layout");
+    const click = createEvent.click(link);
+    fireEvent(link, click);
+
+    expect(click.defaultPrevented).toBe(true);
+    expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
   it("follows accordion behavior for same depth", async () => {
