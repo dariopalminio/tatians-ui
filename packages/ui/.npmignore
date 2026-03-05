@@ -1,0 +1,12 @@
+src/
+node_modules/
+coverage/
+storybook-static/
+*.log
+*.tmp
+.vscode/
+.idea/
+.env*
+tsconfig*.json
+vitest*.ts
+tsconfig.test.json

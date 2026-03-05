@@ -26,6 +26,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED permitida), CSS Variables, Turborepo/pnpm (feat/018-refactor-layout-sidebar)
 - N/A (estado efímero UI en memoria) (feat/018-refactor-layout-sidebar)
 - N/A (estado UI efímero en memoria) (019-sidebar-overlay-ux)
+- TypeScript 5.x + React 18.2 + React, React DOM, focus-trap-react (permitida por constitucion), React Router en demo app (020-menu-sidebar-integration)
+- N/A (estado UI en memoria, controlado/no controlado) (020-menu-sidebar-integration)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -45,9 +47,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- 020-menu-sidebar-integration: Added TypeScript 5.x + React 18.2 + React, React DOM, focus-trap-react (permitida por constitucion), React Router en demo app
 - 019-sidebar-overlay-ux: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED permitida), CSS Variables, Turborepo/pnpm
 - feat/018-refactor-layout-sidebar: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED permitida), CSS Variables, Turborepo/pnpm
-- 017-sidebar-refactor-sidebar-mode: Added TypeScript 5.x + React 18.x + React, Vitest, Testing Library, Storybook 7, Playwright (apps/demo)
 
 
 <!-- MANUAL ADDITIONS START -->

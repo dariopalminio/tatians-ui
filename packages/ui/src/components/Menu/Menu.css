@@ -1,0 +1,108 @@
+.ui-menu {
+  display: block;
+  width: 100%;
+}
+
+.ui-menu__list,
+.ui-menu__submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ui-menu__item {
+  display: block;
+}
+
+.ui-menu__button,
+.ui-menu__toggle,
+.ui-menu__link {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-fg-default);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+}
+
+.ui-menu__button:hover,
+.ui-menu__toggle:hover,
+.ui-menu__link:hover {
+  background: var(--ui-bg-surface-hover);
+}
+
+.ui-menu__button:focus-visible,
+.ui-menu__toggle:focus-visible,
+.ui-menu__link:focus-visible {
+  outline: 2px solid var(--ui-border-focus, var(--ui-action-primary));
+  outline-offset: 2px;
+}
+
+.ui-menu__item--active > .ui-menu__button,
+.ui-menu__item--active > .ui-menu__toggle,
+.ui-menu__item--active > .ui-menu__link {
+  background: var(--ui-bg-surface-hover);
+  color: var(--ui-action-primary);
+  font-weight: 600;
+}
+
+.ui-menu__item--disabled {
+  opacity: 0.55;
+}
+
+.ui-menu__item--disabled .ui-menu__button,
+.ui-menu__item--disabled .ui-menu__toggle,
+.ui-menu__item--disabled .ui-menu__link {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ui-menu__submenu {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: var(--ui-space-lg);
+  transition: max-height 200ms ease, opacity 200ms ease;
+}
+
+.ui-menu__submenu--open {
+  max-height: 40rem;
+  opacity: 1;
+}
+
+.ui-menu__arrow {
+  margin-left: auto;
+}
+
+.ui-menu__group-label {
+  color: var(--ui-fg-muted, var(--ui-fg-default));
+  display: block;
+  font-size: 0.875rem;
+  padding: var(--ui-space-xs) var(--ui-space-md);
+}
+
+.ui-menu__divider {
+  border-top: 1px solid var(--ui-border-default);
+  margin: var(--ui-space-xs) 0;
+}
+
+.ui-menu--collapsed .ui-menu__label {
+  display: none;
+}
+
+.ui-menu--collapsed .ui-menu__arrow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-menu__submenu {
+    transition: none;
+  }
+}

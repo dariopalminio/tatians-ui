@@ -113,6 +113,15 @@ export {
   type AlertSlotName,
 } from "./components/Alert";
 
+export {
+  Menu,
+  type MenuProps,
+  type MenuItem,
+  type MenuInfo,
+  type MenuMode,
+  type MenuItemType,
+} from "./components/Menu";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

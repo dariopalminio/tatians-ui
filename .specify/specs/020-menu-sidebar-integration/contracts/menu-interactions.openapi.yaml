@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: Menu Interaction Contract
+  version: 0.1.0
+  description: >-
+    API contract used to validate consumer integration points for Menu selection,
+    submenu state updates, and navigation dispatch from the demo Sidebar context.
+servers:
+  - url: https://example.local
+paths:
+  /menu/interactions/select:
+    post:
+      summary: Report item selection interaction
+      operationId: reportMenuSelect
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuSelectRequest'
+      responses:
+        '202':
+          description: Selection accepted for consumer handling
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuAck'
+  /menu/interactions/open-keys:
+    post:
+      summary: Report submenu open keys update
+      operationId: reportMenuOpenChange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuOpenChangeRequest'
+      responses:
+        '202':
+          description: Open state accepted for consumer handling
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuAck'
+components:
+  schemas:
+    MenuSelectRequest:
+      type: object
+      required: [key, keyPath, selectedKeys]
+      properties:
+        key:
+          type: string
+        keyPath:
+          type: array
+          items:
+            type: string
+        href:
+          type: string
+          format: uri-reference
+        selectedKeys:
+          type: array
+          items:
+            type: string
+        openKeys:
+          type: array
+          items:
+            type: string
+        source:
+          type: string
+          enum: [keyboard, mouse, programmatic]
+    MenuOpenChangeRequest:
+      type: object
+      required: [openKeys]
+      properties:
+        openKeys:
+          type: array
+          items:
+            type: string
+        triggeredByKey:
+          type: string
+    MenuAck:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [accepted]
+        traceId:
+          type: string

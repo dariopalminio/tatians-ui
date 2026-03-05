@@ -1,24 +1,44 @@
-import { NavLink } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
-import { Sidebar } from '@tatians-react-ui-lib/ui';
+import { Menu, Sidebar, type MenuItem } from '@tatians-react-ui-lib/ui';
 
-const navItems = [
-  { path: '/', label: 'Layout', icon: '🏠' },
-  { path: '/theme', label: 'Theme Info', icon: '🎨' },
-  { path: '/button', label: 'Button', icon: '🔘' },
-  { path: '/button-group', label: 'Button Group', icon: '🔲' },
-  { path: '/icons', label: 'Icons Components', icon: '⭐' },
-  { path: '/input', label: 'Input', icon: '📝' },
-  { path: '/checkbox', label: 'Checkbox', icon: '✅' },
-  { path: '/checkbox-group', label: 'CheckboxGroup', icon: '☑️' },
-  { path: '/divider', label: 'Divider', icon: '➖' },
-  { path: '/modal', label: 'Modal', icon: '🪟' },
-  { path: '/alert', label: 'Alert', icon: '🔔' },
-  /* Aquí puedes agregar más opciones para nuevas páginas de componentes a medida que los desarrollas */
+const navItems: MenuItem[] = [
+  { key: 'layout', href: '/', label: 'Layout', icon: '🏠' },
+  { key: 'theme', href: '/theme', label: 'Theme Info', icon: '🎨' },
+  {
+    key: 'components',
+    label: 'Components',
+    icon: '⭐',
+    children: [
+      { key: 'button', href: '/button', label: 'Button', icon: '🔘' },
+      { key: 'button-group', href: '/button-group', label: 'Button Group', icon: '🔲' },
+      { key: 'icons', href: '/icons', label: 'Icons Components', icon: '⭐' },
+      { key: 'input', href: '/input', label: 'Input', icon: '📝' },
+      { key: 'checkbox', href: '/checkbox', label: 'Checkbox', icon: '✅' },
+      { key: 'checkbox-group', href: '/checkbox-group', label: 'CheckboxGroup', icon: '☑️' },
+      { key: 'divider', href: '/divider', label: 'Divider', icon: '➖' },
+      { key: 'modal', href: '/modal', label: 'Modal', icon: '🪟' },
+      { key: 'alert', href: '/alert', label: 'Alert', icon: '🔔' },
+    ],
+  },
 ];
+
+function pathToMenuKey(pathname: string): string {
+  if (pathname === '/') {
+    return 'layout';
+  }
+
+  return pathname.replace(/^\//, '');
+}
 
 export function SidebarDemo() {
   const { closeSidebar, breakpoint } = useLayoutContext();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const selectedKey = useMemo(() => pathToMenuKey(location.pathname), [location.pathname]);
+  const defaultOpenKeys = useMemo(() => ['components'], []);
 
   const handleNavClick = () => {
     // Close sidebar on mobile after navigation
@@ -33,38 +53,20 @@ export function SidebarDemo() {
       aria-label="Demo navigation"
       testId='main-left-sidebar'
     >
-      <nav>
-        <h3 style={{ marginBottom: '1rem', fontSize: '1.25rem' }}>Components</h3>
-        <ul style={{ listStyle: 'none', padding: 0 }}>
-          {navItems.map((item) => (
-            <li key={item.path} style={{ marginBottom: '0.5rem' }}>
-              <NavLink
-                to={item.path}
-                end={item.path === '/'}
-                onClick={handleNavClick}
-                style={({ isActive }) => ({
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.5rem',
-                  borderRadius: 'var(--ui-radius-sm)',
-                  textDecoration: 'none',
-                  color: 'inherit',
-                  fontSize: '1rem',
-                  transition: 'background-color 200ms ease',
-                  background: isActive
-                    ? 'var(--ui-bg-surface-hover)'
-                    : 'transparent',
-                  fontWeight: isActive ? 500 : 400,
-                })}
-              >
-                <span>{item.icon}</span>
-                <span>{item.label}</span>
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <Menu
+        items={navItems}
+        mode="inline"
+        selectedKeys={[selectedKey]}
+        defaultOpenKeys={defaultOpenKeys}
+        onSelect={(info) => {
+          if (info.href && info.href !== location.pathname) {
+            navigate(info.href);
+          }
+          handleNavClick();
+        }}
+        testId="ui-menu"
+        aria-label="Components navigation"
+      />
     </Sidebar>
   );
 }

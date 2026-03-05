@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-05 — feat/020-menu-sidebar-integration
+
+### Added
+
+- **Menu** (Feature 020): Nuevo componente `Menu` en `packages/ui/src/components/Menu` con arquitectura inline multinivel.
+- **Menu** (Feature 020): API tipada `MenuItem`, `MenuInfo` y `MenuProps` exportada desde `@tatians-react-ui-lib/ui`.
+- **Menu** (Feature 020): Soporte de estructura declarativa (`item`, `group`, `divider`) y render recursivo con estado de seleccion y apertura.
+- **Menu** (Feature 020): Soporte de `href` y navegacion programatica via `onSelect` sin acoplar router especifico.
+- **Menu** (Feature 020): Contrato de `data-testid` publico:
+  - `ui-menu` (root)
+  - `ui-menu-item-{key}`
+  - `ui-menu-toggle-{key}`
+- **Demo** (Feature 020): Integracion del `Menu` como navegacion principal en `apps/demo/src/components/SidebarDemo.tsx` con seleccion por ruta y `navigate(info.href)`.
+- **E2E** (Feature 020): Nuevo spec `apps/demo/e2e/specs/components/menu.spec.ts` para validacion de visibilidad, expand/collapse y contrato de test IDs.
+- **Docs** (Feature 020): Actualizacion de arquitectura en `doc/architecture/menu-system.md` y quickstart en `.specify/specs/020-menu-sidebar-integration/quickstart.md`.
+
+### Changed
+
+- **Menu** (Feature 020): Reglas de submenu en modo inline con comportamiento accordion por nivel.
+- **Menu** (Feature 020): En `collapsed=true`, solo se muestra el nivel raiz y no se abre submenu por hover.
+- **Menu** (Feature 020): Precedencia de props controladas (`selectedKeys/openKeys`) sobre `defaultSelectedKeys/defaultOpenKeys`.
+
+### Accessibility
+
+- **Menu** (Feature 020): Semantica de navegacion con `nav/ul/li/a|button` en lugar de patron ARIA `role="menu"`.
+- **Menu** (Feature 020): Soporte de `aria-expanded`, `aria-controls`, `aria-current` y navegacion por teclado (`Arrow*`, `Home`, `End`, `Enter`, `Space`, `Escape`).
+
+### Test Results
+
+- **Unit + Contract** (Feature 020): 14/14 tests passing (`Menu.test.tsx`, `Menu.contract.test.tsx`).
+- **E2E** (Feature 020): 6/6 tests passing en `menu.spec.ts`.
+- **Type-check global**: existen fallos previos fuera del alcance de Feature 020 en archivos legacy de layout/storybook.
+
 ## [Unreleased] — 2026-03-04 — feat/019-sidebar-overlay-ux-improvements
 
 ### Added
