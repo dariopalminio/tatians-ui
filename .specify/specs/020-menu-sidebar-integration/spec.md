@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/020-menu-sidebar-integration`  
 **Created**: 2026-03-04  
-**Status**: Draft  
+**Status**: implemented  
 **Input**: User description: "Analiza los archivos assets/diagrams/menu-draft.md y doc/architecture/menu-system.md y crea un spec para implementar el componente Menu, y poder luego ser mostrado y usado en el Sidebar actual de la demo app"
 
 ## Clarifications
