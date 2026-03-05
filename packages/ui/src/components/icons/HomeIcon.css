@@ -1,0 +1,10 @@
+/**
+ * HomeIcon component styles
+ * Minimal styling - layout only, color/size controlled by props
+ */
+
+.ui-home-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

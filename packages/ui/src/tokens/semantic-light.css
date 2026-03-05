@@ -9,6 +9,7 @@
   /* Background ----------------------------------------------------------- */
   --ui-bg-surface:        var(--ui-palette-neutral-50);
   --ui-bg-surface-raised: #ffffff;
+  --ui-bg-surface-hover:  var(--ui-palette-neutral-100);
   --ui-bg-muted:          var(--ui-palette-neutral-100);
   --ui-bg-primary:        var(--ui-palette-brand-500);
   --ui-bg-danger:         var(--ui-palette-error-500);
@@ -33,8 +34,8 @@
   --ui-action-primary:          var(--ui-palette-brand-500);
   --ui-action-primary-hover:    var(--ui-palette-brand-600);
   --ui-action-primary-active:   var(--ui-palette-brand-700);
-  --ui-action-secondary:        var(--ui-palette-neutral-600);
-  --ui-action-secondary-hover:  var(--ui-palette-neutral-700);
+  --ui-action-secondary:        #2BCBD4;
+  --ui-action-secondary-hover:  #28B5BD;
   --ui-action-secondary-active: var(--ui-palette-neutral-800);
   --ui-action-success:          var(--ui-palette-success-500);
   --ui-action-success-hover:    var(--ui-palette-success-600);

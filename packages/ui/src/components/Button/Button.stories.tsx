@@ -27,6 +27,12 @@ const meta = {
       description: "Border radius variant",
       table: { defaultValue: { summary: "md" } },
     },
+    appearance: {
+      control: "select",
+      options: ["solid", "transparent"],
+      description: "Visual appearance variant",
+      table: { defaultValue: { summary: "solid" } },
+    },
     isDisabled: {
       control: "boolean",
       description: "Whether the button is disabled",
@@ -213,6 +219,20 @@ export const AllColorVariants: Story = {
       <Button color="success">Success</Button>
       <Button color="warning">Warning</Button>
       <Button color="danger">Danger</Button>
+    </div>
+  ),
+};
+
+export const TransparentAllColors: Story = {
+  name: "Showcase — Transparent Appearance",
+  render: () => (
+    <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+      <Button appearance="transparent" color="default">Default</Button>
+      <Button appearance="transparent" color="primary">Primary</Button>
+      <Button appearance="transparent" color="secondary">Secondary</Button>
+      <Button appearance="transparent" color="success">Success</Button>
+      <Button appearance="transparent" color="warning">Warning</Button>
+      <Button appearance="transparent" color="danger">Danger</Button>
     </div>
   ),
 };

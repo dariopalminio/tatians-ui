@@ -1,4 +1,22 @@
-import { Button, MenuBarIcon } from "@tatians-react-ui-lib/ui";
+import {
+  AddIcon,
+  AlertIcon,
+  Button,
+  ButtonGroupIcon,
+  ButtonIcon,
+  CheckboxGroupIcon,
+  CheckboxIcon,
+  CloseIcon,
+  ComponentsIcon,
+  DividerIcon,
+  EditIcon,
+  HomeIcon,
+  MenuBarIcon,
+  ModalIcon,
+  StarIcon,
+  ThemeIcon,
+  TrashIcon,
+} from "@tatians-react-ui-lib/ui";
 
 const SECTION_STYLE: React.CSSProperties = {
   marginTop: "2rem",
@@ -10,6 +28,33 @@ const ROW_STYLE: React.CSSProperties = {
   flexWrap: "wrap",
   alignItems: "center",
   marginTop: "0.75rem",
+};
+
+const ICON_GRID_STYLE: React.CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))",
+  gap: "0.75rem",
+  marginTop: "0.75rem",
+};
+
+const ICON_CARD_STYLE: React.CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: "0.4rem",
+  padding: "0.75rem 0.5rem",
+  border: "1px solid var(--ui-border-subtle)",
+  borderRadius: "8px",
+  background: "var(--ui-bg-surface-raised)",
+  minHeight: "78px",
+};
+
+const ICON_NAME_STYLE: React.CSSProperties = {
+  margin: 0,
+  fontSize: "0.75rem",
+  color: "var(--ui-fg-muted)",
+  textAlign: "center",
 };
 
 export function IconsDemo() {
@@ -47,6 +92,32 @@ npx tatians-ui@latest add menu-bar-icon`}</code>
           <p style={{ margin: '0.5rem 0 0', color: 'var(--ui-fg-muted)' }}>
             Each icon copies to its own folder · rename with <code style={{ fontSize: '0.8125rem' }}>--name MyIcon</code>
           </p>
+        </div>
+      </section>
+
+      <section style={SECTION_STYLE} data-testid="library-icons-small-demo">
+        <h2>Library Icons (16px)</h2>
+        <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.5rem" }}>
+          Todos los iconos disponibles actualmente en la libreria, renderizados en tamano pequeno.
+        </p>
+
+        <div style={ICON_GRID_STYLE}>
+          <div style={ICON_CARD_STYLE}><AddIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>AddIcon</p></div>
+          <div style={ICON_CARD_STYLE}><CloseIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CloseIcon</p></div>
+          <div style={ICON_CARD_STYLE}><EditIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>EditIcon</p></div>
+          <div style={ICON_CARD_STYLE}><TrashIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>TrashIcon</p></div>
+          <div style={ICON_CARD_STYLE}><MenuBarIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>MenuBarIcon</p></div>
+          <div style={ICON_CARD_STYLE}><HomeIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>HomeIcon</p></div>
+          <div style={ICON_CARD_STYLE}><AlertIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>AlertIcon</p></div>
+          <div style={ICON_CARD_STYLE}><StarIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>StarIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ThemeIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ThemeIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ComponentsIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ComponentsIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ButtonIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ButtonIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ButtonGroupIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ButtonGroupIcon</p></div>
+          <div style={ICON_CARD_STYLE}><CheckboxIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CheckboxIcon</p></div>
+          <div style={ICON_CARD_STYLE}><CheckboxGroupIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CheckboxGroupIcon</p></div>
+          <div style={ICON_CARD_STYLE}><DividerIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>DividerIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ModalIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ModalIcon</p></div>
         </div>
       </section>
 

@@ -6,4 +6,5 @@ export type {
   ButtonColor,
   ButtonSize,
   ButtonRadius,
+  ButtonAppearance,
 } from "./Button";

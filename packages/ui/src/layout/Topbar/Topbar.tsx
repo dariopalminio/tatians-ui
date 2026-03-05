@@ -28,6 +28,9 @@ export interface TopbarProps {
   /** Custom CSS class */
   className?: string;
 
+  /** Background style variant (default keeps neutral surface background) */
+  background?: 'default' | 'gradient';
+
   /** Test ID (default: 'topbar') */
   testId?: string;
 }
@@ -40,6 +43,7 @@ export function Topbar({
   sticky = false,
   height,
   className = '',
+  background = 'default',
   testId,
 }: TopbarProps) {
   const {
@@ -71,6 +75,7 @@ export function Topbar({
   const classes = [
     'ui-topbar',
     sticky && 'ui-topbar--sticky',
+    background === 'gradient' && 'ui-topbar--gradient',
     className,
   ].filter(Boolean).join(' ');
 
@@ -89,6 +94,7 @@ export function Topbar({
             color="default"
             size="sm"
             isIconOnly
+            appearance="transparent"
             onClick={handleHamburgerClick}
             aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={sidebarOpen}
@@ -104,6 +110,7 @@ export function Topbar({
             color="default"
             size="sm"
             isIconOnly
+            appearance="transparent"
             onClick={handleOpenSidebar}
             aria-label="Open sidebar"
             className="ui-topbar__open-sidebar"

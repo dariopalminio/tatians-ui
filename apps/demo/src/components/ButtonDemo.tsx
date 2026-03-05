@@ -145,6 +145,49 @@ export function ButtonDemo() {
         </div>
       </section>
 
+      {/* Transparent appearance */}
+      <section style={SECTION_STYLE} data-testid="transparent-appearance-demo">
+        <h2>Transparent Appearance</h2>
+        <p style={{ fontSize: "0.875rem", color: "#666", marginBottom: "0.5rem" }}>
+          Transparent buttons keep a minimal visual footprint and become more visible on hover.
+        </p>
+
+        <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Color Variants</h3>
+        <div style={ROW_STYLE}>
+          <Button appearance="transparent" color="default" testId="demo-btn-transparent-default">
+            Default
+          </Button>
+          <Button appearance="transparent" color="primary" testId="demo-btn-transparent-primary">
+            Primary
+          </Button>
+          <Button appearance="transparent" color="secondary" testId="demo-btn-transparent-secondary">
+            Secondary
+          </Button>
+          <Button appearance="transparent" color="success" testId="demo-btn-transparent-success">
+            Success
+          </Button>
+          <Button appearance="transparent" color="warning" testId="demo-btn-transparent-warning">
+            Warning
+          </Button>
+          <Button appearance="transparent" color="danger" testId="demo-btn-transparent-danger">
+            Danger
+          </Button>
+        </div>
+
+        <h3 style={{ fontSize: "1rem", marginTop: "1rem" }}>Icon Only</h3>
+        <div style={ROW_STYLE}>
+          <Button
+            appearance="transparent"
+            isIconOnly
+            color="primary"
+            aria-label="Add item transparent"
+            testId="demo-icon-btn-transparent-primary"
+          >
+            <AddIcon />
+          </Button>
+        </div>
+      </section>
+
       {/* Icon Only Mode */}
       <section style={SECTION_STYLE} data-testid="icon-only-demo">
         <h2>Icon Only Mode</h2>

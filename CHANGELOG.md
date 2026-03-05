@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-05 — ui-polish-theme-button-topbar
+
+### Added
+
+- **Button**: Nueva prop `appearance` en `packages/ui/src/components/Button/Button.tsx` con variantes `"solid" | "transparent"` (default: `solid`).
+- **Button**: Nuevo estilo `transparent` en `packages/ui/src/components/Button/Button.css` con visibilidad sutil en `hover/active` por color semantico.
+- **Button**: Export de tipo `ButtonAppearance` en API publica (`packages/ui/src/components/Button/index.ts`, `packages/ui/src/index.ts`).
+- **Button Demo**: Nueva seccion `Transparent Appearance` en `apps/demo/src/components/ButtonDemo.tsx` con ejemplos por color e icon-only.
+- **Topbar**: Nueva prop `background` en `packages/ui/src/layout/Topbar/Topbar.tsx` con variantes `default | gradient`.
+- **Topbar**: Nuevo modificador CSS `.ui-topbar--gradient` en `packages/ui/src/layout/Topbar/Topbar.css` con degradado suave secondary -> primary (aclarado).
+- **Theme Demo**: Nuevo componente `apps/demo/src/components/ThemePaletteDemo.tsx` para visualizar tokens del tema en vivo.
+- **Theme Demo**: Soporte de copia por swatch (token y color HEX) con feedback visual y contraste automatico para texto sobre el color.
+- **Icons**: Nuevos iconos reutilizables para navegacion/demo: `HomeIcon`, `AlertIcon`, `StarIcon`, `ThemeIcon`, `ComponentsIcon`, `ButtonIcon`, `ButtonGroupIcon`, `CheckboxIcon`, `CheckboxGroupIcon`, `DividerIcon`, `ModalIcon`.
+- **Icons Demo**: Nueva seccion `Library Icons (16px)` en `apps/demo/src/components/IconsDemo.tsx` listando iconos disponibles.
+
+### Changed
+
+- **Menu**: Hover mas perceptible y suave en `packages/ui/src/components/Menu/Menu.css` con fallback de token y acento lateral.
+- **Tokens**: Se agrego `--ui-bg-surface-hover` en `semantic-light.css` y `semantic-dark.css` (incluyendo fallback `prefers-color-scheme`).
+- **Tokens**: Ajustes de marca en `--ui-action-secondary` (`#2BCBD4`) y `--ui-action-secondary-hover` (`#28B5BD`).
+- **Demo Layout**: `apps/demo/src/components/Layout.tsx` ahora usa `<Topbar background="gradient" />` para mostrar la nueva variante.
+- **Sidebar Demo**: `apps/demo/src/components/SidebarDemo.tsx` migro iconos inline SVG a iconos de libreria.
+
+### Test Results
+
+- **Unit Tests**: `Button.test.tsx` actualizado (43/43 passing), incluyendo cobertura para `appearance="transparent"`.
+- **Build**: `pnpm build` validado en monorepo sin errores.
+
 ## [Unreleased] — 2026-03-05 — feat/020-menu-sidebar-integration
 
 ### Added

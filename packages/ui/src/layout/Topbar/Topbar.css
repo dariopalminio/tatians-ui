@@ -14,6 +14,7 @@
   /* Styling */
   background-color: var(--ui-bg-surface);
   border-bottom: 1px solid var(--ui-border-default);
+  color: var(--ui-fg-default);
   
   /* Layering */
   z-index: var(--ui-z-index-topbar);
@@ -24,6 +25,19 @@
   
   /* No shrink */
   flex-shrink: 0;
+}
+
+/* Optional gradient variant */
+.ui-topbar--gradient {
+  background-color: var(--ui-action-secondary);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ui-action-secondary) 78%, white) 0%,
+    color-mix(in srgb, var(--ui-action-secondary) 78%, white) 28%,
+    color-mix(in srgb, var(--ui-action-primary) 78%, white) 72%,
+    color-mix(in srgb, var(--ui-action-primary) 78%, white) 100%
+  );
+  color: var(--ui-fg-on-primary);
 }
 
 /* Sticky variant */

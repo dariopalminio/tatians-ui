@@ -6,6 +6,7 @@ export {
   type ButtonColor,
   type ButtonSize,
   type ButtonRadius,
+  type ButtonAppearance,
 } from "./components/Button";
 
 export {
@@ -23,7 +24,29 @@ export {
   TrashIcon,
   type TrashIconProps,
   CloseIcon,
-  type CloseIconProps
+  type CloseIconProps,
+  HomeIcon,
+  type HomeIconProps,
+  AlertIcon,
+  type AlertIconProps,
+  StarIcon,
+  type StarIconProps,
+  ThemeIcon,
+  type ThemeIconProps,
+  ComponentsIcon,
+  type ComponentsIconProps,
+  ButtonIcon,
+  type ButtonIconProps,
+  ButtonGroupIcon,
+  type ButtonGroupIconProps,
+  CheckboxIcon,
+  type CheckboxIconProps,
+  CheckboxGroupIcon,
+  type CheckboxGroupIconProps,
+  DividerIcon,
+  type DividerIconProps,
+  ModalIcon,
+  type ModalIconProps
   
 } from "./components/icons";
 

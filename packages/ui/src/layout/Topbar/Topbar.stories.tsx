@@ -27,6 +27,12 @@ const meta = {
       control: "text",
       description: "Custom height (CSS value). Overrides default 64px.",
     },
+    background: {
+      control: "radio",
+      options: ["default", "gradient"],
+      description: "Topbar background variant.",
+      table: { defaultValue: { summary: "default" } },
+    },
     testId: {
       control: "text",
       description: "Custom data-testid for E2E testing",
@@ -161,6 +167,26 @@ export const WithSidebar: Story = {
           <h2>Topbar with Sidebar</h2>
           <p>When used with a sidebar, the topbar spans the full width of the content area.</p>
           <p>Resize below 768px to see the hamburger menu appear automatically.</p>
+        </Content>
+        <Footer>Footer</Footer>
+      </div>
+    </AppLayout>
+  ),
+};
+
+export const GradientBackground: Story = {
+  render: () => (
+    <AppLayout>
+      <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Topbar background="gradient">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+            <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Gradient Topbar</h1>
+            <button style={{ padding: "0.5rem 1rem" }}>Action</button>
+          </div>
+        </Topbar>
+        <Content padding="lg">
+          <h2>Gradient Background</h2>
+          <p>This topbar uses <code>background="gradient"</code> to blend secondary to primary.</p>
         </Content>
         <Footer>Footer</Footer>
       </div>

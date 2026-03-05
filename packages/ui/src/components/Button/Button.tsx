@@ -10,9 +10,13 @@ export type ButtonSize = "sm" | "md" | "lg";
 /** Border radius variants */
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 
+/** Visual appearance variants */
+export type ButtonAppearance = "solid" | "transparent";
+
 const VALID_COLORS: ButtonColor[] = ["default", "primary", "secondary", "success", "warning", "danger"];
 const VALID_SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const VALID_RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
+const VALID_APPEARANCES: ButtonAppearance[] = ["solid", "transparent"];
 
 /**
  * Props for the Button component.
@@ -36,6 +40,8 @@ export interface ButtonProps
   size?: ButtonSize;
   /** Border radius variant. Defaults to `"md"`. */
   radius?: ButtonRadius;
+  /** Visual appearance variant. Defaults to `"solid"`. */
+  appearance?: ButtonAppearance;
   /** Whether the button is disabled. Sets `disabled` and `aria-disabled` on the element. */
   isDisabled?: boolean;
   /**
@@ -65,6 +71,7 @@ export function Button({
   color = "primary",
   size = "md",
   radius = "md",
+  appearance = "solid",
   isDisabled = false,
   isIconOnly = false,
   testId,
@@ -75,6 +82,7 @@ export function Button({
   const resolvedColor = VALID_COLORS.includes(color) ? color : "primary";
   const resolvedSize = VALID_SIZES.includes(size) ? size : "md";
   const resolvedRadius = VALID_RADII.includes(radius) ? radius : "md";
+  const resolvedAppearance = VALID_APPEARANCES.includes(appearance) ? appearance : "solid";
 
   const defaultTestId = `ui-button-${resolvedColor}`;
 
@@ -88,6 +96,7 @@ export function Button({
   const classNames = [
     "ui-button",
     `ui-button--${resolvedColor}`,
+    `ui-button--appearance-${resolvedAppearance}`,
     `ui-button--${resolvedSize}`,
     `ui-button--radius-${resolvedRadius}`,
     isDisabled && "ui-button--disabled",

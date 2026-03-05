@@ -117,6 +117,98 @@
   background-color: var(--ui-action-warning-active);
 }
 
+/* Appearance — transparent
+   ========================================================================== */
+
+.ui-button--appearance-transparent {
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+.ui-button--appearance-transparent.ui-button--default {
+  color: var(--ui-action-default);
+}
+
+.ui-button--appearance-transparent.ui-button--default:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-default) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-default) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--default:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-default) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-default) 36%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--primary {
+  color: var(--ui-action-primary);
+}
+
+.ui-button--appearance-transparent.ui-button--primary:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-primary) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--primary:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-primary) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-primary) 36%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--secondary {
+  color: var(--ui-action-secondary);
+}
+
+.ui-button--appearance-transparent.ui-button--secondary:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-secondary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-secondary) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--secondary:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-secondary) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-secondary) 36%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--success {
+  color: var(--ui-action-success);
+}
+
+.ui-button--appearance-transparent.ui-button--success:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-success) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-success) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--success:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-success) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-success) 36%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--warning {
+  color: var(--ui-action-warning);
+}
+
+.ui-button--appearance-transparent.ui-button--warning:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-warning) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-warning) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--warning:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-warning) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-warning) 36%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--danger {
+  color: var(--ui-action-danger);
+}
+
+.ui-button--appearance-transparent.ui-button--danger:hover:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-danger) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-danger) 28%, transparent);
+}
+
+.ui-button--appearance-transparent.ui-button--danger:active:not(.ui-button--disabled) {
+  background-color: color-mix(in srgb, var(--ui-action-danger) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ui-action-danger) 36%, transparent);
+}
+
 /* Size
    ========================================================================== */
 

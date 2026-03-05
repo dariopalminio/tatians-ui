@@ -1,0 +1,10 @@
+/**
+ * StarIcon component styles
+ * Minimal styling - layout only, color/size controlled by props
+ */
+
+.ui-star-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

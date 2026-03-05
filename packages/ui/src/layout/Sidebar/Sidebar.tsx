@@ -305,6 +305,7 @@ export function Sidebar({
                 color="default"
                 size="sm"
                 isIconOnly
+                appearance="transparent"
                 onClick={handleClose}
                 aria-label="Close sidebar"
                 testId="sidebar-close-btn"

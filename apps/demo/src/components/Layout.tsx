@@ -36,10 +36,10 @@ function LayoutContent() {
       <SidebarDemo />
 
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <Topbar sticky testId='main-topbar'>
+        <Topbar sticky background="gradient" testId='main-topbar'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Library Demo</h1>
+              <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Demo</h1>
               <span
                 style={{
                   padding: '0.25rem 0.5rem',
