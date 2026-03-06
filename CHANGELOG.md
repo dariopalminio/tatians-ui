@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-06 — feat/021-sidebar-icon-mode
+
+### Added
+
+- **E2E (Feature 021)**: Nuevo escenario explicito en `apps/demo/e2e/specs/layout/sidebar-icon-mode.spec.ts` para validar visibilidad de labels del menu en modo icon (oculto en compacto, visible en expandido, oculto al salir de hover).
+- **Docs (Feature 021)**: Actualizacion de `.specify/specs/021-sidebar-icon-mode/spec.md` para reflejar el contrato implementado de modo icon (push-like en desktop, controles internos del sidebar, remap responsive a overlay).
+- **Docs (Feature 021)**: Actualizacion de `assets/diagrams/sidebar-icon-mode.md` con comportamiento final implementado y diagrama ASCII alineado.
+
+### Changed
+
+- **Layout (Feature 021)**: En desktop icon mode, el rail compacto se mantiene visible y la expansion por hover/focus ocurre en flujo (push-like), desplazando `Topbar/Content/Footer` de forma consistente.
+- **Layout (Feature 021)**: El trigger de apertura `☰` ya no se muestra en Topbar cuando el modo efectivo es `icon`; el control vive dentro de `Sidebar` (`sidebar-icon-open-btn`).
+- **Layout (Feature 021)**: El control `X` (`sidebar-close-btn`) se muestra en estado expandido persistente y vuelve a `☰` al colapsar.
+- **Menu + Sidebar (Feature 021)**: En estado compacto de icon se ocultan labels/meta/arrow del menu y se restauran en hover/focus/expandido mediante reglas CSS en `packages/ui/src/layout/Sidebar/Sidebar.css`.
+- **E2E (Feature 021)**: Ajustados tests de layout para contrato responsive vigente:
+  - `apps/demo/e2e/specs/layout/sidebar-none-mode.spec.ts` ahora valida badges `Requested: none` y `Effective: none`.
+  - `apps/demo/e2e/specs/layout/sidebar-push-open.spec.ts` actualiza expectativa en `768px` a modo efectivo `overlay`.
+
+### Fixed
+
+- **Build (Feature 021)**: Corregido error de DTS en `packages/ui/src/layout/Sidebar/Sidebar.tsx` reemplazando referencia inexistente `closeButton` por `headerControl` en render mobile.
+- **Storybook Types**: Corregidos errores de tipado en `packages/ui/src/layout/Sidebar/Sidebar.stories.tsx` agregando `meta.args.children` para satisfacer el contrato de props requeridas.
+
+### Test Results
+
+- **E2E (Chromium)**: `apps/demo/e2e/specs/layout/sidebar-icon-mode.spec.ts` pasando (`5/5`).
+- **E2E (Chromium)**: Suite de layout `apps/demo/e2e/specs/layout` pasando (`27 passed`, `1 skipped`).
+- **Build**: `pnpm build` del monorepo validado sin errores.
+- **Unit**: `packages/ui/src/layout/Sidebar/Sidebar.test.tsx` ejecutado y passing (incluyendo cobertura de contratos de modo icon).
+
 ## [Unreleased] — 2026-03-05 — ui-polish-theme-button-topbar
 
 ### Added

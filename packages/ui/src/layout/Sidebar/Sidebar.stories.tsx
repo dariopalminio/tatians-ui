@@ -9,6 +9,9 @@ import { Footer } from "../Footer/Footer";
 const meta = {
   title: "Layout/Sidebar",
   component: Sidebar,
+  args: {
+    children: null,
+  },
   parameters: {
     layout: "fullscreen",
     docs: {

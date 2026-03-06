@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/021-sidebar-icon-mode`  
 **Created**: 2026-03-05  
-**Status**: Draft  
+**Status**: implemented  
 **Input**: User description: "idioma=es Analiza el archivo sidebar-icon-mode.md y crea un spec para terminar de implementar y ajustar la implementacion que ya existe del Sidebar modo icon"
 
 ## User Scenarios & Testing *(mandatory)*
@@ -57,15 +57,15 @@ Como persona usuaria en tablet y mobile, quiero que el modo icon se convierta au
 
 ### User Story 4 - Integracion visual con topbar/content/footer (Priority: P3)
 
-Como persona usuaria, quiero que la expansion flotante del sidebar no rompa la lectura del layout y mantenga transiciones suaves.
+Como persona usuaria, quiero que la expansion del sidebar en modo icon mantenga la lectura del layout y transiciones suaves.
 
 **Why this priority**: Completa la experiencia y reduce ruido visual en interacciones frecuentes.
 
-**Independent Test**: Puede validarse observando que en expansion flotante el contenido no se desplace y que las transiciones cumplan duracion/easing establecidos.
+**Independent Test**: Puede validarse observando que en expansion de modo icon el layout se desplace de forma consistente y que las transiciones cumplan duracion/easing establecidos.
 
 **Acceptance Scenarios**:
 
-1. **Given** el sidebar se expande temporalmente en desktop, **When** aparece el panel expandido, **Then** se comporta como floating expand y no empuja el contenido principal.
+1. **Given** el sidebar se expande temporalmente en desktop, **When** aparece el panel expandido, **Then** se expande en flujo (push-like) y desplaza topbar/content/footer de forma consistente.
 2. **Given** ocurre expansion o colapso, **When** termina la animacion, **Then** la duracion total queda dentro del rango definido y con easing consistente.
 
 ### Edge Cases
@@ -83,13 +83,16 @@ Como persona usuaria, quiero que la expansion flotante del sidebar no rompa la l
 - **FR-001**: El sistema MUST soportar dos estados visuales del sidebar en desktop cuando se usa modo icon: compacto (solo iconos) y expandido (icono + etiqueta).
 - **FR-002**: El sistema MUST permitir expansion persistente desde estado compacto mediante accion explicita en el boton de menu y colapso persistente mediante boton de cierre.
 - **FR-003**: El sistema MUST permitir expansion temporal por hover sobre el area del sidebar en desktop, con colapso automatico al salir del area.
-- **FR-004**: El sistema MUST aplicar protecciones anti-flicker en expansion temporal respetando ventanas de retardo de apertura (150-250 ms) y cierre (300-400 ms).
-- **FR-005**: El sistema MUST mostrar tooltips en modo compacto para items sin texto visible y MUST ocultarlos cuando el sidebar este expandido.
+- **FR-004**: El sistema MUST aplicar protecciones anti-flicker en expansion temporal con retardo configurable; los valores por defecto son apertura 150 ms y cierre 300 ms.
+- **FR-005**: El sistema MUST mostrar tooltips en modo compacto para items sin texto visible.
 - **FR-006**: El sistema MUST reflejar el estado activo de navegacion segun ruta actual, incluyendo indicador lateral destacado y estilo activo del item.
 - **FR-007**: El sistema MUST aplicar estados visuales distinguibles para hover, active, focus y disabled en items de menu del sidebar.
 - **FR-008**: El sistema MUST usar animaciones de expansion/colapso con duracion entre 200-250 ms y easing consistente.
 - **FR-009**: El sistema MUST mantener anchos de sidebar coherentes con el sistema de diseno en estado compacto y expandido.
-- **FR-010**: El sistema MUST comportarse como floating expand en expansion temporal de modo icon en desktop, sin desplazar el contenido principal.
+- **FR-010**: El sistema MUST expandirse en flujo en modo icon desktop (push-like), desplazando contenido y topbar de forma coherente.
+- **FR-014**: El sistema MUST ocultar el boton de apertura de sidebar en Topbar cuando el modo efectivo sea `icon` en desktop.
+- **FR-015**: El sistema MUST mostrar el boton `sidebar-icon-open-btn` dentro del Sidebar cuando este compacto y reemplazarlo por `sidebar-close-btn` cuando este expandido persistente.
+- **FR-016**: El sistema MUST ocultar etiquetas del menu en estado compacto de icon y mostrarlas en estados expandidos (hover, focus o pinned).
 - **FR-011**: El sistema MUST resolver modo efectivo por breakpoint de forma que icon se comporte como overlay en tablet y mobile.
 - **FR-012**: El sistema MUST garantizar que en modo efectivo overlay no se active expansion temporal por hover.
 - **FR-013**: El sistema MUST preservar accesibilidad de foco con outline visible en navegacion por teclado en ambos estados (compacto y expandido).
@@ -112,7 +115,7 @@ Como persona usuaria, quiero que la expansion flotante del sidebar no rompa la l
 ### Measurable Outcomes
 
 - **SC-001**: En pruebas de usuario sobre desktop, al menos 95% de interacciones de hover en modo icon se completan sin flicker perceptible.
-- **SC-002**: El sidebar colapsa o expande dentro del rango de 200-250 ms en al menos 95% de transiciones medidas.
+- **SC-002**: El sidebar colapsa o expande con la duracion de transicion configurada (default 220 ms) en al menos 95% de transiciones medidas.
 - **SC-003**: En validaciones funcionales de navegacion, 100% de las rutas del menu muestran estado activo correcto en compacto y expandido.
 - **SC-004**: En pruebas de breakpoint (desktop/tablet/mobile), 100% de los casos de modo icon se resuelven al comportamiento esperado por dispositivo.
 - **SC-005**: En pruebas de accesibilidad por teclado, 100% de items enfocables del sidebar muestran foco visible y accion consistente con su estado.
