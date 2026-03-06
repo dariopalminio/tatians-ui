@@ -24,7 +24,7 @@ AppLayout (orquestador)
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           APLICACIÓN CONSUMIDORA                            │
-│  <AppLayout sidebarMode="push" defaultSidebarOpen={true}>                   │
+│  <AppLayout sidebarMode="push" sidebarDefaultOpen={true}>                   │
 │    <Dashboard />                                                             │
 │  </AppLayout>                                                                │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -36,8 +36,8 @@ AppLayout (orquestador)
 ├─────────────────────────────────────────────────────────────────────────────┤
 │  ┌───────────────────────────────────────────────────────────────────────┐ │
 │  │                       useSidebar HOOK                                  │ │
-│  │  - Gestiona estado (isOpen/isExpanded)                                 │ │
-│  │  - Métodos: open/close/toggle/expandTemporarily/collapseTemporarily   │ │
+│  │  - Gestiona estado (sidebarOpen/sidebarExpanded/isVisuallyOpen)        │ │
+│  │  - Métodos: open/close/toggle/setSidebarExpanded                       │ │
 │  │  - Eventos globales (Escape, clic fuera)                               │ │
 │  │  - Lógica independiente del modo                                       │ │
 │  └───────────────────────────────────────────────────────────────────────┘ │
@@ -57,8 +57,8 @@ AppLayout (orquestador)
 │  │                         LAYOUT COMPLETO                                │ │
 │  │  ┌─────────────────────────────────────────────────────────────────┐ │ │
 │  │  │                           Topbar                                │ │ │
-│  │  │  - Muestra botón ☰ según modo                                   │ │ │
-│  │  │  - onMenuClick → sidebar.toggle()                               │ │ │
+│  │  │  - Muestra ☰ en mobile (drawer/overlay)                         │ │ │
+│  │  │  - En desktop icon, ☰ vive en Sidebar (no en Topbar)            │ │ │
 │  │  └─────────────────────────────────────────────────────────────────┘ │ │
 │  │                                                                         │ │
 │  │  ┌─────────────────────────────────────────────────────────────────┐ │ │
@@ -87,8 +87,8 @@ AppLayout (orquestador)
 │  ├─────────────────────────────────────────────────────────────────────────────────┤│
 │  │                                                                                   ││
 │  │  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  ││
-│  │  │   Topbar     │    │   Content    │    │   Footer     │    │ SidebarBase  │  ││
-│  │  │  (genérico)  │    │  (genérico)  │    │  (genérico)  │    │(estructura)  │  ││
+│  │  │   Topbar     │    │   Content    │    │   Footer     │    │   Sidebar    │  ││
+│  │  │  (genérico)  │    │  (genérico)  │    │  (genérico)  │    │ (componente) │  ││
 │  │  └──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘  ││
 │  │                                                                                   ││
 │  └─────────────────────────────────────────────────────────────────────────────────┘│
@@ -102,8 +102,8 @@ AppLayout (orquestador)
 │  │  │ SidebarPush  │  │SidebarOverlay│  │  SidebarIcon │  │None│                 ││
 │  │  │              │  │              │  │              │  │    │                 ││
 │  │  │  • Desplaza  │  │  • Flotante  │  │  • Compacto  │  │ N/A│                 ││
-│  │  │  • Push      │  │  • Overlay   │  │  • Hover     │  │    │                 ││
-│  │  │  • 280px     │  │  • Escape    │  │  • Tooltips  │  │    │                 ││
+│  │  │  • Push      │  │  • Overlay   │  │  • Hover/Focus│ │    │                 ││
+│  │  │  • Ancho var │  │  • Escape    │  │  • Push-like │  │    │                 ││
 │  │  └──────────────┘  └──────────────┘  └──────────────┘  └────┘                 ││
 │  │                                                                                   ││
 │  └─────────────────────────────────────────────────────────────────────────────────┘│
@@ -117,12 +117,12 @@ AppLayout (orquestador)
 │  │  │                            useSidebar                                        │││
 │  │  ├─────────────────────────────────────────────────────────────────────────────┤││
 │  │  │  Estado:                                                                    │││
-│  │  │  • isOpen: boolean          ← abierto/cerrado                               │││
-│  │  │  • isExpanded: boolean      ← expansión temporal (modo icon)                │││
+│  │  │  • sidebarOpen: boolean     ← abierto/cerrado                                │││
+│  │  │  • sidebarExpanded: boolean ← expansión temporal (modo icon)                 │││
 │  │  │                                                                              │││
 │  │  │  Métodos:                                                                   │││
-│  │  │  • open() / close() / toggle()                                              │││
-│  │  │  • expandTemporarily() / collapseTemporarily()                              │││
+│  │  │  • openSidebar() / closeSidebar() / toggleSidebar()                         │││
+│  │  │  • setSidebarExpanded(boolean)                                               │││
 │  │  │                                                                              │││
 │  │  │  Eventos:                                                                    │││
 │  │  │  • Escape → close() (en overlay)                                             │││
@@ -145,8 +145,8 @@ AppLayout (orquestador)
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
-│  │   Clic en ☰     │────▶│  sidebar.toggle│────▶│  Actualiza      │        │
-│  │  (Topbar)       │     │  (hook)        │     │  isOpen en hook │        │
+│  │ Clic en ☰       │────▶│ open/toggle     │────▶│ Actualiza       │        │
+│  │ (Topbar/Sidebar)│     │ (hook)          │     │ sidebarOpen     │        │
 │  └─────────────────┘     └─────────────────┘     └────────┬────────┘        │
 │                                                           │                   │
 │                                                           ▼                   │
@@ -157,14 +157,14 @@ AppLayout (orquestador)
 │                                                           │                   │
 │                                                           ▼                   │
 │  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
-│  │   Hover en      │────▶│  sidebar.expand │────▶│ isExpanded=true │        │
-│  │  sidebar icon   │     │  Temporarily()  │     │                 │        │
+│  │ Hover/focus en  │────▶│ setSidebarExp.  │────▶│ sidebarExpanded │        │
+│  │ sidebar icon    │     │ (true)          │     │ = true          │        │
 │  └─────────────────┘     └─────────────────┘     └─────────────────┘        │
 │                                                           │                   │
 │                                                           ▼                   │
 │  ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐        │
-│  │   Mouse out     │────▶│ sidebar.collapse│────▶│isExpanded=false │        │
-│  │                 │     │  Temporarily()  │     │                 │        │
+│  │ Mouse out / blur│────▶│ setSidebarExp.  │────▶│ sidebarExpanded │        │
+│  │                 │     │ (false)         │     │ = false         │        │
 │  └─────────────────┘     └─────────────────┘     └─────────────────┘        │
 │                                                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -174,14 +174,12 @@ AppLayout (orquestador)
 │                         RENDERIZACIÓN CONDICIONAL                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  isOpen? ──────┬──────▶ true ──────▶ Render sidebar según modo             │
-│                │                                                            │
-│                └──────▶ false ─────▶ No render sidebar                     │
+│  hasSider && mode !== 'none' ?                                              │
+│      true  ───────────────▶ Render sidebar según modo                       │
+│      false ───────────────▶ No render sidebar                               │
 │                                                                              │
-│  Modo icon:                                                                  │
-│  isExpanded? ──┬──────▶ true ──────▶ Render expandido temporalmente        │
-│                │                                                            │
-│                └──────▶ false ─────▶ Render compacto                        │
+│  Modo icon: rail siempre renderizado                                         │
+│  compacto (default) / expandido temporal (hover/focus) / persistente       │
 │                                                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -197,9 +195,9 @@ AppLayout (orquestador)
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                            TOPBAR                                       │
 │  ┌───────────────────────────────────────────────────────────────────┐ │
-│  │  onMenuClick = sidebar.toggle                                     │ │
-│  │  showMenuButton = sidebarMode !== 'none'                          │ │
-│  │  menuOpen = sidebar.isOpen                                        │ │
+│  │  mobile: toggleSidebar()                                          │ │
+│  │  desktop push/overlay: openSidebar() cuando !isVisuallyOpen       │ │
+│  │  desktop icon: no muestra botón de apertura en Topbar             │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────┘
                                             │
@@ -207,8 +205,9 @@ AppLayout (orquestador)
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                           useSidebar HOOK                               │
 │  ┌───────────────────────────────────────────────────────────────────┐ │
-│  │  Estado interno: isOpen, isExpanded                               │ │
-│  │  Métodos: open, close, toggle, expand, collapse                  │ │
+│  │  Estado interno: sidebarOpen, sidebarExpanded, isVisuallyOpen     │ │
+│  │  Métodos: openSidebar, closeSidebar, toggleSidebar,               │ │
+│  │           setSidebarExpanded                                       │ │
 │  │  Eventos: handleEscape, handleClickOutside                        │ │
 │  └───────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -241,28 +240,25 @@ La estructura principal de directorios es la siguiente:
 
 ```
 packages/ui/src/layout/
-├── 📁 AppLayout                         # Orquestador principal
-├── 📁 Topbar                           # Componente de barra superior
-├── 📁 Content                          # Contenedor de contenido
-├── 📁 Footer                            # Pie de página
-├── 📁 SidebarBase                    # Estructura común
-├── 📁 SidebarPush                     # Modo push
-├── 📁 SidebarOverlay                   # Modo overlay
-├── 📁 SidebarIcon                      # Modo icon
-├── 📁 SidebarNone                     # Modo none
+├── 📁 AppLayout/                       # Orquestador, contexto, tipos y resolución de modo
+├── 📁 Topbar/                          # Barra superior y controles de apertura
+├── 📁 Content/                         # Contenedor de contenido
+├── 📁 Footer/                          # Pie de página
+├── 📁 Sidebar/                         # Sidebar único + submodos visuales (modes/)
 ├── 📁 hooks/
-│   ├── 📄 useSidebar.ts                       # Hook de lógica central
-│   └── 📄 useSidebarResize.ts                  # (opcional) para responsive
-├── 📄 index.ts                                # Exports públicos
+│   ├── 📄 useSidebar.ts               # Hook de estado y acciones de sidebar
+│   └── 📄 useSidebarFloating.ts       # Hover delays y soporte de expansión temporal
+├── 📁 diagnostics/                     # Eventos de diagnóstico de modos inválidos/legacy
+├── 📄 index.ts                         # Exports públicos
 ```
 
 ### 🔧 **Componentes del Sistema**
 
 | Capa | Responsabilidad | Ejemplo |
 |------|-----------------|---------|
-| **`useSidebar`** | Lógica de estado, apertura/cierre, eventos globales (Escape, clicks fuera) | `const { isOpen, open, close, toggle } = useSidebar()` |
-| **`SidebarBase`** | Estructura común a todos los sidebars (botón de cierre, contenedor) | `<SidebarBase mode="push" isOpen={isOpen}>` |
-| **`Sidebar{Mode}`** | Implementación específica del modo (push, overlay, icon, none) | `<SidebarPush />`, `<SidebarOverlay />` |
+| **`useSidebar`** | Lógica de estado, apertura/cierre y estado visual derivado | `const { sidebarOpen, toggleSidebar, isVisuallyOpen } = useSidebar()` |
+| **`Sidebar`** | Componente único que adapta comportamiento por modo efectivo (`push/overlay/icon/none`) | `<Sidebar collapsible />` |
+| **`resolveSidebarMode`** | Normaliza modo solicitado y aplica remap responsive (`push/icon` -> `overlay` en tablet/mobile) | `resolveSidebarMode({ requestedMode, breakpoint })` |
 | **`AppLayout`** | Orquestador que une todo y expone API simple al usuario | `<AppLayout sidebarMode="push">` |
 
 ---
@@ -289,7 +285,7 @@ A partir de Feature 019, el sistema introduce un **estado visual consolidado** q
 isVisuallyOpen = sidebarOpen || (sidebarMode === 'icon' && sidebarExpanded)
 ```
 
-Este estado derivado es utilizado por Topbar y otros componentes para sincronizar la visibilidad de controles (☰, ✕) de forma consistente en todos los modos.
+Este estado derivado se utiliza para lógica contextual de cierre y visibilidad de controles en modos push/overlay. En desktop `icon`, Topbar no muestra botón de apertura y el control vive dentro de Sidebar.
 
 ### Functional Requirements Implementados
 
@@ -324,11 +320,13 @@ Este estado derivado es utilizado por Topbar y otros componentes para sincroniza
 | Modo | Desktop | Tablet | Mobile | Backdrop | Escape Key | Close Button |
 |------|---------|--------|--------|----------|------------|--------------|
 | `overlay` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `push` | ❌ | ❌ | ✅ (→overlay) | ❌ | ❌ | ✅ |
-| `icon` | ❌ | ❌ | ✅ (→overlay) | ❌ | ❌ | ✅ |
+| `push` | ❌ | ✅ (→overlay) | ✅ (→overlay) | ✅* | ✅* | ✅ |
+| `icon` | ❌ | ✅ (→overlay) | ✅ (→overlay) | ✅* | ✅* | ✅ |
 | `none` | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
-> **Nota**: En mobile (<1024px), los modos `push` e `icon` se convierten automáticamente a `overlay` y heredan su comportamiento de context close.
+*Cuando el modo efectivo es `overlay`.
+
+> **Nota**: En tablet y mobile (`<1024px`), los modos `push` e `icon` se convierten automáticamente a `overlay` y heredan su comportamiento de context close.
 
 ---
 
@@ -341,36 +339,40 @@ El hook centraliza toda la lógica de estado e interacción, permitiendo que cad
 ```tsx
 interface UseSidebarReturn {
   /** Estado actual (abierto/cerrado) */
-  isOpen: boolean;
+  sidebarOpen: boolean;
   
   /** Para modo icon: expansión temporal por hover */
-  isExpanded: boolean;
+  sidebarExpanded: boolean;
+
+  /** Estado visual derivado */
+  isVisuallyOpen: boolean;
   
   /** Abre el sidebar permanentemente */
-  open: () => void;
+  openSidebar: () => void;
   
   /** Cierra el sidebar permanentemente */
-  close: () => void;
+  closeSidebar: () => void;
+
+  /** Cierre contextual (overlay) */
+  closeSidebarContextual: () => void;
   
   /** Alterna el estado */
-  toggle: () => void;
+  toggleSidebar: () => void;
   
-  /** Expande temporalmente (para modo icon) */
-  expandTemporarily: () => void;
-  
-  /** Colapsa temporalmente (para modo icon) */
-  collapseTemporarily: () => void;
+  /** Ajusta expansión temporal (para modo icon) */
+  setSidebarExpanded: (expanded: boolean) => void;
 }
 ```
 
 ### Comportamiento por Modo
 
-| Método | `push` | `overlay` | `icon` | `none` |
+| Acción | `push` | `overlay` | `icon` | `none` |
 |--------|--------|-----------|--------|--------|
-| **open/close** | ✅ | ✅ | ✅ | N/A |
-| **expandTemporarily** | ❌ | ❌ | ✅ | N/A |
-| **Escape** | ❌ | ✅ | ❌ | N/A |
-| **Clic fuera** | ❌ | ✅ | ❌ | N/A |
+| **openSidebar/closeSidebar** | ✅ | ✅ | ✅ | N/A |
+| **setSidebarExpanded** | ❌ | ❌ | ✅ | N/A |
+| **closeSidebarContextual (Escape/backdrop)** | ❌ | ✅ | ❌* | N/A |
+
+*En icon solo aplica cuando el modo efectivo se convierte a `overlay` por breakpoint.
 
 ---
 
@@ -413,18 +415,20 @@ interface AppLayoutProps {
   /** Modo de comportamiento del sidebar */
   sidebarMode?: 'none' | 'push' | 'overlay' | 'icon';
   
-  /** Estado inicial (solo aplica en modos con sidebar) */
-  defaultSidebarOpen?: boolean;
+  /** Estado inicial (en icon inicia cerrado por contrato) */
+  sidebarDefaultOpen?: boolean;
   
-  /** Control externo del estado */
-  sidebarOpen?: boolean;
-  onSidebarOpenChange?: (open: boolean) => void;
+  /** Ancho expandido (CSS string o number en px) */
+  sidebarWidth?: string | number;
+
+  /** Ancho compacto para icon mode (CSS string o number en px) */
+  sidebarMiniWidth?: string | number;
+
+  /** Habilita o deshabilita sidebar en el layout */
+  hasSider?: boolean;
   
-  /** Ancho del sidebar (por defecto: 280px) */
-  sidebarWidth?: number;
-  
-  /** Breakpoint para conversión responsive (por defecto: 768px) */
-  responsiveBreakpoint?: number;
+  /** Sink opcional para diagnósticos de modo inválido/legacy */
+  diagnosticSink?: DiagnosticSink;
   
   /** Contenido principal */
   children: React.ReactNode;
@@ -435,31 +439,27 @@ interface AppLayoutProps {
 
 ```tsx
 // Dashboard con sidebar push
-<AppLayout sidebarMode="push" defaultSidebarOpen={true}>
+<AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={true}>
   <Dashboard />
 </AppLayout>
 
 // Landing page sin sidebar
-<AppLayout sidebarMode="none">
+<AppLayout hasSider={false} sidebarMode="none">
   <LandingPage />
 </AppLayout>
 
-// App con overlay controlado
-<AppLayout
-  sidebarMode="overlay"
-  sidebarOpen={isOpen}
-  onSidebarOpenChange={setIsOpen}
->
+// App con overlay por modo + apertura inicial
+<AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
   <MainContent />
 </AppLayout>
 
 // Editor con modo icon
-<AppLayout sidebarMode="icon">
+<AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
   <CodeEditor />
 </AppLayout>
 
 // Sitio sin sidebar
-<AppLayout sidebarMode="none">
+<AppLayout hasSider={false} sidebarMode="none">
   <PublicContent />
 </AppLayout>
 ```
@@ -470,14 +470,12 @@ interface AppLayoutProps {
 
 El sistema transforma automáticamente los modos según el viewport para optimizar la experiencia en diferentes dispositivos:
 
-| Modo Original | Desktop (>1024px) | Tablet (768-1024px) | Mobile (<768px) |
+| Modo Original | Desktop (>=1024px) | Tablet (768-1023px) | Mobile (<768px) |
 |---------------|-------------------|---------------------|-----------------|
 | **none** | none | none | none |
-| **push** | push | push* | overlay |
+| **push** | push | overlay | overlay |
 | **overlay** | overlay | overlay | overlay |
 | **icon** | icon | overlay | overlay |
-
-*`push*` en tablet: comportamiento configurable según preferencia de contenido
 
 ---
 
@@ -491,11 +489,11 @@ Gracias a la arquitectura de componentes específicos, añadir un nuevo modo req
 
 ```tsx
 // Paso 1: Crear componente
-export const SidebarNuevoModo = ({ sidebar, children }) => {
+export const SidebarNuevoModo = ({ children }) => {
   return (
-    <SidebarBase mode="nuevo" isOpen={sidebar.isOpen} onClose={sidebar.close}>
+    <aside className="ui-sidebar ui-sidebar--nuevo">
       {children}
-    </SidebarBase>
+    </aside>
   );
 };
 
@@ -505,7 +503,7 @@ export type SidebarMode = 'none' | 'push' | 'overlay' | 'icon' | 'nuevo';
 // Paso 3: Actualizar switch
 const renderSidebar = () => {
   switch (sidebarMode) {
-    case 'nuevo': return <SidebarNuevoModo sidebar={sidebar}>...</SidebarNuevoModo>;
+    case 'nuevo': return <SidebarNuevoModo>...</SidebarNuevoModo>;
     // ... otros modos
   }
 };
