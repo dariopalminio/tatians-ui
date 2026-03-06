@@ -12,6 +12,8 @@
   /* Sidebar Dimensions */
   --ui-sidebar-width: 240px;
   --ui-sidebar-width-collapsed: 64px;
+  --ui-sidebar-icon-width: var(--ui-sidebar-width-collapsed);
+  --ui-sidebar-icon-expanded-width: var(--ui-sidebar-width);
   
   /* Component Heights */
   --ui-topbar-height: 64px;
@@ -41,6 +43,8 @@
   
   /* Floating Mode Transition (Feature 008) */
   --ui-sidebar-floating-transition-duration: 200ms;
+  --ui-sidebar-icon-transition-duration: 220ms;
+  --ui-sidebar-icon-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Derived values for CSS properties */

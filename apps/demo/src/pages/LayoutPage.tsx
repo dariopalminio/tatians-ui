@@ -60,7 +60,7 @@ function ModeSelector() {
         ))}
       </select>
 
-      {sidebarMode !== 'none' && (
+      {sidebarMode !== 'none' && sidebarMode !== 'icon' && (
         <>
           <button
             onClick={() => openSidebar()}

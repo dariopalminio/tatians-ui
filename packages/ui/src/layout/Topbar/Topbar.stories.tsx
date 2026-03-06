@@ -17,6 +17,9 @@ const meta = {
     },
   },
   tags: ["autodocs"],
+  args: {
+    children: "Topbar",
+  },
   argTypes: {
     sticky: {
       control: "boolean",

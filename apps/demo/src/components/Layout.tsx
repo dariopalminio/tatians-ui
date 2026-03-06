@@ -20,7 +20,9 @@ export const useDemoMode = () => useContext(DemoModeContext);
 
 function LayoutContent() {
   const { sidebarMode, sidebarOpen, closeSidebar } = useLayoutContext();
+  const { sidebarMode: requestedSidebarMode } = useDemoMode();
   const location = useLocation();
+  const isIconMode = sidebarMode === 'icon';
 
   // Close sidebar on navigation (FR-009: cierre automático por navegación en overlay)
   // Only trigger on pathname change, not on sidebarOpen change
@@ -50,7 +52,19 @@ function LayoutContent() {
                   fontWeight: 500,
                 }}
               >
-                Mode: {sidebarMode}
+                Requested: {requestedSidebarMode}
+              </span>
+              <span
+                style={{
+                  padding: '0.25rem 0.5rem',
+                  borderRadius: '4px',
+                  backgroundColor: 'var(--ui-bg-surface-secondary)',
+                  color: 'var(--ui-fg-default)',
+                  fontSize: '0.75rem',
+                  fontWeight: 500,
+                }}
+              >
+                Effective: {sidebarMode}
               </span>
               <span
                 style={{
@@ -62,7 +76,9 @@ function LayoutContent() {
                   fontWeight: 500,
                 }}
               >
-                {sidebarOpen ? 'Open' : 'Closed'}
+                {isIconMode
+                  ? (sidebarOpen ? 'Pinned Expanded' : 'Compact')
+                  : (sidebarOpen ? 'Open' : 'Closed')}
               </span>
             </div>
             <ThemeToggle testId='theme-toggle'/>

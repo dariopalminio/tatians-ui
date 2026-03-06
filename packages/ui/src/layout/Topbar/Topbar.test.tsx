@@ -290,19 +290,15 @@ describe("Topbar Component", () => {
       expect(button).not.toBeInTheDocument();
     });
 
-    it("hides open button when sidebar is visually present (temporary expansion in icon mode)", () => {
+    it("does not render open button in icon mode (trigger is inside sidebar)", () => {
       render(
         <AppLayout hasSider sidebarMode="icon">
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      // In icon mode, sidebarOpen is false by default
-      // But if we could simulate sidebarExpanded true, should hide button
-      // This specific case is integration tested, unit test documents expectation
       const button = screen.queryByTestId("sidebar-toggle-open");
-      // Icon mode, not expanded → button shown (for pinning/opening)
-      expect(button).toBeInTheDocument();
+      expect(button).not.toBeInTheDocument();
     });
 
     it("shows open button in push mode when sidebar is closed", () => {

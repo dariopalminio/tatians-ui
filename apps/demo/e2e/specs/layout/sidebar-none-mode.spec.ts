@@ -159,9 +159,9 @@ test.describe('Sidebar - None Mode', () => {
       await expect(layoutPage.mainContent).toBeVisible();
       await expect(layoutPage.footer).toBeVisible();
 
-      // Verificar que el layout tiene la clase o atributo correcto para modo none
-      const modeText = await page.getByText('Mode: none');
-      await expect(modeText).toBeVisible();
+      // Verificar indicadores de modo actual en la UI de demo
+      await expect(layoutPage.requestedModeBadge).toContainText('Requested: none');
+      await expect(layoutPage.effectiveModeBadge).toContainText('Effective: none');
     });
   });
 });

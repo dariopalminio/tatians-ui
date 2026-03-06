@@ -5,6 +5,7 @@ param(
     [switch]$Json,
     [string]$ShortName,
     [int]$Number = 0,
+    [switch]$SetSpecifyFeatureEnv,
     [switch]$Help,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$FeatureDescription
@@ -13,12 +14,13 @@ $ErrorActionPreference = 'Stop'
 
 # Show help if requested
 if ($Help) {
-    Write-Host "Usage: ./create-new-feature.ps1 [-Json] [-ShortName <name>] [-Number N] <feature description>"
+    Write-Host "Usage: ./create-new-feature.ps1 [-Json] [-ShortName <name>] [-Number N] [-SetSpecifyFeatureEnv] <feature description>"
     Write-Host ""
     Write-Host "Options:"
     Write-Host "  -Json               Output in JSON format"
     Write-Host "  -ShortName <name>   Provide a custom short name (2-4 words) for the branch"
     Write-Host "  -Number N           Specify branch number manually (overrides auto-detection)"
+    Write-Host "  -SetSpecifyFeatureEnv Persist SPECIFY_FEATURE for the current shell session"
     Write-Host "  -Help               Show this help message"
     Write-Host ""
     Write-Host "Examples:"
@@ -273,8 +275,11 @@ if (Test-Path $specFile) {
     Set-Content -Path $specFile -Value $specContent
 }
 
-# Set the SPECIFY_FEATURE environment variable for the current session
-$env:SPECIFY_FEATURE = $branchName
+# Optionally set SPECIFY_FEATURE environment variable for current session.
+# Default behavior avoids leaking stale values into later commands.
+if ($SetSpecifyFeatureEnv) {
+    $env:SPECIFY_FEATURE = $branchName
+}
 
 if ($Json) {
     $obj = [PSCustomObject]@{ 
@@ -289,6 +294,10 @@ if ($Json) {
     Write-Output "SPEC_FILE: $specFile"
     Write-Output "FEATURE_NUM: $featureNum"
     Write-Output "HAS_GIT: $hasGit"
-    Write-Output "SPECIFY_FEATURE environment variable set to: $branchName"
+    if ($SetSpecifyFeatureEnv) {
+        Write-Output "SPECIFY_FEATURE environment variable set to: $branchName"
+    } else {
+        Write-Output "SPECIFY_FEATURE not set (use -SetSpecifyFeatureEnv to opt in)."
+    }
 }
 

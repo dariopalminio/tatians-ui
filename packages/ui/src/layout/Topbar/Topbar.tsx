@@ -60,9 +60,13 @@ export function Topbar({
 
   const isMobile = breakpoint === 'mobile';
   const showHamburger = hasSider && isMobile;
-  // Feature 019 - FR-003: Show open button when sidebar is NOT visually present
-  // Hide button when isVisuallyOpen (either sidebarOpen OR temporary expanded in icon mode)
-  const showOpenButton = hasSider && !isMobile && sidebarMode !== 'none' && !isVisuallyOpen;
+  // Keep icon-mode trigger stable: temporary hover expansion should not hide the topbar open button.
+  const showOpenButton =
+    hasSider &&
+    !isMobile &&
+    sidebarMode !== 'none' &&
+    sidebarMode !== 'icon' &&
+    !isVisuallyOpen;
 
   const handleHamburgerClick = () => {
     toggleSidebar();

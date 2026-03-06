@@ -50,7 +50,7 @@ export function resolveSidebarMode({ requestedMode, breakpoint }: ResolveSidebar
 
   const mode = normalizedMode;
 
-  if (breakpoint === 'mobile' && (mode === 'push' || mode === 'icon')) {
+  if ((breakpoint === 'mobile' || breakpoint === 'tablet') && (mode === 'push' || mode === 'icon')) {
     return {
       requestedMode,
       normalizedMode,

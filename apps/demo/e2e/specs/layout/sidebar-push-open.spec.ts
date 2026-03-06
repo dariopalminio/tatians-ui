@@ -193,7 +193,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
   for (const item of [
     { viewport: 1280, expectedMode: 'push' },
     { viewport: 1024, expectedMode: 'push' },
-    { viewport: 768, expectedMode: 'push' },
+    { viewport: 768, expectedMode: 'overlay' },
     { viewport: 375, expectedMode: 'overlay' },
   ]) {
     test(`abre sidebar en viewport ${item.viewport}px y aplica modo esperado ${item.expectedMode}`, async ({ page }) => {

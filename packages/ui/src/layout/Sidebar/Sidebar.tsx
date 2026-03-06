@@ -97,6 +97,7 @@ export function Sidebar({
         isVisuallyOpen: contextIsVisuallyOpen,
         closeSidebar,
         closeSidebarContextual,
+        openSidebar,
         sidebarExpanded,
         setSidebarExpanded,
     } = useLayoutContext();
@@ -234,6 +235,10 @@ export function Sidebar({
         closeSidebarContextual();
     };
 
+    const handleOpen = () => {
+        openSidebar();
+    };
+
     // Feature 019 - FR-004: Escape closes sidebar when isVisuallyOpen (not just isOpen)
     // This ensures consistent close behavior for both explicit open and temporary expansion
     const handleEscapeKey = (e: React.KeyboardEvent) => {
@@ -298,20 +303,33 @@ export function Sidebar({
     if (width) customStyles['--sidebar-width'] = typeof width === 'number' ? `${width}px` : width;
     if (collapsedWidth) customStyles['--sidebar-collapsed-width'] = typeof collapsedWidth === 'number' ? `${collapsedWidth}px` : collapsedWidth;
 
-    // Close button (always in the same position)
-    const closeButton = collapsible ? (
+    const headerControl = collapsible ? (
         <div className="ui-sidebar__header">
-            <Button
-                color="default"
-                size="sm"
-                isIconOnly
-                appearance="transparent"
-                onClick={handleClose}
-                aria-label="Close sidebar"
-                testId="sidebar-close-btn"
-            >
-                <CloseIcon />
-            </Button>
+            {isMiniMode && !isMiniExpanded ? (
+                <Button
+                    color="default"
+                    size="sm"
+                    isIconOnly
+                    appearance="transparent"
+                    onClick={handleOpen}
+                    aria-label="Open sidebar"
+                    testId="sidebar-icon-open-btn"
+                >
+                    <MenuBarIcon />
+                </Button>
+            ) : (
+                <Button
+                    color="default"
+                    size="sm"
+                    isIconOnly
+                    appearance="transparent"
+                    onClick={handleClose}
+                    aria-label="Close sidebar"
+                    testId="sidebar-close-btn"
+                >
+                    <CloseIcon />
+                </Button>
+            )}
         </div>
     ) : null;
 
@@ -323,33 +341,18 @@ export function Sidebar({
         return (
             <>
                 {/* Floating trigger area - only visible when sidebar is fully closed (not during hover-open) */}
-                {!isVisuallyOpen && isDesktop && enableActualFloating && (
+                {!isMiniMode && !contextIsVisuallyOpen && isDesktop && enableActualFloating && (
                     <div
                         className="ui-sidebar__floating-detector"
                         onMouseEnter={(e) => {
                             handleMouseEnter();
-                            if (isMiniMode) {
-                                setSidebarExpanded(true);
-                            }
                         }}
                         onMouseLeave={(e) => {
                             handleMouseLeave();
-                            if (isMiniMode) {
-                                setSidebarExpanded(false);
-                            }
                         }}
                         aria-hidden="true"
-                    >
-                        <button
-                            className="ui-sidebar__floating-trigger"
-                            aria-label="Open sidebar"
-                            type="button"
-                            tabIndex={-1}
-                            data-testid="sidebar-floating-detector"
-                        >
-                            <MenuBarIcon aria-hidden="true" />
-                        </button>
-                    </div>
+                        data-testid="sidebar-floating-detector"
+                    />
                 )}
 
                 {/* Overlay mode backdrop */}
@@ -399,7 +402,7 @@ export function Sidebar({
                     onClick={handleSidebarClick}
                 >
                     <div className="ui-sidebar__content">
-                        {closeButton}
+                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>
@@ -430,7 +433,7 @@ export function Sidebar({
                     onClick={handleSidebarClick}
                 >
                     <div className="ui-sidebar__content">
-                        {closeButton}
+                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>
@@ -482,7 +485,7 @@ export function Sidebar({
                     } : undefined)}
                 >
                     <div className="ui-sidebar__content">
-                        {closeButton}
+                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>

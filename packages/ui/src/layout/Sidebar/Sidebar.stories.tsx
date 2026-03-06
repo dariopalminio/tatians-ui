@@ -888,3 +888,33 @@ export const FloatingModeMobileBreakpoint: Story = {
   },
 };
 
+/**
+ * Feature 021: Baseline scenario for icon mode validation.
+ */
+export const IconModeBaseline: Story = {
+  render: () => (
+    <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
+      <Sidebar collapsible testId="storybook-icon-sidebar">
+        <nav style={{ padding: "1rem" }}>
+          <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Icon Rail</h3>
+          <ul style={{ listStyle: "none", padding: 0 }}>
+            <li style={{ marginBottom: "0.5rem" }}><a href="#home">🏠 Home</a></li>
+            <li style={{ marginBottom: "0.5rem" }}><a href="#tokens">🎨 Design Tokens Reference Guide</a></li>
+            <li style={{ marginBottom: "0.5rem" }}><a href="#docs">📚 Documentation</a></li>
+          </ul>
+        </nav>
+      </Sidebar>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <Topbar>
+          <span>Icon Mode Baseline</span>
+        </Topbar>
+        <Content padding="lg">
+          <h2>Sidebar Icon Mode Baseline</h2>
+          <p>Use this story to validate compact icon rail, hover expansion and persistent open/close controls.</p>
+        </Content>
+        <Footer>Footer</Footer>
+      </div>
+    </AppLayout>
+  ),
+};
+

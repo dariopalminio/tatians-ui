@@ -9,17 +9,21 @@ El layout está compuesto por:
 * Footer
 * Sidebar (modo icon) con botón de cierre [X]
 
-## Comportamiento
+## Comportamiento de expansión y contracción
 
-* El sidebar tiene dos estados: Compacto (solo íconos) y Expandido (full width)
-* El sidebar en estado compacto muestra solo los íconos de los menús
-* El sidebar en estado compacto muestra botón [≡]
-* Clic en ☰ Expande sidebar permanente
-* Hover en zona sidebar Expande sidebar temporalmente
-* El sidebar en estado expandido muestra el contenido completo de los menús
-* Botón ✕ en sidebar Vuelve a compacto	
-* Clic fuera N/A
-* Escape N/A
+En modo icon ahora el sidebar se comporta así:
+
+* En desktop, el sidebar siempre queda visible como rail compacto (no desaparece del todo).
+* El botón ☰ de abrir ya no aparece en el topbar cuando el modo efectivo es icon; el trigger vive dentro del propio sidebar.
+* En estado compacto se ve el botón ☰ interno (sidebar-icon-open-btn).
+* Al pasar el mouse o hacer focus, el rail se expande en su propio flujo (push), empujando el contenido en vez de superponerse como overlay.
+* Mientras está solo “expandido temporalmente” (hover/focus), no se muestra la X.
+* La X (sidebar-close-btn) aparece cuando lo dejas fijado/abierto (pinned expanded), y al cerrarlo vuelve al estado compacto con ☰.
+* En breakpoints pequeños (tablet/mobile), el modo solicitado icon se remapea a overlay por diseño responsive.
+
+## Comportamiento general
+
+* El sidebar tiene dos estados: Compacto (solo íconos) y Expandido (full width) con texto e íconos.
 * Breakpoint:
   - Desktop (>1024px): icon
   - Tablet (768-1024px): overlay, en tablet Automáticamente se convierte en overlay para mejor UX táctil

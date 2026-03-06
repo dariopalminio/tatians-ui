@@ -17,15 +17,19 @@ test.describe('Layout modes', () => {
 
     const modeSelect = layoutPage.modeSelect;
     await modeSelect.selectOption('push');
-    await expect(page.getByText('Mode: push')).toBeVisible();
+    await expect(page.getByText('Requested: push')).toBeVisible();
+    await expect(page.getByText('Effective: push')).toBeVisible();
 
     await modeSelect.selectOption('overlay');
-    await expect(page.getByText('Mode: overlay')).toBeVisible();
+    await expect(page.getByText('Requested: overlay')).toBeVisible();
+    await expect(page.getByText('Effective: overlay')).toBeVisible();
 
     await modeSelect.selectOption('icon');
-    await expect(page.getByText('Mode: icon')).toBeVisible();
+    await expect(page.getByText('Requested: icon')).toBeVisible();
+    await expect(page.getByText('Effective: icon')).toBeVisible();
 
     await modeSelect.selectOption('none');
-    await expect(page.getByText('Mode: none')).toBeVisible();
+    await expect(page.getByText('Requested: none')).toBeVisible();
+    await expect(page.getByText('Effective: none')).toBeVisible();
   });
 });

@@ -1140,9 +1140,16 @@ describe("Sidebar Component", () => {
 
       await user.click(closeButton);
 
-      // Close handler should be triggered, button should disappear (focusTrap unmounts)
+      // Close handler should transition overlay sidebar to closed state.
       await waitFor(() => {
-        expect(screen.queryByRole("button", { name: /close sidebar/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      });
+
+      const closedSidebar = screen.getByRole("complementary");
+      expect(closedSidebar).toHaveClass("ui-sidebar--closed");
+      expect(screen.getByRole("button", { name: /close sidebar/i })).toBeVisible();
+      await waitFor(() => {
+        expect(screen.queryByTestId("ui-sidebar-backdrop")).not.toBeInTheDocument();
       });
     });
 
@@ -1204,10 +1211,13 @@ describe("Sidebar Component", () => {
       // Activate with Enter
       await user.keyboard("{Enter}");
 
-      // Close should be triggered, button should disappear
+      // Close should be triggered and overlay should transition to closed state.
       await waitFor(() => {
-        expect(screen.queryByRole("button", { name: /close sidebar/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       });
+
+      const closedSidebar = screen.getByRole("complementary");
+      expect(closedSidebar).toHaveClass("ui-sidebar--closed");
     });
 
     it("Escape key works regardless of focus location", async () => {
@@ -1296,16 +1306,16 @@ describe("Sidebar Component", () => {
       expect(detector).not.toBeInTheDocument();
     });
 
-    it('SHOULD render floating-detector in icon mode with enableFloatingMode', () => {
+    it('should NOT render floating-detector in icon mode with enableFloatingMode', () => {
       render(
         <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
           <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
         </AppLayout>
       );
 
-      // Floating detector SHOULD exist in icon mode
+      // Icon rail is always visible, so no extra detector is rendered.
       const detector = document.querySelector('.ui-sidebar__floating-detector');
-      expect(detector).toBeInTheDocument();
+      expect(detector).not.toBeInTheDocument();
     });
 
     it('should NOT render floating-detector in icon mode when enableFloatingMode=false', () => {
@@ -1332,16 +1342,16 @@ describe("Sidebar Component", () => {
       expect(detector).not.toBeInTheDocument();
     });
 
-    it('should remove floating-detector when mode switches from icon to overlay', () => {
+    it('should keep floating-detector absent when mode switches from icon to overlay', () => {
       const { rerender } = render(
         <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
           <Sidebar collapsible collapsed={true} enableFloatingMode>Navigation</Sidebar>
         </AppLayout>
       );
 
-      // Detector exists in icon mode
+      // Detector does not exist in icon mode.
       let detector = document.querySelector('.ui-sidebar__floating-detector');
-      expect(detector).toBeInTheDocument();
+      expect(detector).not.toBeInTheDocument();
 
       // Switch to overlay mode
       rerender(
@@ -1350,7 +1360,7 @@ describe("Sidebar Component", () => {
         </AppLayout>
       );
 
-      // Detector should be removed
+      // Detector remains absent.
       detector = document.querySelector('.ui-sidebar__floating-detector');
       expect(detector).not.toBeInTheDocument();
     });

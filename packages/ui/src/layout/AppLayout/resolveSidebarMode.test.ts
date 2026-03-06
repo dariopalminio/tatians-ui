@@ -25,6 +25,17 @@ describe('resolveSidebarMode', () => {
     expect(result.diagnostics).toHaveLength(0);
   });
 
+  it('maps push to overlay on tablet', () => {
+    const result = resolveSidebarMode({
+      requestedMode: 'push',
+      breakpoint: 'tablet',
+    });
+
+    expect(result.resolvedMode).toBe('overlay');
+    expect(result.supportsContextClose).toBe(true);
+    expect(result.diagnostics).toHaveLength(0);
+  });
+
   it('keeps icon on desktop', () => {
     const result = resolveSidebarMode({
       requestedMode: 'icon',
@@ -33,6 +44,16 @@ describe('resolveSidebarMode', () => {
 
     expect(result.resolvedMode).toBe('icon');
     expect(result.supportsContextClose).toBe(false);
+  });
+
+  it('maps icon to overlay on tablet', () => {
+    const result = resolveSidebarMode({
+      requestedMode: 'icon',
+      breakpoint: 'tablet',
+    });
+
+    expect(result.resolvedMode).toBe('overlay');
+    expect(result.supportsContextClose).toBe(true);
   });
 
   it('maps legacy persistent mode to push and emits compatibility diagnostic', () => {
@@ -73,7 +94,7 @@ describe('resolveSidebarMode', () => {
       expect(result.supportsContextClose).toBe(true);
     });
 
-    it('is true when push/icon are converted to overlay on mobile', () => {
+    it('is true when push/icon are converted to overlay on mobile and tablet', () => {
       const pushResult = resolveSidebarMode({
         requestedMode: 'push',
         breakpoint: 'mobile',
@@ -82,12 +103,26 @@ describe('resolveSidebarMode', () => {
         requestedMode: 'icon',
         breakpoint: 'mobile',
       });
+      const pushTabletResult = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'tablet',
+      });
+      const iconTabletResult = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'tablet',
+      });
 
       expect(pushResult.resolvedMode).toBe('overlay');
       expect(pushResult.supportsContextClose).toBe(true);
 
       expect(iconResult.resolvedMode).toBe('overlay');
       expect(iconResult.supportsContextClose).toBe(true);
+
+      expect(pushTabletResult.resolvedMode).toBe('overlay');
+      expect(pushTabletResult.supportsContextClose).toBe(true);
+
+      expect(iconTabletResult.resolvedMode).toBe('overlay');
+      expect(iconTabletResult.supportsContextClose).toBe(true);
     });
 
     it('is false for push mode on desktop', () => {
@@ -148,8 +183,8 @@ describe('resolveSidebarMode', () => {
       expect(mobileOverlay.supportsContextClose).toBe(true);
     });
 
-    it('mobile conversion to overlay inherits context close support', () => {
-      // Contract: When push/icon convert to overlay on mobile, they must support
+    it('tablet/mobile conversion to overlay inherits context close support', () => {
+      // Contract: When push/icon convert to overlay on tablet/mobile, they must support
       // the same contextual close behavior as explicit overlay
       const pushMobile = resolveSidebarMode({
         requestedMode: 'push',
@@ -159,12 +194,26 @@ describe('resolveSidebarMode', () => {
         requestedMode: 'icon',
         breakpoint: 'mobile',
       });
+      const pushTablet = resolveSidebarMode({
+        requestedMode: 'push',
+        breakpoint: 'tablet',
+      });
+      const iconTablet = resolveSidebarMode({
+        requestedMode: 'icon',
+        breakpoint: 'tablet',
+      });
 
       expect(pushMobile.resolvedMode).toBe('overlay');
       expect(pushMobile.supportsContextClose).toBe(true);
 
       expect(iconMobile.resolvedMode).toBe('overlay');
       expect(iconMobile.supportsContextClose).toBe(true);
+
+      expect(pushTablet.resolvedMode).toBe('overlay');
+      expect(pushTablet.supportsContextClose).toBe(true);
+
+      expect(iconTablet.resolvedMode).toBe('overlay');
+      expect(iconTablet.supportsContextClose).toBe(true);
     });
 
     it('non-overlay modes reject context close contract', () => {

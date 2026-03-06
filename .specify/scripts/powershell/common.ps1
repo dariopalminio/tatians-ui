@@ -16,19 +16,20 @@ function Get-RepoRoot {
 }
 
 function Get-CurrentBranch {
-    # First check if SPECIFY_FEATURE environment variable is set
-    if ($env:SPECIFY_FEATURE) {
-        return $env:SPECIFY_FEATURE
-    }
-    
-    # Then check git if available
+    # In git repos, branch detection must come from git to avoid stale
+    # SPECIFY_FEATURE values leaking from previous sessions.
     try {
         $result = git rev-parse --abbrev-ref HEAD 2>$null
-        if ($LASTEXITCODE -eq 0) {
+        if ($LASTEXITCODE -eq 0 -and $result -and $result -ne 'HEAD') {
             return $result
         }
     } catch {
         # Git command failed
+    }
+
+    # Fallback for detached/non-git contexts: explicit env override.
+    if ($env:SPECIFY_FEATURE) {
+        return $env:SPECIFY_FEATURE
     }
     
     # For non-git repos, try to find the latest feature directory

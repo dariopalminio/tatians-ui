@@ -16,7 +16,8 @@ test.describe('Sidebar interactions', () => {
     await modeSelect.selectOption('overlay');
     await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-overlay/);
     await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-closed/);
-    await expect(page.getByText('Mode: overlay')).toBeVisible();
+    await expect(page.getByText('Requested: overlay')).toBeVisible();
+    await expect(page.getByText('Effective: overlay')).toBeVisible();
 
     await expect(layoutPage.sidebarOpenButton).toBeVisible();
     await expect(layoutPage.sidebarOpenButton).toBeEnabled();

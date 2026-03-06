@@ -10,8 +10,8 @@
 .ui-sidebar {
   /* Dimensions */
   --sidebar-width: var(--ui-sidebar-width, 280px);
-  --sidebar-mini-width: var(--ui-sidebar-mini-width, 64px);
-  --sidebar-collapsed-width: var(--ui-sidebar-mini-width, 64px);
+  --sidebar-mini-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
+  --sidebar-collapsed-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
   
   position: relative;
   width: var(--sidebar-width);
@@ -89,17 +89,15 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 80px; /* Wider detection area */
-  height: 80px;
+  width: var(--sidebar-mini-width);
+  height: 100vh;
   
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 16px;
+  display: block;
+  padding: 0;
   
   z-index: calc(var(--ui-sidebar-floating-z) + 1);
   pointer-events: auto;
-  cursor: pointer;
+  cursor: default;
 }
 
 /* Floating trigger button - always visible when collapsed (Feature 008) */
@@ -222,67 +220,90 @@
   transform: none;
 }
 
-/* Mode: Icon (compact icon rail — always visible, expands as overlay on hover) */
+/* Mode: Icon (compact rail in layout flow, expands in-place) */
 .ui-sidebar--icon {
   position: relative;
   width: var(--sidebar-mini-width);
   min-width: var(--sidebar-mini-width);
   flex-shrink: 0;
-  overflow: visible; /* allow inner content to overflow */
+  height: 100vh;
+  overflow: hidden;
   border-right: 1px solid var(--ui-border-default);
-  /* No width transition on wrapper — overlay handles the animation */
+  transition: width var(--ui-sidebar-icon-transition-duration, 220ms) var(--ui-sidebar-icon-transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* Mini: content uses full container width and scrolls normally */
+.ui-sidebar--icon > .ui-sidebar__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--ui-bg-surface);
   transition: none;
 }
 
-/* Mini: inner content acts as the expanding overlay */
-.ui-sidebar--icon > .ui-sidebar__content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--sidebar-mini-width);
-  height: 100%;
-  overflow: hidden;
-  background-color: var(--ui-bg-surface);
-  border-right: 1px solid var(--ui-border-default);
-  transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: var(--ui-sidebar-floating-z);
-}
-
-/* Mini: hover/focus/expanded — overlay expands over content without pushing it */
+/* Mini: hover/focus/expanded — expand in layout flow (push behavior) */
 .ui-sidebar--icon:hover > .ui-sidebar__content,
 .ui-sidebar--icon:focus-within > .ui-sidebar__content,
 .ui-sidebar--icon.ui-sidebar--expanded > .ui-sidebar__content {
-  width: var(--sidebar-width);
-  overflow-y: auto;
-  box-shadow: var(--ui-shadow-lg);
+  width: 100%;
+  box-shadow: none;
+}
+
+.ui-sidebar--icon:hover,
+.ui-sidebar--icon:focus-within,
+.ui-sidebar--icon.ui-sidebar--expanded {
+  width: var(--ui-sidebar-icon-expanded-width, var(--sidebar-width));
+  min-width: var(--ui-sidebar-icon-expanded-width, var(--sidebar-width));
+}
+
+/* Icon compact: hide menu text; reveal when rail is visually expanded */
+.ui-sidebar--icon:not(:hover):not(:focus-within):not(.ui-sidebar--expanded) .ui-menu__label,
+.ui-sidebar--icon:not(:hover):not(:focus-within):not(.ui-sidebar--expanded) .ui-menu__arrow,
+.ui-sidebar--icon:not(:hover):not(:focus-within):not(.ui-sidebar--expanded) .ui-menu__meta,
+.ui-sidebar--icon:not(:hover):not(:focus-within):not(.ui-sidebar--expanded) .ui-menu__group-label {
+  display: none;
 }
 
 /* Mini compact: hide close button (only show in expanded state) */
 .ui-sidebar--icon .ui-sidebar__header {
-  display: none;
+  display: flex;
+  min-height: 2rem;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Mini expanded (hover, focus, or click-pinned): show close button */
 .ui-sidebar--icon:hover .ui-sidebar__header,
 .ui-sidebar--icon:focus-within .ui-sidebar__header,
 .ui-sidebar--icon.ui-sidebar--expanded .ui-sidebar__header {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* Touch: hover doesn't expand, so header stays hidden */
 @media (pointer: coarse) {
   .ui-sidebar--icon:hover .ui-sidebar__header {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
 /* Touch devices: no hover expansion for mini */
 @media (pointer: coarse) {
   .ui-sidebar--icon:hover > .ui-sidebar__content {
-    width: var(--sidebar-mini-width);
-    overflow: hidden;
+    width: 100%;
+    overflow-y: auto;
     box-shadow: none;
+  }
+
+  .ui-sidebar--icon:hover {
+    width: var(--sidebar-mini-width);
+    min-width: var(--sidebar-mini-width);
   }
 }
 

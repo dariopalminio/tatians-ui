@@ -259,6 +259,7 @@ export function Menu({
 
       const startContent = item.startContent;
       const endContent = item.endContent;
+      const labelTitle = typeof item.label === "string" ? item.label : undefined;
 
       const content = hasChildren ? (
         <button
@@ -270,6 +271,7 @@ export function Menu({
           disabled={item.disabled}
           onClick={() => toggleSubmenu(item)}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
+          title={labelTitle}
         >
           {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>
@@ -299,6 +301,7 @@ export function Menu({
             handleSelect(item, keyPath, "mouse");
           }}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
+          title={labelTitle}
         >
           {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>
@@ -313,6 +316,7 @@ export function Menu({
           aria-current={selected ? "page" : undefined}
           onClick={() => handleSelect(item, keyPath, "mouse")}
           onKeyDown={(event) => handleItemKeyDown(event, item, keyPath)}
+          title={labelTitle}
         >
           {startContent ? <span className="ui-menu__icon" aria-hidden="true">{startContent}</span> : null}
           <span className="ui-menu__label">{item.label}</span>

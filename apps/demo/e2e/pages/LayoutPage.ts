@@ -10,8 +10,12 @@ export class LayoutPage {
   readonly footer: Locator;
   readonly modeSelect: Locator;
   readonly sidebarOpenButton: Locator;
+  readonly sidebarIconOpenButton: Locator;
   readonly sidebarCloseButton: Locator;
   readonly sidebarMobileToggle: Locator;
+  readonly sidebarFloatingDetector: Locator;
+  readonly requestedModeBadge: Locator;
+  readonly effectiveModeBadge: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -23,12 +27,28 @@ export class LayoutPage {
     this.modeSelect = page.locator("#mode-select");
     // Feature 019: Updated testId to match Topbar component
     this.sidebarOpenButton = page.getByTestId("sidebar-toggle-open");
+    this.sidebarIconOpenButton = page.getByTestId("sidebar-icon-open-btn");
     this.sidebarCloseButton = page.getByTestId("sidebar-close-btn");
     this.sidebarMobileToggle = page.getByTestId("sidebar-mobile-toggle");
+    this.sidebarFloatingDetector = page.getByTestId("sidebar-floating-detector");
+    this.requestedModeBadge = page.getByText(/Requested:/);
+    this.effectiveModeBadge = page.getByText(/Effective:/);
   }
 
   async goto(path = "/") {
     await gotoWithRetry(this.page, path);
     await this.layout.waitFor({ state: "visible", timeout: 10000 });
+  }
+
+  async selectMode(mode: "push" | "overlay" | "icon" | "none") {
+    await this.modeSelect.selectOption(mode);
+  }
+
+  menuItemByKey(key: string): Locator {
+    return this.page.getByTestId(`ui-menu-item-${key}`);
+  }
+
+  async hoverSidebarRail() {
+    await this.leftSidebar.hover();
   }
 }

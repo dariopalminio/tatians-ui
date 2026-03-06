@@ -18,6 +18,8 @@ export function LayoutInfoDemo() {
         sidebarExpanded,
     } = useLayoutContext();
 
+    const isIconMode = sidebarMode === 'icon';
+
     return (<>
         <h2>Welcome to the Layout System!</h2>
         <p>This demo showcases the complete layout system with:</p>
@@ -44,13 +46,22 @@ export function LayoutInfoDemo() {
 
                 <dt style={{ fontWeight: 600 }}>Sidebar State:</dt>
                 <dd style={{ margin: 0 }}>
-                    {sidebarOpen ? '📂 Open' : '📦 Closed'}
+                    {isIconMode
+                        ? (sidebarOpen ? '📂 Pinned Expanded' : '🧱 Compact (icons visible)')
+                        : (sidebarOpen ? '📂 Open' : '📦 Closed')}
                 </dd>
 
-                <dt style={{ fontWeight: 600 }}>Icon Expanded:</dt>
+                <dt style={{ fontWeight: 600 }}>Temporarily Expanded:</dt>
                 <dd style={{ margin: 0 }}>
                     {sidebarExpanded ? '✅ Yes' : '⚪ No'}
                 </dd>
+
+                {isIconMode && (
+                    <>
+                        <dt style={{ fontWeight: 600 }}>Permanently Expanded:</dt>
+                        <dd style={{ margin: 0 }}>{sidebarOpen ? '✅ Yes' : '⚪ No'}</dd>
+                    </>
+                )}
 
                 <dt style={{ fontWeight: 600 }}>Current Breakpoint:</dt>
                 <dd style={{ margin: 0 }}>

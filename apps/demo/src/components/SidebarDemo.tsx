@@ -51,6 +51,13 @@ const navItems: MenuItem[] = [
       { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
       { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      {
+        key: 'disabled-roadmap-entry',
+        href: '/roadmap',
+        label: 'Roadmap (Coming Soon)',
+        startContent: sidebarIcons.components,
+        disabled: true,
+      },
     ],
   },
 ];
