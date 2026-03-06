@@ -1,58 +1,84 @@
 # 📋 **Checklist de features a construir**
 
-## Personalización y configuración global, esenciales para la identidad visual y la experiencia del usuario:
-- [x] **Theming** - Soporte para temas claros y oscuros, con personalización de colores, tipografía y estilos globales.
-- [x] **Layout** - Estructura y disposición de los componentes en la interfaz.
-- [x] **Sidebar (hibrid mode)** - Navegación lateral adaptable a diferentes tamaños de pantalla y configurable (flotante y push).
+## AI Frendly - Componentes amigables con inteligencia artificial
 - [x] **AI Frendly** - Componentes amigables con inteligencia artificial.
 
-## Components UI esenciales para la mayoría de las aplicaciones, priorizados por su impacto en la experiencia del usuario y la frecuencia de uso:
-- [x] **Button** - Interacciones primarias (enviar, cancelar, acciones principales)
-- [x] **Input** - Interacciones primarias (formularios, búsqueda)
-- [x] **Checkbox** -  Interacciones primarias (selección de opciones)
-- [x] **Checkbox Group** - Agrupación de checkboxes relacionados
-- [x] **Divider** - Separador visual de contenido
-- [x] **Modal** - Interacciones críticas (confirmaciones, formularios en contexto)
-- [x] **Alert** - Notificaciones importantes (errores, advertencias, información)
-- [ ] **Card** - Contenedor fundamental para agrupar contenido
-- [ ] **Dropdown** - Navegación y acciones contextuales
-- [ ] **Tooltip** - Ayuda contextual sin ocupar espacio
-- [ ] **Tabs** - Organización de contenido en secciones
-- [ ] **Select** - Selección en formularios
-- [ ] **Switch** - Alternativas binarias visuales (toggle)
-- [ ] **Radio Group** - Selección exclusiva en formularios
-- [ ] **Form** - Wrapper con validación y manejo de estado
-- [ ] **Textarea** - Entrada de texto multilínea
-- [ ] **Number Input** - Entrada numérica con controles
-- [ ] **Date Input** - Base para selección de fechas
-- [ ] **Slider** - Selección de rangos
-- [ ] **Spinner** - Estados de carga
-- [ ] **Progress** - Indicador de progreso
-- [ ] **Skeleton** - Placeholders durante carga
-- [ ] **Navbar** - Barra de navegación principal
-- [ ] **Breadcrumbs** - Navegación jerárquica
-- [ ] **Pagination** - Navegación en listas largas
-- [ ] **Drawer** - Paneles laterales
+## 🎨 Sistema de Diseño y Configuración Global
+- [x] **Theming (tokens)** - tokens CSS personalizables
+- [x] **Theming (Dark/Light)** - Soporte para temas claros/oscuros
+- [x] **Layout System** - Estructura base de la aplicación
+- [x] **Icon System** - Biblioteca de íconos SVG
+
+### 📐 Modos de Sidebar
+- [x] **none** - Sin sidebar (contenido 100% ancho)
+- [x] **push** - Sidebar que desplaza contenido
+- [x] **overlay** - Sidebar flotante sobre contenido
+- [x] **icon** - Sidebar compacto (solo íconos)
+- [ ] **dropdown** - Sidebar como menú desplegable
+
+## 🧭 Componentes de Navegación
+- [x] **Menu (vertical)** - Navegación lateral
+- [ ] **Menu (horizontal)** - Navegación superior
+- [ ] **Navbar** - Barra de navegación principal (top)
+- [ ] **Breadcrumbs** - Navegación jerárquica (mover desde UI)
+- [ ] **Pagination** - Navegación entre páginas (mover desde UI)
+- [ ] **Dropdown** - Menús contextuales y de navegación
+- [ ] **Tabs** - Navegación entre secciones (mover desde UI)
+
+## ✅ Componentes de Selección
+- [x] **Checkbox** - Selección binaria
+- [x] **Checkbox Group** - Selección múltiple
+- [ ] **Radio Group** - Selección exclusiva
+- [ ] **Listbox** - Lista seleccionable (base para Select)
+- [ ] **Select** - Menú desplegable de selección
+- [ ] **Switch** - Toggle binario (mover desde UI)
+- [ ] **Slider** - Selección por rango (mover desde UI)
+
+## 🧩 Componentes UI
+
+### 📦 Contenedores y Superficies
+- [x] **Modal** - Diálogo modal
+- [ ] **Card** - Contenedor de contenido
 - [ ] **Accordion** - Secciones colapsables
-- [ ] **Avatar** - Representación de usuarios
+- [ ] **Drawer** - Panel lateral deslizable
+- [ ] **Popover** - Superposición contextual
+- [ ] **Tooltip** - Ayuda contextual
+
+### 📝 Entrada de Datos (si no están en Forms)
+- [x] **Input** - Campo de texto de una sola línea
+- [ ] **Textarea** - Texto multilínea
+- [ ] **Number Input** - Entrada numérica
+- [ ] **Date Input** - Entrada de fecha
+- [ ] **Time Input** - Entrada de hora
+- [ ] **Input OTP** - Códigos de verificación
+
+### 🔔 Feedback y Estado
+- [x] **Alert** - Mensajes importantes
+- [ ] **Toast** - Notificaciones temporales
+- [ ] **Spinner** - Indicador de carga
+- [ ] **Progress** - Barra de progreso
+- [ ] **Circular Progress** - Progreso circular
+- [ ] **Skeleton** - Placeholder de carga
+
+### 🖼️ Data Display
+- [ ] **Avatar** - Representación de usuario
 - [ ] **Badge** - Indicadores y contadores
 - [ ] **Chip** - Etiquetas interactivas
 - [ ] **Table** - Datos tabulares
-- [ ] **Listbox** - Listas seleccionables
-- [ ] **Calendar** - Visualización de fechas
-- [ ] **Date Picker** - Selección de fecha completa
-- [ ] **Date Range Picker** - Rangos de fechas
-- [ ] **Range Calendar** - Calendario con rangos
-- [ ] **Image** - Manejo de imágenes
-- [ ] **Code** - Visualización de código
-- [ ] **Snippet** - Fragmentos de código copiables
-- [ ] **Autocomplete** - Búsqueda con sugerencias
-- [ ] **Circular Progress** - Progreso circular
-- [ ] **Input OTP** - Códigos de verificación
-- [ ] **Kbd** - Atajos de teclado
-- [ ] **Popover** - Superposición contextual
-- [ ] **Scroll Shadow** - Indicador de scroll
-- [ ] **Spacer** - Espaciado simple
-- [ ] **Time Input** - Entrada de hora
-- [ ] **Toast** - Notificaciones
+- [ ] **Image** - Visualización de imágenes
+- [ ] **Code** - Bloque de código
+- [ ] **Snippet** - Fragmento copiable
 - [ ] **User** - Perfil de usuario
+
+### 📅 Calendarios y Fechas
+- [ ] **Calendar** - Visualización de calendario
+- [ ] **Range Calendar** - Calendario con rangos
+- [ ] **Date Picker** - Selector de fecha
+- [ ] **Date Range Picker** - Selector de rango
+
+### 🔧 Utilitarios
+- [x] **Divider** - Separador visual
+- [ ] **Kbd** - Atajo de teclado
+- [ ] **Scroll Shadow** - Indicador de scroll
+- [ ] **Spacer** - Espaciado flexible
+- [ ] **Autocomplete** - Búsqueda con sugerencias
