@@ -1,4 +1,4 @@
-import { DividerDemo } from "../components/DividerDemo";
+import { DividerDemo } from "../components_demo/DividerDemo";
 
 export function DividerPage() {
   return (

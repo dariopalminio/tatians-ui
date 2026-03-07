@@ -7,7 +7,7 @@
  */
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './components/Layout';
+import { Layout } from './components_demo/Layout';
 import { LayoutPage } from './pages/LayoutPage';
 import { ThemePage } from './pages/ThemePage';
 import { ButtonPage } from './pages/ButtonPage';
@@ -19,12 +19,14 @@ import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
+import { HomePage } from './pages/HomePage';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
+          <Route path="home" index element={<HomePage />} />
           <Route index element={<LayoutPage />} />
           <Route path="theme" element={<ThemePage />} />
           <Route path="button" element={<ButtonPage />} />

@@ -20,6 +20,7 @@ import {
 } from '@tatians-react-ui-lib/ui';
 
 const sidebarIcons = {
+  home: <HomeIcon size={16} aria-hidden="true" />,
   layout: <HomeIcon size={16} aria-hidden="true" />,
   theme: <ThemeIcon size={16} aria-hidden="true" />,
   components: <ComponentsIcon size={16} aria-hidden="true" />,
@@ -35,6 +36,7 @@ const sidebarIcons = {
 };
 
 const navItems: MenuItem[] = [
+  { key: 'home', href: '/home', label: 'Home', startContent: sidebarIcons.home },
   { key: 'layout', href: '/', label: 'Layout', startContent: sidebarIcons.layout },
   { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
   {

@@ -4,6 +4,8 @@ import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 import { SidebarDemo } from './SidebarDemo';
+import logo from '../assets/logo.svg';
+import { FooterContent, FooterData } from '../components/FooterContent';
 
 // Demo-only context for sidebar mode selection
 interface DemoModeContextValue {
@@ -13,7 +15,7 @@ interface DemoModeContextValue {
 
 const DemoModeContext = createContext<DemoModeContextValue>({
   sidebarMode: 'push',
-  setSidebarMode: () => {},
+  setSidebarMode: () => { },
 });
 
 export const useDemoMode = () => useContext(DemoModeContext);
@@ -33,6 +35,15 @@ function LayoutContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
+  const footerData: FooterData = {
+    brand: {
+      logo: logo,
+      name: 'Tatians',
+      description: 'The enterprise-grade UI library for modern web applications. Built for humans, optimized for AI.',
+    },
+    copyright: `© ${new Date().getFullYear()} Tatians UI. All rights reserved.`,
+  };
+
   return (
     <>
       <SidebarDemo />
@@ -41,7 +52,15 @@ function LayoutContent() {
         <Topbar sticky background="gradient" testId='main-topbar'>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Tatians UI Demo</h1>
+              <div className="flex items-center gap-3">
+                <img
+                  src={logo}
+                  alt="Tatians Logo"
+                  className="w-9 h-9 rounded-full object-cover border border-neutral-200 shadow-sm"
+                />
+                <span className="font-display font-bold text-xl tracking-tight">Tatians UI Demo</span>
+              </div>
+
               <span
                 style={{
                   padding: '0.25rem 0.5rem',
@@ -81,7 +100,7 @@ function LayoutContent() {
                   : (sidebarOpen ? 'Open' : 'Closed')}
               </span>
             </div>
-            <ThemeToggle testId='theme-toggle'/>
+            <ThemeToggle testId='theme-toggle' />
           </div>
         </Topbar>
 
@@ -90,11 +109,7 @@ function LayoutContent() {
         </Content>
 
         <Footer testId='main-footer'>
-          <span>© 2026 Tatians React UI Library</span>
-          <span>•</span>
-          <a href="#privacy" style={{ color: 'inherit' }}>Privacy</a>
-          <span>•</span>
-          <a href="#terms" style={{ color: 'inherit' }}>Terms</a>
+          <FooterContent data={footerData} />
         </Footer>
       </div>
     </>

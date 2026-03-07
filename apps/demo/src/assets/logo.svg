@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="50" fill="#f2f1f7" />
+  <clipPath id="p">
+    <circle cx="50" cy="50" r="50" />
+  </clipPath>
+  <g clip-path="url(#p)">
+    <!-- Top Brand Section (Primary) -->
+    <path d="M-5 -5 H105 V30 C70 45 30 15 -5 30 Z" fill="#7f51d6" />
+    <!-- Bottom Left Brand Section (Darker) -->
+    <path d="M-5 38 C30 23 45 45 45 105 H-5 Z" fill="#2d1a5e" />
+    <!-- Bottom Right Brand Section (Medium) -->
+    <path d="M105 38 C70 53 55 45 55 105 H105 Z" fill="#5530a0" />
+  </g>
+</svg>
