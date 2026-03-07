@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/022-app-demo-landing-page`  
 **Created**: 2026-03-07  
-**Status**: implemented  
+**Status**: Draft  
 **Input**: Cración de una landing page como home del sitio de la app demo, con secciones de hero, principios core de la librería, features, AI-Friendly by Design y call to action.
 
 ## User Scenarios & Testing *(mandatory)*
