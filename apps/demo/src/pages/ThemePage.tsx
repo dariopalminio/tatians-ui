@@ -1,5 +1,5 @@
 import { useTheme } from "@tatians-react-ui-lib/ui";
-import { ThemePaletteDemo } from "../components_demo/ThemePaletteDemo";
+import { ThemePaletteDemo } from "../components/ThemePaletteDemo";
 
 export function ThemePage() {
   const { theme } = useTheme();

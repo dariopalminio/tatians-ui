@@ -1,4 +1,4 @@
-import { AlertDemo } from '../components_demo/AlertDemo';
+import { AlertDemo } from '../components/AlertDemo';
 
 export function AlertPage() {
   return (

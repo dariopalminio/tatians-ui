@@ -1,4 +1,4 @@
-import { ModalDemo } from "../components_demo/ModalDemo";
+import { ModalDemo } from "../components/ModalDemo";
 
 export function ModalPage() {
   return (

@@ -1,4 +1,4 @@
-import { CheckboxDemo } from "../components_demo/CheckboxDemo";
+import { CheckboxDemo } from "../components/CheckboxDemo";
 
 export function CheckboxPage() {
   return (

@@ -1,4 +1,4 @@
-import { IconsDemo } from '../components_demo/IconsDemo';
+import { IconsDemo } from '../components/IconsDemo';
 
 export function IconsPage() {
   return <IconsDemo />;

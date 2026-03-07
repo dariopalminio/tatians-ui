@@ -46,7 +46,7 @@ const navItems: MenuItem[] = [
     children: [
       { key: 'button', href: '/button', label: 'Button', startContent: sidebarIcons.button },
       { key: 'button-group', href: '/button-group', label: 'Button Group', startContent: sidebarIcons.buttonGroup },
-      { key: 'icons', href: '/icons', label: 'Icons Components', startContent: sidebarIcons.icons },
+      { key: 'icons', href: '/icons', label: 'Icons', startContent: sidebarIcons.icons },
       { key: 'input', href: '/input', label: 'Input', startContent: sidebarIcons.input },
       { key: 'checkbox', href: '/checkbox', label: 'Checkbox', startContent: sidebarIcons.checkbox },
       { key: 'checkbox-group', href: '/checkbox-group', label: 'CheckboxGroup', startContent: sidebarIcons.checkboxGroup },

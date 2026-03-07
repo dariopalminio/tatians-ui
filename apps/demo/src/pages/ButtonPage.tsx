@@ -1,4 +1,4 @@
-import { ButtonDemo } from '../components_demo/ButtonDemo';
+import { ButtonDemo } from '../components/ButtonDemo';
 
 export function ButtonPage() {
   return <ButtonDemo />;

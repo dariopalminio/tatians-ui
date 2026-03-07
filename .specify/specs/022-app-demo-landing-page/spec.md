@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: Cración de una landing page como home del sitio de la app demo, con secciones de hero, principios core de la librería, features, AI-Friendly by Design y call to action.
 
+## Clarifications
+
+### Session 2026-03-07
+
+- Q: ¿Qué nivel de implementación debe tener la sección de IA? → A: Opción A (solo visual/mock, sin ejecución real).
+- Q: ¿Cuál es el destino de los CTAs principales? → A: Opción B (CTAs de inicio/showcase a rutas internas y documentación a enlace externo).
+- Q: ¿Dónde deben alojarse los componentes nuevos de la landing dentro de la demo? → A: Opción A (en `apps/demo/src/components`).
+- Q: ¿Qué estándar de accesibilidad aplica a la landing? → A: Opción A (cumplimiento WCAG 2.2 AA).
+- Q: ¿Cuál es el idioma del contenido de la landing? → A: Opción A (inglés únicamente).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1. Propuesta de Valor (Sección Hero)
@@ -15,6 +25,7 @@ Criterios de Aceptación:
 Debe haber un titular principal (h1) con tipografía moderna y de gran tamaño.
 Debe incluir un subtítulo descriptivo que explique la facilidad de uso de la librería.
 Debe presentar botones de acción clara ("Get Started" y "View Components").
+"Get Started" y "View Components" deben navegar a rutas internas de la app demo.
 Visualmente debe incluir un elemento gráfico o imagen que refuerce la estética de la marca.
 
 ### User Story 2. Demostración de Componentes (Showcase)
@@ -51,6 +62,7 @@ Como usuario convencido, quiero ver en la aplicación de demostración de la lib
 Criterios de Aceptación:
 Una sección de "Call to Action" con un diseño destacado (fondo oscuro o degradado).
 Botones grandes y claros para "Get Started Now" y "Read Documentation".
+"Read Documentation" debe abrir la documentación oficial en un enlace externo.
 
 ### User Story 6. Pie de Página Informativo (Footer)
 
@@ -69,16 +81,18 @@ Debe mostrar el aviso de copyright actualizado.
 - **FR-001**:
 La aplicación de demostración MUST incluir una sección Hero con un titular (h1), subtítulo, botones de acción y un elemento gráfico.  
 - **FR-002**: La aplicación de demostración MUST incluir una sección de Showcase que muestre ejemplos de componentes (Buttons, Cards, Feedback) con variantes visuales.  
-- **FR-003**: La aplicación de demostración MUST incluir una sección dedicada a las capacidades de IA, con representación visual de prompts y previsualización de componentes generados.  
+- **FR-003**: La aplicación de demostración MUST incluir una sección dedicada a las capacidades de IA, con representación visual de prompts y previsualización de componentes generados en formato mock/estático (sin ejecución real ni llamadas a APIs externas).  
 - **FR-004**: La aplicación de demostración MUST incluir una sección de Features y Principles que explique los beneficios técnicos y la filosofía de diseño de la librería.  
-- **FR-005**: La aplicación de demostración MUST incluir una sección de Call to Action con botones destacados para iniciar el uso de la librería.  
+- **FR-005**: La aplicación de demostración MUST incluir una sección de Call to Action con botones destacados; los CTAs de inicio/showcase deben navegar a rutas internas de la app demo y el CTA de documentación debe abrir un enlace externo a la documentación oficial.  
 - **FR-006**: La aplicación de demostración MUST incluir un Footer con enlaces sociales, legales y una breve descripción de la marca.
 - **FR-007**: Los estilos de colores, tipografía y diseño de la aplicación de demostración MUST seguir la identidad visual definida para la marca, utilizando elementos gráficos que refuercen la estética y el mensaje de la librería.
 - **FR-008**: Los estilos de colores y tipografía debe reusarse los ya provistos en la librería como también así la paleta de colores de la librería (se debe respetar el theme).
-- **FR-009**: Se deben usar los componentes que ya existen en la librería (Button, etc.) y si no existen en la librería (Card, Code, Link, etc.) crear nuevos componentes pero se alojaràn dentro de la aplicaciòn demostraciòn en un directorio llamado: components.
+- **FR-009**: Se deben usar los componentes que ya existen en la librería (Button, etc.) y si no existen en la librería (Card, Code, Link, etc.) crear nuevos componentes alojados dentro de la aplicación demostración en `apps/demo/src/components`.
 - **FR-010**: La aplicación de demostración MUST tener en su topbar un logo y el nombre de la marca (en color primario) para reforzar la identidad visual en cada sección de la página.
 - **FR-011**: La aplicación de demostración MUST ser responsive y adaptarse a diferentes tamaños de pantalla, asegurando una experiencia de usuario óptima tanto en dispositivos móviles como en escritorio.
 - **FR-012**: La aplicación de demostración MUST soportar y adaptarse al tema claro/oscuro según el modo en que esté.
 - **FR-013**: La aplicación de demostración NO MUST incluir librerías externas extras para UI.
 - **FR-014**: Todos los iconos deben provenir de la librería Tatians para mantener la consistencia visual y si hay que crear iconos nuevos, provisoriamente se crean en formato svg dentro de la app demostración (archivo icons.tsx) para luego, posteriormente, pasarlos a que formen parte de la librería como componentes (packages\ui\src\components\icons) en una próxima iteración (en otro spec).
-- **FR-014**: La aplicación de demostración NO MUST tener su archivo de estilos main.css limpio de estilos y clases que no se usen.
+- **FR-015**: La aplicación de demostración NO MUST tener su archivo de estilos main.css limpio de estilos y clases que no se usen.
+- **FR-016**: La landing MUST cumplir WCAG 2.2 nivel AA, incluyendo contraste suficiente, foco visible, navegación por teclado y estructura semántica correcta en secciones y encabezados.
+- **FR-017**: Todo el contenido visible de la landing (titulares, subtítulos, labels y CTAs) MUST estar en inglés.

@@ -1,4 +1,4 @@
-import { InputDemo } from '../components_demo/InputDemo';
+import { InputDemo } from '../components/InputDemo';
 
 export function InputPage() {
   return <InputDemo />;

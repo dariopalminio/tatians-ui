@@ -5,7 +5,7 @@ import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 import { SidebarDemo } from './SidebarDemo';
 import logo from '../assets/logo.svg';
-import { FooterContent, FooterData } from '../components/FooterContent';
+import { FooterContent, FooterData } from './FooterContent';
 
 // Demo-only context for sidebar mode selection
 interface DemoModeContextValue {

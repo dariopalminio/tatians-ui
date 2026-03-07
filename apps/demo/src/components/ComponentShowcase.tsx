@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Layout, MessageSquare, CheckCircle2, Zap, ArrowRight } from '../icons';
 import { Card, CardHeader, CardBody, CardFooter } from './Card';
-import { Divider } from './Divider';
+import { Divider } from "@tatians-react-ui-lib/ui";
 import { Image } from './Image';
 import { Link } from './Link';
 import { Button } from './Button';
