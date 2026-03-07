@@ -53,8 +53,9 @@ export default function App() {
                 View Components
               </Button>
             </div>
-            
+
             <div className="mt-12 flex items-center gap-8 grayscale opacity-50">
+              It's an alternative to:
               <div className="font-display font-bold text-lg">HeroUI</div>
               <div className="font-display font-bold text-lg">Chakra</div>
               <div className="font-display font-bold text-lg">MUI</div>
@@ -93,15 +94,15 @@ export default function App() {
                 </div>
               </div>
             </Code>
-            
+
             {/* Decorative elements */}
-            <Skeleton 
-              className="absolute -top-10 -right-10 w-40 h-40 bg-brand-100 rounded-full blur-3xl opacity-50 -z-10" 
-              isLoaded={isLoaded} 
+            <Skeleton
+              className="absolute -top-10 -right-10 w-40 h-40 bg-brand-100 rounded-full blur-3xl opacity-50 -z-10"
+              isLoaded={isLoaded}
             />
-            <Skeleton 
-              className="absolute -bottom-10 -left-10 w-60 h-60 bg-neutral-200 rounded-full blur-3xl opacity-50 -z-10" 
-              isLoaded={isLoaded} 
+            <Skeleton
+              className="absolute -bottom-10 -left-10 w-60 h-60 bg-neutral-200 rounded-full blur-3xl opacity-50 -z-10"
+              isLoaded={isLoaded}
             />
           </div>
         </div>

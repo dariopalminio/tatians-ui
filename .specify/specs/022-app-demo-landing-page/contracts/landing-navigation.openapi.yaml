@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: Demo Landing Navigation Contract
+  version: 1.0.0
+  description: |
+    Contract for user-facing landing navigation actions in the demo app.
+    This contract is used to validate CTA destinations and route expectations
+    during refactor and E2E testing.
+servers:
+  - url: http://localhost:5173
+paths:
+  /home:
+    get:
+      summary: Render landing home page
+      operationId: getHomeLanding
+      responses:
+        '200':
+          description: Landing page is rendered
+          content:
+            text/html:
+              schema:
+                type: string
+  /button:
+    get:
+      summary: Internal destination for primary start CTAs
+      operationId: getButtonPage
+      responses:
+        '200':
+          description: Button demo page is rendered
+          content:
+            text/html:
+              schema:
+                type: string
+  /home/sections/components:
+    get:
+      summary: Internal destination for component showcase CTA
+      operationId: getHomeComponentsSection
+      responses:
+        '200':
+          description: Landing page renders and components section is reachable
+          content:
+            text/html:
+              schema:
+                type: string
+  /docs:
+    get:
+      summary: External documentation redirect entry
+      operationId: getDocumentationRedirect
+      responses:
+        '302':
+          description: Redirect to official documentation URL
+          headers:
+            Location:
+              description: Target documentation URL
+              schema:
+                type: string
+                format: uri
+components:
+  schemas:
+    CtaAction:
+      type: object
+      required:
+        - id
+        - label
+        - targetType
+        - target
+      properties:
+        id:
+          type: string
+          enum:
+            - get-started
+            - view-components
+            - get-started-now
+            - read-documentation
+        label:
+          type: string
+        targetType:
+          type: string
+          enum:
+            - internal-route
+            - external-url
+        target:
+          type: string
+          description: Route path or external URL.

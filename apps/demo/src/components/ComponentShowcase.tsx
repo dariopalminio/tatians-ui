@@ -38,16 +38,9 @@ export const ComponentShowcase = () => {
             </h3>
             <Card className="max-w-full shadow-sm">
               <CardHeader className="flex gap-3">
-                <Image
-                  alt="heroui logo"
-                  height={40}
-                  radius="sm"
-                  src="https://avatars.githubusercontent.com/u/86160567?s=200&v=4"
-                  width={40}
-                />
                 <div className="flex flex-col">
-                  <p className="text-sm font-bold">HeroUI</p>
-                  <p className="text-xs text-neutral-500">heroui.com</p>
+                  <p className="text-sm font-bold">Tatians UI</p>
+                  <p className="text-xs text-neutral-500">tatians.com</p>
                 </div>
               </CardHeader>
               <Divider />
@@ -56,7 +49,7 @@ export const ComponentShowcase = () => {
               </CardBody>
               <Divider />
               <CardFooter className="py-3">
-                <Link isExternal showAnchorIcon href="https://github.com/heroui-inc/heroui" className="text-xs">
+                <Link isExternal showAnchorIcon href="https://github.com/" className="text-xs">
                   Visit source code on GitHub.
                 </Link>
               </CardFooter>

@@ -30,6 +30,8 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (estado UI en memoria, controlado/no controlado) (020-menu-sidebar-integration)
 - TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED ya aprobada), CSS Variables, pnpm workspaces + Turborepo (feat/021-sidebar-icon-mode)
 - N/A (estado de UI en memoria, sin persistencia) (feat/021-sidebar-icon-mode)
+- TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4 (feat/022-app-demo-landing-page)
+- N/A (static frontend content) (feat/022-app-demo-landing-page)
 
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
@@ -49,9 +51,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+- feat/022-app-demo-landing-page: Added TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4
 - feat/021-sidebar-icon-mode: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED ya aprobada), CSS Variables, pnpm workspaces + Turborepo
 - 020-menu-sidebar-integration: Added TypeScript 5.x + React 18.2 + React, React DOM, focus-trap-react (permitida por constitucion), React Router en demo app
-- 019-sidebar-overlay-ux: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED permitida), CSS Variables, Turborepo/pnpm
 
 
 <!-- MANUAL ADDITIONS START -->
