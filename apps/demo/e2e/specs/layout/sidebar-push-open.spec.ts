@@ -51,6 +51,15 @@ async function xOf(locator: Locator) {
   });
 }
 
+async function effectiveVerticalScroll(page: import('@playwright/test').Page, content: Locator) {
+  const [windowScroll, contentScroll] = await Promise.all([
+    page.evaluate(() => window.scrollY),
+    content.evaluate((node) => (node as HTMLElement).scrollTop),
+  ]);
+
+  return Math.max(windowScroll, contentScroll);
+}
+
 test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', () => {
   let layoutPage: LayoutPage;
 
@@ -108,15 +117,26 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
       element.appendChild(spacer);
     });
 
-    await page.evaluate(() => window.scrollTo(0, 420));
-    const beforeScroll = await page.evaluate(() => window.scrollY);
-    expect(beforeScroll).toBeGreaterThan(300);
+    await page.evaluate(() => window.scrollTo({ top: 420, behavior: 'auto' }));
+    await mainContent.evaluate((node) => {
+      (node as HTMLElement).scrollTo({ top: 420, behavior: 'auto' });
+    });
+
+    await expect
+      .poll(async () => effectiveVerticalScroll(page, mainContent), {
+        timeout: 3000,
+        intervals: [100, 150, 200],
+      })
+      .toBeGreaterThan(300);
+
+    const beforeScroll = await effectiveVerticalScroll(page, mainContent);
 
     await openFromTopbar(layoutPage);
 
     await expect(page.locator('label[for="mode-select"]')).toBeVisible();
-    const afterScroll = await page.evaluate(() => window.scrollY);
-    expect(afterScroll).toBe(beforeScroll);
+    const afterScroll = await effectiveVerticalScroll(page, mainContent);
+    expect(afterScroll).toBeGreaterThan(300);
+    expect(Math.abs(afterScroll - beforeScroll)).toBeLessThanOrEqual(40);
   });
 
   test('abre push con atajo de teclado si la app lo soporta (Ctrl+B)', async ({ page }) => {

@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/009-sidebar-type-config`  
 **Created**: 2026-02-17  
-**Status**: completed  
+**Status**: Completed  
 **Extends**: [007-layout-system](../007-layout-system/spec.md) - Sidebar component, [008-sidebar-hybrid-mode](../008-sidebar-hybrid-mode/spec.md) - Floating hover mode  
 
 ## Contexto y Propósito

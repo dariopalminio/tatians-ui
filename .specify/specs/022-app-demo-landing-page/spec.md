@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/022-app-demo-landing-page`  
 **Created**: 2026-03-07  
-**Status**: implemented  
+**Status**: Completed  
 **Input**: Cración de una landing page como home del sitio de la app demo, con secciones de hero, principios core de la librería, features, AI-Friendly by Design y call to action.
 
 ## Clarifications
@@ -19,9 +19,11 @@
 
 ### User Story 1. Propuesta de Valor (Sección Hero)
 
-Como desarrollador interesado, quiero ver en la aplicación de demostración de la librería una introducción impactante y clara para entender de inmediato qué ofrece Tatians y cómo puede ayudarme en mis proyectos.
+**Como** desarrollador interesado, 
+**quiero** ver en la aplicación de demostración de la librería una introducción impactante y clara,
+**para** entender de inmediato qué ofrece Tatians y cómo puede ayudarme en mis proyectos.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Debe haber un titular principal (h1) con tipografía moderna y de gran tamaño.
 Debe incluir un subtítulo descriptivo que explique la facilidad de uso de la librería.
 Debe presentar botones de acción clara ("Get Started" y "View Components").
@@ -30,9 +32,11 @@ Visualmente debe incluir un elemento gráfico o imagen que refuerce la estética
 
 ### User Story 2. Demostración de Componentes (Showcase)
 
-Como diseñador o programador, quiero ver en la aplicación de demostración de la librería ejemplos reales de los componentes (botones, tarjetas, alertas) para evaluar la calidad visual y funcional de la librería antes de instalarla.
+**Como** diseñador o programador, 
+**quiero** ver en la aplicación de demostración de la librería ejemplos reales de los componentes (botones, tarjetas, alertas),
+**para** evaluar la calidad visual y funcional de la librería antes de instalarla.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Debe existir una sección de "Crafted Components" que muestre diferentes categorías.
 Sección de Buttons: Mostrar variantes (Primary, Secondary, Success, Ghost).
 Sección de Cards: Mostrar una tarjeta completa con imagen, cabecera, cuerpo y pie.
@@ -40,35 +44,43 @@ Sección de Feedback: Mostrar estados de éxito y advertencia con iconos descrip
 
 ### User Story 3. Integración con IA (AI Section)
 
-Como usuario avanzado, quiero ver en la aplicación de demostración de la librería las capacidades de IA de la plataforma para entender cómo puedo automatizar la creación de interfaces.
+**Como** usuario avanzado, 
+**quiero** ver en la aplicación de demostración de la librería las capacidades de IA de la plataforma,
+**para** entender cómo puedo automatizar la creación de interfaces.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Debe haber una sección dedicada a la "IA-Powered Generation".
 Debe incluir una representación visual de un "Prompt" o entrada de texto.
 Debe mostrar una previsualización de código o componentes generados dinámicamente.
 
 ### User Story 4. Principios de Diseño y Características
 
-Como arquitecto de software, quiero ver en la aplicación de demostración de la librería los principios técnicos y características clave para asegurarme de que la librería es performante, accesible y fácil de mantener.
+**Como** arquitecto de software, 
+**quiero** ver en la aplicación de demostración de la librería los principios técnicos y características clave,
+**para** asegurarme de que la librería es performante, accesible y fácil de mantener.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Sección de Features: Listar beneficios como "Type Safety", "Performance" y "Customization" (sin usar librerías externas ni iconos de Lucide)
 Sección de Principles: Explicar la filosofía detrás del diseño (ej. "Simplicity", "Consistency").
 
 ### User Story 5. Conversión Final (CTA Section)
 
-Como usuario convencido, quiero ver en la aplicación de demostración de la librería un punto de contacto final claro al final de la página para comenzar a usar la herramienta sin tener que volver arriba.
+**Como** usuario convencido, 
+**quiero** ver en la aplicación de demostración de la librería un punto de contacto final claro al final de la página,
+**para** comenzar a usar la herramienta sin tener que volver arriba.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Una sección de "Call to Action" con un diseño destacado (fondo oscuro o degradado).
 Botones grandes y claros para "Get Started Now" y "Read Documentation".
 "Read Documentation" debe abrir la documentación oficial en un enlace externo.
 
 ### User Story 6. Pie de Página Informativo (Footer)
 
-Como usuario recurrente, quiero ver en la aplicación de demostración de la librería enlaces sociales y legales al final de la página para conectar con la comunidad o revisar términos de uso.
+**Como** usuario recurrente, 
+**quiero** ver en la aplicación de demostración de la librería enlaces sociales y legales al final de la página,
+**para** conectar con la comunidad o revisar términos de uso.
 
-Criterios de Aceptación:
+**Criterios de Aceptación**:
 Debe incluir el logo y una breve descripción de la marca.
 Debe organizar los enlaces en columnas (Product, Community, Legal).
 Debe incluir iconos sociales (Twitter, GitHub, Discord).

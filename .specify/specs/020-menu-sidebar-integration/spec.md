@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/020-menu-sidebar-integration`  
 **Created**: 2026-03-04  
-**Status**: implemented  
+**Status**: Completed  
 **Input**: User description: "Analiza los archivos assets/diagrams/menu-draft.md y doc/architecture/menu-system.md y crea un spec para implementar el componente Menu, y poder luego ser mostrado y usado en el Sidebar actual de la demo app"
 
 ## Clarifications
@@ -20,7 +20,9 @@
 
 ### User Story 1 - Navegacion jerarquica en sidebar (Priority: P1)
 
-Como usuario de la demo, quiero navegar por opciones de primer nivel y submenus desde el sidebar para llegar rapidamente a la seccion deseada sin perder contexto visual de donde estoy.
+**Como** usuario de la demo, 
+**quiero** navegar por opciones de primer nivel y submenus desde el sidebar,
+**para** llegar rapidamente a la seccion deseada sin perder contexto visual de donde estoy.
 
 **Why this priority**: Es la capacidad principal del componente Menu y entrega valor inmediato para uso real dentro del sidebar.
 
@@ -36,7 +38,9 @@ Como usuario de la demo, quiero navegar por opciones de primer nivel y submenus 
 
 ### User Story 2 - Accesibilidad y teclado (Priority: P2)
 
-Como usuario que navega con teclado o tecnologias de asistencia, quiero operar todo el menu sin mouse para comprender estructura, estado y elemento actual de forma clara.
+**Como** usuario que navega con teclado o tecnologias de asistencia, 
+**quiero** operar todo el menu sin mouse,
+**para** comprender estructura, estado y elemento actual de forma clara.
 
 **Why this priority**: Garantiza uso inclusivo y cumplimiento de expectativas de accesibilidad para componentes base del design system.
 
@@ -52,7 +56,9 @@ Como usuario que navega con teclado o tecnologias de asistencia, quiero operar t
 
 ### User Story 3 - Integracion controlada con routing (Priority: P3)
 
-Como consumidor del componente en la demo, quiero controlar seleccion/apertura por props y reaccionar a eventos para integrarlo con mi logica de navegacion declarativa o programatica.
+**Como** consumidor del componente en la demo, 
+**quiero** controlar seleccion/apertura por props y reaccionar a eventos,
+**para** integrarlo con mi logica de navegacion declarativa o programatica.
 
 **Why this priority**: Asegura reutilizacion del componente en diferentes contextos y reduce acoplamiento con una libreria de routing especifica.
 

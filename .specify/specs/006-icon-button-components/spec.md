@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/006-icon-button-components`  
 **Created**: 2026-02-14  
-**Status**: completed  
+**Status**: Completed  
 **Input**: User description: "ButtonGroup: Como desarrollador, quiero agrupar varios botones icono para crear barras de herramientas compactas. Button solo icono básico: Como desarrollador, quiero crear un botón reutilizable que contenga solo un icono. MenuBarIcon: Como desarrollador, quiero tener un componente de icono típico de menú de barra superior reutilizables."
 
 ## Context and Purpose

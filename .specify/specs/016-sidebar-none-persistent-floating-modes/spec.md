@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/016-sidebar-none-persistent-floating-modes`
 **Created**: 2026-03-02
-**Status**: implemented
+**Status**: Completed
 **Input**: Implementación inicial de modos de sidebar, comenzando con los casos más comunes: `persistent` (desplazamiento) y `none` (sin sidebar) y `floating` básico.
 
 ---

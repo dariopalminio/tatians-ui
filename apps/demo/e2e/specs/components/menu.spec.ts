@@ -1,8 +1,21 @@
 import { test, expect, type Page } from "@playwright/test";
 import { gotoWithRetry } from "../../utils/navigation";
 
+async function forcePushMode(page: Page) {
+  const modeSelect = page.locator('#mode-select');
+
+  if ((await modeSelect.count()) === 0) {
+    return;
+  }
+
+  await modeSelect.selectOption('push');
+  await expect(modeSelect).toHaveValue('push');
+}
+
 async function ensureMenuVisible(page: Page) {
   const menu = page.getByTestId("ui-menu");
+
+  await forcePushMode(page);
 
   if (await menu.isVisible()) {
     return;

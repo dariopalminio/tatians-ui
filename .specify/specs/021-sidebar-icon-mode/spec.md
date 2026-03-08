@@ -2,14 +2,16 @@
 
 **Feature Branch**: `feat/021-sidebar-icon-mode`  
 **Created**: 2026-03-05  
-**Status**: implemented  
+**Status**: Completed  
 **Input**: User description: "idioma=es Analiza el archivo sidebar-icon-mode.md y crea un spec para terminar de implementar y ajustar la implementacion que ya existe del Sidebar modo icon"
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Navegacion util en modo compacto (Priority: P1)
 
-Como persona usuaria en escritorio, quiero usar el sidebar en modo icono sin perder contexto, para poder navegar rapidamente aun cuando el sidebar este colapsado.
+**Como** persona usuaria en escritorio, 
+**quiero** usar el sidebar en modo icono sin perder contexto,
+**para** poder navegar rapidamente aun cuando el sidebar este colapsado.
 
 **Why this priority**: Es el valor principal del modo icon: ahorrar espacio sin sacrificar navegabilidad.
 
@@ -25,7 +27,9 @@ Como persona usuaria en escritorio, quiero usar el sidebar en modo icono sin per
 
 ### User Story 2 - Expansion estable y sin parpadeo (Priority: P1)
 
-Como persona usuaria en escritorio, quiero que el sidebar compacto se expanda de forma temporal al hover y permanente al click del boton de menu, para evitar errores de interaccion y flickering.
+**Como** persona usuaria en escritorio, 
+**quiero** que el sidebar compacto se expanda de forma temporal al hover y permanente al click del boton de menu,
+**para** evitar errores de interaccion y flickering.
 
 **Why this priority**: La estabilidad de la expansion define la calidad percibida del modo icon y evita frustracion.
 
@@ -42,7 +46,9 @@ Como persona usuaria en escritorio, quiero que el sidebar compacto se expanda de
 
 ### User Story 3 - Comportamiento responsivo coherente (Priority: P2)
 
-Como persona usuaria en tablet y mobile, quiero que el modo icon se convierta automaticamente al modo overlay para una UX tactil adecuada.
+**Como** persona usuaria en tablet y mobile, 
+**quiero** que el modo icon se convierta automaticamente al modo overlay,
+**para** una UX tactil adecuada.
 
 **Why this priority**: Evita patrones de interaccion no aptos para tactil y mantiene coherencia entre breakpoints.
 
@@ -57,7 +63,9 @@ Como persona usuaria en tablet y mobile, quiero que el modo icon se convierta au
 
 ### User Story 4 - Integracion visual con topbar/content/footer (Priority: P3)
 
-Como persona usuaria, quiero que la expansion del sidebar en modo icon mantenga la lectura del layout y transiciones suaves.
+**Como** persona usuaria, 
+**quiero** que la expansion del sidebar en modo icon mantenga la lectura del layout y transiciones suaves,
+**para** completar la experiencia y reducir ruido visual en interacciones frecuentes.
 
 **Why this priority**: Completa la experiencia y reduce ruido visual en interacciones frecuentes.
 

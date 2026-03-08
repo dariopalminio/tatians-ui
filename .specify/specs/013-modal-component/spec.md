@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/013-modal-component`
 **Created**: February 19, 2026
-**Status**: completed
+**Status**: Completed
 
 ## Contexto y Propósito
 El objetivo es crear un componente Modal para la librería que muestra un cuadro de diálogo con contenido personalizado que requiere atención o proporciona información adicional. La librería exporta 5 componentes relacionados con el modal: 

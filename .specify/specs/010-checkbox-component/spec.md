@@ -4,7 +4,7 @@
 **Feature Branch**: `feat/010-checkbox-component`  
 **Created**: 2026-02-18  
 **Version**: 1.0.0  
-**Status**: implemented  
+**Status**: Completed  
 **Input**: User description: "Crear un componente Checkbox reutilizable para la librería, el componente de cajas de verificación, que permiten a los usuarios seleccionar varios elementos de una lista de elementos individuales o marcar un elemento individual como seleccionado. Debe permitir propiedades: isDisabled, size, color, radius y lineThrough. Además es un componente controlado con las propiedades isSelected y onValueChange."
 
 ---

@@ -2,7 +2,7 @@
 
 **Feature Branch**: `[017-sidebar-refactor-sidebar-mode]`  
 **Created**: 2026-03-02  
-**Status**: implemented  
+**Status**: Completed  
 **Input**: User description: "Crea el spec 017-sidebar-refactor_sidebar_mode de refactorización de nombres de modos de sidebar... cambiar de 'persistent' | 'floating' | 'mini' | 'none' a 'push' | 'overlay' | 'icon' | 'none', con cambio en cascada en archivos relacionados."
 
 ## Clarifications

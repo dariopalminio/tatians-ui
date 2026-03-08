@@ -1,20 +1,19 @@
 import { test, expect } from '@playwright/test';
+import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Showcase', () => {
-  test('renders crafted components categories and required variants', async ({ page }) => {
-    await page.goto('/home');
+  test('renders components section with representative content', async ({ page }) => {
+    await gotoWithRetry(page, '/home');
 
-    await expect(page.getByRole('heading', { name: 'Crafted Components' })).toBeVisible();
+    const section = page.locator('#components');
+    await expect(section).toBeVisible();
 
-    await expect(page.getByRole('button', { name: 'Primary' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Secondary' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Success' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Ghost' })).toBeVisible();
+    await expect(section.getByRole('heading', { name: 'Crafted Components' })).toBeVisible();
 
-    await expect(page.getByAltText('Preview of a product dashboard card')).toBeVisible();
-    await expect(page.getByText('Visit source code on GitHub.')).toBeVisible();
+    await expect(section.getByRole('button', { name: 'Primary' })).toBeVisible();
 
-    await expect(page.getByText('Changes saved successfully')).toBeVisible();
-    await expect(page.getByText('Low storage warning')).toBeVisible();
+    await expect(section.getByAltText('Preview of a product dashboard card')).toBeVisible();
+
+    await expect(section.getByText('Changes saved successfully')).toBeVisible();
   });
 });

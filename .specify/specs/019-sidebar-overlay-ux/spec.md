@@ -2,8 +2,15 @@
 
 **Feature Branch**: `feat/019-sidebar-overlay-ux`  
 **Created**: 2026-03-04  
-**Status**: completed  
+**Status**: Completed  
 **Input**: User description: "Mejoras UX críticas del modo overlay del sidebar: deshabilitar hover para apertura en overlay (solo en icon mode), sincronizar visibilidad de controles ☰/✕ con estado visual real, cierre contextual consistente para Escape y click fuera en cualquier estado visible, y backdrop solo para apertura explícita"
+
+
+## Historia de Usuario
+
+**Como** usuario de la aplicación,
+**quiero** que el sidebar en modo overlay tenga un comportamiento consistente y predecible,
+**para** evitar aperturas accidentales, comprender claramente el estado del menú y poder cerrarlo de forma intuitiva.
 
 ## User Scenarios & Testing *(mandatory)*
 

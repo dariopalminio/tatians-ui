@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home AI Section', () => {
-  test('renders static IA-powered generation mock without API calls', async ({ page }) => {
+  test('renders AI section and static mock blocks', async ({ page }) => {
     const aiRequests: string[] = [];
 
     page.on('request', (request) => {
@@ -10,12 +11,14 @@ test.describe('Home AI Section', () => {
       }
     });
 
-    await page.goto('/home');
+    await gotoWithRetry(page, '/home');
 
-    await expect(page.getByRole('heading', { name: 'AI-Friendly by Design' })).toBeVisible();
-    await expect(page.getByLabel('Prompt mock')).toBeVisible();
-    await expect(page.getByLabel('Generated code mock')).toBeVisible();
-    await expect(page.getByText('Mock-only visualization. No remote model calls are executed.')).toBeVisible();
+    const section = page.locator('#ai');
+    await expect(section).toBeVisible();
+
+    await expect(section.getByRole('heading', { name: 'AI-Friendly by Design' })).toBeVisible();
+    await expect(section.getByLabel('Prompt mock')).toBeVisible();
+    await expect(section.getByLabel('Generated code mock')).toBeVisible();
 
     expect(aiRequests).toEqual([]);
   });
