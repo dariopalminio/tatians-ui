@@ -11,7 +11,7 @@ import {
 } from "@tatians-react-ui-lib/ui";
 import { Image } from './Image';
 import { Link } from './Link';
-import { Button } from './Button';
+import { Button } from "@tatians-react-ui-lib/ui";
 import { useNavigate } from 'react-router-dom';
 import { executeCtaNavigation } from './ctaNavigation';
 import img_card from '../assets/layers.jpg';
@@ -37,9 +37,9 @@ export const ComponentShowcase = () => {
             </h3>
             <div className="flex flex-wrap gap-3">
               <Button size="sm">Primary</Button>
-              <Button variant="secondary" size="sm">Secondary</Button>
-              <Button variant="success" size="sm">Success</Button>
-              <Button variant="ghost" size="sm">Ghost</Button>
+              <Button color="secondary" size="sm">Secondary</Button>
+              <Button color="success" size="sm">Success</Button>
+              <Button color="success" appearance="transparent" size="sm">Ghost</Button>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export const ComponentShowcase = () => {
         
         <div className="mt-12 text-center">
           <Button
-            variant="ghost"
+            appearance="transparent"
             className="mx-auto gap-2"
             onClick={() => executeCtaNavigation('view-components', navigate)}
             aria-label="View components showcase"
