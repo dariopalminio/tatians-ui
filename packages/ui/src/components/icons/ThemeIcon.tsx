@@ -4,9 +4,9 @@ import React from "react";
 import "./ThemeIcon.css";
 
 /**
- * Props for the ThemeIcon component.
+ * Props for the PaletteIcon component.
  */
-export interface ThemeIconProps extends React.SVGAttributes<SVGSVGElement> {
+export interface PaletteIconProps extends React.SVGAttributes<SVGSVGElement> {
   /**
    * When true, uses thicker stroke (2px) for a bolder appearance.
    * When false, uses thinner stroke (1.5px) for a lighter outline.
@@ -47,9 +47,9 @@ export interface ThemeIconProps extends React.SVGAttributes<SVGSVGElement> {
 }
 
 /**
- * A camera-style theme icon with filled and outline variants.
+ * Theme icon rendered as a palette-style SVG.
  */
-export function ThemeIcon({
+export function PaletteIcon({
   filled = false,
   size = 24,
   color,
@@ -57,10 +57,10 @@ export function ThemeIcon({
   testId = "theme-icon",
   "aria-label": ariaLabel,
   ...props
-}: ThemeIconProps) {
+}: PaletteIconProps) {
   const sizeValue = typeof size === "number" ? `${size}px` : size;
   const strokeColor = color || "currentColor";
-  const strokeWidth = filled ? "2" : "1.5";
+  const strokeWidth = "2";
   const classNames = ["ui-theme-icon", className].filter(Boolean).join(" ");
 
   return (
@@ -79,24 +79,11 @@ export function ThemeIcon({
       aria-label={ariaLabel}
       {...props}
     >
-      {filled ? (
-        <>
-          <path d="M7.5 6.5h3l1-1.5h3l1 1.5h2.5A2.5 2.5 0 0 1 20.5 9v8A2.5 2.5 0 0 1 18 19.5H6A2.5 2.5 0 0 1 3.5 17V9A2.5 2.5 0 0 1 6 6.5h1.5z" fill={strokeColor} fillOpacity="0.18" />
-          <rect x="3.5" y="6.5" width="17" height="13" rx="2.5" />
-          <path d="M8 6.5l1.1-2h5.8l1.1 2" />
-          <circle cx="12" cy="13" r="3.2" />
-          <circle cx="12" cy="13" r="1.2" fill={strokeColor} />
-          <circle cx="17" cy="10" r="0.9" fill={strokeColor} />
-        </>
-      ) : (
-        <>
-          <rect x="3.5" y="6.5" width="17" height="13" rx="2.5" />
-          <path d="M8 6.5l1.1-2h5.8l1.1 2" />
-          <circle cx="12" cy="13" r="3.6" />
-          <circle cx="12" cy="13" r="1.6" />
-          <circle cx="17" cy="10" r="0.8" />
-        </>
-      )}
+      <circle cx="13.5" cy="6.5" r=".5" fill={strokeColor} />
+      <circle cx="17.5" cy="10.5" r=".5" fill={strokeColor} />
+      <circle cx="8.5" cy="7.5" r=".5" fill={strokeColor} />
+      <circle cx="6.5" cy="12.5" r=".5" fill={strokeColor} />
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.688-1.688h1.906c3.106 0 5.625-2.519 5.625-5.625 0-4.826-4.474-8.75-10-8.75Z" />
     </svg>
   );
 }

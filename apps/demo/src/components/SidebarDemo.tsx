@@ -15,14 +15,15 @@ import {
   ModalIcon,
   Sidebar,
   StarIcon,
-  ThemeIcon,
+  PaletteIcon, 
+  LayoutIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
 
 const sidebarIcons = {
   home: <HomeIcon size={16} aria-hidden="true" />,
-  layout: <HomeIcon size={16} aria-hidden="true" />,
-  theme: <ThemeIcon size={16} aria-hidden="true" />,
+  layout: <LayoutIcon size={16} aria-hidden="true" />,
+  theme: <PaletteIcon size={16} aria-hidden="true" />,
   components: <ComponentsIcon size={16} aria-hidden="true" />,
   button: <ButtonIcon size={16} aria-hidden="true" />,
   buttonGroup: <ButtonGroupIcon size={16} aria-hidden="true" />,

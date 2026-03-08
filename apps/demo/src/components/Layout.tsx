@@ -6,6 +6,7 @@ import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 import { SidebarDemo } from './SidebarDemo';
 import logo from '../assets/logo.svg';
 import { FooterContent, FooterData } from './FooterContent';
+import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../constants';
 
 // Demo-only context for sidebar mode selection
 interface DemoModeContextValue {
@@ -41,11 +42,14 @@ function LayoutContent() {
       name: 'Tatians',
       description: 'The enterprise-grade UI library for modern web applications. Built for humans, optimized for AI.',
     },
+    columns: FOOTER_COLUMNS,
+    socialLinks: SOCIAL_LINKS,
     copyright: `© ${new Date().getFullYear()} Tatians UI. All rights reserved.`,
   };
 
   return (
     <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <SidebarDemo />
 
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
@@ -58,7 +62,9 @@ function LayoutContent() {
                   alt="Tatians Logo"
                   className="w-9 h-9 rounded-full object-cover border border-neutral-200 shadow-sm"
                 />
-                <span className="font-display font-bold text-xl tracking-tight">Tatians UI Demo</span>
+                <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--brand-600)' }}>
+                  Tatians UI Demo
+                </span>
               </div>
 
               <span
@@ -104,11 +110,13 @@ function LayoutContent() {
           </div>
         </Topbar>
 
-        <Content padding="lg" testId='main-content'>
-          <Outlet />
-        </Content>
+        <div id="main-content" tabIndex={-1}>
+          <Content padding="lg" testId='main-content'>
+            <Outlet />
+          </Content>
+        </div>
 
-        <Footer testId='main-footer'>
+        <Footer height="350px" testId='main-footer'>
           <FooterContent data={footerData} />
         </Footer>
       </div>

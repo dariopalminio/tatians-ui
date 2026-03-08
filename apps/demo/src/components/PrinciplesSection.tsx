@@ -4,11 +4,11 @@ import { Card, CardHeader, CardBody } from './Card';
 
 export const PrinciplesSection = () => {
   return (
-    <section id="principles" className="py-24">
+    <section id="principles" aria-labelledby="landing-principles-title" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-5xl font-display font-bold mb-4 tracking-tight">Core Principles</h2>
+            <h2 id="landing-principles-title" className="text-5xl font-display font-bold mb-4 tracking-tight">Core Principles</h2>
             <p className="text-xl text-neutral-600">
               Our 12 guiding principles ensure that Tatians remains the most robust and developer-friendly library in the ecosystem.
             </p>

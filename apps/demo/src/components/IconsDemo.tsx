@@ -14,7 +14,7 @@ import {
   MenuBarIcon,
   ModalIcon,
   StarIcon,
-  ThemeIcon,
+  PaletteIcon,
   TrashIcon,
 } from "@tatians-react-ui-lib/ui";
 
@@ -110,7 +110,7 @@ npx tatians-ui@latest add menu-bar-icon`}</code>
           <div style={ICON_CARD_STYLE}><HomeIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>HomeIcon</p></div>
           <div style={ICON_CARD_STYLE}><AlertIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>AlertIcon</p></div>
           <div style={ICON_CARD_STYLE}><StarIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>StarIcon</p></div>
-          <div style={ICON_CARD_STYLE}><ThemeIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ThemeIcon</p></div>
+          <div style={ICON_CARD_STYLE}><PaletteIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>PaletteIcon</p></div>
           <div style={ICON_CARD_STYLE}><ComponentsIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ComponentsIcon</p></div>
           <div style={ICON_CARD_STYLE}><ButtonIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ButtonIcon</p></div>
           <div style={ICON_CARD_STYLE}><ButtonGroupIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ButtonGroupIcon</p></div>

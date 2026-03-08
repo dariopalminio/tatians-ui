@@ -51,3 +51,27 @@ npx playwright test e2e/specs --project=chromium
 - No additional UI runtime dependency introduced.
 - E2E + build pass.
 - Styling/main.css has no dead classes related to removed landing code.
+
+## 8. FR Traceability (FR-001..FR-017)
+- FR-001: `apps/demo/src/components/Hero.tsx` includes h1, subtitle, CTAs and visual block.
+- FR-002: `apps/demo/src/components/ComponentShowcase.tsx` includes Buttons/Cards/Feedback variants.
+- FR-003: `apps/demo/src/components/AISection.tsx` is mock-only (no remote generation calls).
+- FR-004: `apps/demo/src/components/FeatureSection.tsx` and `apps/demo/src/components/PrinciplesSection.tsx` render technical benefits and principles.
+- FR-005: CTA routing centralized in `apps/demo/src/components/ctaNavigation.ts` and used by Hero/CTA sections.
+- FR-006: `apps/demo/src/components/FooterContent.tsx` includes brand, Product/Community/Legal columns, social links.
+- FR-007: Landing keeps branded visual style and hero emphasis in demo home.
+- FR-008: Styles leverage existing UI tokens and theme variables through `apps/demo/src/main.css`.
+- FR-009: Landing-specific components remain under `apps/demo/src/components`.
+- FR-010: Topbar branding updated in `apps/demo/src/components/Layout.tsx`.
+- FR-011: Responsive layout preserved with existing utility classes and section structure.
+- FR-012: Theme-aware color mappings added in `apps/demo/src/main.css`.
+- FR-013: No external UI runtime dependency was introduced.
+- FR-014: Local fallback SVG icon set extended in `apps/demo/src/icons.tsx`.
+- FR-015: Landing style cleanup/normalization done in `apps/demo/src/main.css`.
+- FR-016: Accessibility improvements include landmarks, skip link, and focus-visible behavior.
+- FR-017: Landing visible copy remains in English across sections.
+
+## 9. Validation Summary
+- `cd apps/demo && pnpm build`: PASS.
+- `cd apps/demo && npx playwright test e2e/specs/components/home-*.spec.ts`: PASS (chromium/firefox/webkit).
+- `cd apps/demo && pnpm test:e2e`: executed; existing non-landing failures remain in sidebar push-mode scroll tests (`apps/demo/e2e/specs/layout/sidebar-push-open.spec.ts`).

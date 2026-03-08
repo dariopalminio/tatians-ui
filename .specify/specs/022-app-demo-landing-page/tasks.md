@@ -9,10 +9,10 @@
 
 **Purpose**: Alinear base de refactor con la estructura real del feature y restricciones globales.
 
-- [ ] T001 Normalizar referencias del feature en `.specify/specs/022-app-demo-landing-page/tasks.md` y eliminar ruta legacy `022-app_demo_landing_page`
-- [ ] T002 Unificar composicion de landing en `apps/demo/src/pages/HomePage.tsx` y eliminar orquestacion duplicada en `apps/demo/src/components/MainLandingPage.tsx`
-- [ ] T003 [P] Crear/ajustar configuracion de datos de landing en `apps/demo/src/constants.ts` para copy en ingles y orden de secciones
-- [ ] T004 [P] Definir helper de navegacion de CTAs segun contrato en `apps/demo/src/components/ctaNavigation.ts`
+- [X] T001 Normalizar referencias del feature en `.specify/specs/022-app-demo-landing-page/tasks.md` y eliminar ruta legacy `022-app_demo_landing_page`
+- [X] T002 Unificar composicion de landing en `apps/demo/src/pages/HomePage.tsx` y eliminar orquestacion duplicada en `apps/demo/src/components/MainLandingPage.tsx`
+- [X] T003 [P] Crear/ajustar configuracion de datos de landing en `apps/demo/src/constants.ts` para copy en ingles y orden de secciones
+- [X] T004 [P] Definir helper de navegacion de CTAs segun contrato en `apps/demo/src/components/ctaNavigation.ts`
 
 ---
 
@@ -22,11 +22,11 @@
 
 **CRITICAL**: Ninguna historia empieza antes de completar esta fase.
 
-- [ ] T005 Auditar y eliminar uso de librerias UI externas en landing para cumplir FR-013 en `apps/demo/src/components/*.tsx`
-- [ ] T006 Consolidar uso de iconos Tatians y fallback SVG local en `apps/demo/src/icons.tsx` para cumplir FR-014
-- [ ] T007 [P] Verificar que componentes nuevos/ajustados de landing se alojen en `apps/demo/src/components` (FR-009)
-- [ ] T008 [P] Normalizar clases/tokens y limpiar estilos no usados en `apps/demo/src/main.css` para cumplir FR-015
-- [ ] T009 Implementar base de accesibilidad global (focus-visible y landmarks de layout) en `apps/demo/src/main.css` y `apps/demo/src/components/Layout.tsx`
+- [X] T005 Auditar y eliminar uso de librerias UI externas en landing para cumplir FR-013 en `apps/demo/src/components/*.tsx`
+- [X] T006 Consolidar uso de iconos Tatians y fallback SVG local en `apps/demo/src/icons.tsx` para cumplir FR-014
+- [X] T007 [P] Verificar que componentes nuevos/ajustados de landing se alojen en `apps/demo/src/components` (FR-009)
+- [X] T008 [P] Normalizar clases/tokens y limpiar estilos no usados en `apps/demo/src/main.css` para cumplir FR-015
+- [X] T009 Implementar base de accesibilidad global (focus-visible y landmarks de layout) en `apps/demo/src/main.css` y `apps/demo/src/components/Layout.tsx`
 
 **Checkpoint**: Fundacion lista, historias de usuario pueden ejecutarse en paralelo.
 
@@ -40,14 +40,14 @@
 
 ### Tests for User Story 1
 
-- [ ] T010 [P] [US1] Crear E2E de Hero y navegacion CTA interna en `apps/demo/e2e/specs/components/home-hero.spec.ts`
-- [ ] T011 [P] [US1] Crear prueba de accesibilidad del Hero (landmark + foco) en `apps/demo/e2e/specs/components/home-hero-a11y.spec.ts`
+- [X] T010 [P] [US1] Crear E2E de Hero y navegacion CTA interna en `apps/demo/e2e/specs/components/home-hero.spec.ts`
+- [X] T011 [P] [US1] Crear prueba de accesibilidad del Hero (landmark + foco) en `apps/demo/e2e/specs/components/home-hero-a11y.spec.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Refactorizar `apps/demo/src/components/Hero.tsx` para cumplir FR-001 y copy en ingles (FR-017)
-- [ ] T013 [US1] Cablear destinos internos de `Get Started` y `View Components` con `apps/demo/src/components/ctaNavigation.ts`
-- [ ] T014 [US1] Integrar Hero en `apps/demo/src/pages/HomePage.tsx` como unica fuente de composicion
+- [X] T012 [US1] Refactorizar `apps/demo/src/components/Hero.tsx` para cumplir FR-001 y copy en ingles (FR-017)
+- [X] T013 [US1] Cablear destinos internos de `Get Started` y `View Components` con `apps/demo/src/components/ctaNavigation.ts`
+- [X] T014 [US1] Integrar Hero en `apps/demo/src/pages/HomePage.tsx` como unica fuente de composicion
 
 **Checkpoint**: US1 funcional y verificable de forma independiente.
 
@@ -61,12 +61,12 @@
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Crear E2E de contenido de Showcase en `apps/demo/e2e/specs/components/home-showcase.spec.ts`
+- [X] T015 [P] [US2] Crear E2E de contenido de Showcase en `apps/demo/e2e/specs/components/home-showcase.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Refactorizar `apps/demo/src/components/ComponentShowcase.tsx` para cumplir FR-002 y FR-017
-- [ ] T017 [P] [US2] Ajustar estilos responsivos del Showcase en `apps/demo/src/main.css` (FR-011)
+- [X] T016 [US2] Refactorizar `apps/demo/src/components/ComponentShowcase.tsx` para cumplir FR-002 y FR-017
+- [X] T017 [P] [US2] Ajustar estilos responsivos del Showcase en `apps/demo/src/main.css` (FR-011)
 
 **Checkpoint**: US2 funcional y verificable de forma independiente.
 
@@ -80,12 +80,12 @@
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Crear E2E de seccion IA mock-only en `apps/demo/e2e/specs/components/home-ai.spec.ts`
+- [X] T018 [P] [US3] Crear E2E de seccion IA mock-only en `apps/demo/e2e/specs/components/home-ai.spec.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] Refactorizar `apps/demo/src/components/AISection.tsx` para cumplir FR-003 (mock/estatico)
-- [ ] T020 [US3] Eliminar cualquier logica de generacion dinamica/remota en `apps/demo/src/components/AISection.tsx`
+- [X] T019 [US3] Refactorizar `apps/demo/src/components/AISection.tsx` para cumplir FR-003 (mock/estatico)
+- [X] T020 [US3] Eliminar cualquier logica de generacion dinamica/remota en `apps/demo/src/components/AISection.tsx`
 
 **Checkpoint**: US3 funcional y verificable de forma independiente.
 
@@ -99,13 +99,13 @@
 
 ### Tests for User Story 4
 
-- [ ] T021 [P] [US4] Crear E2E de Features/Principles en `apps/demo/e2e/specs/components/home-features-principles.spec.ts`
+- [X] T021 [P] [US4] Crear E2E de Features/Principles en `apps/demo/e2e/specs/components/home-features-principles.spec.ts`
 
 ### Implementation for User Story 4
 
-- [ ] T022 [P] [US4] Refactorizar `apps/demo/src/components/FeatureSection.tsx` para cumplir FR-004 y FR-017
-- [ ] T023 [P] [US4] Refactorizar `apps/demo/src/components/PrinciplesSection.tsx` para cumplir FR-004 y FR-017
-- [ ] T024 [US4] Alinear contenido en `apps/demo/src/constants.ts` con modelo `FeatureItem`/`PrincipleItem`
+- [X] T022 [P] [US4] Refactorizar `apps/demo/src/components/FeatureSection.tsx` para cumplir FR-004 y FR-017
+- [X] T023 [P] [US4] Refactorizar `apps/demo/src/components/PrinciplesSection.tsx` para cumplir FR-004 y FR-017
+- [X] T024 [US4] Alinear contenido en `apps/demo/src/constants.ts` con modelo `FeatureItem`/`PrincipleItem`
 
 **Checkpoint**: US4 funcional y verificable de forma independiente.
 
@@ -119,12 +119,12 @@
 
 ### Tests for User Story 5
 
-- [ ] T025 [P] [US5] Crear E2E de contrato de navegacion CTA en `apps/demo/e2e/specs/components/home-cta-routing.spec.ts`
+- [X] T025 [P] [US5] Crear E2E de contrato de navegacion CTA en `apps/demo/e2e/specs/components/home-cta-routing.spec.ts`
 
 ### Implementation for User Story 5
 
-- [ ] T026 [US5] Refactorizar `apps/demo/src/components/CTASection.tsx` para cumplir FR-005 y FR-017
-- [ ] T027 [US5] Enlazar CTA externo de documentacion segun `contracts/landing-navigation.openapi.yaml`
+- [X] T026 [US5] Refactorizar `apps/demo/src/components/CTASection.tsx` para cumplir FR-005 y FR-017
+- [X] T027 [US5] Enlazar CTA externo de documentacion segun `contracts/landing-navigation.openapi.yaml`
 
 **Checkpoint**: US5 funcional y verificable de forma independiente.
 
@@ -138,12 +138,12 @@
 
 ### Tests for User Story 6
 
-- [ ] T028 [P] [US6] Crear E2E de estructura de footer en `apps/demo/e2e/specs/components/home-footer.spec.ts`
+- [X] T028 [P] [US6] Crear E2E de estructura de footer en `apps/demo/e2e/specs/components/home-footer.spec.ts`
 
 ### Implementation for User Story 6
 
-- [ ] T029 [US6] Refactorizar `apps/demo/src/components/FooterContent.tsx` para cumplir FR-006 y FR-017
-- [ ] T030 [P] [US6] Actualizar configuracion de enlaces de footer en `apps/demo/src/constants.ts`
+- [X] T029 [US6] Refactorizar `apps/demo/src/components/FooterContent.tsx` para cumplir FR-006 y FR-017
+- [X] T030 [P] [US6] Actualizar configuracion de enlaces de footer en `apps/demo/src/constants.ts`
 
 **Checkpoint**: US6 funcional y verificable de forma independiente.
 
@@ -153,14 +153,14 @@
 
 **Purpose**: Cerrar requisitos transversales y calidad final.
 
-- [ ] T031 [P] Implementar auditoria global de copy en ingles en `apps/demo/src/pages/HomePage.tsx` y `apps/demo/src/components/*.tsx` (FR-017)
-- [ ] T032 Implementar soporte de tema claro/oscuro en todas las secciones en `apps/demo/src/components/*.tsx` (FR-012)
-- [ ] T033 Implementar verificacion responsive final en `apps/demo/src/main.css` y componentes de landing (FR-011)
-- [ ] T034 Implementar cumplimiento WCAG 2.2 AA (contraste, teclado, foco, jerarquia semantica) en `apps/demo/src/components/*.tsx` y `apps/demo/src/main.css` (FR-016)
-- [ ] T035 Implementar branding de topbar (logo + nombre en color primario) en `apps/demo/src/components/Layout.tsx` para cumplir FR-010
-- [ ] T036 [P] Ejecutar validacion de build en `apps/demo/package.json` (`cd apps/demo && pnpm build`)
-- [ ] T037 [P] Ejecutar validacion E2E en `apps/demo/package.json` (`cd apps/demo && pnpm test:e2e`)
-- [ ] T038 Ejecutar validacion de quickstart y actualizar trazabilidad FR-001..FR-017 en `d:\code\tatians-ui\.specify\specs\022-app-demo-landing-page\quickstart.md`
+- [X] T031 [P] Implementar auditoria global de copy en ingles en `apps/demo/src/pages/HomePage.tsx` y `apps/demo/src/components/*.tsx` (FR-017)
+- [X] T032 Implementar soporte de tema claro/oscuro en todas las secciones en `apps/demo/src/components/*.tsx` (FR-012)
+- [X] T033 Implementar verificacion responsive final en `apps/demo/src/main.css` y componentes de landing (FR-011)
+- [X] T034 Implementar cumplimiento WCAG 2.2 AA (contraste, teclado, foco, jerarquia semantica) en `apps/demo/src/components/*.tsx` y `apps/demo/src/main.css` (FR-016)
+- [X] T035 Implementar branding de topbar (logo + nombre en color primario) en `apps/demo/src/components/Layout.tsx` para cumplir FR-010
+- [X] T036 [P] Ejecutar validacion de build en `apps/demo/package.json` (`cd apps/demo && pnpm build`)
+- [X] T037 [P] Ejecutar validacion E2E en `apps/demo/package.json` (`cd apps/demo && pnpm test:e2e`)
+- [X] T038 Ejecutar validacion de quickstart y actualizar trazabilidad FR-001..FR-017 en `d:\code\tatians-ui\.specify\specs\022-app-demo-landing-page\quickstart.md`
 
 ---
 

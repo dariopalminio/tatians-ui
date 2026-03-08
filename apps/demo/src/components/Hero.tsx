@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ArrowRight } from '../icons';
-import { Button } from "@tatians-react-ui-lib/ui";
+import { Button, SparklesIcon, ArrowRightIcon } from "@tatians-react-ui-lib/ui";
+import { useNavigate } from 'react-router-dom';
 import { Code } from './Code';
 import { Skeleton } from './Skeleton';
+import { executeCtaNavigation } from './ctaNavigation';
 
 export const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 2000);
@@ -30,26 +32,36 @@ export default function App() {
 }`;
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+    <section id="hero" aria-labelledby="home-hero-title" className="relative py-16 md:py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="animate-fade-in-up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-6">
-              <Sparkles size={14} />
+              <SparklesIcon size={14} />
               AI-Friendly Bimodal Library
             </div>
-            <h1 className="text-6xl md:text-8xl font-display font-bold tracking-tighter leading-[0.9] mb-8 gradient-text">
+            <h1 id="home-hero-title" className="text-6xl md:text-8xl font-display font-bold tracking-tighter leading-[0.9] mb-8 gradient-text">
               The UI Foundation <br /> for Modern <br /> Enterprise.
             </h1>
             <p className="text-xl text-neutral-600 max-w-lg mb-10 leading-relaxed">
               Tatians is a bimodal, accessible, and customizable React UI library designed for high-performance web applications and seamless AI-assisted development.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button color="primary" size="lg">
-                Start Building
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              <Button
+                color="primary"
+                size="lg"
+                testId="landing-hero-get-started"
+                onClick={() => executeCtaNavigation('get-started', navigate)}
+              >
+                Get Started
+                <ArrowRightIcon size={20} className="group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button color="secondary" size="lg" >
+              <Button
+                color="secondary"
+                size="lg"
+                testId="landing-hero-view-components"
+                onClick={() => executeCtaNavigation('view-components', navigate)}
+              >
                 View Components
               </Button>
             </div>

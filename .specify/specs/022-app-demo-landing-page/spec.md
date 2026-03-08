@@ -52,7 +52,7 @@ Debe mostrar una previsualización de código o componentes generados dinámicam
 Como arquitecto de software, quiero ver en la aplicación de demostración de la librería los principios técnicos y características clave para asegurarme de que la librería es performante, accesible y fácil de mantener.
 
 Criterios de Aceptación:
-Sección de Features: Listar beneficios como "Type Safety", "Performance" y "Customization" con iconos de Lucide.
+Sección de Features: Listar beneficios como "Type Safety", "Performance" y "Customization" (sin usar librerías externas ni iconos de Lucide)
 Sección de Principles: Explicar la filosofía detrás del diseño (ej. "Simplicity", "Consistency").
 
 ### User Story 5. Conversión Final (CTA Section)
@@ -92,7 +92,7 @@ La aplicación de demostración MUST incluir una sección Hero con un titular (h
 - **FR-011**: La aplicación de demostración MUST ser responsive y adaptarse a diferentes tamaños de pantalla, asegurando una experiencia de usuario óptima tanto en dispositivos móviles como en escritorio.
 - **FR-012**: La aplicación de demostración MUST soportar y adaptarse al tema claro/oscuro según el modo en que esté.
 - **FR-013**: La aplicación de demostración NO MUST incluir librerías externas extras para UI (NO usar Tailwind NI USAR lucide-react).
-- **FR-014**: Todos los iconos deben provenir de la librería Tatians para mantener la consistencia visual y si hay que crear iconos nuevos, provisoriamente se crean en formato svg dentro de la app demostración (archivo icons.tsx) para luego, posteriormente, pasarlos a que formen parte de la librería como componentes (packages\ui\src\components\icons) en una próxima iteración (en otro spec).
+- **FR-014**: Todos los iconos deben provenir de la librería Tatians para mantener la consistencia visual y si hay que crear iconos nuevos, provisoriamente se crean en formato svg dentro de la app demostración (archivo icons.tsx) para luego, posteriormente, pasarlos a que formen parte de la librería como componentes (packages\ui\src\components\icons).
 - **FR-015**: La aplicación de demostración NO MUST tener su archivo de estilos main.css limpio de estilos y clases que no se usen.
 - **FR-016**: La landing MUST cumplir WCAG 2.2 nivel AA, incluyendo contraste suficiente, foco visible, navegación por teclado y estructura semántica correcta en secciones y encabezados.
 - **FR-017**: Todo el contenido visible de la landing (titulares, subtítulos, labels y CTAs) MUST estar en inglés.

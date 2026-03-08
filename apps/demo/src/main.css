@@ -58,6 +58,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+:focus-visible {
+  outline: 3px solid var(--brand-500);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 999;
+  background: var(--brand-600);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -179,7 +200,7 @@ button {
 .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 /* Color Utilities */
-.bg-white { background-color: #ffffff; }
+.bg-white { background-color: var(--ui-bg-surface); }
 .bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
 .bg-transparent { background-color: transparent; }
 .bg-neutral-50 { background-color: var(--neutral-50); }
@@ -201,12 +222,12 @@ button {
 .bg-blue-500\/10 { background-color: rgba(59, 130, 246, 0.1); }
 .bg-brand-500\/10 { background-color: rgba(127, 81, 214, 0.1); }
 
-.text-white { color: #ffffff; }
-.text-neutral-400 { color: var(--neutral-400); }
-.text-neutral-500 { color: var(--neutral-500); }
-.text-neutral-600 { color: var(--neutral-600); }
-.text-neutral-800 { color: var(--neutral-800); }
-.text-neutral-900 { color: var(--neutral-900); }
+.text-white { color: var(--ui-fg-inverse, #ffffff); }
+.text-neutral-400 { color: var(--ui-fg-muted, var(--neutral-400)); }
+.text-neutral-500 { color: var(--ui-fg-muted, var(--neutral-500)); }
+.text-neutral-600 { color: var(--ui-fg-default, var(--neutral-600)); }
+.text-neutral-800 { color: var(--ui-fg-default, var(--neutral-800)); }
+.text-neutral-900 { color: var(--ui-fg-default, var(--neutral-900)); }
 .text-brand-300 { color: var(--brand-300); }
 .text-brand-400 { color: var(--brand-400); }
 .text-brand-600 { color: var(--brand-600); }
@@ -420,3 +441,8 @@ button {
 .object-cover { object-fit: cover; }
 .selection\:bg-brand-100::selection { background-color: var(--brand-100); }
 .selection\:text-brand-900::selection { color: var(--brand-900); }
+
+[data-theme='dark'] .glass-card {
+  background-color: rgba(18, 18, 24, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+}
