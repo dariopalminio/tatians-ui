@@ -1,0 +1,69 @@
+/* Demo marketing-specific visual styles (non-library concerns). */
+.glass-card {
+  background-color: color-mix(in srgb, var(--ui-bg-surface-raised) 80%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--ui-border-default) 50%, transparent);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.code-block {
+  font-family: var(--ui-font-family-mono);
+  font-size: 0.875rem;
+  background-color: var(--ui-palette-neutral-950);
+  color: var(--ui-palette-neutral-300);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ui-palette-neutral-800);
+  overflow-x: auto;
+}
+
+.gradient-text {
+  background-image: linear-gradient(to right, var(--ui-palette-brand-600), var(--ui-palette-brand-500), var(--ui-palette-neutral-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+  50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.6s ease-out forwards; }
+.animate-scale-in { animation: scale-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-bounce { animation: bounce 1s infinite; }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+.delay-75 { animation-delay: 75ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+[data-theme='dark'] .glass-card {
+  background-color: color-mix(in srgb, var(--ui-bg-surface) 80%, transparent);
+  border-color: color-mix(in srgb, var(--ui-fg-default) 15%, transparent);
+}

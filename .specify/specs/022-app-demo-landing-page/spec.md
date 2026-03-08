@@ -96,3 +96,21 @@ La aplicación de demostración MUST incluir una sección Hero con un titular (h
 - **FR-015**: La aplicación de demostración NO MUST tener su archivo de estilos main.css limpio de estilos y clases que no se usen.
 - **FR-016**: La landing MUST cumplir WCAG 2.2 nivel AA, incluyendo contraste suficiente, foco visible, navegación por teclado y estructura semántica correcta en secciones y encabezados.
 - **FR-017**: Todo el contenido visible de la landing (titulares, subtítulos, labels y CTAs) MUST estar en inglés.
+- **FR-018**: Separar claramente la definición de clases CSS de “librería” vs “demo”:
+
+    Qué sí debe vivir en ui:
+
+    * Tokens primitivos y semánticos (--ui-palette-*, --ui-bg-*, --ui-fg-*, etc.).
+    *   Estilos base de componentes reales de la librería (Button, Card, Input, etc.).
+    *   Tokens de sistema que cualquier consumidor esperaría: tipografía base, radios, sombras, spacing scale.
+    *   Opcional: reset mínimo si forma parte del contrato del package (si no, mejor documentarlo).
+    *   Si una clase/token se usa para implementar un componente exportado de @tatians-react-ui-lib/ui, va en librería.
+
+    Qué NO debe vivir en ui:
+
+    *   Clases utilitarias de layout de landing: .max-w-7xl, .py-24, .grid-cols-3, .mt-12, etc.
+    *   Clases de marketing/demo específicas: .glass-card, .gradient-text, animaciones del hero.
+    *   Clases “ad hoc” que no usa ningún componente público de la librería.
+    *   Regla práctica para decidir
+    *     Si una clase/token se usa para maquetar páginas de demo o storytelling, va en demo.
+
