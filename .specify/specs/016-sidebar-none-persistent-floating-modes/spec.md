@@ -11,6 +11,12 @@
 
 Implementar los modos `persistent` y `none` para el sistema de Layout, estableciendo la base sobre la cual se construirán posteriormente los modos `overlay` e `icon`. Esta primera fase refactoriza el sistema actual eliminando el concepto `sidebarFloatingPinned` y estableciendo una API limpia y extensible.
 
+## Historia de Usuario
+
+**Como** usuario de la aplicación,
+**quiero** que el sistema de Layout soporte distintos modos de sidebar configurables,
+**para** adaptar la navegación según el tipo de aplicación o página (dashboard, landing, etc.).
+
 ---
 
 ## 📋 **Definición de Modos (Primera Fase)**
