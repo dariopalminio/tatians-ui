@@ -14,6 +14,7 @@ import { Link } from './Link';
 import { Button } from './Button';
 import { useNavigate } from 'react-router-dom';
 import { executeCtaNavigation } from './ctaNavigation';
+import img_card from '../assets/layers.jpg';
 
 export const ComponentShowcase = () => {
   const navigate = useNavigate();
@@ -49,7 +50,7 @@ export const ComponentShowcase = () => {
             </h3>
             <Card className="max-w-full shadow-sm">
               <Image
-                src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&auto=format&fit=crop&q=60"
+                src={img_card}
                 alt="Preview of a product dashboard card"
                 width="100%"
                 height={180}
