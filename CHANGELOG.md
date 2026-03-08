@@ -25,14 +25,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Demo Tokens (Feature 022)**: Eliminado el puente local de tokens (`--brand-*`, `--neutral-*`), migrando utilidades demo a consumo directo de tokens de libreria (`--ui-*`, `--ui-palette-*`).
 - **Demo Styling (Feature 022)**: Reduccion de valores hardcodeados en color/bordes/focus mediante tokens y mezclas con `color-mix(...)` para mantener coherencia con el sistema de diseno.
 - **Typography Loading (Feature 022)**: Se retiro la carga de Google Fonts en `apps/demo/index.html` para evitar dependencia externa directa en la demo; se mantienen fallbacks por tokens de tipografia.
+- **E2E Landing (Feature 022)**: Simplificados los specs `home-*` para validar render basico de secciones y CTAs (menos dependencias de copy/texto largo), reduciendo flakiness cross-browser.
+- **E2E Navigation (Feature 022)**: Estandarizado uso de `gotoWithRetry` en specs de landing para evitar carreras de arranque del web server (`NS_ERROR_CONNECTION_REFUSED` en Firefox).
 
 ### Fixed
 
 - **Demo Components (Feature 022)**: Corregido import de imagen en `apps/demo/src/components/ComponentShowcase.tsx` de `layer.jpg` a `layers.jpg`.
+- **E2E CTA (Feature 022)**: `home-cta-routing.spec.ts` ahora valida apertura externa mediante `window.open` (spy en cliente) en lugar de depender de popup real y `waitForLoadState`, mejorando estabilidad en Firefox/WebKit.
+- **E2E Menu (Feature 022)**: `menu.spec.ts` fuerza `sidebarMode=push` antes de validar visibilidad, evitando fallos por estado persistido de modo (`none/overlay/icon`).
+- **E2E Layout Scroll (Feature 022)**: `sidebar-push-open.spec.ts` actualizado para medir scroll efectivo (`window.scrollY` vs `mainContent.scrollTop`) y tolerar micro-ajustes de layout al abrir sidebar.
 
 ### Test Results
 
 - **Build (Demo)**: `cd apps/demo && pnpm build` validado en multiples iteraciones tras refactors de CSS, cambios de tipografia y ajustes de componentes.
+- **E2E Landing (Firefox)**: Suite de home reciente validada (`11 passed`).
+- **E2E Landing (Chromium)**: Suite de home reciente validada (`11 passed`).
+- **E2E Landing (WebKit)**: Suite de home reciente validada (`11 passed`).
+- **E2E Targeted Fixes**:
+  - `home-cta-routing.spec.ts` passing en Firefox + WebKit (`4 passed`).
+  - `menu.spec.ts` + `home-cta-routing.spec.ts` passing en Firefox + WebKit (`8 passed`).
+  - `sidebar-push-open.spec.ts` passing en Chromium (`11 passed`, `1 skipped`).
 
 ## [Unreleased] — 2026-03-06 — feat/021-sidebar-icon-mode
 
