@@ -74,3 +74,42 @@ apps/demo/
 ## URL local
 
 - `http://localhost:5173`
+
+## Consumo de estilos de la libreria
+
+En `src/main.tsx`, la demo importa primero los estilos de la libreria y luego estilos propios:
+
+```tsx
+import '@tatians-react-ui-lib/ui/styles.css';
+import './main.css';
+```
+
+## Personalizacion de paleta (consumidor)
+
+Hay dos casos de uso para apps consumidoras:
+
+1. Usar la paleta de la libreria sin cambios: importar solo `@tatians-react-ui-lib/ui/styles.css`.
+2. Redefinir paleta propia: importar un archivo de overrides despues de los estilos de libreria.
+
+Ejemplo:
+
+```tsx
+import '@tatians-react-ui-lib/ui/styles.css';
+import './app-brand.css';
+import './main.css';
+```
+
+Ejemplo de `app-brand.css`:
+
+```css
+:root {
+	--ui-palette-brand-500: #1d4ed8;
+	--ui-palette-brand-600: #1e40af;
+}
+
+[data-theme='dark'] {
+	--ui-palette-brand-500: #60a5fa;
+}
+```
+
+Mas detalles: `packages/ui/README.md` y `docs/architecture/css-scope.md`.

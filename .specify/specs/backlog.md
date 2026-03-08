@@ -82,3 +82,7 @@
 - [ ] **Scroll Shadow** - Indicador de scroll
 - [ ] **Spacer** - Espaciado flexible
 - [ ] **Autocomplete** - Búsqueda con sugerencias
+
+### 🔧 Aplicación Demo de Componentes
+- [x] **App Demo Base** - Aplicación react de demostración con estructura de navegación y layout base.
+- [x] **Landing Page** - Página de aterrizaje con secciones Hero, Showcase, AI, Features/Principles, CTA y Footer.

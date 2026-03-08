@@ -115,6 +115,14 @@ pnpm storybook
 
 ## 📐 Arquitectura
 
+## 📘 Guías de Estilos y Theming
+
+Para documentacion de consumo de estilos, alcance CSS y personalizacion de paleta:
+
+- `packages/ui/README.md`: guia oficial para consumidores de `@tatians-react-ui-lib/ui`.
+- `docs/architecture/css-scope.md`: reglas de alcance CSS (libreria vs demo).
+- `apps/demo/README.md`: ejemplos practicos en la app demo.
+
 ### packages/ui
 The core UI library with:
 - **Components**: Accessible, reusable React components

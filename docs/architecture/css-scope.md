@@ -63,6 +63,21 @@ Use these rules when adding CSS:
 - Prefer semantic tokens when available (`--ui-bg-*`, `--ui-fg-*`, `--ui-border-*`).
 - Use palette tokens (`--ui-palette-*`) for utility shades and visual accents.
 
+## Consumer Theming
+
+Consumer apps should follow one of these strategies:
+
+1. Use library tokens as-is by importing `@tatians-react-ui-lib/ui/styles.css` only.
+2. Override brand tokens in a local file imported after library styles.
+
+Recommended order in consumer entry files:
+
+1. `@tatians-react-ui-lib/ui/styles.css`
+2. Consumer overrides (for example `app-brand.css`)
+3. App-level demo/page styles
+
+For concrete examples, see `packages/ui/README.md`.
+
 ## PR Checklist
 
 Before merging CSS changes:
@@ -84,3 +99,8 @@ Demo:
 
 - `apps/demo/src/styles/utilities.css`
 - `apps/demo/src/styles/marketing.css`
+
+## References
+
+- `packages/ui/README.md`
+- `apps/demo/README.md`
