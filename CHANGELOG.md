@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-07 — feat/022-app-demo-landing-page
+
+### Added
+
+- **Docs (Feature 022)**: Nueva guia de alcance CSS en `docs/architecture/css-scope.md` con ownership model (`packages/ui` vs `apps/demo`), reglas de decision, checklist de PR y referencias cruzadas.
+- **Docs (Feature 022)**: Nuevo `packages/ui/README.md` con documentacion para consumidores de `@tatians-react-ui-lib/ui` incluyendo dos casos de uso de paleta:
+  - uso por defecto de tokens de libreria
+  - override de paleta/semanticos con CSS propio
+- **Docs (Feature 022)**: `apps/demo/README.md` ampliado con ejemplos de orden de imports y personalizacion de marca (`app-brand.css`).
+- **Docs (Feature 022)**: `README.md` raiz actualizado con seccion de guias de estilos/theming y enlaces a la documentacion relevante.
+
+### Changed
+
+- **Demo CSS Architecture (Feature 022)**: Refactor de `apps/demo/src/main.css` para funcionar como manifiesto de imports, separando responsabilidades en:
+  - `apps/demo/src/styles/base.css`
+  - `apps/demo/src/styles/utilities.css`
+  - `apps/demo/src/styles/marketing.css`
+- **Demo Tokens (Feature 022)**: Eliminado el puente local de tokens (`--brand-*`, `--neutral-*`), migrando utilidades demo a consumo directo de tokens de libreria (`--ui-*`, `--ui-palette-*`).
+- **Demo Styling (Feature 022)**: Reduccion de valores hardcodeados en color/bordes/focus mediante tokens y mezclas con `color-mix(...)` para mantener coherencia con el sistema de diseno.
+- **Typography Loading (Feature 022)**: Se retiro la carga de Google Fonts en `apps/demo/index.html` para evitar dependencia externa directa en la demo; se mantienen fallbacks por tokens de tipografia.
+
+### Fixed
+
+- **Demo Components (Feature 022)**: Corregido import de imagen en `apps/demo/src/components/ComponentShowcase.tsx` de `layer.jpg` a `layers.jpg`.
+
+### Test Results
+
+- **Build (Demo)**: `cd apps/demo && pnpm build` validado en multiples iteraciones tras refactors de CSS, cambios de tipografia y ajustes de componentes.
+
 ## [Unreleased] — 2026-03-06 — feat/021-sidebar-icon-mode
 
 ### Added
