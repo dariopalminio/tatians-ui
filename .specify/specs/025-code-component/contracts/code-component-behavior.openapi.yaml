@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: Code Component Behavior Contract
+  version: 0.1.0
+  description: >-
+    Contrato funcional para implementación y pruebas del componente Code.
+    Modela render inline, radio y descubrimiento en demo (no API HTTP productiva).
+servers:
+  - url: https://contract.local
+paths:
+  /components/code/render-inline:
+    post:
+      summary: Renderizar Code en contexto de texto en línea
+      operationId: renderInlineCode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeRenderRequest'
+      responses:
+        '200':
+          description: Resultado de render inline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CodeRenderResponse'
+
+  /components/code/apply-radius:
+    post:
+      summary: Aplicar variante de radius al componente Code
+      operationId: applyCodeRadius
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeRadiusRequest'
+      responses:
+        '200':
+          description: Estado visual resultante para el radius
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CodeRadiusResponse'
+
+  /demo/code/navigate:
+    post:
+      summary: Navegar a la página dedicada de Code desde el menú
+      operationId: navigateToCodeDemo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeNavigationRequest'
+      responses:
+        '200':
+          description: Resultado del flujo de descubrimiento
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CodeNavigationResponse'
+
+components:
+  schemas:
+    CodeRenderRequest:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+          description: Texto a renderizar como inline code.
+        radius:
+          type: string
+          enum: [none, sm, md, lg, full]
+          default: md
+        testId:
+          type: string
+          nullable: true
+
+    CodeRenderResponse:
+      type: object
+      required: [inlineSemantics, readableInParagraph, runtimeError]
+      properties:
+        inlineSemantics:
+          type: boolean
+          description: true cuando el root se comporta como elemento inline semántico.
+        readableInParagraph:
+          type: boolean
+        runtimeError:
+          type: boolean
+        dataTestId:
+          type: string
+
+    CodeRadiusRequest:
+      type: object
+      required: [radius]
+      properties:
+        radius:
+          type: string
+          enum: [none, sm, md, lg, full]
+
+    CodeRadiusResponse:
+      type: object
+      required: [radiusApplied, fallbackUsed]
+      properties:
+        radiusApplied:
+          type: string
+          enum: [none, sm, md, lg, full]
+        fallbackUsed:
+          type: boolean
+          description: true cuando se aplica valor por defecto.
+
+    CodeNavigationRequest:
+      type: object
+      required: [startPath, targetPath]
+      properties:
+        startPath:
+          type: string
+          example: /home
+        targetPath:
+          type: string
+          example: /code
+
+    CodeNavigationResponse:
+      type: object
+      required: [menuEntryVisible, routeResolved, clicksToReach]
+      properties:
+        menuEntryVisible:
+          type: boolean
+        routeResolved:
+          type: boolean
+        clicksToReach:
+          type: integer
+          minimum: 1
+          maximum: 2
