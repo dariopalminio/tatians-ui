@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: Topbar Sticky Solid Behavior Contract
+  version: 0.1.0
+  description: >-
+    Functional contract for sticky transparent-to-solid topbar behavior and
+    fixed visibility coordination with sidebar. This is a validation artifact,
+    not a production HTTP API.
+servers:
+  - url: https://contract.local
+paths:
+  /layout/topbar/resolve-surface-mode:
+    post:
+      summary: Resolve topbar visual mode from scroll position
+      operationId: resolveTopbarSurfaceMode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveSurfaceModeRequest'
+      responses:
+        '200':
+          description: Effective topbar visual state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveSurfaceModeResponse'
+
+  /layout/topbar/resolve-sticky-visibility:
+    post:
+      summary: Resolve sticky visibility for topbar and sidebar
+      operationId: resolveStickyVisibility
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveStickyVisibilityRequest'
+      responses:
+        '200':
+          description: Effective sticky visibility state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveStickyVisibilityResponse'
+
+  /layout/topbar/resolve-transition-stability:
+    post:
+      summary: Validate transition stability and no layout shift
+      operationId: resolveTransitionStability
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveTransitionStabilityRequest'
+      responses:
+        '200':
+          description: Transition quality result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveTransitionStabilityResponse'
+
+components:
+  schemas:
+    SurfaceMode:
+      type: string
+      enum: [transparent, solid]
+
+    ResolveSurfaceModeRequest:
+      type: object
+      required: [scrollY, thresholdPx, stickyEnabled]
+      properties:
+        scrollY:
+          type: number
+          minimum: 0
+        thresholdPx:
+          type: number
+          minimum: 0
+          maximum: 256
+          description: Input threshold in px. Values outside 0-256 are clamped to the nearest limit.
+        stickyEnabled:
+          type: boolean
+        hysteresisPx:
+          type: number
+          minimum: 0
+          nullable: true
+
+    ResolveSurfaceModeResponse:
+      type: object
+      required: [surfaceMode, isScrolled, separationVisible, legible, normalizedThresholdPx]
+      properties:
+        surfaceMode:
+          $ref: '#/components/schemas/SurfaceMode'
+        isScrolled:
+          type: boolean
+        separationVisible:
+          type: boolean
+        legible:
+          type: boolean
+        normalizedThresholdPx:
+          type: number
+          minimum: 0
+          maximum: 256
+
+    ResolveStickyVisibilityRequest:
+      type: object
+      required: [topbarSticky, sidebarStickyTop, layoutHasSidebar, sidebarMode]
+      properties:
+        topbarSticky:
+          type: boolean
+        sidebarStickyTop:
+          type: boolean
+        layoutHasSidebar:
+          type: boolean
+        sidebarMode:
+          type: string
+          enum: [push, overlay, icon, none]
+
+    ResolveStickyVisibilityResponse:
+      type: object
+      required: [topbarVisible, sidebarVisible, consistentLayering]
+      properties:
+        topbarVisible:
+          type: boolean
+        sidebarVisible:
+          type: boolean
+        consistentLayering:
+          type: boolean
+
+    ResolveTransitionStabilityRequest:
+      type: object
+      required: [fromMode, toMode, reducedMotion, topbarHeightBeforePx, topbarHeightAfterPx]
+      properties:
+        fromMode:
+          $ref: '#/components/schemas/SurfaceMode'
+        toMode:
+          $ref: '#/components/schemas/SurfaceMode'
+        reducedMotion:
+          type: boolean
+        topbarHeightBeforePx:
+          type: number
+          minimum: 0
+        topbarHeightAfterPx:
+          type: number
+          minimum: 0
+
+    ResolveTransitionStabilityResponse:
+      type: object
+      required: [heightStable, noFlicker, reducedMotionCompliant, clsScore]
+      properties:
+        heightStable:
+          type: boolean
+        noFlicker:
+          type: boolean
+        reducedMotionCompliant:
+          type: boolean
+        clsScore:
+          type: number
+          minimum: 0
+          maximum: 0.01

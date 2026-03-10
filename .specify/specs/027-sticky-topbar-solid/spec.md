@@ -61,7 +61,7 @@ Como usuario final, quiero que la transformacion de la Topbar sea suave, estable
 
 **Acceptance Scenarios**:
 
-1. **Given** el estado de la Topbar cambia por desplazamiento, **When** ocurre la transicion, **Then** el cambio visual se percibe continuo y sin saltos.
+1. **Given** el estado de la Topbar cambia por desplazamiento, **When** ocurre la transicion, **Then** el cambio visual se mantiene continuo, sin parpadeo y sin cambios de altura.
 2. **Given** el usuario se desplaza repetidamente, **When** la Topbar alterna entre estados, **Then** conserva altura estable y posicion consistente de sus elementos.
 
 ---
@@ -78,15 +78,23 @@ Como usuario final, quiero que la transformacion de la Topbar sea suave, estable
 ### Functional Requirements
 
 - **FR-001**: El sistema debe soportar una Topbar con dos estados visuales: transparente al inicio y solido durante desplazamiento.
-- **FR-002**: El cambio entre estados de Topbar debe activarse al superar un umbral de desplazamiento definido por configuracion.
-- **FR-003**: La Topbar debe permitir configuracion para permanecer fija y visible en la parte superior durante el scroll.
-- **FR-004**: El Sidebar debe poder permanecer fijo en la parte superior durante el scroll del contenido cuando el layout lo requiera.
-- **FR-005**: El cambio de estado de la Topbar debe ejecutarse con transicion visual fluida y sin saltos perceptibles.
+- **FR-002**: El cambio entre estados de Topbar debe activarse al superar un umbral de desplazamiento configurable (rango valido 0-256 px; valores fuera de rango se normalizan al limite mas cercano).
+- **FR-003**: Cuando la opcion `sticky` este activa, la Topbar debe permanecer fija y visible en la parte superior durante el scroll.
+- **FR-004**: El Sidebar debe poder permanecer fijo en la parte superior durante el scroll del contenido cuando la configuracion `stickySidebar` este activa.
+- **FR-005**: El cambio de estado de la Topbar debe ejecutarse con transicion continua entre estados.
 - **FR-006**: La Topbar debe mantener altura estable entre estados para evitar desplazamientos de contenido y cambios de posicion abruptos.
-- **FR-007**: En estado solido, la Topbar debe mejorar la legibilidad del contenido de navegacion respecto al fondo desplazado.
-- **FR-008**: En estado de desplazamiento, la Topbar debe presentar una separacion visual clara respecto al contenido subyacente.
-- **FR-009**: La configuracion de comportamiento fijo debe ser opcional y controlable por el consumidor del layout.
-- **FR-010**: El comportamiento de Topbar debe mantenerse consistente independientemente de la longitud de la pagina o velocidad de desplazamiento del usuario.
+- **FR-007**: En estado solido, la Topbar debe garantizar legibilidad del contenido de navegacion cumpliendo contraste minimo WCAG AA para texto normal (>= 4.5:1) respecto al fondo efectivo.
+- **FR-008**: En estado de desplazamiento, la Topbar debe aplicar un indicador de separacion visual verificable (borde, sombra o ambos) respecto al contenido subyacente.
+- **FR-009**: La configuracion de comportamiento fijo de Topbar y Sidebar debe ser opcional y controlable por el consumidor mediante API de props con valores por defecto documentados.
+- **FR-010**: El comportamiento de Topbar debe mantenerse consistente en escenarios de pagina corta sin scroll, pagina larga con scroll lento y pagina larga con scroll rapido, cumpliendo los estados esperados en pruebas E2E.
+
+### Non-Functional Requirements
+
+- **NFR-001 (Accessibility)**: La transicion transparente/solido debe preservar navegacion por teclado, foco visible y semantica ARIA correcta en todos los estados.
+- **NFR-002 (Performance)**: El cambio de estado por scroll debe mantener transicion estable sin parpadeo en 30 ciclos continuos de desplazamiento y con CLS <= 0.01 durante la interaccion.
+- **NFR-003 (Quality Gate)**: La cobertura minima de pruebas para Topbar/Layout afectado debe ser >= 60%.
+- **NFR-004 (Compatibility)**: La implementacion debe mantener compatibilidad con React 18.2+ y Next.js App Router.
+- **NFR-005 (Contract Conformance)**: Las pruebas unitarias y E2E deben mantenerse alineadas con `contracts/topbar-sticky-solid-behavior.openapi.yaml`.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -106,6 +114,6 @@ Como usuario final, quiero que la transformacion de la Topbar sea suave, estable
 
 - **SC-001**: El 100% de los escenarios de cambio de estado de la Topbar (inicio, desplazado y retorno) se validan correctamente.
 - **SC-002**: En el 100% de las vistas con configuracion fija activa, Topbar y Sidebar permanecen visibles durante todo el desplazamiento.
-- **SC-003**: Al menos el 90% de usuarios evaluadores reporta que la navegacion mantiene legibilidad adecuada tanto al inicio como durante scroll.
-- **SC-004**: Durante pruebas de desplazamiento continuo, no se observan saltos visuales ni cambios bruscos de posicion en la Topbar.
+- **SC-003**: El 100% de las validaciones de contraste y legibilidad en estado solido (pruebas unitarias de accesibilidad y escenarios E2E asociados) cumplen criterio WCAG AA para el contenido de navegacion.
+- **SC-004**: Durante pruebas de desplazamiento continuo, la Topbar mantiene altura estable y cumple CLS <= 0.01 en las transiciones evaluadas.
 
