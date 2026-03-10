@@ -7,19 +7,6 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-<!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
-  
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
--->
-
 ### User Story 1 - Mostrar estado de carga (Priority: P1)
 
 Como consumidor de la libreria, quiero usar un Skeleton como marcador de posicion durante la carga para que la interfaz mantenga estructura visual y reduzca la percepcion de espera.
@@ -76,7 +63,7 @@ Como equipo de producto, queremos que el Skeleton exista en la libreria comparti
 
 - **FR-001**: La libreria debe proveer un componente Skeleton disponible en su API publica para consumo externo.
 - **FR-002**: Skeleton debe exponer la propiedad `isLoaded` para controlar el estado de carga.
-- **FR-003**: Cuando `isLoaded=false`, Skeleton debe mostrar el slot `base` como estado de carga animado.
+- **FR-003**: Cuando `isLoaded=false`, Skeleton debe mostrar el slot `base` con animacion de carga visible mediante una clase CSS del componente (por ejemplo `ui-skeleton--loading`), y cuando `prefers-reduced-motion` este activo la animacion debe desactivarse manteniendo el placeholder visible.
 - **FR-004**: Cuando `isLoaded=true`, Skeleton debe detener el estado animado de carga y mostrar el slot `content` con el contenido envuelto.
 - **FR-005**: El elemento base debe incluir el atributo `data-loaded` y su valor debe reflejar el estado de `isLoaded` en cada render.
 - **FR-006**: Skeleton debe permitir envolver contenido arbitrario para representar diferentes formas de componentes esperados.
@@ -99,7 +86,7 @@ Como equipo de producto, queremos que el Skeleton exista en la libreria comparti
 
 ### Measurable Outcomes
 
-- **SC-001**: El 100% de los escenarios de aceptacion definidos para carga y revelado de contenido se validan correctamente en pruebas funcionales del componente.
+- **SC-001**: El 100% de los escenarios de aceptacion de US1 se validan en pruebas automatizadas: (a) `isLoaded=false` muestra base y oculta contenido, (b) `isLoaded=true` revela contenido y detiene estado de carga, (c) la transicion `false -> true` actualiza correctamente la UI sin error.
 - **SC-002**: En el 100% de los cambios de estado evaluados (`isLoaded=false/true`), el atributo `data-loaded` refleja el estado correcto.
 - **SC-003**: Se pueden representar al menos 3 formas de placeholder distintas (bloque, linea corta, linea larga) usando el mismo componente sin variantes adicionales.
 - **SC-004**: La aplicacion de demostracion usa Skeleton importado desde la libreria compartida en todos los ejemplos de este componente.
