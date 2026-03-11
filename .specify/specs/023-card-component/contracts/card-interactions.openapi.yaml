@@ -1,0 +1,187 @@
+openapi: 3.0.3
+info:
+  title: Card Component Interaction Contract
+  version: 0.1.0
+  description: >-
+    Contrato funcional para la implementacion y pruebas del componente Card.
+    Modela acciones de render e interaccion (no representa API HTTP productiva).
+servers:
+  - url: https://contract.local
+paths:
+  /components/card/render:
+    post:
+      summary: Renderizar Card con slots y variantes visuales
+      operationId: renderCard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardRenderRequest'
+      responses:
+        '200':
+          description: Resultado de render con slots resueltos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardRenderResponse'
+
+  /components/card/press:
+    post:
+      summary: Activar Card en modo pressable
+      operationId: pressCard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardPressRequest'
+      responses:
+        '200':
+          description: Estado luego de activacion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardInteractionResponse'
+
+  /components/card/state-transition:
+    post:
+      summary: Resolver transicion de estados interactivos
+      operationId: transitionCardState
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardStateTransitionRequest'
+      responses:
+        '200':
+          description: Atributos de estado resultantes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardInteractionResponse'
+
+components:
+  schemas:
+    CardSlotContent:
+      type: object
+      required: [header, body]
+      properties:
+        header:
+          type: string
+        body:
+          type: string
+        footer:
+          type: string
+          nullable: true
+
+    CardRenderRequest:
+      type: object
+      required: [slots]
+      properties:
+        isBlurred:
+          type: boolean
+          default: false
+        isFooterBlurred:
+          type: boolean
+          default: false
+        isPressable:
+          type: boolean
+          default: false
+        isDisabled:
+          type: boolean
+          default: false
+        slots:
+          $ref: '#/components/schemas/CardSlotContent'
+
+    CardRenderResponse:
+      type: object
+      required: [rendered, slotPresence]
+      properties:
+        rendered:
+          type: boolean
+        slotPresence:
+          type: object
+          required: [header, body, footer]
+          properties:
+            header:
+              type: boolean
+            body:
+              type: boolean
+            footer:
+              type: boolean
+        cssState:
+          $ref: '#/components/schemas/CardCssState'
+
+    CardPressRequest:
+      type: object
+      required: [isPressable, isDisabled, trigger]
+      properties:
+        isPressable:
+          type: boolean
+        isDisabled:
+          type: boolean
+        trigger:
+          type: string
+          enum: [mouse-click, enter-key, space-key]
+        hasOnPressHandler:
+          type: boolean
+          default: true
+
+    CardStateTransitionRequest:
+      type: object
+      required: [previousState, event, isDisabled]
+      properties:
+        previousState:
+          $ref: '#/components/schemas/CardCssState'
+        event:
+          type: string
+          enum:
+            - pointer-enter
+            - pointer-leave
+            - focus
+            - blur
+            - keydown-enter
+            - keydown-space
+            - keyup
+            - pointer-down
+            - pointer-up
+        isDisabled:
+          type: boolean
+
+    CardCssState:
+      type: object
+      required: [hover, focus, focusVisible, pressed, disabled]
+      properties:
+        hover:
+          type: boolean
+        focus:
+          type: boolean
+        focusVisible:
+          type: boolean
+        pressed:
+          type: boolean
+        disabled:
+          type: boolean
+
+    CardInteractionResponse:
+      type: object
+      required: [onPressFired, dataAttributes]
+      properties:
+        onPressFired:
+          type: boolean
+        dataAttributes:
+          type: object
+          required: [data-hover, data-focus, data-focus-visible, data-disabled, data-pressed]
+          properties:
+            data-hover:
+              type: boolean
+            data-focus:
+              type: boolean
+            data-focus-visible:
+              type: boolean
+            data-disabled:
+              type: boolean
+            data-pressed:
+              type: boolean

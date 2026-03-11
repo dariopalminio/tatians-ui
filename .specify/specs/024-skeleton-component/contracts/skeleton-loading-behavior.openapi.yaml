@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Skeleton Loading Behavior Contract
+  version: 0.1.0
+  description: >-
+    Contrato funcional para la implementacion y pruebas del componente Skeleton.
+    Modela comportamiento de carga/revelado y estado observable (no API HTTP productiva).
+servers:
+  - url: https://contract.local
+paths:
+  /components/skeleton/render:
+    post:
+      summary: Renderizar Skeleton con estado de carga
+      operationId: renderSkeleton
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkeletonRenderRequest'
+      responses:
+        '200':
+          description: Estado renderizado de Skeleton
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkeletonRenderResponse'
+
+  /components/skeleton/toggle-loaded:
+    post:
+      summary: Cambiar estado `isLoaded` de una instancia
+      operationId: toggleSkeletonLoaded
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkeletonToggleRequest'
+      responses:
+        '200':
+          description: Estado resultante tras transicion
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkeletonRenderResponse'
+
+components:
+  schemas:
+    SkeletonRenderRequest:
+      type: object
+      required: [isLoaded]
+      properties:
+        isLoaded:
+          type: boolean
+          default: false
+        hasChildren:
+          type: boolean
+          default: true
+        className:
+          type: string
+          nullable: true
+        testId:
+          type: string
+          nullable: true
+
+    SkeletonToggleRequest:
+      type: object
+      required: [previousLoaded, nextLoaded]
+      properties:
+        previousLoaded:
+          type: boolean
+        nextLoaded:
+          type: boolean
+
+    SkeletonRenderResponse:
+      type: object
+      required:
+        - baseVisible
+        - contentVisible
+        - dataLoaded
+      properties:
+        baseVisible:
+          type: boolean
+        contentVisible:
+          type: boolean
+        dataLoaded:
+          type: string
+          enum: ['true', 'false']
+        animationActive:
+          type: boolean
+        runtimeError:
+          type: boolean
+          description: Debe permanecer false incluso sin children.

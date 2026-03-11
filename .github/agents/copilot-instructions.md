@@ -32,9 +32,16 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (estado de UI en memoria, sin persistencia) (feat/021-sidebar-icon-mode)
 - TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4 (feat/022-app-demo-landing-page)
 - N/A (static frontend content) (feat/022-app-demo-landing-page)
+<<<<<<< HEAD
 - TypeScript 5.x, React 18.2+ + React + infraestructura existente del monorepo (sin nuevas dependencias runtime) (feat/025-code-component)
 - N/A (componente visual stateless/controlado por props) (feat/025-code-component)
 
+=======
+- TypeScript 5.x, React 18.2+ + React + libreria interna de componentes (sin nuevas dependencias runtime) (feat/023-card-component)
+- N/A (componente de UI stateless) (feat/023-card-component)
+- TypeScript 5.x, React 18.2+ + React y toolchain existente del monorepo (sin nuevas dependencias runtime) (feat/024-skeleton-component)
+- N/A (componente de UI stateless/controlado por props) (feat/024-skeleton-component)
+>>>>>>> 40614a762b4c5d6b2677f425ea81b961588e686d
 - TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
 ## Project Structure
@@ -53,7 +60,12 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
+<<<<<<< HEAD
 - feat/025-code-component: Added TypeScript 5.x, React 18.2+ + React + infraestructura existente del monorepo (sin nuevas dependencias runtime)
+=======
+
+- feat/024-skeleton-component: Added TypeScript 5.x, React 18.2+ + React y toolchain existente del monorepo (sin nuevas dependencias runtime)
+>>>>>>> 40614a762b4c5d6b2677f425ea81b961588e686d
 - feat/022-app-demo-landing-page: Added TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4
 - feat/021-sidebar-icon-mode: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED ya aprobada), CSS Variables, pnpm workspaces + Turborepo
 
