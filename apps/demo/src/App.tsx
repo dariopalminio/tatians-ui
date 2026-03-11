@@ -19,6 +19,7 @@ import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
+import { SkeletonPage } from './pages/SkeletonPage';
 import { HomePage } from './pages/HomePage';
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
           <Route path="divider" element={<DividerPage />} />
           <Route path="modal" element={<ModalPage />} />
           <Route path="alert" element={<AlertPage />} />
+          <Route path="skeleton" element={<SkeletonPage />} />
           {/* Aquí puedes agregar más rutas para nuevas páginas de componentes a medida que los desarrollas */}
         </Route>
       </Routes>

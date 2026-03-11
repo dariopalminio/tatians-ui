@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Button, SparklesIcon, ArrowRightIcon } from "@tatians-react-ui-lib/ui";
+import { Button, SparklesIcon, ArrowRightIcon, Skeleton } from "@tatians-react-ui-lib/ui";
 import { useNavigate } from 'react-router-dom';
 import { Code } from './Code';
-import { Skeleton } from './Skeleton';
 import { executeCtaNavigation } from './ctaNavigation';
 
 export const Hero = () => {
@@ -107,15 +106,9 @@ export default function App() {
               </div>
             </Code>
 
-            {/* Decorative elements */}
-            <Skeleton
-              className="absolute -top-10 -right-10 w-40 h-40 bg-brand-100 rounded-full blur-3xl opacity-50 -z-10"
-              isLoaded={isLoaded}
-            />
-            <Skeleton
-              className="absolute -bottom-10 -left-10 w-60 h-60 bg-neutral-200 rounded-full blur-3xl opacity-50 -z-10"
-              isLoaded={isLoaded}
-            />
+            {/* Decorative glow elements (static, not loading placeholders) */}
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-100 rounded-full blur-3xl opacity-50 -z-10" />
+            <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-neutral-200 rounded-full blur-3xl opacity-50 -z-10" />
           </div>
         </div>
       </div>

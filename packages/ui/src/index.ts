@@ -185,6 +185,11 @@ export {
   type MenuItemType,
 } from "./components/Menu";
 
+export {
+  Skeleton,
+  type SkeletonProps,
+} from "./components/Skeleton";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

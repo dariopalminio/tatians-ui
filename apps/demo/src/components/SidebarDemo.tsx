@@ -11,11 +11,12 @@ import {
   DividerIcon,
   EditIcon,
   HomeIcon,
+  LayersIcon,
   Menu,
   ModalIcon,
   Sidebar,
   StarIcon,
-  PaletteIcon, 
+  PaletteIcon,
   LayoutIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
@@ -34,6 +35,7 @@ const sidebarIcons = {
   divider: <DividerIcon size={16} aria-hidden="true" />,
   modal: <ModalIcon size={16} aria-hidden="true" />,
   alert: <AlertIcon size={16} aria-hidden="true" />,
+  skeleton: <LayersIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -54,6 +56,7 @@ const navItems: MenuItem[] = [
       { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
       { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',
