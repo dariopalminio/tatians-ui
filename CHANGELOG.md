@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Demo — Hero migración (Feature 024)**: `Hero.tsx` migrado para importar `Skeleton` desde `@tatians-react-ui-lib/ui` en lugar del componente local. Los elementos decorativos (sin `children`) se convirtieron en `<div>` estáticos.
+- **Skeleton — style prop (Feature 024)**: Añadido prop `style?: React.CSSProperties` a `SkeletonProps` y propagado al elemento raíz, permitiendo definir dimensiones del placeholder via estilos inline sin depender de clases CSS externas.
+- **Demo — SkeletonDemo inline styles (Feature 024)**: `SkeletonDemo.tsx` reescrito para usar estilos inline via objeto helper `sk` en lugar de clases utilitarias (`h-*`, `w-*`), que no están disponibles en el CSS hand-written de la demo.
 
 ### Removed
 

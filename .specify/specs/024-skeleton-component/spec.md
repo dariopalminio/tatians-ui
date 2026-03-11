@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/024-skeleton-component`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Implementar el componente Skeleton en la libreria moviendo el ejemplo existente de la app demo, con estado de carga mediante isLoaded, slots base/content y atributo data-loaded."
 
 ## User Scenarios & Testing *(mandatory)*
