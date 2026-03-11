@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — 2026-03-11 — feat/023-card-component
+
+### Added
+
+- **Card component (Feature 023)**: Nuevo componente `Card` en `packages/ui/src/components/Card/` con subcomponentes `CardHeader`, `CardBody` y `CardFooter` exportados desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Card — isBlurred (Feature 023)**: Prop `isBlurred` aplica `backdrop-filter: blur` al contenedor base de la tarjeta para efecto frosted-glass.
+- **Card — isFooterBlurred (Feature 023)**: Prop `isFooterBlurred` aplica blur exclusivamente al slot `CardFooter` mediante clase contextual CSS, sin afectar el body ni el header.
+- **Card — isPressable (Feature 023)**: Prop `isPressable` convierte la tarjeta en elemento interactivo (`role="button"`, `tabIndex`, navegación por teclado Enter/Space) con callback `onPress`.
+- **Card — isDisabled (Feature 023)**: Prop `isDisabled` bloquea `onPress`, aplica `aria-disabled` y expone `data-disabled="true"`.
+- **Card — data attributes de estado (Feature 023)**: El elemento base expone `data-hover`, `data-focus`, `data-focus-visible`, `data-disabled` y `data-pressed` como API pública estable para testing y estilos condicionales.
+- **Card — testId (Feature 023)**: Prop `testId` con valor por defecto `ui-card` como contrato público de `data-testid`.
+- **Card CSS (Feature 023)**: Estilos BEM en `Card.css` con clases `ui-card`, `ui-card--blurred`, `ui-card--footer-blurred`, `ui-card--pressable`, `ui-card--disabled` y slots `ui-card__header/__body/__footer`. Respeta `prefers-reduced-motion`.
+- **Card tests (Feature 023)**: 40 pruebas unitarias (Vitest) cubriendo slots, blur, pressable, estados de interacción, edge cases y accesibilidad por teclado.
+- **Card stories (Feature 023)**: Stories de Storybook con variantes Default, WithAllSlots, BodyOnly, Blurred, FooterBlurred, Pressable y PressableDisabled.
+- **Demo — CardPage (Feature 023)**: Nueva página `/card` en `apps/demo` con ruta registrada en `App.tsx` y entrada en el sidebar de navegación.
+- **Demo — CardDemo (Feature 023)**: Componente `CardDemo.tsx` con seis secciones demostrativas: estructura básica, `isBlurred`, `isFooterBlurred`, pressable con contador de presses, pressable disabled y ejemplo compuesto.
+
+### Changed
+
+- **Demo — migración Card (Feature 023)**: `AISection.tsx`, `ComponentShowcase.tsx` y `PrinciplesSection.tsx` migrados para importar `Card`, `CardHeader`, `CardBody` y `CardFooter` desde `@tatians-react-ui-lib/ui` en lugar del componente local.
+
+### Removed
+
+- **Demo — Card local (Feature 023)**: Eliminado `apps/demo/src/components/Card.tsx` (implementación local basada en Tailwind) reemplazado por el componente de librería.
+
+---
+
 ## [Unreleased] — 2026-03-07 — feat/022-app-demo-landing-page
 
 ### Added
