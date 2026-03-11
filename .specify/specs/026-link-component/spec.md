@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/026-link-component`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Implementar Link como componente polimorfico para navegacion, con variantes visuales y estados (`isExternal`, `isBlock`, `color`, `size`, `isDisabled`, `underline`) e inyeccion de router externo."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -69,7 +69,7 @@ Como consumidor de la libreria, quiero inyectar mi propio componente de router m
 
 ### Edge Cases
 
-- Que ocurre cuando Link se marca como externo pero no tiene destino valido: debe conservar estado estable y no producir error visible.
+- Que ocurre cuando Link se marca como externo pero no tiene destino valido: no debe navegar, no debe abrir nueva pestana y debe mantener render estable sin errores visibles.
 - Que ocurre cuando `isDisabled=true` y tambien se define `isExternal=true`: el estado deshabilitado debe prevalecer y evitar navegacion.
 - Que ocurre cuando `isBlock=true` se usa dentro de layouts compactos: el componente debe conservar su comportamiento de bloque sin romper el flujo general.
 - Que ocurre cuando el valor de `underline` cambia dinamicamente: el estado visual debe actualizarse de forma consistente.
@@ -89,6 +89,14 @@ Como consumidor de la libreria, quiero inyectar mi propio componente de router m
 - **FR-008**: Si no se especifica `as`, Link debe usar el comportamiento de enlace por defecto.
 - **FR-009**: La documentacion de uso del componente debe permitir su consumo mediante `import { Link } from "@tatians-react-ui-lib/ui"`.
 - **FR-010**: Link debe aceptar y renderizar `children` como contenido interno del enlace, manteniendo comportamiento interactivo y semantico del componente.
+
+### Non-Functional Requirements
+
+- **NFR-001 (Accessibility)**: Link debe cumplir WCAG 2.1 AA, incluyendo navegacion por teclado, foco visible y atributos semanticos adecuados.
+- **NFR-002 (Performance)**: El render/interaccion de Link debe cumplir un objetivo p95 <= 16ms en validacion ligera (20 interacciones en entorno Chromium local del demo).
+- **NFR-003 (Quality Gate)**: La implementacion de Link debe mantener cobertura minima de 60% en pruebas del componente.
+- **NFR-004 (Compatibility)**: Link debe ser compatible con React 18.2+ y uso en entornos Next.js App Router.
+- **NFR-005 (Contract Conformance)**: Las pruebas unitarias y E2E deben mantener conformidad con `contracts/link-component-behavior.openapi.yaml`.
 
 ### Key Entities *(include if feature involves data)*
 

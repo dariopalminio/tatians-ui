@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Card Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Base
+   ========================================================================== */
+
+.ui-card {
+  background-color: var(--ui-bg-surface-raised);
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-radius-lg);
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+/* Slots
+   ========================================================================== */
+
+.ui-card__header {
+  padding: var(--ui-space-md);
+  padding-bottom: 0;
+}
+
+.ui-card__body {
+  padding: var(--ui-space-md);
+}
+
+.ui-card__footer {
+  padding: var(--ui-space-md);
+  padding-top: 0;
+}
+
+/* Modifier — Blurred (base)
+   ========================================================================== */
+
+.ui-card--blurred {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: color-mix(in srgb, var(--ui-bg-surface-raised) 80%, transparent);
+}
+
+/* Modifier — Footer Blurred
+   Applies blur to the footer slot via parent class context.
+   ========================================================================== */
+
+.ui-card--footer-blurred .ui-card__footer {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: color-mix(in srgb, var(--ui-bg-surface-raised) 80%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+/* Modifier — Pressable
+   ========================================================================== */
+
+.ui-card--pressable {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ui-card--pressable:hover:not(.ui-card--disabled) {
+  box-shadow: var(--ui-shadow-md);
+  border-color: var(--ui-border-focus);
+}
+
+.ui-card--pressable[data-pressed="true"] {
+  box-shadow: var(--ui-shadow-sm);
+  transform: scale(0.99);
+}
+
+/* Modifier — Disabled
+   ========================================================================== */
+
+.ui-card--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Focus (keyboard navigation)
+   ========================================================================== */
+
+.ui-card--pressable:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-card {
+    transition: none;
+  }
+
+  .ui-card--pressable[data-pressed="true"] {
+    transform: none;
+  }
+}

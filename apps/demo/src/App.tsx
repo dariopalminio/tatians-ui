@@ -6,7 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LayoutPage } from './pages/LayoutPage';
 import { ThemePage } from './pages/ThemePage';
@@ -19,6 +19,10 @@ import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
+import { CardPage } from './pages/CardPage';
+import { SkeletonPage } from './pages/SkeletonPage';
+import { CodePage } from './pages/CodePage';
+import { LinkPage } from './pages/LinkPage';
 import { HomePage } from './pages/HomePage';
 
 function App() {
@@ -26,8 +30,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="layout-page" element={<LayoutPage />} />
+          <Route index element={<Navigate to="home" replace />} />
+          <Route path="home" element={<HomePage />} />
+          <Route path="layout" element={<LayoutPage />} />
           <Route path="theme" element={<ThemePage />} />
           <Route path="button" element={<ButtonPage />} />
           <Route path="button-group" element={<ButtonGroupPage />} />
@@ -38,6 +43,11 @@ function App() {
           <Route path="divider" element={<DividerPage />} />
           <Route path="modal" element={<ModalPage />} />
           <Route path="alert" element={<AlertPage />} />
+          <Route path="card" element={<CardPage />} />
+          <Route path="skeleton" element={<SkeletonPage />} />
+          <Route path="code" element={<CodePage />} />
+          <Route path="link" element={<LinkPage />} />
+
           {/* Aquí puedes agregar más rutas para nuevas páginas de componentes a medida que los desarrollas */}
         </Route>
       </Routes>

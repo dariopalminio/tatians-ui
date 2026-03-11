@@ -1,7 +1,12 @@
 import React from 'react';
-import { Card, CardHeader, CardBody, CardFooter } from './Card';
 import {
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
   Divider,
+  Link,
+  Button,
   BoxIcon,
   MessageSquareIcon,
   CheckCircle2Icon,
@@ -10,8 +15,6 @@ import {
   LayoutIcon,
 } from "@tatians-react-ui-lib/ui";
 import { Image } from './Image';
-import { Link } from './Link';
-import { Button } from "@tatians-react-ui-lib/ui";
 import { useNavigate } from 'react-router-dom';
 import { executeCtaNavigation } from './ctaNavigation';
 import img_card from '../assets/layers.jpg';

@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/023-card-component`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Quiero implementar el componente Card en la libreria, moverlo desde la demo, exponerlo en la API publica con subcomponentes, soporte de blur, modo presionable y atributos de estado."
 
 ## User Scenarios & Testing *(mandatory)*

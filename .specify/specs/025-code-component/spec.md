@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/025-code-component`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Implementar el componente Code en la libreria moviendo el ejemplo existente de la app demo, con soporte de radius y publicacion en demo mediante nueva opcion de menu y pagina dedicada."
 
 ## User Scenarios & Testing *(mandatory)*
