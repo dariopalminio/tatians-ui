@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-03-11 — feat/025-code-component
+
+### Added
+
+- **Code component (Feature 025)**: Nuevo componente `Code` en `packages/ui/src/components/Code/` exportado desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Code — modo inline (Feature 025)**: Sin `filename` ni `code`, renderiza un elemento `<code>` semántico en línea con fuente monospace, fondo diferenciado y borde configurable.
+- **Code — modo block (Feature 025)**: Con `filename` o `code`, renderiza un code window estilo macOS con header de traffic-light dots, etiqueta de filename y bloque `<pre><code>` de fondo oscuro.
+- **Code — radius (Feature 025)**: Prop `radius` (`"none" | "sm" | "md" | "lg" | "full"`, default `"md"`) controla el borde redondeado en modo inline. Valida con fallback a `"md"`.
+- **Code — filename / code (Feature 025)**: Props `filename?: string` y `code?: string` activan el modo block; pueden usarse individualmente o combinados.
+- **Code — data-radius (Feature 025)**: Atributo `data-radius` expuesto en modo inline para trazabilidad en tests.
+- **Code — testId (Feature 025)**: Prop `testId` con valor por defecto contextual: `"ui-code-inline"` (inline) o `"ui-code-block"` (block).
+- **Code CSS (Feature 025)**: Estilos BEM en `Code.css` con tokens de componente `--ui-code-bg/fg/border` para light/dark/OS; modo block con `glass-card` equivalente usando `color-mix`, `backdrop-filter` y tokens semánticos de la librería. Traffic-light dots usando `--ui-status-error/warning/success`.
+- **Code tests (Feature 025)**: 21 pruebas unitarias (Vitest) cubriendo render inline, párrafo, vacío, caracteres especiales, múltiples instancias, radius por defecto, 5 variantes de radius y fallback inválido.
+- **Code stories (Feature 025)**: Stories de Storybook: Default, InParagraph, RadiusVariants, SpecialChars, MultipleInline y Empty.
+- **Demo — CodePage (Feature 025)**: Nueva página `/code` en `apps/demo` con ruta registrada en `App.tsx` y entrada `Code` (con `Code2Icon`) en el sidebar de navegación.
+- **Demo — CodeDemo (Feature 025)**: Componente `CodeDemo.tsx` con cuatro secciones: uso en línea, variantes de radius, caracteres especiales y múltiples instancias en línea.
+
+### Changed
+
+- **Demo — Home como ruta inicial (Feature 025)**: La ruta índice `/` redirige ahora a `/home` mediante `<Navigate to="home" replace />`. La `LayoutPage` se movió a `/layout` y el sidebar actualizado para reflejar el nuevo href.
+- **Demo — migración Code (Feature 025)**: `Hero.tsx` migrado para importar `Code` desde `@tatians-react-ui-lib/ui`. El componente de librería soporta nativamente el modo block (code window) con los props `filename` y `code`, manteniendo el diseño visual existente de la página Home.
+
+### Removed
+
+- **Demo — Code local (Feature 025)**: Eliminado `apps/demo/src/components/Code.tsx` (implementación local legacy) reemplazado por el componente de librería en modo block.
+
 ## [Unreleased] — 2026-03-11 — feat/023-card-component
 
 ### Added
