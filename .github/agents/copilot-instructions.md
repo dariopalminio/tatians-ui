@@ -3,6 +3,7 @@
 Auto-generated from all feature plans. Last updated: 2026-02-13
 
 ## Active Technologies
+- TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 - [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION] (feat/005-input-component)
 - [if applicable, e.g., PostgreSQL, CoreData, files or N/A] (feat/005-input-component)
 - TypeScript 5.x (strict mode), React 18.2+ + React (peer dependency only), zero runtime dependencies (006-icon-button-components)
@@ -32,10 +33,17 @@ Auto-generated from all feature plans. Last updated: 2026-02-13
 - N/A (estado de UI en memoria, sin persistencia) (feat/021-sidebar-icon-mode)
 - TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4 (feat/022-app-demo-landing-page)
 - N/A (static frontend content) (feat/022-app-demo-landing-page)
+- TypeScript 5.x, React 18.2+ + React + libreria interna de componentes (sin nuevas dependencias runtime) (feat/023-card-component)
+- N/A (componente de UI stateless) (feat/023-card-component)
+- TypeScript 5.x, React 18.2+ + React y toolchain existente del monorepo (sin nuevas dependencias runtime) (feat/024-skeleton-component)
+- N/A (componente de UI stateless/controlado por props) (feat/024-skeleton-component)
+- TypeScript 5.x, React 18.2+ + React + infraestructura existente del monorepo (sin nuevas dependencias runtime) (feat/025-code-component)
+- N/A (componente visual stateless/controlado por props) (feat/025-code-component)
+- TypeScript 5.x, React 18.2+ + React + toolchain existente del monorepo (sin nuevas dependencias runtime) (feat/026-link-component)
+- N/A (componente de presentacion/controlado por props) (feat/026-link-component)
 - TypeScript 5.x, React 18.2+ + React + infraestructura actual del monorepo (sin nuevas dependencias runtime) (feat/027-sticky-topbar-solid)
 - N/A (comportamiento visual/controlado por props y estado derivado de scroll) (feat/027-sticky-topbar-solid)
 
-- TypeScript 5+ (Strict Mode), React 18.2+ + React (existente), sin dependencias nuevas (feat/004-theming-system-types)
 
 ## Project Structure
 
@@ -53,9 +61,9 @@ npm test; npm run lint
 TypeScript 5+ (Strict Mode), React 18.2+: Follow standard conventions
 
 ## Recent Changes
-- feat/027-sticky-topbar-solid: Added TypeScript 5.x, React 18.2+ + React + infraestructura actual del monorepo (sin nuevas dependencias runtime)
-- feat/022-app-demo-landing-page: Added TypeScript 5.x + React 18.2 + `react`, `react-dom`, `react-router-dom`, `@tatians-react-ui-lib/ui`, Vite 4
-- feat/021-sidebar-icon-mode: Added TypeScript 5.x + React 18.2 + React, focus-trap-react (excepción ZED ya aprobada), CSS Variables, pnpm workspaces + Turborepo
+
+- feat/026-link-component: Added TypeScript 5.x, React 18.2+ + React + toolchain existente del monorepo (sin nuevas dependencias runtime)
+
 
 
 <!-- MANUAL ADDITIONS START -->

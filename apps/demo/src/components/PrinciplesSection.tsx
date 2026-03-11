@@ -1,6 +1,6 @@
 import React from 'react';
 import { PRINCIPLES } from '../constants';
-import { Card, CardHeader, CardBody } from './Card';
+import { Card, CardHeader, CardBody } from '@tatians-react-ui-lib/ui';
 
 export const PrinciplesSection = () => {
   return (

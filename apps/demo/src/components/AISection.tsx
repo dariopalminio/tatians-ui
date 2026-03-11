@@ -1,6 +1,5 @@
 import React from 'react';
-import { CpuIcon, CheckCircle2Icon } from '@tatians-react-ui-lib/ui';
-import { Card } from './Card';
+import { CpuIcon, CheckCircle2Icon, Card } from '@tatians-react-ui-lib/ui';
 
 export const AISection = () => {
   return (
@@ -39,7 +38,7 @@ export const AISection = () => {
           </div>
           
           <div className="relative">
-            <Card variant="dark" className="p-8 shadow-2xl border-neutral-800">
+            <Card className="p-8 shadow-2xl bg-neutral-900 border-neutral-800 text-white">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center">
                   <CpuIcon size={16} className="text-white" />

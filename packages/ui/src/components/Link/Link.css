@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Link Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Base
+   ========================================================================== */
+
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease, opacity 150ms ease, transform 150ms ease;
+  outline: none;
+}
+
+/* Focus visible ring
+   ========================================================================== */
+
+.ui-link:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Color variants ──────────────────────────────────────────────────────── */
+
+.ui-link--color-foreground {
+  color: var(--ui-fg-default);
+}
+.ui-link--color-foreground:hover:not(.ui-link--disabled) {
+  color: var(--ui-fg-muted);
+}
+
+.ui-link--color-primary {
+  color: var(--ui-fg-link);
+}
+.ui-link--color-primary:hover:not(.ui-link--disabled) {
+  color: var(--ui-action-primary-hover);
+}
+
+.ui-link--color-secondary {
+  color: var(--ui-action-secondary);
+}
+.ui-link--color-secondary:hover:not(.ui-link--disabled) {
+  color: var(--ui-action-secondary-hover);
+}
+
+.ui-link--color-success {
+  color: var(--ui-action-success);
+}
+.ui-link--color-success:hover:not(.ui-link--disabled) {
+  color: var(--ui-action-success-hover);
+}
+
+.ui-link--color-warning {
+  color: var(--ui-action-warning);
+}
+.ui-link--color-warning:hover:not(.ui-link--disabled) {
+  color: var(--ui-action-warning-hover);
+}
+
+.ui-link--color-danger {
+  color: var(--ui-action-danger);
+}
+.ui-link--color-danger:hover:not(.ui-link--disabled) {
+  color: var(--ui-action-danger-hover);
+}
+
+/* ── Size variants ───────────────────────────────────────────────────────── */
+
+.ui-link--size-sm { font-size: 0.75rem;  line-height: 1.5; }
+.ui-link--size-md { font-size: 0.875rem; line-height: 1.5; }
+.ui-link--size-lg { font-size: 1rem;     line-height: 1.5; }
+
+/* ── Underline variants ──────────────────────────────────────────────────── */
+
+.ui-link--underline-none   { text-decoration: none; }
+.ui-link--underline-always { text-decoration: underline; }
+
+.ui-link--underline-hover:hover:not(.ui-link--disabled) {
+  text-decoration: underline;
+}
+
+.ui-link--underline-active:active:not(.ui-link--disabled) {
+  text-decoration: underline;
+}
+
+.ui-link--underline-focus:focus-visible {
+  text-decoration: underline;
+}
+
+/* ── Block modifier ──────────────────────────────────────────────────────── */
+
+.ui-link--block {
+  display: flex;
+  width: 100%;
+}
+
+.ui-link--block:hover:not(.ui-link--disabled) {
+  transform: translateX(2px);
+}
+
+/* ── Disabled modifier ───────────────────────────────────────────────────── */
+
+.ui-link--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Anchor icon slot ────────────────────────────────────────────────────── */
+
+.ui-link__anchor-icon {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-link {
+    transition: none;
+  }
+  .ui-link--block:hover:not(.ui-link--disabled) {
+    transform: none;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import "./ThemeIcon.css";
+import "./PaletteIcon.css";
 
 /**
  * Props for the PaletteIcon component.
@@ -54,14 +54,14 @@ export function PaletteIcon({
   size = 24,
   color,
   className = "",
-  testId = "theme-icon",
+  testId = "palette-icon",
   "aria-label": ariaLabel,
   ...props
 }: PaletteIconProps) {
   const sizeValue = typeof size === "number" ? `${size}px` : size;
   const strokeColor = color || "currentColor";
   const strokeWidth = "2";
-  const classNames = ["ui-theme-icon", className].filter(Boolean).join(" ");
+  const classNames = ["ui-palette-icon", className].filter(Boolean).join(" ");
 
   return (
     <svg

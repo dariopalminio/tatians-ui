@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Skeleton Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Component-level tokens
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --ui-skeleton-bg:      var(--ui-palette-neutral-200);
+  --ui-skeleton-shimmer: var(--ui-palette-neutral-100);
+}
+
+[data-theme="dark"] {
+  --ui-skeleton-bg:      var(--ui-palette-neutral-700);
+  --ui-skeleton-shimmer: var(--ui-palette-neutral-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ui-skeleton-bg:      var(--ui-palette-neutral-700);
+    --ui-skeleton-shimmer: var(--ui-palette-neutral-600);
+  }
+}
+
+/* Base
+   ========================================================================== */
+
+.ui-skeleton {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Content slot
+   ========================================================================== */
+
+.ui-skeleton__content {
+  display: contents;
+}
+
+.ui-skeleton__content--hidden {
+  opacity: 0;
+  pointer-events: none;
+  /* Use visibility instead of display:none so the element still contributes
+     to layout dimensions (preserves placeholder geometry). */
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+/* Modifier — Loading (animated placeholder)
+   ========================================================================== */
+
+.ui-skeleton--loading {
+  background: linear-gradient(
+    90deg,
+    var(--ui-skeleton-bg) 25%,
+    var(--ui-skeleton-shimmer) 50%,
+    var(--ui-skeleton-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: ui-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Shimmer keyframes
+   ========================================================================== */
+
+@keyframes ui-skeleton-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Reduced motion — replace shimmer with static placeholder
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton--loading {
+    animation: none;
+    background: var(--ui-skeleton-bg);
+  }
+}
