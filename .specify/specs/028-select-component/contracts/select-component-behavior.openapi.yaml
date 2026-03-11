@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: Select Component Behavior Contract
+  version: 0.1.0
+  description: >-
+    Functional contract for Select, SelectSection and SelectItem behavior.
+    This is a validation artifact for planning/testing, not a production HTTP API.
+servers:
+  - url: https://contract.local
+paths:
+  /select/resolve-selection:
+    post:
+      summary: Resolve effective selection after a user action
+      operationId: resolveSelection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveSelectionRequest'
+      responses:
+        '200':
+          description: Effective selection payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveSelectionResponse'
+
+  /select/reconcile-dynamic-options:
+    post:
+      summary: Reconcile selected keys when options are updated dynamically
+      operationId: reconcileDynamicOptions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconcileDynamicOptionsRequest'
+      responses:
+        '200':
+          description: Reconciled selection result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconcileDynamicOptionsResponse'
+
+  /select/resolve-open-state:
+    post:
+      summary: Resolve open state for controlled/uncontrolled usage
+      operationId: resolveOpenState
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveOpenStateRequest'
+      responses:
+        '200':
+          description: Effective open state and callback intent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolveOpenStateResponse'
+
+  /select/validate-options:
+    post:
+      summary: Validate options integrity (including duplicate keys)
+      operationId: validateOptions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateOptionsRequest'
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidateOptionsResponse'
+
+components:
+  schemas:
+    SelectionMode:
+      type: string
+      enum: [single, multiple]
+
+    SelectAction:
+      type: string
+      enum: [select, deselect, replace, clear]
+
+    ResolveSelectionRequest:
+      type: object
+      required: [selectionMode, action, incomingKey]
+      properties:
+        selectionMode:
+          $ref: '#/components/schemas/SelectionMode'
+        action:
+          $ref: '#/components/schemas/SelectAction'
+        incomingKey:
+          type: string
+        currentSingleValue:
+          type: string
+          nullable: true
+        currentMultipleValues:
+          type: array
+          items:
+            type: string
+        selectedOrder:
+          type: array
+          items:
+            type: string
+
+    ResolveSelectionResponse:
+      type: object
+      required: [selectionMode, effectiveSingleValue, effectiveMultipleValues, selectedOrder]
+      properties:
+        selectionMode:
+          $ref: '#/components/schemas/SelectionMode'
+        effectiveSingleValue:
+          type: string
+          nullable: true
+        effectiveMultipleValues:
+          type: array
+          items:
+            type: string
+          description: Empty when mode is single.
+        selectedOrder:
+          type: array
+          items:
+            type: string
+
+    ReconcileDynamicOptionsRequest:
+      type: object
+      required: [selectionMode, availableKeys]
+      properties:
+        selectionMode:
+          $ref: '#/components/schemas/SelectionMode'
+        availableKeys:
+          type: array
+          items:
+            type: string
+        currentSingleValue:
+          type: string
+          nullable: true
+        currentMultipleValues:
+          type: array
+          items:
+            type: string
+
+    ReconcileDynamicOptionsResponse:
+      type: object
+      required: [effectiveSingleValue, effectiveMultipleValues, removedKeys]
+      properties:
+        effectiveSingleValue:
+          type: string
+          nullable: true
+        effectiveMultipleValues:
+          type: array
+          items:
+            type: string
+        removedKeys:
+          type: array
+          items:
+            type: string
+
+    ResolveOpenStateRequest:
+      type: object
+      required: [isControlledOpen, currentOpen, interaction]
+      properties:
+        isControlledOpen:
+          type: boolean
+        currentOpen:
+          type: boolean
+        interaction:
+          type: string
+          enum: [trigger-click, keyboard-open, keyboard-close, outside-click, external-toggle]
+
+    ResolveOpenStateResponse:
+      type: object
+      required: [effectiveOpen, shouldEmitOnOpenChange]
+      properties:
+        effectiveOpen:
+          type: boolean
+        shouldEmitOnOpenChange:
+          type: boolean
+
+    ValidateOptionsRequest:
+      type: object
+      required: [keys]
+      properties:
+        keys:
+          type: array
+          items:
+            type: string
+
+    ValidateOptionsResponse:
+      type: object
+      required: [valid, duplicateKeys]
+      properties:
+        valid:
+          type: boolean
+        duplicateKeys:
+          type: array
+          items:
+            type: string
+        errorMode:
+          type: string
+          enum: [none, development-fail-fast]

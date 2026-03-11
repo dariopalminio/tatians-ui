@@ -87,8 +87,8 @@ function Get-HighestNumberFromBranches {
                 # Clean branch name: remove leading markers and remote prefixes
                 $cleanBranch = $branch.Trim() -replace '^\*?\s+', '' -replace '^remotes/[^/]+/', ''
                 
-                # Extract feature number if branch matches pattern ###-*
-                if ($cleanBranch -match '^(\d+)-') {
+                # Extract feature number from feat/###-* (preferred) and legacy ###-* branches.
+                if ($cleanBranch -match '^(?:feat/)?(\d+)-') {
                     $num = [int]$matches[1]
                     if ($num -gt $highest) { $highest = $num }
                 }
@@ -210,14 +210,19 @@ if ($ShortName) {
 }
 
 # Determine branch number
+$autoNextNumber = if ($hasGit) {
+    # Check existing branches on remotes + local + specs.
+    Get-NextBranchNumber -SpecsDir $specsDir
+} else {
+    # Fall back to local directory check
+    (Get-HighestNumberFromSpecs -SpecsDir $specsDir) + 1
+}
+
 if ($Number -eq 0) {
-    if ($hasGit) {
-        # Check existing branches on remotes
-        $Number = Get-NextBranchNumber -SpecsDir $specsDir
-    } else {
-        # Fall back to local directory check
-        $Number = (Get-HighestNumberFromSpecs -SpecsDir $specsDir) + 1
-    }
+    $Number = $autoNextNumber
+} elseif ($Number -lt $autoNextNumber) {
+    Write-Error "Provided -Number $Number is lower than next available global feature number $autoNextNumber. Use -Number $autoNextNumber or omit -Number."
+    exit 1
 }
 
 $featureNum = ('{0:000}' -f $Number)
