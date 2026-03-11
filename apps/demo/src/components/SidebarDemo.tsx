@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
 import {
   AlertIcon,
+  BoxIcon,
   ButtonGroupIcon,
   ButtonIcon,
   CheckboxGroupIcon,
@@ -15,7 +16,7 @@ import {
   ModalIcon,
   Sidebar,
   StarIcon,
-  PaletteIcon, 
+  PaletteIcon,
   LayoutIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
@@ -34,6 +35,7 @@ const sidebarIcons = {
   divider: <DividerIcon size={16} aria-hidden="true" />,
   modal: <ModalIcon size={16} aria-hidden="true" />,
   alert: <AlertIcon size={16} aria-hidden="true" />,
+  card: <BoxIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -54,6 +56,7 @@ const navItems: MenuItem[] = [
       { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
       { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      { key: 'card', href: '/card', label: 'Card', startContent: sidebarIcons.card },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',

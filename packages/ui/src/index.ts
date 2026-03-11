@@ -79,8 +79,6 @@ export {
   type CheckCircle2IconProps,
   MenuIcon,
   type MenuIconProps,
-  XIcon,
-  type XIconProps,
   ComponentIcon,
   type ComponentIconProps,
   MessageSquareIcon,
@@ -184,6 +182,18 @@ export {
   type MenuMode,
   type MenuItemType,
 } from "./components/Menu";
+
+export {
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  type CardProps,
+  type CardHeaderProps,
+  type CardBodyProps,
+  type CardFooterProps,
+  type CardSlotProps,
+} from "./components/Card";
 
 // Layout System (007-layout-system)
 export {

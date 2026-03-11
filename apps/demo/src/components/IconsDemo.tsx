@@ -16,6 +16,22 @@ import {
   StarIcon,
   PaletteIcon,
   TrashIcon,
+  ArrowRightIcon,
+  AccessibilityIcon,
+  BoxIcon,
+  CheckCircle2Icon,
+  Code2Icon,
+  ComponentIcon,
+  CpuIcon,
+  DiscordIcon,
+  GithubIcon,
+  GlobeIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  TerminalIcon,
+  TwitterIcon,
+  XIcon,
+  ZapIcon,
 } from "@tatians-react-ui-lib/ui";
 
 const SECTION_STYLE: React.CSSProperties = {
@@ -118,6 +134,24 @@ npx tatians-ui@latest add menu-bar-icon`}</code>
           <div style={ICON_CARD_STYLE}><CheckboxGroupIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CheckboxGroupIcon</p></div>
           <div style={ICON_CARD_STYLE}><DividerIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>DividerIcon</p></div>
           <div style={ICON_CARD_STYLE}><ModalIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ModalIcon</p></div>
+          <div style={ICON_CARD_STYLE}><AccessibilityIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>AccessibilityIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ArrowRightIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ArrowRightIcon</p></div>
+          <div style={ICON_CARD_STYLE}><BoxIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>BoxIcon</p></div>
+          <div style={ICON_CARD_STYLE}><CheckCircle2Icon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CheckCircle2Icon</p></div>
+          <div style={ICON_CARD_STYLE}><Code2Icon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>Code2Icon</p></div>
+          <div style={ICON_CARD_STYLE}><ComponentIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ComponentIcon</p></div>
+          <div style={ICON_CARD_STYLE}><CpuIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>CpuIcon</p></div>
+          <div style={ICON_CARD_STYLE}><DiscordIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>DiscordIcon</p></div>
+          <div style={ICON_CARD_STYLE}><GithubIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>GithubIcon</p></div>
+          <div style={ICON_CARD_STYLE}><GlobeIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>GlobeIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ShieldCheckIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ShieldCheckIcon</p></div>
+          <div style={ICON_CARD_STYLE}><SparklesIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>SparklesIcon</p></div>
+          <div style={ICON_CARD_STYLE}><StarIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>StarIcon</p></div>
+          <div style={ICON_CARD_STYLE}><TerminalIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>TerminalIcon</p></div>
+          <div style={ICON_CARD_STYLE}><TwitterIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>TwitterIcon</p></div>
+          <div style={ICON_CARD_STYLE}><ZapIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ZapIcon</p></div>
+
+
         </div>
       </section>
 
