@@ -2,11 +2,16 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
   resolve: {
     alias: {
-      '@tatians-react-ui-lib/ui': path.resolve(__dirname, '../../packages/ui/src'),
+      // In dev we point to source for fast iteration; in build use workspace package output.
+      ...(command === 'serve'
+        ? {
+            '@tatians-react-ui-lib/ui': path.resolve(__dirname, '../../packages/ui/src'),
+          }
+        : {}),
       // AI-friendly copiable components — source of truth for CLI templates
       '@ui-button': path.resolve(__dirname, '../../packages/cli/src/templates/button'),
     },
@@ -18,4 +23,4 @@ export default defineConfig({
       generateScopedName: '[name]__[local]__[hash:base64:5]',
     },
   },
-})
+}))

@@ -13,7 +13,7 @@ test.describe('Sidebar Overlay Mode - Basic Functionality', () => {
   test.beforeEach(async ({ page }) => {
     layoutPage = new LayoutPage(page);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await layoutPage.goto('/');
+    await layoutPage.goto('/layout-page');
     
     // Wait for layout to be ready
     await layoutPage.layout.waitFor({ state: 'visible', timeout: 10000 });

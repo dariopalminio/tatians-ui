@@ -11,7 +11,7 @@ test.describe('Home AI Section', () => {
       }
     });
 
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     const section = page.locator('#ai');
     await expect(section).toBeVisible();

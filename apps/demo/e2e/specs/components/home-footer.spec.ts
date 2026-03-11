@@ -3,7 +3,7 @@ import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Footer', () => {
   test('renders footer section and main groups', async ({ page }) => {
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
     const footer = page.getByTestId('main-footer');
 
     await expect(footer).toBeVisible();

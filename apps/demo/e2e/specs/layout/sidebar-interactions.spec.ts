@@ -10,7 +10,7 @@ test.describe('Sidebar interactions', () => {
 
   test('closes overlay mode with Escape key', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await layoutPage.goto('/');
+    await layoutPage.goto('/layout-page');
 
     const modeSelect = layoutPage.modeSelect;
     await modeSelect.selectOption('overlay');

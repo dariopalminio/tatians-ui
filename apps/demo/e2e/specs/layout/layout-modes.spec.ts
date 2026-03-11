@@ -9,7 +9,7 @@ test.describe('Layout modes', () => {
   });
 
   test('changes between supported modes and keeps base layout structure', async ({ page }) => {
-    await layoutPage.goto('/');
+    await layoutPage.goto('/layout-page');
 
     await expect(layoutPage.topbar).toBeVisible();
     await expect(layoutPage.mainContent).toBeVisible();

@@ -91,7 +91,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     items: [
       { label: 'Components', href: '/button' },
       { label: 'Theming', href: '/theme' },
-      { label: 'Layout', href: '/layout' },
+      { label: 'Layout', href: '/layout-page' },
     ],
   },
   {

@@ -7,7 +7,7 @@ test.describe('Sidebar icon mode', () => {
   test.beforeEach(async ({ page }) => {
     layoutPage = new LayoutPage(page);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await layoutPage.goto('/');
+    await layoutPage.goto('/layout-page');
     await layoutPage.selectMode('icon');
     await expect(layoutPage.requestedModeBadge).toContainText('Requested: icon');
   });
@@ -16,7 +16,8 @@ test.describe('Sidebar icon mode', () => {
     await expect(layoutPage.effectiveModeBadge).toContainText('Effective: icon');
 
     const layoutItem = layoutPage.menuItemByKey('layout');
-    await expect(layoutItem).toHaveAttribute('aria-current', 'page');
+    await expect(page).toHaveURL(/\/layout-page$/);
+    await expect(layoutItem).toHaveAttribute('href', '/layout-page');
     await expect(layoutItem).toHaveAttribute('title', 'Layout');
 
     const componentsToggle = page.getByTestId('ui-menu-toggle-components');

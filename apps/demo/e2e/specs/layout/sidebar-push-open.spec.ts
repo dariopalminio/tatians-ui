@@ -6,7 +6,7 @@ const PUSH_WIDTH_DEFAULT = 280;
 async function configurePushMode(layoutPage: LayoutPage, expectedEffectiveMode: 'push' | 'overlay' = 'push') {
   const { page } = layoutPage;
 
-  await layoutPage.goto('/');
+  await layoutPage.goto('/layout-page');
   await page.locator('#mode-select').selectOption('push');
   await expect(page.locator('#mode-select')).toHaveValue('push');
   await expect(layoutPage.layout).toHaveClass(new RegExp(`ui-app-layout--sidebar-${expectedEffectiveMode}`));

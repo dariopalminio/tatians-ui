@@ -11,7 +11,7 @@ test.describe('Sidebar - None Mode', () => {
   test.describe('@sidebar @none-mode @critical', () => {
     test('Renderizado inicial del layout modo none', async ({ page }) => {
       // Given: el layout está configurado con sidebarMode = "none"
-      await layoutPage.goto('/');
+      await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
 
       // When: el usuario carga la aplicación (ya cargada)
@@ -37,7 +37,7 @@ test.describe('Sidebar - None Mode', () => {
   test.describe('@sidebar @none-mode @critical @transition', () => {
     test('Cambio programático a modo none', async ({ page }) => {
       // Given: el layout estaba en modo "push" con sidebar abierto
-      await layoutPage.goto('/');
+      await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('push');
       await page.waitForTimeout(300);
 
@@ -93,7 +93,7 @@ test.describe('Sidebar - None Mode', () => {
   test.describe('@sidebar @none-mode @responsive', () => {
     test('Modo none en diferentes viewports', async ({ page }) => {
       // Given: el modo none está activo
-      await layoutPage.goto('/');
+      await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
       await page.waitForTimeout(300);
 
@@ -139,7 +139,7 @@ test.describe('Sidebar - None Mode', () => {
 
   test.describe('Additional None Mode Validations', () => {
     test('should not render any sidebar-related aria attributes when mode is none', async ({ page }) => {
-      await layoutPage.goto('/');
+      await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
       await page.waitForTimeout(300);
 
@@ -149,7 +149,7 @@ test.describe('Sidebar - None Mode', () => {
     });
 
     test('should maintain layout structure without sidebar in mode none', async ({ page }) => {
-      await layoutPage.goto('/');
+      await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
       await page.waitForTimeout(300);
 

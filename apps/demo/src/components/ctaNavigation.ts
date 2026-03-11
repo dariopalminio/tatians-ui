@@ -8,12 +8,12 @@ export type CtaId =
   | 'read-documentation';
 
 export type CtaTarget =
-  | { targetType: 'internal-route'; target: '/button' | '/home#components' }
+  | { targetType: 'internal-route'; target: '/button' | '/#components' }
   | { targetType: 'external-url'; target: string };
 
 const CTA_TARGETS: Record<CtaId, CtaTarget> = {
   'get-started': { targetType: 'internal-route', target: '/button' },
-  'view-components': { targetType: 'internal-route', target: '/home#components' },
+  'view-components': { targetType: 'internal-route', target: '/#components' },
   'get-started-now': { targetType: 'internal-route', target: '/button' },
   'read-documentation': { targetType: 'external-url', target: DOCUMENTATION_URL },
 };

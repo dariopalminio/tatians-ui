@@ -37,8 +37,8 @@ const sidebarIcons = {
 };
 
 const navItems: MenuItem[] = [
-  { key: 'home', href: '/home', label: 'Home', startContent: sidebarIcons.home },
-  { key: 'layout', href: '/', label: 'Layout', startContent: sidebarIcons.layout },
+  { key: 'home', href: '/', label: 'Home', startContent: sidebarIcons.home },
+  { key: 'layout', href: '/layout-page', label: 'Layout', startContent: sidebarIcons.layout },
   { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
   {
     key: 'components',
@@ -67,6 +67,10 @@ const navItems: MenuItem[] = [
 
 function pathToMenuKey(pathname: string): string {
   if (pathname === '/') {
+    return 'home';
+  }
+
+  if (pathname === '/layout-page') {
     return 'layout';
   }
 

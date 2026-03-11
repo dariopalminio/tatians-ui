@@ -2,6 +2,7 @@ import { LayoutInfoDemo } from '../components/LayoutInfoDemo';
 import { useDemoMode } from '../components/Layout';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
+import { Button } from "@tatians-react-ui-lib/ui";
 
 const SIDEBAR_MODES: { mode: SidebarMode; label: string; description: string }[] = [
   {
@@ -62,34 +63,13 @@ function ModeSelector() {
 
       {sidebarMode !== 'none' && sidebarMode !== 'icon' && (
         <>
-          <button
-            onClick={() => openSidebar()}
-            style={{
-              padding: '0.375rem 0.75rem',
-              borderRadius: 'var(--ui-radius-sm)',
-              border: '1px solid var(--ui-border-default)',
-              background: 'var(--ui-bg-surface)',
-              color: 'var(--ui-fg-default)',
-              fontSize: '0.875rem',
-              cursor: 'pointer',
-            }}
-          >
+          <Button color="secondary" testId="demo-btn-default" size="sm" onClick={() => openSidebar()}>
             ☰ Open Sidebar
-          </button>
-          <button
-            onClick={() => closeSidebar()}
-            style={{
-              padding: '0.375rem 0.75rem',
-              borderRadius: 'var(--ui-radius-sm)',
-              border: '1px solid var(--ui-border-default)',
-              background: 'var(--ui-bg-surface)',
-              color: 'var(--ui-fg-default)',
-              fontSize: '0.875rem',
-              cursor: 'pointer',
-            }}
-          >
+          </Button>
+          <Button color="secondary" testId="demo-btn-default" size="sm" onClick={() => closeSidebar()}>
             ✕ Close Sidebar
-          </button>
+          </Button>
+  
         </>
       )}
 

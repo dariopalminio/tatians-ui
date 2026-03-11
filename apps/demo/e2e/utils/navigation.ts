@@ -6,11 +6,17 @@ export async function gotoWithRetry(page: Page, path: string, attempts = 3) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
       await page.goto(path, { waitUntil: "domcontentloaded" });
-      await page.waitForLoadState("networkidle");
+      // Avoid networkidle in Vite+Playwright flows; Firefox can be flaky due to long-lived dev connections.
       await expect(page.locator("body")).toBeVisible({ timeout: 5000 });
       return;
     } catch (error) {
       lastError = error;
+
+      // If test teardown already closed browser resources, retries are no longer useful.
+      if (page.isClosed() || page.context().browser()?.isConnected() === false) {
+        throw error;
+      }
+
       if (attempt === attempts) {
         throw error;
       }

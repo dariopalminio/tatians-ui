@@ -26,8 +26,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route path="home" element={<HomePage />} />
-          <Route index element={<LayoutPage />} />
+          <Route index element={<HomePage />} />
+          <Route path="layout-page" element={<LayoutPage />} />
           <Route path="theme" element={<ThemePage />} />
           <Route path="button" element={<ButtonPage />} />
           <Route path="button-group" element={<ButtonGroupPage />} />

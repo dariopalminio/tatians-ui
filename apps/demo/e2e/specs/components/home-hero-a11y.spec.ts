@@ -4,7 +4,7 @@ import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Hero Accessibility', () => {
   test('exposes semantic landmarks and visible keyboard focus', async ({ page }) => {
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     await expect(page.getByTestId('main-topbar')).toBeVisible();
     await expect(page.getByRole('main')).toBeVisible();
@@ -18,7 +18,7 @@ test.describe('Home Hero Accessibility', () => {
   });
 
   test('has no critical accessibility violations in hero section', async ({ page }) => {
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     const results = await new AxeBuilder({ page })
       .include('#hero')

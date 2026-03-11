@@ -3,7 +3,7 @@ import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home CTA Routing', () => {
   test('routes Get Started Now to internal button page', async ({ page }) => {
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     await page.locator('[data-testid="landing-cta-get-started-now"]').click();
     await expect(page).toHaveURL(/\/button$/);
@@ -20,7 +20,7 @@ test.describe('Home CTA Routing', () => {
       }) as typeof window.open;
     });
 
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     await page.locator('[data-testid="landing-cta-read-documentation"]').click();
 

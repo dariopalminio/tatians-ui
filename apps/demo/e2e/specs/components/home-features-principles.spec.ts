@@ -3,7 +3,7 @@ import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Features and Principles', () => {
   test('renders features and principles sections', async ({ page }) => {
-    await gotoWithRetry(page, '/home');
+    await gotoWithRetry(page, '/');
 
     const featuresSection = page.locator('#features');
     await expect(featuresSection).toBeVisible();
