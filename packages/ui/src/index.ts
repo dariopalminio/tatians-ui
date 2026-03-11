@@ -195,6 +195,11 @@ export {
   type CardSlotProps,
 } from "./components/Card";
 
+export {
+  Skeleton,
+  type SkeletonProps,
+} from "./components/Skeleton";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

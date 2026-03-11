@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
 ## [Unreleased] — 2026-03-11 — feat/023-card-component
 
 ### Added
@@ -29,6 +30,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - **Demo — Card local (Feature 023)**: Eliminado `apps/demo/src/components/Card.tsx` (implementación local basada en Tailwind) reemplazado por el componente de librería.
+
+## [Unreleased] — 2026-03-11 — feat/024-skeleton-component
+
+### Added
+
+- **Skeleton component (Feature 024)**: Nuevo componente `Skeleton` en `packages/ui/src/components/Skeleton/` exportado desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Skeleton — isLoaded (Feature 024)**: Prop `isLoaded` (default `false`) controla el estado: `false` muestra el placeholder animado (slot base), `true` revela los `children` (slot content).
+- **Skeleton — data-loaded (Feature 024)**: El elemento raíz siempre expone `data-loaded="true"/"false"` como API pública estable para testing y estilos condicionales.
+- **Skeleton — testId (Feature 024)**: Prop `testId` con valor por defecto `"ui-skeleton"` como contrato de `data-testid`.
+- **Skeleton CSS (Feature 024)**: Estilos BEM en `Skeleton.css` con animación shimmer (gradiente desplazable), tokens de color adaptativos `--ui-skeleton-bg`/`--ui-skeleton-shimmer` para light y dark mode, y soporte completo de `prefers-reduced-motion` (reemplaza animación por placeholder estático).
+- **Skeleton tests (Feature 024)**: 19 pruebas unitarias (Vitest) cubriendo estado de carga, revelado de contenido, `data-loaded`, `ui-skeleton--loading`, sin children, instancias independientes y contrato de API pública.
+- **Skeleton stories (Feature 024)**: Stories de Storybook: Loading, Loaded, Shapes (bloque/línea corta/línea larga/círculo), CardPattern y NoChildren.
+- **Demo — SkeletonPage (Feature 024)**: Nueva página `/skeleton` en `apps/demo` con ruta registrada en `App.tsx` y entrada en el sidebar de navegación.
+- **Demo — SkeletonDemo (Feature 024)**: Componente `SkeletonDemo.tsx` con seis secciones: estado de carga, estado cargado, toggle controlado, auto-carga con timer (simula red real), sin children y múltiples instancias independientes.
+
+### Changed
+
+- **Demo — Hero migración (Feature 024)**: `Hero.tsx` migrado para importar `Skeleton` desde `@tatians-react-ui-lib/ui` en lugar del componente local. Los elementos decorativos (sin `children`) se convirtieron en `<div>` estáticos.
+- **Skeleton — style prop (Feature 024)**: Añadido prop `style?: React.CSSProperties` a `SkeletonProps` y propagado al elemento raíz, permitiendo definir dimensiones del placeholder via estilos inline sin depender de clases CSS externas.
+- **Demo — SkeletonDemo inline styles (Feature 024)**: `SkeletonDemo.tsx` reescrito para usar estilos inline via objeto helper `sk` en lugar de clases utilitarias (`h-*`, `w-*`), que no están disponibles en el CSS hand-written de la demo.
+
+### Removed
+
+- **Demo — Skeleton local (Feature 024)**: Eliminado `apps/demo/src/components/Skeleton.tsx` (implementación local basada en Tailwind) reemplazado por el componente de librería.
+
 
 ---
 

@@ -20,6 +20,7 @@ import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
 import { CardPage } from './pages/CardPage';
+import { SkeletonPage } from './pages/SkeletonPage';
 import { HomePage } from './pages/HomePage';
 
 function App() {
@@ -40,6 +41,8 @@ function App() {
           <Route path="modal" element={<ModalPage />} />
           <Route path="alert" element={<AlertPage />} />
           <Route path="card" element={<CardPage />} />
+          <Route path="skeleton" element={<SkeletonPage />} />
+
           {/* Aquí puedes agregar más rutas para nuevas páginas de componentes a medida que los desarrollas */}
         </Route>
       </Routes>

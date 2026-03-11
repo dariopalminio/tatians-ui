@@ -12,6 +12,7 @@ import {
   DividerIcon,
   EditIcon,
   HomeIcon,
+  LayersIcon,
   Menu,
   ModalIcon,
   Sidebar,
@@ -36,6 +37,7 @@ const sidebarIcons = {
   modal: <ModalIcon size={16} aria-hidden="true" />,
   alert: <AlertIcon size={16} aria-hidden="true" />,
   card: <BoxIcon size={16} aria-hidden="true" />,
+  skeleton: <LayersIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -57,6 +59,7 @@ const navItems: MenuItem[] = [
       { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
       { key: 'card', href: '/card', label: 'Card', startContent: sidebarIcons.card },
+      { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',
