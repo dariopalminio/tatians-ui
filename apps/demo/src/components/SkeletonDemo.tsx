@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Skeleton, Button, Divider } from '@tatians-react-ui-lib/ui';
 
-// ─── Helpers ───────────────────────────────────────────────────────────────
+// ─── Shared style helpers ───────────────────────────────────────────────────
 
 const sectionStyle: React.CSSProperties = {
   display: 'flex',
@@ -25,7 +25,18 @@ const labelStyle: React.CSSProperties = {
   letterSpacing: '0.05em',
 };
 
-// ─── Subcomponents ─────────────────────────────────────────────────────────
+// Skeleton dimension presets (inline styles — no Tailwind dependency)
+const sk = {
+  line:      (w: string | number = '100%') => ({ height: '1rem',   width: w,    borderRadius: '0.25rem' } as React.CSSProperties),
+  lineShort: (w: string | number = '60%')  => ({ height: '0.75rem', width: w,    borderRadius: '0.25rem' } as React.CSSProperties),
+  heading:   (w: string | number = '70%')  => ({ height: '1.25rem', width: w,    borderRadius: '0.25rem' } as React.CSSProperties),
+  avatar:    (size = 40)                   => ({ height: size,  width: size,  borderRadius: '50%' }       as React.CSSProperties),
+  block:     (h: number, r = '0.5rem')     => ({ height: h,     width: '100%', borderRadius: r }          as React.CSSProperties),
+  rect:      (h: number, w: number, r = '0.5rem') => ({ height: h, width: w, borderRadius: r } as React.CSSProperties),
+  circle:    (size: number)                => ({ height: size,  width: size,  borderRadius: '50%' }       as React.CSSProperties),
+};
+
+// ─── CardSkeleton sub-demo ──────────────────────────────────────────────────
 
 function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
   return (
@@ -41,13 +52,9 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
         background: 'var(--ui-bg-surface-raised)',
       }}
     >
-      {/* Avatar + name row */}
+      {/* Avatar + name */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <Skeleton
-          className="h-10 w-10 rounded-full"
-          isLoaded={isLoaded}
-          testId="sk-avatar"
-        >
+        <Skeleton style={sk.avatar(40)} isLoaded={isLoaded} testId="sk-avatar">
           <div
             style={{
               width: 40, height: 40, borderRadius: '50%',
@@ -59,33 +66,33 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
             TU
           </div>
         </Skeleton>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <Skeleton className="h-4 w-24 rounded" isLoaded={isLoaded} testId="sk-name">
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+          <Skeleton style={sk.line('6rem')} isLoaded={isLoaded} testId="sk-name">
             <p style={{ margin: 0, fontWeight: 700, fontSize: '0.875rem' }}>Tatians UI</p>
           </Skeleton>
-          <Skeleton className="h-3 w-16 rounded" isLoaded={isLoaded} testId="sk-handle">
+          <Skeleton style={sk.lineShort('4rem')} isLoaded={isLoaded} testId="sk-handle">
             <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--ui-fg-muted)' }}>@tatians</p>
           </Skeleton>
         </div>
       </div>
 
       {/* Image block */}
-      <Skeleton className="h-36 w-full rounded-lg" isLoaded={isLoaded} testId="sk-image">
+      <Skeleton style={sk.block(144, '0.5rem')} isLoaded={isLoaded} testId="sk-image">
         <div
           style={{
             height: 144,
             background: 'linear-gradient(135deg, var(--ui-bg-primary) 0%, #2BCBD4 100%)',
-            borderRadius: '8px',
+            borderRadius: '0.5rem',
           }}
         />
       </Skeleton>
 
       {/* Text lines */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-        <Skeleton className="h-4 w-full rounded" isLoaded={isLoaded} testId="sk-line-1">
+        <Skeleton style={sk.line()} isLoaded={isLoaded} testId="sk-line-1">
           <p style={{ margin: 0, fontSize: '0.875rem' }}>Make beautiful UI regardless of experience.</p>
         </Skeleton>
-        <Skeleton className="h-4 w-3/4 rounded" isLoaded={isLoaded} testId="sk-line-2">
+        <Skeleton style={sk.line('75%')} isLoaded={isLoaded} testId="sk-line-2">
           <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-fg-muted)' }}>Start building today.</p>
         </Skeleton>
       </div>
@@ -93,14 +100,12 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
   );
 }
 
-// ─── Main component ─────────────────────────────────────────────────────────
+// ─── Main demo ──────────────────────────────────────────────────────────────
 
 export function SkeletonDemo() {
-  // Controlled toggle for interactive demos
   const [isLoaded1, setIsLoaded1] = useState(false);
   const [isLoaded2, setIsLoaded2] = useState(false);
 
-  // Auto-load demo (simulates real network delay)
   const [autoLoaded, setAutoLoaded] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setAutoLoaded(true), 2500);
@@ -110,7 +115,7 @@ export function SkeletonDemo() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
 
-      {/* ── 1. isLoaded=false (loading state) ─────────────────────────── */}
+      {/* ── 1. Estado de carga — isLoaded=false ───────────────────────── */}
       <section style={sectionStyle}>
         <h2>Estado de carga — <code>isLoaded=false</code></h2>
         <p style={{ color: 'var(--ui-fg-muted)', fontSize: '0.875rem', margin: 0 }}>
@@ -122,25 +127,25 @@ export function SkeletonDemo() {
           <div>
             <p style={labelStyle}>Líneas de texto</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 240 }}>
-              <Skeleton className="h-5 w-3/4 rounded" testId="sk-title-loading" />
-              <Skeleton className="h-4 w-full rounded" testId="sk-body-1-loading" />
-              <Skeleton className="h-4 w-full rounded" testId="sk-body-2-loading" />
-              <Skeleton className="h-4 w-2/3 rounded" testId="sk-body-3-loading" />
+              <Skeleton style={sk.heading('75%')} testId="sk-title-loading" />
+              <Skeleton style={sk.line()}         testId="sk-body-1-loading" />
+              <Skeleton style={sk.line()}         testId="sk-body-2-loading" />
+              <Skeleton style={sk.line('66%')}    testId="sk-body-3-loading" />
             </div>
           </div>
 
           <div>
             <p style={labelStyle}>Bloque</p>
-            <Skeleton className="h-32 w-48 rounded-xl" testId="sk-block-loading" />
+            <Skeleton style={sk.rect(128, 192, '0.75rem')} testId="sk-block-loading" />
           </div>
 
           <div>
             <p style={labelStyle}>Avatar + etiqueta</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <Skeleton className="h-12 w-12 rounded-full" testId="sk-avatar-loading" />
+              <Skeleton style={sk.avatar(48)} testId="sk-avatar-loading" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-                <Skeleton className="h-4 w-20 rounded" testId="sk-name-loading" />
-                <Skeleton className="h-3 w-14 rounded" testId="sk-sub-loading" />
+                <Skeleton style={sk.line('5rem')}    testId="sk-name-loading" />
+                <Skeleton style={sk.lineShort('3.5rem')} testId="sk-sub-loading" />
               </div>
             </div>
           </div>
@@ -149,7 +154,7 @@ export function SkeletonDemo() {
 
       <Divider />
 
-      {/* ── 2. isLoaded=true (loaded state) ───────────────────────────── */}
+      {/* ── 2. Estado cargado — isLoaded=true ─────────────────────────── */}
       <section style={sectionStyle}>
         <h2>Estado cargado — <code>isLoaded=true</code></h2>
         <p style={{ color: 'var(--ui-fg-muted)', fontSize: '0.875rem', margin: 0 }}>
@@ -160,10 +165,10 @@ export function SkeletonDemo() {
           <div>
             <p style={labelStyle}>Contenido revelado</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 240 }}>
-              <Skeleton className="h-5 w-3/4 rounded" isLoaded testId="sk-title-loaded">
+              <Skeleton style={sk.heading('75%')} isLoaded testId="sk-title-loaded">
                 <p style={{ margin: 0, fontWeight: 700 }}>Tatians UI Library</p>
               </Skeleton>
-              <Skeleton className="h-4 w-full rounded" isLoaded testId="sk-body-loaded">
+              <Skeleton style={sk.line()} isLoaded testId="sk-body-loaded">
                 <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-fg-muted)' }}>
                   Accessible. Customizable. Fast.
                 </p>
@@ -182,7 +187,6 @@ export function SkeletonDemo() {
           Alterna <code>isLoaded</code> manualmente para observar la transición
           loading → loaded y el cambio en <code>data-loaded</code>.
         </p>
-
         <div style={rowStyle}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -205,7 +209,7 @@ export function SkeletonDemo() {
 
       <Divider />
 
-      {/* ── 4. Auto-load (simula red real) ────────────────────────────── */}
+      {/* ── 4. Auto-carga (simula red real) ───────────────────────────── */}
       <section style={sectionStyle}>
         <h2>Auto-carga (simula red real)</h2>
         <p style={{ color: 'var(--ui-fg-muted)', fontSize: '0.875rem', margin: 0 }}>
@@ -229,11 +233,24 @@ export function SkeletonDemo() {
         <div style={rowStyle}>
           <div>
             <p style={labelStyle}>Rectángulo</p>
-            <Skeleton className="h-20 w-48 rounded-lg" testId="sk-no-children-rect" />
+            <Skeleton
+              style={sk.rect(80, 192, '0.5rem')}
+              testId="sk-no-children-rect"
+            />
           </div>
           <div>
             <p style={labelStyle}>Círculo</p>
-            <Skeleton className="h-16 w-16 rounded-full" testId="sk-no-children-circle" />
+            <Skeleton
+              style={sk.circle(64)}
+              testId="sk-no-children-circle"
+            />
+          </div>
+          <div>
+            <p style={labelStyle}>Línea larga</p>
+            <Skeleton
+              style={{ height: '1rem', width: '16rem', borderRadius: '0.25rem' }}
+              testId="sk-no-children-line"
+            />
           </div>
         </div>
       </section>
@@ -265,14 +282,14 @@ export function SkeletonDemo() {
           ].map(({ loaded, testId, label, text }) => (
             <div key={testId} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: 180 }}>
               <p style={labelStyle}>{label}</p>
-              <Skeleton className="h-4 w-full rounded" isLoaded={loaded} testId={testId}>
+              <Skeleton style={sk.line()} isLoaded={loaded} testId={testId}>
                 <p style={{ margin: 0, fontSize: '0.875rem' }}>{text}</p>
               </Skeleton>
-              <Skeleton className="h-3 w-3/4 rounded" isLoaded={loaded}>
+              <Skeleton style={sk.lineShort('75%')} isLoaded={loaded}>
                 <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--ui-fg-muted)' }}>Subtítulo</p>
               </Skeleton>
-              <Skeleton className="h-16 w-full rounded-lg" isLoaded={loaded}>
-                <div style={{ height: 64, background: 'var(--ui-bg-muted)', borderRadius: 8 }} />
+              <Skeleton style={sk.block(64, '0.5rem')} isLoaded={loaded}>
+                <div style={{ height: 64, background: 'var(--ui-bg-muted)', borderRadius: '0.5rem' }} />
               </Skeleton>
             </div>
           ))}

@@ -16,9 +16,14 @@ export interface SkeletonProps {
   testId?: string;
   /**
    * Additional CSS classes applied to the root element.
-   * Use this to set the shape (width, height, border-radius) of the placeholder.
    */
   className?: string;
+  /**
+   * Inline styles applied to the root element.
+   * Use this to set the shape (width, height, border-radius) of the placeholder
+   * when the consuming app does not provide matching utility classes.
+   */
+  style?: React.CSSProperties;
   /**
    * Content to reveal when `isLoaded` becomes `true`.
    * While loading, this content is hidden but preserves the layout geometry.
@@ -50,6 +55,7 @@ export function Skeleton({
   isLoaded = false,
   testId = "ui-skeleton",
   className = "",
+  style,
   children,
 }: SkeletonProps) {
   const classNames = [
@@ -63,6 +69,7 @@ export function Skeleton({
   return (
     <div
       className={classNames}
+      style={style}
       data-loaded={isLoaded ? "true" : "false"}
       data-testid={testId}
     >
