@@ -5,6 +5,114 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## [Unreleased] — 2026-03-11 — feat/026-link-component
+
+### Added
+
+- **Link component (Feature 026)**: Nuevo componente `Link` en `packages/ui/src/components/Link/` exportado desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Link — polimorfismo con `as` (Feature 026)**: Prop `as?: React.ElementType` permite inyectar cualquier componente de navegación (p.ej. `Link` de React Router, `next/link`) sin perder estilos ni variantes. Por defecto renderiza `<a>`.
+- **Link — color (Feature 026)**: Seis variantes semánticas (`"foreground" | "primary" | "secondary" | "success" | "warning" | "danger"`, default `"primary"`) mapeadas a tokens CSS semánticos de la librería.
+- **Link — size (Feature 026)**: Tres tamaños (`"sm" | "md" | "lg"`, default `"md"`) que ajustan el `font-size` del enlace.
+- **Link — underline (Feature 026)**: Cinco modos de subrayado (`"none" | "hover" | "always" | "active" | "focus"`, default `"hover"`) implementados con CSS puro sin JavaScript.
+- **Link — isExternal (Feature 026)**: Prop `isExternal` añade `target="_blank"` y `rel="noopener noreferrer"` automáticamente. Ignorada si `href` está ausente o `isDisabled` es `true`.
+- **Link — isDisabled (Feature 026)**: Prop `isDisabled` elimina `href`, aplica `aria-disabled="true"`, `tabIndex={-1}` y bloquea el handler de `onClick`. Tiene precedencia sobre `isExternal`.
+- **Link — isBlock (Feature 026)**: Prop `isBlock` convierte el enlace en elemento de bloque con efecto de desplazamiento horizontal sutil en hover.
+- **Link — showAnchorIcon (Feature 026)**: Prop `showAnchorIcon` muestra un icono de flecha diagonal inline para indicar enlaces externos.
+- **Link — testId (Feature 026)**: Prop `testId` con valor por defecto `"ui-link"` como contrato público de `data-testid`.
+- **Link CSS (Feature 026)**: Estilos BEM en `Link.css` con clases `ui-link`, `ui-link--color-{color}`, `ui-link--size-{size}`, `ui-link--underline-{mode}`, `ui-link--block`, `ui-link--disabled` y `ui-link__anchor-icon`. Tokens semánticos `--ui-fg-link`, `--ui-action-primary-hover`, `--ui-status-*`. Respeta `prefers-reduced-motion`.
+- **Link tests (Feature 026)**: 47 pruebas unitarias (Vitest) cubriendo render semántico, testId, `as` nativo, children, href, vacío, foco por teclado, onClick, múltiples instancias, 6 variantes de color, 3 tamaños, 5 modos underline, `isExternal` (válido/sin href/con disabled), `isDisabled` (clase/aria/data/href/tabIndex/onClick/precedencia), `isBlock`, `showAnchorIcon` y polimorfismo (a/span/button/componente custom).
+- **Link stories (Feature 026)**: Stories de Storybook: Default, External, Colors, Sizes, UnderlineModes, Block, Disabled, PolymorphicHost y InParagraph.
+- **Demo — LinkPage (Feature 026)**: Nueva página `/link` en `apps/demo` con ruta registrada en `App.tsx` y entrada `Link` (con `GlobeIcon`) en el sidebar de navegación.
+- **Demo — LinkDemo (Feature 026)**: Componente `LinkDemo.tsx` con ocho secciones: uso básico, variantes de color, variantes de tamaño, modos de underline (con toggle dinámico en tiempo real), `isExternal`, `isDisabled`, `isBlock` y polimorfismo con prop `as`.
+- **E2E — link.spec.ts (Feature 026)**: 17 tests de Playwright cubriendo render semántico, clases BEM, colores, tamaños, underline, `isExternal`, `isDisabled`, `isBlock`, polimorfismo y navegación desde el sidebar.
+
+### Changed
+
+- **Demo — migración Link (Feature 026)**: `ComponentShowcase.tsx` migrado para importar `Link` y `Button` desde `@tatians-react-ui-lib/ui` en lugar del componente local.
+
+### Removed
+
+- **Demo — Link local (Feature 026)**: Eliminado `apps/demo/src/components/Link.tsx` (implementación local legacy) reemplazado por el componente de librería.
+
+## [Unreleased] — 2026-03-11 — feat/025-code-component
+
+### Added
+
+- **Code component (Feature 025)**: Nuevo componente `Code` en `packages/ui/src/components/Code/` exportado desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Code — modo inline (Feature 025)**: Sin `filename` ni `code`, renderiza un elemento `<code>` semántico en línea con fuente monospace, fondo diferenciado y borde configurable.
+- **Code — modo block (Feature 025)**: Con `filename` o `code`, renderiza un code window estilo macOS con header de traffic-light dots, etiqueta de filename y bloque `<pre><code>` de fondo oscuro.
+- **Code — radius (Feature 025)**: Prop `radius` (`"none" | "sm" | "md" | "lg" | "full"`, default `"md"`) controla el borde redondeado en modo inline. Valida con fallback a `"md"`.
+- **Code — filename / code (Feature 025)**: Props `filename?: string` y `code?: string` activan el modo block; pueden usarse individualmente o combinados.
+- **Code — data-radius (Feature 025)**: Atributo `data-radius` expuesto en modo inline para trazabilidad en tests.
+- **Code — testId (Feature 025)**: Prop `testId` con valor por defecto contextual: `"ui-code-inline"` (inline) o `"ui-code-block"` (block).
+- **Code CSS (Feature 025)**: Estilos BEM en `Code.css` con tokens de componente `--ui-code-bg/fg/border` para light/dark/OS; modo block con `glass-card` equivalente usando `color-mix`, `backdrop-filter` y tokens semánticos de la librería. Traffic-light dots usando `--ui-status-error/warning/success`.
+- **Code tests (Feature 025)**: 21 pruebas unitarias (Vitest) cubriendo render inline, párrafo, vacío, caracteres especiales, múltiples instancias, radius por defecto, 5 variantes de radius y fallback inválido.
+- **Code stories (Feature 025)**: Stories de Storybook: Default, InParagraph, RadiusVariants, SpecialChars, MultipleInline y Empty.
+- **Demo — CodePage (Feature 025)**: Nueva página `/code` en `apps/demo` con ruta registrada en `App.tsx` y entrada `Code` (con `Code2Icon`) en el sidebar de navegación.
+- **Demo — CodeDemo (Feature 025)**: Componente `CodeDemo.tsx` con cuatro secciones: uso en línea, variantes de radius, caracteres especiales y múltiples instancias en línea.
+
+### Changed
+
+- **Demo — Home como ruta inicial (Feature 025)**: La ruta índice `/` redirige ahora a `/home` mediante `<Navigate to="home" replace />`. La `LayoutPage` se movió a `/layout` y el sidebar actualizado para reflejar el nuevo href.
+- **Demo — migración Code (Feature 025)**: `Hero.tsx` migrado para importar `Code` desde `@tatians-react-ui-lib/ui`. El componente de librería soporta nativamente el modo block (code window) con los props `filename` y `code`, manteniendo el diseño visual existente de la página Home.
+
+### Removed
+
+- **Demo — Code local (Feature 025)**: Eliminado `apps/demo/src/components/Code.tsx` (implementación local legacy) reemplazado por el componente de librería en modo block.
+
+## [Unreleased] — 2026-03-11 — feat/023-card-component
+
+### Added
+
+- **Card component (Feature 023)**: Nuevo componente `Card` en `packages/ui/src/components/Card/` con subcomponentes `CardHeader`, `CardBody` y `CardFooter` exportados desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Card — isBlurred (Feature 023)**: Prop `isBlurred` aplica `backdrop-filter: blur` al contenedor base de la tarjeta para efecto frosted-glass.
+- **Card — isFooterBlurred (Feature 023)**: Prop `isFooterBlurred` aplica blur exclusivamente al slot `CardFooter` mediante clase contextual CSS, sin afectar el body ni el header.
+- **Card — isPressable (Feature 023)**: Prop `isPressable` convierte la tarjeta en elemento interactivo (`role="button"`, `tabIndex`, navegación por teclado Enter/Space) con callback `onPress`.
+- **Card — isDisabled (Feature 023)**: Prop `isDisabled` bloquea `onPress`, aplica `aria-disabled` y expone `data-disabled="true"`.
+- **Card — data attributes de estado (Feature 023)**: El elemento base expone `data-hover`, `data-focus`, `data-focus-visible`, `data-disabled` y `data-pressed` como API pública estable para testing y estilos condicionales.
+- **Card — testId (Feature 023)**: Prop `testId` con valor por defecto `ui-card` como contrato público de `data-testid`.
+- **Card CSS (Feature 023)**: Estilos BEM en `Card.css` con clases `ui-card`, `ui-card--blurred`, `ui-card--footer-blurred`, `ui-card--pressable`, `ui-card--disabled` y slots `ui-card__header/__body/__footer`. Respeta `prefers-reduced-motion`.
+- **Card tests (Feature 023)**: 40 pruebas unitarias (Vitest) cubriendo slots, blur, pressable, estados de interacción, edge cases y accesibilidad por teclado.
+- **Card stories (Feature 023)**: Stories de Storybook con variantes Default, WithAllSlots, BodyOnly, Blurred, FooterBlurred, Pressable y PressableDisabled.
+- **Demo — CardPage (Feature 023)**: Nueva página `/card` en `apps/demo` con ruta registrada en `App.tsx` y entrada en el sidebar de navegación.
+- **Demo — CardDemo (Feature 023)**: Componente `CardDemo.tsx` con seis secciones demostrativas: estructura básica, `isBlurred`, `isFooterBlurred`, pressable con contador de presses, pressable disabled y ejemplo compuesto.
+
+### Changed
+
+- **Demo — migración Card (Feature 023)**: `AISection.tsx`, `ComponentShowcase.tsx` y `PrinciplesSection.tsx` migrados para importar `Card`, `CardHeader`, `CardBody` y `CardFooter` desde `@tatians-react-ui-lib/ui` en lugar del componente local.
+
+### Removed
+
+- **Demo — Card local (Feature 023)**: Eliminado `apps/demo/src/components/Card.tsx` (implementación local basada en Tailwind) reemplazado por el componente de librería.
+
+## [Unreleased] — 2026-03-11 — feat/024-skeleton-component
+
+### Added
+
+- **Skeleton component (Feature 024)**: Nuevo componente `Skeleton` en `packages/ui/src/components/Skeleton/` exportado desde la API pública de `@tatians-react-ui-lib/ui`.
+- **Skeleton — isLoaded (Feature 024)**: Prop `isLoaded` (default `false`) controla el estado: `false` muestra el placeholder animado (slot base), `true` revela los `children` (slot content).
+- **Skeleton — data-loaded (Feature 024)**: El elemento raíz siempre expone `data-loaded="true"/"false"` como API pública estable para testing y estilos condicionales.
+- **Skeleton — testId (Feature 024)**: Prop `testId` con valor por defecto `"ui-skeleton"` como contrato de `data-testid`.
+- **Skeleton CSS (Feature 024)**: Estilos BEM en `Skeleton.css` con animación shimmer (gradiente desplazable), tokens de color adaptativos `--ui-skeleton-bg`/`--ui-skeleton-shimmer` para light y dark mode, y soporte completo de `prefers-reduced-motion` (reemplaza animación por placeholder estático).
+- **Skeleton tests (Feature 024)**: 19 pruebas unitarias (Vitest) cubriendo estado de carga, revelado de contenido, `data-loaded`, `ui-skeleton--loading`, sin children, instancias independientes y contrato de API pública.
+- **Skeleton stories (Feature 024)**: Stories de Storybook: Loading, Loaded, Shapes (bloque/línea corta/línea larga/círculo), CardPattern y NoChildren.
+- **Demo — SkeletonPage (Feature 024)**: Nueva página `/skeleton` en `apps/demo` con ruta registrada en `App.tsx` y entrada en el sidebar de navegación.
+- **Demo — SkeletonDemo (Feature 024)**: Componente `SkeletonDemo.tsx` con seis secciones: estado de carga, estado cargado, toggle controlado, auto-carga con timer (simula red real), sin children y múltiples instancias independientes.
+
+### Changed
+
+- **Demo — Hero migración (Feature 024)**: `Hero.tsx` migrado para importar `Skeleton` desde `@tatians-react-ui-lib/ui` en lugar del componente local. Los elementos decorativos (sin `children`) se convirtieron en `<div>` estáticos.
+- **Skeleton — style prop (Feature 024)**: Añadido prop `style?: React.CSSProperties` a `SkeletonProps` y propagado al elemento raíz, permitiendo definir dimensiones del placeholder via estilos inline sin depender de clases CSS externas.
+- **Demo — SkeletonDemo inline styles (Feature 024)**: `SkeletonDemo.tsx` reescrito para usar estilos inline via objeto helper `sk` en lugar de clases utilitarias (`h-*`, `w-*`), que no están disponibles en el CSS hand-written de la demo.
+
+### Removed
+
+- **Demo — Skeleton local (Feature 024)**: Eliminado `apps/demo/src/components/Skeleton.tsx` (implementación local basada en Tailwind) reemplazado por el componente de librería.
+
+
+---
+
 ## [Unreleased] — 2026-03-07 — feat/022-app-demo-landing-page
 
 ### Added

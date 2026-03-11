@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/026-link-component`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Implementar Link como componente polimorfico para navegacion, con variantes visuales y estados (`isExternal`, `isBlock`, `color`, `size`, `isDisabled`, `underline`) e inyeccion de router externo."
 
 ## User Scenarios & Testing *(mandatory)*

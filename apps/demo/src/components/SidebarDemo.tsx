@@ -3,19 +3,23 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
 import {
   AlertIcon,
+  BoxIcon,
   ButtonGroupIcon,
   ButtonIcon,
   CheckboxGroupIcon,
   CheckboxIcon,
+  Code2Icon,
   ComponentsIcon,
   DividerIcon,
   EditIcon,
+  GlobeIcon,
   HomeIcon,
+  LayersIcon,
   Menu,
   ModalIcon,
   Sidebar,
   StarIcon,
-  PaletteIcon, 
+  PaletteIcon,
   LayoutIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
@@ -34,11 +38,15 @@ const sidebarIcons = {
   divider: <DividerIcon size={16} aria-hidden="true" />,
   modal: <ModalIcon size={16} aria-hidden="true" />,
   alert: <AlertIcon size={16} aria-hidden="true" />,
+  card: <BoxIcon size={16} aria-hidden="true" />,
+  skeleton: <LayersIcon size={16} aria-hidden="true" />,
+  code: <Code2Icon size={16} aria-hidden="true" />,
+  link: <GlobeIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
   { key: 'home', href: '/home', label: 'Home', startContent: sidebarIcons.home },
-  { key: 'layout', href: '/', label: 'Layout', startContent: sidebarIcons.layout },
+  { key: 'layout', href: '/layout', label: 'Layout', startContent: sidebarIcons.layout },
   { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
   {
     key: 'components',
@@ -54,6 +62,10 @@ const navItems: MenuItem[] = [
       { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
       { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      { key: 'card', href: '/card', label: 'Card', startContent: sidebarIcons.card },
+      { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
+      { key: 'code', href: '/code', label: 'Code', startContent: sidebarIcons.code },
+      { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',
@@ -66,11 +78,7 @@ const navItems: MenuItem[] = [
 ];
 
 function pathToMenuKey(pathname: string): string {
-  if (pathname === '/') {
-    return 'layout';
-  }
-
-  return pathname.replace(/^\//, '');
+  return pathname.replace(/^\//, '') || 'home';
 }
 
 export function SidebarDemo() {
