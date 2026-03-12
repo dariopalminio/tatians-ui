@@ -44,20 +44,28 @@ export class TopbarPage {
     });
   }
 
-  /** Scroll the window by a given number of pixels */
+  /** Scroll the inner scroll container by a given number of pixels */
   async scrollBy(px: number) {
-    await this.page.evaluate((amount) => window.scrollBy(0, amount), px);
+    await this.page.evaluate((amount) => {
+      const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
+      if (el) el.scrollTop += amount;
+      else window.scrollBy(0, amount);
+    }, px);
     // Allow React state update and CSS transition to settle
-    await this.page.waitForTimeout(300);
+    await this.page.waitForTimeout(350);
   }
 
-  /** Scroll the window to an absolute Y position */
+  /** Scroll the inner scroll container to an absolute Y position */
   async scrollTo(px: number) {
-    await this.page.evaluate((amount) => window.scrollTo(0, amount), px);
-    await this.page.waitForTimeout(300);
+    await this.page.evaluate((amount) => {
+      const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
+      if (el) el.scrollTop = amount;
+      else window.scrollTo(0, amount);
+    }, px);
+    await this.page.waitForTimeout(350);
   }
 
-  /** Scroll back to top of page */
+  /** Scroll back to top of inner scroll container */
   async scrollToTop() {
     await this.scrollTo(0);
   }

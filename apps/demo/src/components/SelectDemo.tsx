@@ -192,6 +192,20 @@ function ControlledOpenExample() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
+      {/*
+        Button is placed ABOVE the Select so the listbox (which opens downward via
+        position:absolute below the trigger) never covers it.
+        stopPropagation prevents the Select's document-level outside-click listener
+        from closing the dropdown immediately after this button opens it.
+      */}
+      <button
+        style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--ui-border-default)', cursor: 'pointer', alignSelf: 'flex-start', background: 'var(--ui-bg-surface)', color: 'var(--ui-fg-default)' }}
+        onClick={(e) => { e.stopPropagation(); setIsOpen((v) => !v); }}
+        data-testid="demo-external-open-toggle"
+      >
+        {isOpen ? 'Close dropdown' : 'Open dropdown externally'}
+      </button>
+
       <Select
         label="Priority (controlled open)"
         variant="bordered"
@@ -205,14 +219,6 @@ function ControlledOpenExample() {
         <SelectItem key="high">High</SelectItem>
         <SelectItem key="critical">Critical</SelectItem>
       </Select>
-
-      <button
-        style={{ padding: '6px 14px', borderRadius: 6, border: '1px solid var(--ui-border-default)', cursor: 'pointer', alignSelf: 'flex-start', background: 'var(--ui-bg-surface)', color: 'var(--ui-fg-default)' }}
-        onClick={() => setIsOpen((v) => !v)}
-        data-testid="demo-external-open-toggle"
-      >
-        {isOpen ? 'Close dropdown' : 'Open dropdown externally'}
-      </button>
     </div>
   );
 }

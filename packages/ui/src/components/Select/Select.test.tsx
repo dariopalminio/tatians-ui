@@ -98,7 +98,7 @@ describe("Select – single selection (US1)", () => {
     renderSimpleSelect();
     await userEvent.click(getTrigger());
     expect(getListbox()).toBeInTheDocument();
-    fireEvent.mouseDown(document.body);
+    fireEvent.click(document.body);
     expect(queryListbox()).toBeNull();
   });
 });

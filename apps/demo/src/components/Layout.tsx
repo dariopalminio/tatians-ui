@@ -136,6 +136,7 @@ function LayoutContent() {
         */}
         <div
           ref={scrollAreaRef}
+          data-testid="main-scroll-area"
           style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}
         >
           <div id="main-content" tabIndex={-1}>

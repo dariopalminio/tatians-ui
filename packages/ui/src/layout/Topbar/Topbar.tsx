@@ -207,6 +207,7 @@ export function Topbar({
 
   return (
     <header
+      role="banner"
       className={classes}
       style={customStyles}
       data-testid={testId || defaultTestId}

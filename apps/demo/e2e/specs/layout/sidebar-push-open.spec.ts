@@ -52,12 +52,17 @@ async function xOf(locator: Locator) {
 }
 
 async function effectiveVerticalScroll(page: import('@playwright/test').Page, content: Locator) {
-  const [windowScroll, contentScroll] = await Promise.all([
+  const [windowScroll, contentScroll, scrollAreaScroll] = await Promise.all([
     page.evaluate(() => window.scrollY),
     content.evaluate((node) => (node as HTMLElement).scrollTop),
+    // main-scroll-area is the actual overflow container since Feature 027 restructured Layout
+    page.evaluate(() => {
+      const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
+      return el ? el.scrollTop : 0;
+    }),
   ]);
 
-  return Math.max(windowScroll, contentScroll);
+  return Math.max(windowScroll, contentScroll, scrollAreaScroll);
 }
 
 test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', () => {
@@ -120,6 +125,11 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     await page.evaluate(() => window.scrollTo({ top: 420, behavior: 'auto' }));
     await mainContent.evaluate((node) => {
       (node as HTMLElement).scrollTo({ top: 420, behavior: 'auto' });
+    });
+    // Also scroll the actual scroll container (main-scroll-area, added in Feature 027)
+    await page.evaluate(() => {
+      const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
+      if (el) el.scrollTop = 420;
     });
 
     await expect

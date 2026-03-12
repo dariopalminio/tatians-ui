@@ -17,11 +17,14 @@ export class LayoutPage {
   readonly requestedModeBadge: Locator;
   readonly effectiveModeBadge: Locator;
 
+  readonly scrollArea: Locator;
+
   constructor(page: Page) {
     this.page = page;
     this.layout = page.getByTestId("demo-layout");
     this.leftSidebar = page.getByTestId("main-left-sidebar");
     this.mainContent = page.getByTestId("main-content");
+    this.scrollArea = page.getByTestId("main-scroll-area");
     this.topbar = page.getByTestId("main-topbar");
     this.footer = page.getByTestId("main-footer");
     this.modeSelect = page.locator("#mode-select");

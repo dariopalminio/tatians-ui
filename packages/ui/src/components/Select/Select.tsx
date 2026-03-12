@@ -305,7 +305,11 @@ export function Select({
     else openDropdown("pointer");
   }, [isOpen, openDropdown, closeDropdown]);
 
-  // Close on outside click
+  // Close on outside click.
+  // Use "click" (not "mousedown") so that the trigger/external button's React onClick
+  // fires first (via React's event delegation on the root), updating state before
+  // this document listener runs. With "mousedown", the document listener fires before
+  // onClick, causing the toggle button to invert its own state change.
   useEffect(() => {
     if (!isOpen) return;
 
@@ -319,8 +323,25 @@ export function Select({
       }
     }
 
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("click", handleOutsideClick);
+    return () => document.removeEventListener("click", handleOutsideClick);
+  }, [isOpen, closeDropdown]);
+
+  // Close on Escape — document-level so it works regardless of which element
+  // has focus. WebKit does not focus <button> on click, so the trigger's onKeyDown
+  // won't fire after a pointer-click open; this handler covers that gap.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDropdown();
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
   }, [isOpen, closeDropdown]);
 
   // ── Focused option index (keyboard nav) ───────────────────────────────────

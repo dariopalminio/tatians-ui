@@ -96,9 +96,13 @@ test.describe("Select Component (library)", () => {
     const trigger = page.getByTestId("demo-select-dynamic").getByRole("combobox");
     await trigger.click();
     // Default 3 options
-    const listbox = page.getByRole("listbox");
+    const listbox = page.getByTestId("demo-select-dynamic").getByRole("listbox");
     await expect(listbox.getByRole("option")).toHaveCount(3);
+
+    // Close listbox before clicking the external count button.
+    // Use Escape (now handled via document-level keydown in Select) or click trigger.
     await page.keyboard.press("Escape");
+    await expect(listbox).not.toBeVisible();
 
     // Load 5 options
     await page.getByRole("button", { name: "5 options" }).click();
@@ -118,17 +122,17 @@ test.describe("Select Component (library)", () => {
   // ---------------------------------------------------------------------------
 
   test("reflects externally set value in trigger", async ({ page }) => {
-    // Click "active" button
-    await page.getByRole("button", { name: "active" }).click();
+    // Click "active" button — use exact to avoid matching "inactive"
+    await page.getByRole("button", { name: "active", exact: true }).click();
     const trigger = page.getByTestId("demo-select-controlled").getByRole("combobox");
     await expect(trigger).toHaveText("Active");
   });
 
   test("updates trigger when external control changes value", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-controlled").getByRole("combobox");
-    await page.getByRole("button", { name: "active" }).click();
+    await page.getByRole("button", { name: "active", exact: true }).click();
     await expect(trigger).toHaveText("Active");
-    await page.getByRole("button", { name: "inactive" }).click();
+    await page.getByRole("button", { name: "inactive", exact: true }).click();
     await expect(trigger).toHaveText("Inactive");
   });
 
@@ -138,15 +142,18 @@ test.describe("Select Component (library)", () => {
 
   test("opens dropdown via external button in controlled mode", async ({ page }) => {
     await page.getByTestId("demo-external-open-toggle").click();
-    await expect(page.getByRole("listbox")).toBeVisible();
+    // Scope to the controlled-open Select to avoid strict-mode violations
+    const controlledSelect = page.getByTestId("demo-select-controlled-open");
+    await expect(controlledSelect.getByRole("listbox")).toBeVisible();
   });
 
   test("closes dropdown via external button in controlled mode", async ({ page }) => {
     const toggleBtn = page.getByTestId("demo-external-open-toggle");
+    const controlledSelect = page.getByTestId("demo-select-controlled-open");
     await toggleBtn.click(); // open
-    await expect(page.getByRole("listbox")).toBeVisible();
+    await expect(controlledSelect.getByRole("listbox")).toBeVisible();
     await toggleBtn.click(); // close
-    await expect(page.getByRole("listbox")).not.toBeVisible();
+    await expect(controlledSelect.getByRole("listbox")).not.toBeVisible();
   });
 
   // ---------------------------------------------------------------------------
