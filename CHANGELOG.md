@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-03-11 — feat/028-select-component
+
+### Added
+
+- **Select component (Feature 028)**: Nuevo componente `Select` en `packages/ui/src/components/Select/` exportado desde la API pública de `@tatians-react-ui-lib/ui`. Soporta selección simple y múltiple, opciones estáticas y dinámicas, agrupación por secciones, y API controlada.
+- **SelectItem (Feature 028)**: Componente descriptor declarativo `SelectItem` que representa una opción seleccionable. La clave estable se pasa vía el prop JSX `key`; parseado internamente por `Select` via `element.key`.
+- **SelectSection (Feature 028)**: Componente descriptor `SelectSection` para agrupar opciones bajo una cabecera visible. Parseado por `Select` para renderizar grupos con semántica `role="group"` y `aria-labelledby`.
+- **Select — `selectionMode` (Feature 028)**: Prop `"single" | "multiple"` (default `"single"`) que determina el modo de selección. En `single`, solo una opción puede estar activa; en `multiple`, el usuario puede togglear varias.
+- **Select — `selectedKeys` / `onSelectionChange` (Feature 028)**: API controlada. `selectedKeys` acepta `string` en modo single y `Set<string>` en modo multiple. `onSelectionChange` devuelve el mismo tipo que el modo activo (FR-020).
+- **Select — `defaultSelectedKeys` (Feature 028)**: Inicialización no controlada para single (`string`) y multiple (`Set<string>`).
+- **Select — `isOpen` / `onOpenChange` (Feature 028)**: Control externo del estado de apertura del desplegable. En modo no controlado el estado es interno.
+- **Select — props de presentación (Feature 028)**: `label`, `placeholder`, `description`, `size` (`"sm" | "md" | "lg"`), `color` (`"default" | "primary" | "secondary" | "success" | "warning" | "danger"`), `variant` (`"flat" | "bordered" | "underlined" | "faded"`), `radius` (`"none" | "sm" | "md" | "lg" | "full"`).
+- **Select — estado de formulario (Feature 028)**: Props `isDisabled`, `isInvalid`, `isRequired` con estilos BEM y atributos ARIA correspondientes.
+- **Select — reconciliación dinámica (Feature 028)**: Cuando el conjunto de opciones cambia (FR-019), el componente filtra automáticamente las `selectedKeys` inválidas y conserva solo las claves que siguen existiendo en la lista actual.
+- **Select — transición de modo (Feature 028)**: Al cambiar `selectionMode` de `multiple` a `single` (FR-018), se conserva únicamente la primera clave según el orden de selección.
+- **Select — fail-fast de claves duplicadas (Feature 028)**: En desarrollo, lanza un error explícito si se detectan `key` duplicados entre opciones (FR-022). No-op en producción.
+- **Select — estado vacío (Feature 028)**: Cuando no hay opciones disponibles, el listbox muestra "No options available" con `aria-live="polite"`.
+- **Select — accesibilidad ARIA completa (Feature 028)**: Trigger con `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`. Listbox con `role="listbox"` y `aria-multiselectable`. Opciones con `role="option"`, `aria-selected`, `aria-disabled`. Grupos con `role="group"` + `aria-labelledby`. Navegación por teclado: ArrowUp/Down, Home, End, Enter/Space (activar), Escape/Tab (cerrar).
+- **Select.css (Feature 028)**: Estilos BEM en `Select.css` con tokens semánticos. Clases: `.ui-select`, `.ui-select--{variant}`, `.ui-select--{size}`, `.ui-select--{color}`, `.ui-select--radius-{r}`, `.ui-select--open`, `.ui-select--disabled`, `.ui-select--invalid`. Chevron animado en apertura, animación de entrada del listbox, soporte `prefers-reduced-motion` y `prefers-contrast: high`.
+- **Select.state.ts (Feature 028)**: Funciones puras para gestión de estado de selección: `createSelectionState`, `applySingleSelect`, `applyMultipleToggle`, `reconcileSelection`, `transitionSelectionMode`, `getDisplayLabel`, `getSelectionValue`, `isKeySelected`.
+- **Select.validation.ts (Feature 028)**: Validación fail-fast de integridad de claves (`validateAllKeys`, `validateOptionKeys`, `validateSectionKeys`). Solo activa en `NODE_ENV !== "production"`.
+- **Select.a11y.ts (Feature 028)**: Helpers de ARIA: `buildTriggerAriaProps`, `buildListboxAriaProps`, `buildOptionAriaProps`, `buildGroupAriaProps`, `resolveNextFocusIndex`. Constantes de conjuntos de teclas (`ACTIVATE_KEYS`, `NAV_KEYS`, `CLOSE_KEYS`).
+- **Select tests (Feature 028)**: 47 pruebas unitarias (Vitest) cubriendo selección simple, selección múltiple, toggle/deselect, placeholder/label (FR-021), estado vacío, accesibilidad ARIA y teclado, reconciliación dinámica, validación de claves duplicadas, agrupación con `SelectSection`, API controlada (selection y open), transición de modo `multiple→single` y variantes/sizes.
+- **Select stories (Feature 028)**: Stories de Storybook: SingleSelection, MultipleSelection, WithPlaceholder, EmptyState, Variants, Sizes, Disabled, Invalid, WithDescription, DisabledOptions, WithSections, DynamicOptions, ControlledSingle, ControlledMultiple, ControlledOpen.
+- **Demo — SelectPage (Feature 028)**: Nueva página `/select` en `apps/demo` con ruta registrada en `App.tsx` y entrada `Select` en el sidebar de navegación.
+- **Demo — SelectDemo (Feature 028)**: Componente `SelectDemo.tsx` con ocho secciones interactivas: selección simple estática, selección múltiple, variantes visuales, estados (disabled/invalid/required/disabled-option), secciones agrupadas, opciones dinámicas (con toggle de conteo), selección controlada externamente y apertura controlada con botón externo.
+- **E2E — select.spec.ts (Feature 028)**: 18 tests de Playwright cubriendo apertura de dropdown, selección single y close, selección múltiple (persistencia y multi-valor), secciones, opciones dinámicas (count/empty), selección controlada (reflejo y cambio externo), apertura controlada (open/close externo), semántica ARIA (combobox/aria-expanded/role=option), teclado (ArrowDown/Escape) y navegación desde el sidebar.
+
 ## [Unreleased] — 2026-03-11 — feat/027-sticky-topbar-solid
 
 ### Added

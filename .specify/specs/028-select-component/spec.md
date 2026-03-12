@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/028-select-component`  
 **Created**: 2026-03-10  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Nuevo componente Select con soporte estatico/dinamico, seleccion simple y multiple, API controlada y componentes relacionados Select, SelectSection y SelectItem."
 
 ## Clarifications
