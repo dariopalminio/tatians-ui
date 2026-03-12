@@ -35,7 +35,7 @@ export function LayoutInfoDemo() {
         {/* T059: Display current sidebar state */}
 
 
-        <Card  testId="card-header-body">
+        <Card testId="card-header-body">
             <CardHeader>
                 <p style={{ fontWeight: 700, margin: 0 }}>📊 Current State</p>
             </CardHeader>
