@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/027-sticky-topbar-solid`  
 **Created**: 2026-03-08  
-**Status**: Draft  
+**Status**: Completed  
 **Input**: User description: "Topbar transparente al inicio que se transforma en solida al hacer scroll, con comportamiento fijo y configurable junto con sidebar fijo para mantener navegacion visible y legible."
 
 ## User Scenarios & Testing *(mandatory)*
