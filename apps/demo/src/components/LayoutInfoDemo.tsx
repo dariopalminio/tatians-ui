@@ -7,7 +7,7 @@
  * Feature: 008-sidebar-hybrid-mode (T058, T059)
  */
 
-import { useLayoutContext } from '@tatians-react-ui-lib/ui';
+import { Card, CardBody, CardHeader, useLayoutContext } from '@tatians-react-ui-lib/ui';
 
 export function LayoutInfoDemo() {
     // Access layout context to display current sidebar mode state
@@ -33,44 +33,49 @@ export function LayoutInfoDemo() {
         </ul>
 
         {/* T059: Display current sidebar state */}
-        <div style={{
-            marginTop: '1.5rem',
-            padding: '1rem',
-            background: 'var(--ui-color-surface-secondary, #f5f5f5)',
-            borderRadius: '8px'
-        }}>
-            <h3 style={{ marginTop: 0, marginBottom: '0.75rem' }}>📊 Current State </h3>
-            <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.5rem 1rem' }}>
-                <dt style={{ fontWeight: 600 }}>Sidebar Mode:</dt>
-                <dd style={{ margin: 0 }}>{sidebarMode}</dd>
 
-                <dt style={{ fontWeight: 600 }}>Sidebar State:</dt>
-                <dd style={{ margin: 0 }}>
-                    {isIconMode
-                        ? (sidebarOpen ? '📂 Pinned Expanded' : '🧱 Compact (icons visible)')
-                        : (sidebarOpen ? '📂 Open' : '📦 Closed')}
-                </dd>
 
-                <dt style={{ fontWeight: 600 }}>Temporarily Expanded:</dt>
-                <dd style={{ margin: 0 }}>
-                    {sidebarExpanded ? '✅ Yes' : '⚪ No'}
-                </dd>
+        <Card  testId="card-header-body">
+            <CardHeader>
+                <p style={{ fontWeight: 700, margin: 0 }}>📊 Current State</p>
+            </CardHeader>
+            <CardBody>
+                <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.5rem 1rem' }}>
+                    <dt style={{ fontWeight: 600 }}>Sidebar Mode:</dt>
+                    <dd style={{ margin: 0 }}>{sidebarMode}</dd>
 
-                {isIconMode && (
-                    <>
-                        <dt style={{ fontWeight: 600 }}>Permanently Expanded:</dt>
-                        <dd style={{ margin: 0 }}>{sidebarOpen ? '✅ Yes' : '⚪ No'}</dd>
-                    </>
-                )}
+                    <dt style={{ fontWeight: 600 }}>Sidebar State:</dt>
+                    <dd style={{ margin: 0 }}>
+                        {isIconMode
+                            ? (sidebarOpen ? '📂 Pinned Expanded' : '🧱 Compact (icons visible)')
+                            : (sidebarOpen ? '📂 Open' : '📦 Closed')}
+                    </dd>
 
-                <dt style={{ fontWeight: 600 }}>Current Breakpoint:</dt>
-                <dd style={{ margin: 0 }}>
-                    {breakpoint === 'mobile' && '📱 Mobile (<768px)'}
-                    {breakpoint === 'tablet' && '💻 Tablet (768-1024px)'}
-                    {breakpoint === 'desktop' && '🖥️ Desktop (≥1024px)'}
-                </dd>
-            </dl>
-        </div>
+                    <dt style={{ fontWeight: 600 }}>Temporarily Expanded:</dt>
+                    <dd style={{ margin: 0 }}>
+                        {sidebarExpanded ? '✅ Yes' : '⚪ No'}
+                    </dd>
+
+                    {isIconMode && (
+                        <>
+                            <dt style={{ fontWeight: 600 }}>Permanently Expanded:</dt>
+                            <dd style={{ margin: 0 }}>{sidebarOpen ? '✅ Yes' : '⚪ No'}</dd>
+                        </>
+                    )}
+
+                    <dt style={{ fontWeight: 600 }}>Current Breakpoint:</dt>
+                    <dd style={{ margin: 0 }}>
+                        {breakpoint === 'mobile' && '📱 Mobile (<768px)'}
+                        {breakpoint === 'tablet' && '💻 Tablet (768-1024px)'}
+                        {breakpoint === 'desktop' && '🖥️ Desktop (≥1024px)'}
+                    </dd>
+                </dl>
+
+
+            </CardBody>
+        </Card>
+
+
 
         <h3>Try These Features:</h3>
         <ol>
