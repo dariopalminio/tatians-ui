@@ -8,22 +8,26 @@ import logo from '../assets/logo.svg';
 import { FooterContent, FooterData } from './FooterContent';
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../constants';
 
-// Demo-only context for sidebar mode selection
+// Demo-only context for sidebar mode and topbar behavior selection
 interface DemoModeContextValue {
   sidebarMode: SidebarMode;
   setSidebarMode: (mode: SidebarMode) => void;
+  topbarTransparent: boolean;
+  setTopbarTransparent: (v: boolean) => void;
 }
 
 const DemoModeContext = createContext<DemoModeContextValue>({
   sidebarMode: 'push',
   setSidebarMode: () => { },
+  topbarTransparent: false,
+  setTopbarTransparent: () => { },
 });
 
 export const useDemoMode = () => useContext(DemoModeContext);
 
 function LayoutContent() {
   const { sidebarMode, sidebarOpen, closeSidebar } = useLayoutContext();
-  const { sidebarMode: requestedSidebarMode } = useDemoMode();
+  const { sidebarMode: requestedSidebarMode, topbarTransparent } = useDemoMode();
   const location = useLocation();
   const isIconMode = sidebarMode === 'icon';
 
@@ -53,7 +57,13 @@ function LayoutContent() {
       <SidebarDemo />
 
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <Topbar sticky background="gradient" testId='main-topbar'>
+        <Topbar
+        sticky
+        background={topbarTransparent ? 'default' : 'gradient'}
+        transparentToSolid={topbarTransparent}
+        scrollThreshold={64}
+        testId='main-topbar'
+      >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div className="flex items-center gap-3">
@@ -126,9 +136,10 @@ function LayoutContent() {
 
 export function Layout() {
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('push');
+  const [topbarTransparent, setTopbarTransparent] = useState(false);
 
   return (
-    <DemoModeContext.Provider value={{ sidebarMode, setSidebarMode }}>
+    <DemoModeContext.Provider value={{ sidebarMode, setSidebarMode, topbarTransparent, setTopbarTransparent }}>
       <AppLayout
         hasSider={sidebarMode !== 'none'}
         sidebarMode={sidebarMode}

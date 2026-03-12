@@ -12,7 +12,7 @@ const meta = {
     layout: "fullscreen",
     docs: {
       description: {
-        component: "Sticky header bar with automatic hamburger menu integration for mobile. Supports custom height and flexible content.",
+        component: "Sticky header bar with automatic hamburger menu integration for mobile. Supports custom height, flexible content, and transparent-to-solid scroll-driven mode.",
       },
     },
   },
@@ -33,8 +33,23 @@ const meta = {
     background: {
       control: "radio",
       options: ["default", "gradient"],
-      description: "Topbar background variant.",
+      description: "Topbar background variant. Suppressed when transparentToSolid is active.",
       table: { defaultValue: { summary: "default" } },
+    },
+    transparentToSolid: {
+      control: "boolean",
+      description: "Enable transparent-to-solid surface transition on scroll. Suppresses gradient background.",
+      table: { defaultValue: { summary: "false" } },
+    },
+    scrollThreshold: {
+      control: { type: "number", min: 0, max: 256 },
+      description: "Scroll distance in pixels before topbar becomes solid. Clamped to [0, 256].",
+      table: { defaultValue: { summary: "16" } },
+    },
+    scrollHysteresis: {
+      control: { type: "number", min: 0, max: 64 },
+      description: "Anti-flicker buffer in pixels near threshold when returning to transparent.",
+      table: { defaultValue: { summary: "4" } },
     },
     testId: {
       control: "text",
@@ -348,6 +363,141 @@ export const WithTabs: Story = {
           <h2>Topbar with Navigation Tabs</h2>
           <p>This 100px tall topbar includes a tab navigation system.</p>
           <p>Perfect for application shells with multiple sections.</p>
+        </Content>
+        <Footer>Footer</Footer>
+      </div>
+    </AppLayout>
+  ),
+};
+
+// ---------------------------------------------------------------------------
+// Feature 027: Transparent-to-Solid Scroll Behavior (T020, T036)
+// ---------------------------------------------------------------------------
+
+export const StickyTransparentToSolid: Story = {
+  name: "Sticky: Transparent → Solid (Scroll)",
+  parameters: {
+    docs: {
+      description: {
+        story: "Topbar starts transparent and transitions to solid when scrolled past the threshold (default 16px). Scroll down to see the effect. Uses `transparentToSolid` + `sticky` props.",
+      },
+    },
+  },
+  render: () => (
+    <AppLayout>
+      <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Topbar sticky transparentToSolid scrollThreshold={64}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+            <h1 style={{ margin: 0, fontSize: "1.25rem" }}>My Application</h1>
+            <nav style={{ display: "flex", gap: "1rem" }}>
+              <a href="#home" style={{ color: "inherit", textDecoration: "none" }}>Home</a>
+              <a href="#about" style={{ color: "inherit", textDecoration: "none" }}>About</a>
+              <a href="#contact" style={{ color: "inherit", textDecoration: "none" }}>Contact</a>
+            </nav>
+          </div>
+        </Topbar>
+        <div
+          style={{
+            minHeight: "40vh",
+            background: "linear-gradient(135deg, var(--ui-action-primary) 0%, var(--ui-action-secondary) 100%)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "white",
+            fontSize: "2rem",
+            fontWeight: "bold",
+          }}
+        >
+          Hero Section — Scroll down!
+        </div>
+        <Content padding="lg">
+          <h2>Page Content</h2>
+          <p>
+            Scroll up and down to observe the topbar transitioning between transparent and solid states.
+            The transition uses CSS properties only — no height change occurs, ensuring zero layout shift.
+          </p>
+          <p><strong>Props used:</strong> <code>sticky transparentToSolid scrollThreshold={"{64}"}</code></p>
+          {Array.from({ length: 10 }, (_, i) => (
+            <div
+              key={i}
+              style={{
+                marginTop: "2rem",
+                padding: "1.5rem",
+                background: "var(--ui-bg-surface)",
+                borderRadius: "8px",
+                border: "1px solid var(--ui-border-default)",
+              }}
+            >
+              <h3>Section {i + 1}</h3>
+              <p>Notice how the topbar stays visible and its background adapts as you scroll.</p>
+            </div>
+          ))}
+        </Content>
+        <Footer>Footer</Footer>
+      </div>
+    </AppLayout>
+  ),
+};
+
+export const StickyTransparentToSolidWithSidebar: Story = {
+  name: "Sticky: Transparent → Solid + Sidebar",
+  parameters: {
+    docs: {
+      description: {
+        story: "Combines transparent-to-solid topbar with a sidebar in push mode. Both topbar and sidebar remain accessible during scroll. Scroll the content to observe the topbar transition.",
+      },
+    },
+  },
+  render: () => (
+    <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen>
+      <Sidebar collapsible>
+        <nav style={{ padding: "1rem" }}>
+          <h3 style={{ fontSize: "0.875rem", textTransform: "uppercase", color: "var(--ui-fg-muted)", marginBottom: "1rem" }}>Navigation</h3>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            {["Dashboard", "Analytics", "Projects", "Settings"].map((item) => (
+              <li key={item} style={{ marginBottom: "0.5rem" }}>
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  style={{
+                    display: "block",
+                    padding: "0.5rem 0.75rem",
+                    borderRadius: "6px",
+                    color: "inherit",
+                    textDecoration: "none",
+                  }}
+                >
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Sidebar>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <Topbar sticky transparentToSolid scrollThreshold={32}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+            <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Dashboard</h1>
+            <button style={{ padding: "0.5rem 1rem" }}>Profile</button>
+          </div>
+        </Topbar>
+        <Content padding="lg">
+          <h2>Content Area</h2>
+          <p>Scroll to see the topbar transition. The sidebar remains visible alongside the sticky topbar.</p>
+          {Array.from({ length: 12 }, (_, i) => (
+            <div
+              key={i}
+              style={{
+                marginTop: "1.5rem",
+                padding: "1.25rem",
+                background: "var(--ui-bg-surface)",
+                border: "1px solid var(--ui-border-default)",
+                borderRadius: "8px",
+              }}
+            >
+              <h3>Card {i + 1}</h3>
+              <p>Content section with scrollable body to demonstrate sticky behavior.</p>
+            </div>
+          ))}
         </Content>
         <Footer>Footer</Footer>
       </div>

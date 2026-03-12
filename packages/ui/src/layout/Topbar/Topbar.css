@@ -63,3 +63,43 @@
   /* Minimal override - Button component handles styling */
   flex-shrink: 0;
 }
+
+/* ======================================================
+ * Feature 027: Transparent-to-solid scroll-driven mode
+ * ====================================================== */
+
+/* Base: enable CSS transitions for background, border and shadow only.
+ * Height is intentionally excluded to prevent layout shift (CLS).
+ * AI: Modify transition-duration here to customize animation speed */
+.ui-topbar--scroll-driven {
+  transition:
+    background-color var(--ui-transition-duration, 200ms) ease,
+    border-color var(--ui-transition-duration, 200ms) ease,
+    box-shadow var(--ui-transition-duration, 200ms) ease;
+}
+
+/* Transparent state: topbar blends into hero/page content at scroll top.
+ * AI: Modify color here to adjust text legibility over hero images */
+.ui-topbar--transparent {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+/* Solid state: topbar becomes opaque with visual separation from content.
+ * Contrast must meet WCAG AA >= 4.5:1 for normal text (FR-007, FR-008).
+ * AI: Modify shadow/border here to customize solid-state appearance */
+.ui-topbar--solid {
+  background-color: var(--ui-bg-surface);
+  border-bottom-color: var(--ui-border-default);
+  box-shadow: var(--ui-shadow-sm);
+  color: var(--ui-fg-default);
+}
+
+/* Accessibility: disable transitions for users who prefer reduced motion (NFR-001) */
+@media (prefers-reduced-motion: reduce) {
+  .ui-topbar--scroll-driven {
+    transition: none;
+  }
+}

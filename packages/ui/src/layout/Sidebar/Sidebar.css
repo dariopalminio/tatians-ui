@@ -335,13 +335,34 @@
   }
 }
 
+/* ======================================================
+ * Feature 027: Sidebar sticky-top for use with sticky topbar
+ * ======================================================
+ *
+ * Apply this class to keep the sidebar anchored at the top of the
+ * viewport when the page scrolls. Pair with a sticky Topbar.
+ *
+ * Usage: add class `ui-sidebar--sticky-top` to the Sidebar element,
+ * or set `stickyTop` prop (when available in Sidebar).
+ *
+ * AI: Adjust `top` to match topbar height if using a custom height
+ */
+.ui-sidebar--sticky-top {
+  position: sticky;
+  top: 0;
+  /* Height must equal viewport so sidebar fills the area beside content */
+  height: 100vh;
+  /* Required for sticky to work inside a flex row container */
+  align-self: flex-start;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .ui-sidebar,
   .ui-sidebar--drawer {
     transition: none;
   }
-  
+
   .ui-sidebar__backdrop {
     animation: none;
   }

@@ -722,4 +722,58 @@ describe("AppLayout Component", () => {
       expect(captured?.sidebarExpanded).toBe(false);
       expect(captured?.isVisuallyOpen).toBe(false);
     });
-  });});
+  });
+
+  // ---------------------------------------------------------------------------
+  // Feature 027: Topbar + Sidebar coexistence in sticky layout (T022)
+  // ---------------------------------------------------------------------------
+
+  describe("sticky topbar and sidebar coexistence (FR-003, FR-004, US2)", () => {
+    it("renders layout with sticky topbar and sidebar without errors", () => {
+      render(
+        <AppLayout hasSider sidebarMode="push" testId="sticky-layout">
+          <Sidebar testId="sticky-sidebar">Nav</Sidebar>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Topbar sticky transparentToSolid testId="sticky-topbar">Header</Topbar>
+            <Content>Body</Content>
+          </div>
+        </AppLayout>
+      );
+
+      expect(screen.getByTestId("sticky-layout")).toBeInTheDocument();
+      expect(screen.getByTestId("sticky-topbar")).toBeInTheDocument();
+      expect(screen.getByTestId("sticky-sidebar")).toBeInTheDocument();
+    });
+
+    it("sticky topbar applies correct CSS classes when coexisting with sidebar", () => {
+      render(
+        <AppLayout hasSider sidebarMode="push" testId="layout-coexist">
+          <Sidebar testId="sidebar-coexist">Nav</Sidebar>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Topbar sticky transparentToSolid testId="topbar-coexist">Header</Topbar>
+            <Content>Body</Content>
+          </div>
+        </AppLayout>
+      );
+
+      const topbar = screen.getByTestId("topbar-coexist");
+      expect(topbar).toHaveClass("ui-topbar--sticky");
+      expect(topbar).toHaveClass("ui-topbar--scroll-driven");
+    });
+
+    it("layout without sidebar renders sticky topbar normally (edge case FR-010)", () => {
+      render(
+        <AppLayout testId="layout-no-sidebar">
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <Topbar sticky transparentToSolid testId="topbar-no-sidebar">Header</Topbar>
+            <Content>Body</Content>
+          </div>
+        </AppLayout>
+      );
+
+      const topbar = screen.getByTestId("topbar-no-sidebar");
+      expect(topbar).toHaveClass("ui-topbar--sticky");
+      expect(topbar).toHaveClass("ui-topbar--scroll-driven");
+    });
+  });
+});
