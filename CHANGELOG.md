@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-03-11 — feat/027-sticky-topbar-solid
+
+### Added
+
+- **Topbar — `transparentToSolid` (Feature 027)**: Nueva prop booleana que activa el modo transparente-a-sólido en scroll. La Topbar inicia transparente y transiciona a fondo sólido cuando el usuario supera el umbral configurado.
+- **Topbar — `scrollThreshold` (Feature 027)**: Prop numérica para definir el desplazamiento en píxeles que dispara el estado sólido. Normalizada al rango `[0, 256]`; valores fuera de rango se clambean al límite más cercano. Por defecto `16`.
+- **Topbar — `scrollHysteresis` (Feature 027)**: Prop numérica de buffer anti-parpadeo aplicada al retornar al estado transparente. Previene toggles rápidos cerca del umbral. Por defecto `4`.
+- **Topbar — `scrollContainerRef` (Feature 027)**: Prop `RefObject<HTMLElement | null>` para apuntar a un contenedor scrollable interno (en lugar de `window`). Permite la detección de scroll cuando el contenido desplaza dentro de un div con `overflow-y: auto` y no en el `window`.
+- **Topbar — `data-surface` (Feature 027)**: Atributo `data-surface="transparent|solid"` en el elemento `<header>` como contrato público de estado para E2E testing.
+- **Topbar.css — clases scroll-driven (Feature 027)**: `.ui-topbar--scroll-driven` (transición CSS en `background-color`, `border-color` y `box-shadow`), `.ui-topbar--transparent` (fondo transparente) y `.ui-topbar--solid` (fondo opaco con sombra y borde). La transición no afecta `height` para garantizar CLS = 0. Incluye soporte `prefers-reduced-motion`.
+- **Sidebar.css — `.ui-sidebar--sticky-top` (Feature 027)**: Nueva clase utilitaria para mantener el sidebar anclado en el tope del viewport al usarse junto con una Topbar sticky.
+- **Topbar tests (Feature 027)**: 22 nuevas pruebas unitarias (Vitest) cubriendo estado inicial transparente, transición a sólido al superar umbral, retorno a transparente con hysteresis, clamp de valores fuera de rango, `data-surface`, supresión del variant gradient, estabilidad de altura entre estados y limpieza del event listener en unmount.
+- **AppLayout tests (Feature 027)**: 3 nuevas pruebas de coexistencia Topbar sticky + Sidebar en distintos modos de layout.
+- **Topbar stories (Feature 027)**: Dos nuevas stories: `StickyTransparentToSolid` (con hero section) y `StickyTransparentToSolidWithSidebar` (con sidebar en push mode).
+- **Demo — selector de modo Topbar (Feature 027)**: Control en `LayoutPage` para alternar entre modo degradado clásico y modo transparente→sólido en scroll.
+- **E2E — `TopbarPage` page object (Feature 027)**: Nuevo page object con helpers de scroll, lectura de `data-surface`, y medición del bounding box para validación de estabilidad de layout.
+- **E2E — `topbar-sticky-solid.spec.ts` (Feature 027)**: 14 tests de Playwright cubriendo US1 (transición transparente/sólido/retorno), US2 (visibilidad continua durante scroll), US3 (estabilidad de altura CLS ≤ 0.01, 10 ciclos de scroll), accesibilidad (navegación por teclado, rol `banner`) y contrato `data-testid`.
+
+### Changed
+
+- **AppLayout.css — `height: 100vh` (Feature 027)**: Cambiado de `min-height: 100vh` a `height: 100vh` en `.ui-app-layout` para que los hijos flex puedan constrain su altura y los contenedores de scroll interno funcionen correctamente.
+- **Demo — Layout scroll interno (Feature 027)**: Reestructurado `Layout.tsx` de la demo app: `Content` y `Footer` se envuelven en un `div` scroll container con `overflow-y: auto` referenciado por `scrollAreaRef`. La Topbar recibe `scrollContainerRef={scrollAreaRef}` para detectar el scroll interno en vez de `window.scrollY`. Sidebar y Topbar permanecen siempre visibles fuera del área scrollable.
+
 ## [Unreleased] — 2026-03-11 — feat/026-link-component
 
 ### Added
