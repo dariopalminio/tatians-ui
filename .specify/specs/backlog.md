@@ -17,6 +17,7 @@
 - [ ] **dropdown** - Sidebar como menú desplegable
 
 ## 🧭 Componentes de Navegación
+- [x] **Link** - Enlaces de navegación
 - [x] **Menu (vertical)** - Navegación lateral
 - [ ] **Menu (horizontal)** - Navegación superior
 - [ ] **Navbar** - Barra de navegación principal (top)
@@ -38,7 +39,7 @@
 
 ### 📦 Contenedores y Superficies
 - [x] **Modal** - Diálogo modal
-- [ ] **Card** - Contenedor de contenido
+- [x] **Card** - Contenedor de contenido
 - [ ] **Accordion** - Secciones colapsables
 - [ ] **Drawer** - Panel lateral deslizable
 - [ ] **Popover** - Superposición contextual
@@ -54,19 +55,19 @@
 
 ### 🔔 Feedback y Estado
 - [x] **Alert** - Mensajes importantes
+- [x] **Skeleton** - Placeholder de carga
 - [ ] **Toast** - Notificaciones temporales
 - [ ] **Spinner** - Indicador de carga
 - [ ] **Progress** - Barra de progreso
 - [ ] **Circular Progress** - Progreso circular
-- [ ] **Skeleton** - Placeholder de carga
 
 ### 🖼️ Data Display
+- [x] **Code** - Bloque de código
 - [ ] **Avatar** - Representación de usuario
 - [ ] **Badge** - Indicadores y contadores
 - [ ] **Chip** - Etiquetas interactivas
 - [ ] **Table** - Datos tabulares
 - [ ] **Image** - Visualización de imágenes
-- [ ] **Code** - Bloque de código
 - [ ] **Snippet** - Fragmento copiable
 - [ ] **User** - Perfil de usuario
 

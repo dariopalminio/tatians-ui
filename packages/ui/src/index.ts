@@ -214,6 +214,22 @@ export {
   type UnderlineMode,
 } from "./components/Link";
 
+export {
+  Select,
+  SelectItem,
+  SelectSection,
+  type SelectProps,
+  type SelectItemProps,
+  type SelectSectionProps,
+  type SelectSize,
+  type SelectColor,
+  type SelectVariant,
+  type SelectRadius,
+  type SelectionMode,
+  type SelectOption,
+  type SelectSectionGroup,
+} from "./components/Select";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

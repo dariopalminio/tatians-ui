@@ -42,6 +42,7 @@ const sidebarIcons = {
   skeleton: <LayersIcon size={16} aria-hidden="true" />,
   code: <Code2Icon size={16} aria-hidden="true" />,
   link: <GlobeIcon size={16} aria-hidden="true" />,
+  select: <EditIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -66,6 +67,7 @@ const navItems: MenuItem[] = [
       { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
       { key: 'code', href: '/code', label: 'Code', startContent: sidebarIcons.code },
       { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
+      { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',
