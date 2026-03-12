@@ -81,7 +81,11 @@ test.describe("Code Component (library)", () => {
 
   test("Code page is reachable from sidebar menu in 1 click", async ({ page }) => {
     await gotoWithRetry(page, "/");
-    await page.getByRole("menuitem", { name: "Code" }).click();
+    const openSidebarButton = page.getByTestId("sidebar-toggle-open");
+    if (await openSidebarButton.isVisible()) {
+      await openSidebarButton.click();
+    }
+    await page.getByTestId("ui-menu-item-code").click();
     await expect(page.getByRole("heading", { name: "Code", level: 1 })).toBeVisible();
   });
 });

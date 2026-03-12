@@ -6,7 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LayoutPage } from './pages/LayoutPage';
 import { ThemePage } from './pages/ThemePage';
@@ -30,8 +30,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="home" replace />} />
+          <Route index element={<HomePage />} />
           <Route path="home" element={<HomePage />} />
+          <Route path="layout-page" element={<LayoutPage />} />
           <Route path="layout" element={<LayoutPage />} />
           <Route path="theme" element={<ThemePage />} />
           <Route path="button" element={<ButtonPage />} />

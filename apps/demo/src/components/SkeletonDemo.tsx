@@ -38,7 +38,13 @@ const sk = {
 
 // ─── CardSkeleton sub-demo ──────────────────────────────────────────────────
 
-function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
+function CardSkeleton({
+  isLoaded,
+  testIdPrefix = 'sk',
+}: {
+  isLoaded: boolean;
+  testIdPrefix?: string;
+}) {
   return (
     <div
       style={{
@@ -54,7 +60,7 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
     >
       {/* Avatar + name */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <Skeleton style={sk.avatar(40)} isLoaded={isLoaded} testId="sk-avatar">
+        <Skeleton style={sk.avatar(40)} isLoaded={isLoaded} testId={`${testIdPrefix}-avatar`}>
           <div
             style={{
               width: 40, height: 40, borderRadius: '50%',
@@ -67,17 +73,17 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
           </div>
         </Skeleton>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <Skeleton style={sk.line('6rem')} isLoaded={isLoaded} testId="sk-name">
+          <Skeleton style={sk.line('6rem')} isLoaded={isLoaded} testId={`${testIdPrefix}-name`}>
             <p style={{ margin: 0, fontWeight: 700, fontSize: '0.875rem' }}>Tatians UI</p>
           </Skeleton>
-          <Skeleton style={sk.lineShort('4rem')} isLoaded={isLoaded} testId="sk-handle">
+          <Skeleton style={sk.lineShort('4rem')} isLoaded={isLoaded} testId={`${testIdPrefix}-handle`}>
             <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--ui-fg-muted)' }}>@tatians</p>
           </Skeleton>
         </div>
       </div>
 
       {/* Image block */}
-      <Skeleton style={sk.block(144, '0.5rem')} isLoaded={isLoaded} testId="sk-image">
+      <Skeleton style={sk.block(144, '0.5rem')} isLoaded={isLoaded} testId={`${testIdPrefix}-image`}>
         <div
           style={{
             height: 144,
@@ -89,10 +95,10 @@ function CardSkeleton({ isLoaded }: { isLoaded: boolean }) {
 
       {/* Text lines */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-        <Skeleton style={sk.line()} isLoaded={isLoaded} testId="sk-line-1">
+        <Skeleton style={sk.line()} isLoaded={isLoaded} testId={`${testIdPrefix}-line-1`}>
           <p style={{ margin: 0, fontSize: '0.875rem' }}>Make beautiful UI regardless of experience.</p>
         </Skeleton>
-        <Skeleton style={sk.line('75%')} isLoaded={isLoaded} testId="sk-line-2">
+        <Skeleton style={sk.line('75%')} isLoaded={isLoaded} testId={`${testIdPrefix}-line-2`}>
           <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-fg-muted)' }}>Start building today.</p>
         </Skeleton>
       </div>
@@ -202,7 +208,7 @@ export function SkeletonDemo() {
                 data-loaded="{isLoaded1 ? 'true' : 'false'}"
               </code>
             </div>
-            <CardSkeleton isLoaded={isLoaded1} />
+            <CardSkeleton isLoaded={isLoaded1} testIdPrefix="sk" />
           </div>
         </div>
       </section>
@@ -217,7 +223,7 @@ export function SkeletonDemo() {
           la página — igual que en un fetch real. Recarga la página para volver a verlo.
         </p>
         <div style={rowStyle}>
-          <CardSkeleton isLoaded={autoLoaded} />
+          <CardSkeleton isLoaded={autoLoaded} testIdPrefix="sk-auto" />
         </div>
       </section>
 

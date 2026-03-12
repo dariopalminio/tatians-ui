@@ -152,7 +152,11 @@ test.describe("Link Component (library)", () => {
 
   test("Link page is reachable from sidebar menu", async ({ page }) => {
     await gotoWithRetry(page, "/");
-    await page.getByRole("menuitem", { name: "Link" }).click();
+    const openSidebarButton = page.getByTestId("sidebar-toggle-open");
+    if (await openSidebarButton.isVisible()) {
+      await openSidebarButton.click();
+    }
+    await page.getByTestId("ui-menu-item-link").click();
     await expect(page.getByRole("heading", { name: "Link", level: 1 })).toBeVisible();
   });
 });

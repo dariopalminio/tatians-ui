@@ -46,7 +46,7 @@ const sidebarIcons = {
 
 const navItems: MenuItem[] = [
   { key: 'home', href: '/home', label: 'Home', startContent: sidebarIcons.home },
-  { key: 'layout', href: '/layout', label: 'Layout', startContent: sidebarIcons.layout },
+  { key: 'layout', href: '/layout-page', label: 'Layout', startContent: sidebarIcons.layout },
   { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
   {
     key: 'components',
@@ -78,28 +78,22 @@ const navItems: MenuItem[] = [
 ];
 
 function pathToMenuKey(pathname: string): string {
-<<<<<<< HEAD
-  if (pathname === '/') {
-    return 'home';
-  }
-
   if (pathname === '/layout-page') {
     return 'layout';
   }
 
-  return pathname.replace(/^\//, '');
-=======
   return pathname.replace(/^\//, '') || 'home';
->>>>>>> ee7d8bd19e694207c04efef88bb38c5c6121010d
+
 }
 
 export function SidebarDemo() {
-  const { closeSidebar, sidebarMode } = useLayoutContext();
+  const { closeSidebar, sidebarMode, sidebarOpen } = useLayoutContext();
   const navigate = useNavigate();
   const location = useLocation();
 
   const selectedKey = useMemo(() => pathToMenuKey(location.pathname), [location.pathname]);
   const defaultOpenKeys = useMemo(() => ['components'], []);
+  const isMenuCollapsed = sidebarMode !== 'icon' && !sidebarOpen;
 
   const handleNavClick = () => {
     // Navigation closes the sidebar only in overlay mode.
@@ -117,6 +111,7 @@ export function SidebarDemo() {
       <Menu
         items={navItems}
         mode="inline"
+        collapsed={isMenuCollapsed}
         selectedKeys={[selectedKey]}
         defaultOpenKeys={defaultOpenKeys}
         onSelect={(info) => {
