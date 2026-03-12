@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
@@ -31,6 +31,9 @@ function LayoutContent() {
   const location = useLocation();
   const isIconMode = sidebarMode === 'icon';
 
+  // Ref to the scrollable content+footer area — used by Topbar for scroll detection
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
   // Close sidebar on navigation (FR-009: cierre automático por navegación en overlay)
   // Only trigger on pathname change, not on sidebarOpen change
   useEffect(() => {
@@ -56,14 +59,21 @@ function LayoutContent() {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <SidebarDemo />
 
-      <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+      {/*
+        Column layout: Topbar is fixed at the top outside the scroll area.
+        scrollAreaRef wraps Content+Footer — this is the actual scroll container.
+        display: block (not flex) on the scroll area prevents Content's flex:1 from
+        taking effect, allowing natural height growth and outer-div scroll.
+      */}
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
         <Topbar
-        sticky
-        background={topbarTransparent ? 'default' : 'gradient'}
-        transparentToSolid={topbarTransparent}
-        scrollThreshold={64}
-        testId='main-topbar'
-      >
+          sticky
+          background={topbarTransparent ? 'default' : 'gradient'}
+          transparentToSolid={topbarTransparent}
+          scrollThreshold={64}
+          scrollContainerRef={scrollAreaRef}
+          testId='main-topbar'
+        >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div className="flex items-center gap-3">
@@ -120,15 +130,24 @@ function LayoutContent() {
           </div>
         </Topbar>
 
-        <div id="main-content" tabIndex={-1}>
-          <Content padding="lg" testId='main-content'>
-            <Outlet />
-          </Content>
-        </div>
+        {/*
+          Scroll area: block layout so Content's flex:1 has no effect.
+          All scrolling happens here — Topbar listens to this element.
+        */}
+        <div
+          ref={scrollAreaRef}
+          style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}
+        >
+          <div id="main-content" tabIndex={-1}>
+            <Content padding="lg" testId='main-content'>
+              <Outlet />
+            </Content>
+          </div>
 
-        <Footer height="350px" testId='main-footer'>
-          <FooterContent data={footerData} />
-        </Footer>
+          <Footer height="350px" testId='main-footer'>
+            <FooterContent data={footerData} />
+          </Footer>
+        </div>
       </div>
     </>
   );

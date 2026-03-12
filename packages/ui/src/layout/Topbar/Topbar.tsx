@@ -68,6 +68,18 @@ export interface TopbarProps {
    */
   scrollHysteresis?: number;
 
+  /**
+   * Ref to the scrollable container element to listen to instead of `window`.
+   * Use this when the scroll happens inside a specific element (e.g. the main content area)
+   * rather than at the window/document level.
+   * When provided, listens to `scrollTop` on the referenced element.
+   * @example
+   * const scrollRef = useRef<HTMLDivElement>(null);
+   * <Topbar transparentToSolid scrollContainerRef={scrollRef}>...</Topbar>
+   * <div ref={scrollRef} style={{ overflowY: 'auto' }}>...</div>
+   */
+  scrollContainerRef?: React.RefObject<HTMLElement | null>;
+
   /** Test ID (default: 'generated-ui-topbar-layout') */
   testId?: string;
 }
@@ -96,6 +108,7 @@ export function Topbar({
   transparentToSolid = false,
   scrollThreshold = SCROLL_THRESHOLD_DEFAULT,
   scrollHysteresis = SCROLL_HYSTERESIS_DEFAULT,
+  scrollContainerRef,
   testId,
 }: TopbarProps) {
   const {
@@ -120,15 +133,23 @@ export function Topbar({
   // AI: isSolid tracks the current surface state — modify here to add intermediate states
   const [isSolid, setIsSolid] = useState(false);
 
-  // Scroll-driven transparent/solid state with hysteresis anti-flicker
+  // Scroll-driven transparent/solid state with hysteresis anti-flicker.
+  // Listens to scrollContainerRef.current when provided, otherwise falls back to window.
   useEffect(() => {
     if (!transparentToSolid) {
       setIsSolid(false);
       return;
     }
 
+    // Resolve the scroll target: custom container or window
+    const container = scrollContainerRef?.current ?? null;
+    const target: EventTarget = container ?? window;
+
+    const getScrollY = () =>
+      container !== null ? container.scrollTop : window.scrollY;
+
     const handleScroll = () => {
-      const scrollY = window.scrollY;
+      const scrollY = getScrollY();
       setIsSolid((prev) => {
         // Transition to solid when scrolled past threshold
         if (!prev && scrollY >= clampedThreshold) return true;
@@ -138,12 +159,12 @@ export function Topbar({
       });
     };
 
-    // Evaluate current scroll position immediately on mount
+    // Evaluate current scroll position immediately on mount/ref change
     handleScroll();
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [transparentToSolid, clampedThreshold, clampedHysteresis]);
+    target.addEventListener('scroll', handleScroll, { passive: true } as AddEventListenerOptions);
+    return () => target.removeEventListener('scroll', handleScroll);
+  }, [transparentToSolid, clampedThreshold, clampedHysteresis, scrollContainerRef]);
 
   const defaultTestId = `generated-ui-topbar-layout`;
 

@@ -8,18 +8,19 @@
  */
 
 .ui-app-layout {
-  /* Full viewport height */
-  min-height: 100vh;
-  
+  /* Full viewport height — use height (not just min-height) so flex children
+     can use height: 100% and be constrained to the viewport. */
+  height: 100vh;
+
   /* Flexbox layout */
   display: flex;
   flex-direction: column;
-  
+
   /* Semantic colors */
   background-color: var(--ui-bg-default);
   color: var(--ui-fg-default);
-  
-  /* Ensure no overflow */
+
+  /* Clip any overflow; inner scroll containers handle their own scrolling */
   overflow: hidden;
 }
 
