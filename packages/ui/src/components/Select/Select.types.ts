@@ -121,7 +121,7 @@ export interface SelectSectionProps {
 }
 
 /**
- * Props for the main Select component.
+ * Props for the main Select component (Combo Box).
  *
  * @example Single mode (uncontrolled)
  * ```tsx

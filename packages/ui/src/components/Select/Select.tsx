@@ -156,7 +156,7 @@ function CheckIcon() {
 // ─── Main component ───────────────────────────────────────────────────────────
 
 /**
- * Select — dropdown field supporting single/multiple selection.
+ * Select — dropdown field (Combo Box) supporting single/multiple selection.
  *
  * @example Single (uncontrolled)
  * ```tsx

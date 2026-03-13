@@ -29,9 +29,9 @@
 ## ✅ Componentes de Selección
 - [x] **Checkbox** - Selección binaria
 - [x] **Checkbox Group** - Selección múltiple
+- [x] **Select** - Lista desplegable de selección (Combo Box)
 - [ ] **Radio Group** - Selección exclusiva
 - [ ] **Listbox** - Lista seleccionable (base para Select)
-- [ ] **Select** - Menú desplegable de selección
 - [ ] **Switch** - Toggle binario (mover desde UI)
 - [ ] **Slider** - Selección por rango (mover desde UI)
 
