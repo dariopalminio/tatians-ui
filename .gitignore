@@ -51,5 +51,4 @@ apps/demo/test-results/
 apps/demo/playwright-report/
 
 # Archivos de agentes/skills (¿deberían estar en el repo?)
-.claude/
 .cursor/
