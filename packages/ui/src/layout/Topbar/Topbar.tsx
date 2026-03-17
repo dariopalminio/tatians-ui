@@ -14,7 +14,7 @@ import type { ReactNode } from 'react';
 import { useState, useEffect } from 'react';
 import { useLayoutContext } from '../AppLayout/useLayoutContext';
 import { Button } from '../../components/Button';
-import { MenuBarIcon } from '../../components/icons';
+import { MenuBarIcon, CloseIcon } from '../../components/icons';
 import './Topbar.css';
 
 /** Minimum valid scroll threshold in pixels */
@@ -113,12 +113,9 @@ export function Topbar({
 }: TopbarProps) {
   const {
     hasSider,
-    breakpoint,
     sidebarOpen,
-    isVisuallyOpen,
     sidebarMode,
     toggleSidebar,
-    openSidebar,
   } = useLayoutContext();
 
   // Clamp threshold to valid range [0, 256] per contract ResolveSurfaceModeRequest
@@ -168,23 +165,8 @@ export function Topbar({
 
   const defaultTestId = `generated-ui-topbar-layout`;
 
-  const isMobile = breakpoint === 'mobile';
-  const showHamburger = hasSider && isMobile;
-  // Keep icon-mode trigger stable: temporary hover expansion should not hide the topbar open button.
-  const showOpenButton =
-    hasSider &&
-    !isMobile &&
-    sidebarMode !== 'none' &&
-    sidebarMode !== 'icon' &&
-    !isVisuallyOpen;
-
-  const handleHamburgerClick = () => {
-    toggleSidebar();
-  };
-
-  const handleOpenSidebar = () => {
-    openSidebar();
-  };
+  // Unified toggle: visible in all breakpoints whenever a sidebar is present
+  const showToggle = hasSider && sidebarMode !== 'none';
 
   // AI: Modify class list here to add additional BEM modifiers
   const classes = [
@@ -214,34 +196,19 @@ export function Topbar({
       data-surface={transparentToSolid ? (isSolid ? 'solid' : 'transparent') : undefined}
     >
       <div className="ui-topbar__content">
-        {showHamburger && (
+        {showToggle && (
           <Button
             color="default"
             size="sm"
             isIconOnly
             appearance="transparent"
-            onClick={handleHamburgerClick}
-            aria-label={sidebarOpen ? 'Close menu' : 'Open menu'}
+            onClick={toggleSidebar}
+            aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}
             aria-expanded={sidebarOpen}
-            className="ui-topbar__hamburger"
-            testId="sidebar-mobile-toggle"
+            className="ui-topbar__sidebar-toggle"
+            testId="sidebar-toggle-btn"
           >
-            <MenuBarIcon />
-          </Button>
-        )}
-
-        {showOpenButton && (
-          <Button
-            color="default"
-            size="sm"
-            isIconOnly
-            appearance="transparent"
-            onClick={handleOpenSidebar}
-            aria-label="Open sidebar"
-            className="ui-topbar__open-sidebar"
-            testId="sidebar-toggle-open"
-          >
-            <MenuBarIcon />
+            {sidebarOpen ? <CloseIcon /> : <MenuBarIcon />}
           </Button>
         )}
 

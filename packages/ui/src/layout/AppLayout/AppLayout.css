@@ -24,14 +24,19 @@
   overflow: hidden;
 }
 
-/* With sidebar: switch to row layout (Feature 008: only when sidebar is visible) */
+/* With sidebar: Topbar always occupies full width at the top.
+   The sidebar + content area live in .ui-app-layout__body (flex row). */
 .ui-app-layout--has-sider {
-  flex-direction: row;
+  /* keep flex-direction: column (inherited from .ui-app-layout) */
 }
 
-.ui-app-layout--sidebar-overlay,
-.ui-app-layout--sidebar-none {
-  flex-direction: column;
+/* Body: row container that holds Sidebar + Content/Footer below the Topbar */
+.ui-app-layout__body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
 }
 
 /*

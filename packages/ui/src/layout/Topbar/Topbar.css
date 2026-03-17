@@ -57,9 +57,8 @@
   gap: var(--ui-space-md);
 }
 
-/* Hamburger and open sidebar buttons - styled via Button component */
-.ui-topbar__hamburger,
-.ui-topbar__open-sidebar {
+/* Sidebar toggle button - styled via Button component */
+.ui-topbar__sidebar-toggle {
   /* Minimal override - Button component handles styling */
   flex-shrink: 0;
 }

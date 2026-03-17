@@ -265,62 +265,95 @@ describe("Topbar Component", () => {
   // Feature 019: Control Visibility Based on isVisuallyOpen (T011)
   // ---------------------------------------------------------------------------
 
-  describe("hamburger button visibility (FR-003)", () => {
-    it("shows open button when sidebar is closed in overlay mode", () => {
+  describe("toggle button visibility (FR-003, topbar-sidebar-toggle spec)", () => {
+    it("shows toggle button when sidebar is present in overlay mode (closed)", () => {
       render(
         <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      // Desktop, overlay mode, sidebar closed → button visible
-      const button = screen.queryByTestId("sidebar-toggle-open");
+      const button = screen.queryByTestId("sidebar-toggle-btn");
       expect(button).toBeInTheDocument();
     });
 
-    it("hides open button when sidebar is visually present (explicit open)", () => {
+    it("shows toggle button when sidebar is open (close icon)", () => {
       render(
         <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={true}>
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      // Sidebar is open (isVisuallyOpen true) → button hidden
-      const button = screen.queryByTestId("sidebar-toggle-open");
-      expect(button).not.toBeInTheDocument();
+      const button = screen.queryByTestId("sidebar-toggle-btn");
+      expect(button).toBeInTheDocument();
     });
 
-    it("does not render open button in icon mode (trigger is inside sidebar)", () => {
+    it("shows toggle button in icon mode", () => {
       render(
         <AppLayout hasSider sidebarMode="icon">
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      const button = screen.queryByTestId("sidebar-toggle-open");
-      expect(button).not.toBeInTheDocument();
+      const button = screen.queryByTestId("sidebar-toggle-btn");
+      expect(button).toBeInTheDocument();
     });
 
-    it("shows open button in push mode when sidebar is closed", () => {
+    it("shows toggle button in push mode when sidebar is closed", () => {
       render(
         <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={false}>
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      const button = screen.queryByTestId("sidebar-toggle-open");
+      const button = screen.queryByTestId("sidebar-toggle-btn");
       expect(button).toBeInTheDocument();
     });
 
-    it("hides open button in push mode when sidebar is open", () => {
+    it("shows toggle button in push mode when sidebar is open", () => {
       render(
         <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={true}>
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      const button = screen.queryByTestId("sidebar-toggle-open");
+      const button = screen.queryByTestId("sidebar-toggle-btn");
+      expect(button).toBeInTheDocument();
+    });
+
+    it("does not render toggle button when hasSider is false", () => {
+      render(
+        <AppLayout hasSider={false}>
+          <Topbar>Header</Topbar>
+        </AppLayout>
+      );
+
+      const button = screen.queryByTestId("sidebar-toggle-btn");
       expect(button).not.toBeInTheDocument();
+    });
+
+    it("shows open aria-label when sidebar is closed", () => {
+      render(
+        <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={false}>
+          <Topbar>Header</Topbar>
+        </AppLayout>
+      );
+
+      const button = screen.getByTestId("sidebar-toggle-btn");
+      expect(button).toHaveAttribute("aria-label", "Open sidebar");
+      expect(button).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("shows close aria-label when sidebar is open", () => {
+      render(
+        <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={true}>
+          <Topbar>Header</Topbar>
+        </AppLayout>
+      );
+
+      const button = screen.getByTestId("sidebar-toggle-btn");
+      expect(button).toHaveAttribute("aria-label", "Close sidebar");
+      expect(button).toHaveAttribute("aria-expanded", "true");
     });
   });
 
@@ -665,16 +698,16 @@ describe("Topbar Component", () => {
       expect(screen.queryByTestId("generated-ui-topbar-layout")).not.toBeInTheDocument();
     });
 
-    it("open button has stable testId", () => {
+    it("toggle button has stable testId", () => {
       render(
         <AppLayout hasSider sidebarMode="overlay" sidebarDefaultOpen={false}>
           <Topbar>Header</Topbar>
         </AppLayout>
       );
 
-      const button = screen.getByTestId("sidebar-toggle-open");
+      const button = screen.getByTestId("sidebar-toggle-btn");
       expect(button).toBeInTheDocument();
-      expect(button).toHaveAttribute("data-testid", "sidebar-toggle-open");
+      expect(button).toHaveAttribute("data-testid", "sidebar-toggle-btn");
     });
   });
 });

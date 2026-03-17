@@ -12,10 +12,11 @@
   --sidebar-width: var(--ui-sidebar-width, 280px);
   --sidebar-mini-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
   --sidebar-collapsed-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
-  
+
   position: relative;
   width: var(--sidebar-width);
-  height: 100vh;
+  /* height: 100% fills the .ui-app-layout__body row area (below Topbar) */
+  height: 100%;
   
   background-color: var(--ui-bg-surface);
   border-right: 1px solid var(--ui-border-default);
@@ -46,7 +47,7 @@
 /* Desktop: Collapsed state - completely hidden, out of layout flow (Feature 008) */
 .ui-sidebar--collapsed {
   position: fixed;
-  top: 0;
+  top: var(--ui-topbar-height, 64px);
   left: 0;
   
   transform: translateX(-100%);
@@ -61,12 +62,12 @@
 /* Desktop: Floating hover mode (Feature 008) */
 .ui-sidebar--overlay {
   position: fixed !important;
-  top: 0;
+  top: var(--ui-topbar-height, 64px);
   left: 0;
   /* No transform here: .ui-sidebar--open / .ui-sidebar--closed control visibility */
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
-  height: 100vh;
+  height: calc(100vh - var(--ui-topbar-height, 64px));
 
   z-index: var(--ui-sidebar-floating-z);
   box-shadow: var(--ui-shadow-lg);
@@ -87,10 +88,10 @@
 /* Floating detection area - wider hover target when collapsed (Feature 008) */
 .ui-sidebar__floating-detector {
   position: fixed;
-  top: 0;
+  top: var(--ui-topbar-height, 64px);
   left: 0;
   width: var(--sidebar-mini-width);
-  height: 100vh;
+  height: calc(100vh - var(--ui-topbar-height, 64px));
   
   display: block;
   padding: 0;
@@ -171,16 +172,16 @@
 /* ========== MOBILE DRAWER MODE ========== */
 
 .ui-sidebar--drawer {
-  /* Convert to fixed overlay */
+  /* Convert to fixed overlay — starts below the Topbar */
   position: fixed;
-  top: 0;
+  top: var(--ui-topbar-height, 64px);
   left: 0;
   bottom: 0;
-  
+
   /* Full mobile width (or custom) */
   width: var(--sidebar-width);
   max-width: 85vw; /* Don't cover entire screen */
-  height: 100vh;
+  height: calc(100vh - var(--ui-topbar-height, 64px));
   
   /* Initially hidden (slide from left) */
   transform: translateX(-100%);
@@ -226,7 +227,7 @@
   width: var(--sidebar-mini-width);
   min-width: var(--sidebar-mini-width);
   flex-shrink: 0;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   border-right: 1px solid var(--ui-border-default);
   transition: width var(--ui-sidebar-icon-transition-duration, 220ms) var(--ui-sidebar-icon-transition-easing, cubic-bezier(0.4, 0, 0.2, 1));
@@ -237,10 +238,40 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow-y: auto;
+  /* No scrolling here — body scrolls instead */
+  overflow-y: hidden;
   overflow-x: hidden;
   background-color: var(--ui-bg-surface);
   transition: none;
+  /* Remove padding so icons occupy the full 64px in compact state */
+  padding: 0;
+}
+
+/* Body scrolls; hide scrollbar in compact state so it doesn't eat into the 64px rail */
+.ui-sidebar--icon .ui-sidebar__body {
+  scrollbar-width: none; /* Firefox */
+}
+.ui-sidebar--icon .ui-sidebar__body::-webkit-scrollbar {
+  display: none; /* Chrome/Safari in compact state */
+}
+
+/* Restore padding and scrollbar when expanded (hover, focus, pinned) */
+/* No right padding so the scrollbar sits flush against the sidebar border */
+.ui-sidebar--icon:hover > .ui-sidebar__content,
+.ui-sidebar--icon:focus-within > .ui-sidebar__content,
+.ui-sidebar--icon.ui-sidebar--expanded > .ui-sidebar__content {
+  padding: var(--ui-space-md) 0 var(--ui-space-md) var(--ui-space-md);
+  overflow-y: auto;
+}
+.ui-sidebar--icon:hover .ui-sidebar__body,
+.ui-sidebar--icon:focus-within .ui-sidebar__body,
+.ui-sidebar--icon.ui-sidebar--expanded .ui-sidebar__body {
+  scrollbar-width: thin; /* Firefox */
+}
+.ui-sidebar--icon:hover .ui-sidebar__body::-webkit-scrollbar,
+.ui-sidebar--icon:focus-within .ui-sidebar__body::-webkit-scrollbar,
+.ui-sidebar--icon.ui-sidebar--expanded .ui-sidebar__body::-webkit-scrollbar {
+  display: block;
 }
 
 /* Mini: hover/focus/expanded — expand in layout flow (push behavior) */
@@ -310,7 +341,7 @@
 
 .ui-sidebar__backdrop {
   position: fixed;
-  top: 0;
+  top: var(--ui-topbar-height, 64px);
   left: 0;
   right: 0;
   bottom: 0;
@@ -377,8 +408,9 @@
 @media (max-width: 767px) {
   .ui-sidebar--push {
     position: fixed;
-    top: 0;
+    top: var(--ui-topbar-height, 64px);
     left: 0;
+    height: calc(100vh - var(--ui-topbar-height, 64px));
     transform: translateX(-100%);
     width: var(--sidebar-width);
     min-width: var(--sidebar-width);
@@ -392,8 +424,9 @@
   /* Icon on mobile: reset overlay approach, behave as regular drawer */
   .ui-sidebar--icon {
     position: fixed;
-    top: 0;
+    top: var(--ui-topbar-height, 64px);
     left: 0;
+    height: calc(100vh - var(--ui-topbar-height, 64px));
     width: var(--sidebar-width);
     min-width: var(--sidebar-width);
     transform: translateX(-100%);

@@ -57,82 +57,83 @@ function LayoutContent() {
   return (
     <>
       <a href="#main-content" className="skip-link">Skip to main content</a>
-      <SidebarDemo />
 
       {/*
-        Column layout: Topbar is fixed at the top outside the scroll area.
-        scrollAreaRef wraps Content+Footer — this is the actual scroll container.
-        display: block (not flex) on the scroll area prevents Content's flex:1 from
-        taking effect, allowing natural height growth and outer-div scroll.
+        New layout structure:
+        1. Topbar occupies full width at the top of the AppLayout flex column.
+        2. .ui-app-layout__body is a flex row: Sidebar on the left, scroll area on the right.
+        The Topbar toggle button (open/close) is rendered automatically inside Topbar.
       */}
-      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-        <Topbar
-          sticky
-          background={topbarTransparent ? 'default' : 'gradient'}
-          transparentToSolid={topbarTransparent}
-          scrollThreshold={64}
-          scrollContainerRef={scrollAreaRef}
-          testId='main-topbar'
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div className="flex items-center gap-3">
-                <img
-                  src={logo}
-                  alt="Tatians Logo"
-                  className="w-9 h-9 rounded-full object-cover border border-neutral-200 shadow-sm"
-                />
-                <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--brand-600)' }}>
-                  Tatians UI Demo
-                </span>
-              </div>
-
-              <span
-                style={{
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '4px',
-                  backgroundColor: 'var(--ui-bg-surface-secondary)',
-                  color: 'var(--ui-fg-default)',
-                  fontSize: '0.75rem',
-                  fontWeight: 500,
-                }}
-              >
-                Requested: {requestedSidebarMode}
-              </span>
-              <span
-                style={{
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '4px',
-                  backgroundColor: 'var(--ui-bg-surface-secondary)',
-                  color: 'var(--ui-fg-default)',
-                  fontSize: '0.75rem',
-                  fontWeight: 500,
-                }}
-              >
-                Effective: {sidebarMode}
-              </span>
-              <span
-                style={{
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '4px',
-                  backgroundColor: sidebarOpen ? 'var(--ui-color-success, #4caf50)' : 'var(--ui-bg-surface-secondary)',
-                  color: sidebarOpen ? 'white' : 'var(--ui-fg-default)',
-                  fontSize: '0.75rem',
-                  fontWeight: 500,
-                }}
-              >
-                {isIconMode
-                  ? (sidebarOpen ? 'Pinned Expanded' : 'Compact')
-                  : (sidebarOpen ? 'Open' : 'Closed')}
+      <Topbar
+        sticky
+        background={topbarTransparent ? 'default' : 'gradient'}
+        transparentToSolid={topbarTransparent}
+        scrollThreshold={64}
+        scrollContainerRef={scrollAreaRef}
+        testId='main-topbar'
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="flex items-center gap-3">
+              <img
+                src={logo}
+                alt="Tatians Logo"
+                className="w-9 h-9 rounded-full object-cover border border-neutral-200 shadow-sm"
+              />
+              <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--brand-600)' }}>
+                Tatians UI Demo
               </span>
             </div>
-            <ThemeToggle testId='theme-toggle' />
+
+            <span
+              style={{
+                padding: '0.25rem 0.5rem',
+                borderRadius: '4px',
+                backgroundColor: 'var(--ui-bg-surface-secondary)',
+                color: 'var(--ui-fg-default)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+              }}
+            >
+              Requested: {requestedSidebarMode}
+            </span>
+            <span
+              style={{
+                padding: '0.25rem 0.5rem',
+                borderRadius: '4px',
+                backgroundColor: 'var(--ui-bg-surface-secondary)',
+                color: 'var(--ui-fg-default)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+              }}
+            >
+              Effective: {sidebarMode}
+            </span>
+            <span
+              style={{
+                padding: '0.25rem 0.5rem',
+                borderRadius: '4px',
+                backgroundColor: sidebarOpen ? 'var(--ui-color-success, #4caf50)' : 'var(--ui-bg-surface-secondary)',
+                color: sidebarOpen ? 'white' : 'var(--ui-fg-default)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+              }}
+            >
+              {isIconMode
+                ? (sidebarOpen ? 'Pinned Expanded' : 'Compact')
+                : (sidebarOpen ? 'Open' : 'Closed')}
+            </span>
           </div>
-        </Topbar>
+          <ThemeToggle testId='theme-toggle' />
+        </div>
+      </Topbar>
+
+      {/* Body: flex row — Sidebar on left, scroll area on right */}
+      <div className="ui-app-layout__body">
+        <SidebarDemo />
 
         {/*
-          Scroll area: block layout so Content's flex:1 has no effect.
-          All scrolling happens here — Topbar listens to this element.
+          Scroll area: all scrolling happens here — Topbar listens to this element.
         */}
         <div
           ref={scrollAreaRef}

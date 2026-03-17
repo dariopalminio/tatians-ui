@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-03-17 — feat/layout-sidebar-topbar-refactor
+
+### Added
+
+- **Topbar — toggle unificado del Sidebar**: El `Topbar` ahora muestra automáticamente un botón de toggle (`data-testid="sidebar-toggle-btn"`) cuando `hasSider` es `true` y `sidebarMode !== 'none'`. El botón actúa como switch: muestra `MenuBarIcon` cuando el Sidebar está cerrado y `CloseIcon` cuando está abierto. Disponible en todos los breakpoints. Los atributos `aria-label` y `aria-expanded` se actualizan dinámicamente.
+
+### Changed
+
+- **Layout CSS — nueva arquitectura de posicionamiento**: `AppLayout` usa siempre `flex-direction: column`. El `Topbar` ocupa todo el ancho superior. La zona inferior (`.ui-app-layout__body`) usa `flex-direction: row` para alojar el Sidebar y el área Content/Footer en paralelo.
+- **Sidebar CSS**: El Sidebar ya no parte de `top: 0`. Todos los modos fixed/overlay/drawer usan `top: var(--ui-topbar-height, 64px)` y ajustan su `height` para ocupar el espacio debajo del Topbar.
+
+### Removed — BREAKING CHANGES
+
+- **`Sidebar` prop `collapsible` eliminada**: El botón de cierre/apertura ya no vive en el Sidebar. El control reside en el Topbar o en `useLayoutContext().toggleSidebar()`.
+- **`Sidebar` prop `collapsed` eliminada**: El estado abierto/cerrado se gestiona mediante `sidebarDefaultOpen` en `AppLayout` y `toggleSidebar()`.
+- **`Sidebar` prop `onCollapse` eliminada**: Usar `useLayoutContext()` para suscribirse a cambios de estado del Sidebar.
+
+**Migración**: Eliminar `collapsible`, `collapsed` y `onCollapse` de todos los usos de `<Sidebar>`. El toggle visual pasa a residir en `<Topbar>` de forma automática.
+
+---
+
 ## [Unreleased] — 2026-03-11 — feat/028-select-component
 
 ### Added

@@ -14,8 +14,6 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { FocusTrap } from 'focus-trap-react';
 import { useLayoutContext } from '../AppLayout/useLayoutContext';
 import { useSidebarFloating } from '../hooks/useSidebarFloating';
-import { Button } from '../../components/Button';
-import { CloseIcon, MenuBarIcon } from '../../components/icons';
 import { SidebarPush } from './modes/SidebarPush';
 import { SidebarOverlay } from './modes/SidebarOverlay';
 import { SidebarIcon } from './modes/SidebarIcon';
@@ -24,15 +22,6 @@ import './Sidebar.css';
 export interface SidebarProps {
     /** Children (navigation items, typically nav links or custom content) */
     children: ReactNode;
-
-    /** Enable collapse/expand toggle button */
-    collapsible?: boolean;
-
-    /** Controlled: collapsed state (if provided, component is controlled) */
-    collapsed?: boolean;
-
-    /** Controlled: callback when collapse state changes */
-    onCollapse?: (collapsed: boolean) => void;
 
     /** Override default width (desktop expanded, default: 240px) */
     width?: number | string;
@@ -71,13 +60,12 @@ export interface SidebarProps {
 }
 
 /**
- * Sidebar - Collapsible navigation panel
+ * Sidebar - Navigation panel
+ *
+ * Open/close is controlled via Topbar toggle or useLayoutContext().toggleSidebar().
  */
 export function Sidebar({
     children,
-    collapsible = false,
-    collapsed,
-    onCollapse,
     width,
     collapsedWidth,
     'aria-label': ariaLabel = 'Main navigation',
@@ -89,7 +77,6 @@ export function Sidebar({
 }: SidebarProps) {
     const {
         breakpoint,
-        setSiderCollapsed,
         siderCollapsed: contextCollapsed,
         hasSider,
         sidebarMode,
@@ -111,9 +98,8 @@ export function Sidebar({
     const isMiniMode = sidebarMode === 'icon';
     const isMobile = breakpoint === 'mobile';
     const effectiveMode = sidebarMode === 'overlay' || isMobile ? 'overlay' : sidebarMode;
-    const resolvedCollapsed = isMiniMode ? false : (collapsed ?? !sidebarOpen);
+    const resolvedCollapsed = isMiniMode ? false : !sidebarOpen;
     const isMiniExpanded = isMiniMode && (sidebarOpen || sidebarExpanded);
-    const lastPropCollapsed = useRef(collapsed);
     // Ref used as FocusTrap fallbackFocus (prevents "no tabbable nodes" error)
     const sidebarRef = useRef<HTMLElement>(null);
 
@@ -134,18 +120,17 @@ export function Sidebar({
             console.log(
                 '[Sidebar] State Update:',
                 {
-                    collapsed,
+                    resolvedCollapsed,
                     isFloating,
                     isDesktop,
                     isMobile,
                     breakpoint,
                     enableFloatingMode,
                 },
-                'Prop `collapsed`:', collapsed,
                 'Context `siderCollapsed`:', contextCollapsed
             );
         }
-    }, [collapsed, isFloating, isDesktop, isMobile, breakpoint, enableFloatingMode, contextCollapsed]);
+    }, [resolvedCollapsed, isFloating, isDesktop, isMobile, breakpoint, enableFloatingMode, contextCollapsed]);
 
     // Mini mode expansion (hover/focus) state sync
     useEffect(() => {
@@ -153,31 +138,6 @@ export function Sidebar({
             setSidebarExpanded(isMiniExpanded);
         }
     }, [isMiniExpanded, isMiniMode, setSidebarExpanded]);
-
-    // Sync prop to context when prop changes
-    useEffect(() => {
-        if (resolvedCollapsed !== lastPropCollapsed.current) {
-            lastPropCollapsed.current = resolvedCollapsed;
-            setSiderCollapsed(resolvedCollapsed);
-        }
-    }, [resolvedCollapsed, setSiderCollapsed]);
-
-    // Notify parent when context changes (from Topbar)
-    useEffect(() => {
-        if (contextCollapsed !== null && contextCollapsed !== lastPropCollapsed.current && onCollapse) {
-            onCollapse(contextCollapsed);
-        }
-    }, [contextCollapsed, onCollapse]);
-
-    // Warn if controlled prop without callback (development only)
-    useEffect(() => {
-        if (process.env.NODE_ENV === 'development' && collapsed !== undefined && !onCollapse) {
-            console.warn(
-                'Sidebar: You provided a `collapsed` prop without an `onCollapse` handler. ' +
-                'This will make the sidebar read-only.'
-            );
-        }
-    }, [collapsed, onCollapse]);
 
     // T047: Validate floating mode props (development only)
     useEffect(() => {
@@ -211,32 +171,9 @@ export function Sidebar({
         ? false  // mini never uses --open/--closed; always shows at compact width
         : (isOpen || (effectiveMode === 'overlay' && isFloating));
 
-    const setCollapsed = (next: boolean) => {
-        if (onCollapse) {
-            onCollapse(next);
-        } else {
-            setSiderCollapsed(next);
-        }
-    };
-
-    // T027: Handle close/toggle button clicks
-    const handleClose = () => {
-        // Always reset hover-floating state immediately (in case sidebar was hover-opened)
-        closeFloating();
-        if (onCollapse) {
-            onCollapse(true);
-        } else {
-            closeSidebar();
-        }
-    };
-
     const handleBackdropClick = () => {
         closeFloating();
         closeSidebarContextual();
-    };
-
-    const handleOpen = () => {
-        openSidebar();
     };
 
     // Feature 019 - FR-004: Escape closes sidebar when isVisuallyOpen (not just isOpen)
@@ -266,16 +203,16 @@ export function Sidebar({
     const handleSidebarClick = (e: React.MouseEvent) => {
         if (isMiniMode && isCoarsePointer && !sidebarOpen) {
             setSidebarExpanded(true);
-            setCollapsed(false);
+            openSidebar();
             return;
         }
 
         if ((isFloating || effectiveMode === 'overlay') && e.target !== e.currentTarget) {
             const target = e.target as HTMLElement;
-            const isNavigationClick = target.closest('a, button:not(.ui-sidebar__header button)');
+            const isNavigationClick = target.closest('a, button');
 
             if (isNavigationClick) {
-                setCollapsed(true);
+                closeSidebar();
             }
         }
     };
@@ -302,36 +239,6 @@ export function Sidebar({
     };
     if (width) customStyles['--sidebar-width'] = typeof width === 'number' ? `${width}px` : width;
     if (collapsedWidth) customStyles['--sidebar-collapsed-width'] = typeof collapsedWidth === 'number' ? `${collapsedWidth}px` : collapsedWidth;
-
-    const headerControl = collapsible ? (
-        <div className="ui-sidebar__header">
-            {isMiniMode && !isMiniExpanded ? (
-                <Button
-                    color="default"
-                    size="sm"
-                    isIconOnly
-                    appearance="transparent"
-                    onClick={handleOpen}
-                    aria-label="Open sidebar"
-                    testId="sidebar-icon-open-btn"
-                >
-                    <MenuBarIcon />
-                </Button>
-            ) : (
-                <Button
-                    color="default"
-                    size="sm"
-                    isIconOnly
-                    appearance="transparent"
-                    onClick={handleClose}
-                    aria-label="Close sidebar"
-                    testId="sidebar-close-btn"
-                >
-                    <CloseIcon />
-                </Button>
-            )}
-        </div>
-    ) : null;
 
     // Feature 019 - FR-006: Backdrop ONLY for explicit open (sidebarOpen), NOT for hover temporary (isFloating)
     const showFloatingBackdrop = effectiveMode === 'overlay' && sidebarOpen;
@@ -402,7 +309,6 @@ export function Sidebar({
                     onClick={handleSidebarClick}
                 >
                     <div className="ui-sidebar__content">
-                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>
@@ -433,7 +339,6 @@ export function Sidebar({
                     onClick={handleSidebarClick}
                 >
                     <div className="ui-sidebar__content">
-                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>
@@ -485,7 +390,6 @@ export function Sidebar({
                     } : undefined)}
                 >
                     <div className="ui-sidebar__content">
-                        {headerControl}
                         <div className="ui-sidebar__body">
                             {renderModeContent(children)}
                         </div>

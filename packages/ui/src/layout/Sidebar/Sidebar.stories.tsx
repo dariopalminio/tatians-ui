@@ -22,15 +22,6 @@ const meta = {
   },
   tags: ["autodocs"],
   argTypes: {
-    collapsible: {
-      control: "boolean",
-      description: "Whether the sidebar can be collapsed. Shows collapse button in footer.",
-      table: { defaultValue: { summary: "false" } },
-    },
-    collapsed: {
-      control: "boolean",
-      description: "Controlled collapsed state. When provided, sidebar becomes controlled.",
-    },
     width: {
       control: "text",
       description: "Custom width (CSS value). Overrides default 240px.",
@@ -38,10 +29,6 @@ const meta = {
     collapsedWidth: {
       control: "text",
       description: "Custom collapsed width (CSS value). Overrides default 64px.",
-    },
-    onCollapse: {
-      description: "Callback when collapse state changes.",
-      action: "collapsed",
     },
     testId: {
       control: "text",
@@ -97,7 +84,7 @@ export const Default: Story = {
 export const Collapsible: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible>
+      <Sidebar>
         <nav style={{ padding: "1rem" }}>
           <h3 style={{ marginBottom: "1rem" }}>Navigation</h3>
           <ul style={{ listStyle: "none", padding: 0 }}>
@@ -143,7 +130,7 @@ export const Collapsible: Story = {
 export const DefaultCollapsed: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible collapsed={true}>
+      <Sidebar>
         <nav style={{ padding: "1rem" }}>
           <div style={{ marginBottom: "1rem", textAlign: "center" }}>
             <span style={{ fontSize: "1.5rem" }}>📱</span>
@@ -191,7 +178,7 @@ export const MobileDrawer: Story = {
   },
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible>
+      <Sidebar>
         <nav style={{ padding: "1rem" }}>
           <h3 style={{ marginBottom: "1rem" }}>Mobile Menu</h3>
           <ul style={{ listStyle: "none", padding: 0 }}>
@@ -255,9 +242,6 @@ export const ControlledMode: Story = {
         
         <AppLayout hasSider>
           <Sidebar
-            collapsible
-            collapsed={collapsed}
-            onCollapse={setCollapsed}
           >
             <nav style={{ padding: "1rem" }}>
               <h3 style={{ marginBottom: "1rem" }}>Controlled Nav</h3>
@@ -303,7 +287,7 @@ export const ControlledMode: Story = {
 export const CustomWidth: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible width="320px" collapsedWidth="80px">
+      <Sidebar width="320px" collapsedWidth="80px">
         <nav style={{ padding: "1.5rem" }}>
           <h3 style={{ marginBottom: "1rem", fontSize: "1.125rem" }}>Wide Sidebar</h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ui-fg-muted)", marginBottom: "1rem" }}>
@@ -366,7 +350,7 @@ export const CustomWidth: Story = {
 export const KeyboardNavigation: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible>
+      <Sidebar>
         <nav style={{ padding: "1rem" }}>
           <h3 style={{ marginBottom: "1rem" }}>Keyboard Navigation</h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ui-fg-muted)", marginBottom: "1rem" }}>
@@ -422,7 +406,7 @@ export const KeyboardNavigation: Story = {
 export const LongContentScrolling: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible>
+      <Sidebar>
         <nav style={{ padding: "1rem", height: "100%", overflowY: "auto" }}>
           <h3 style={{ marginBottom: "1rem" }}>Long Navigation</h3>
           <ul style={{ listStyle: "none", padding: 0 }}>
@@ -468,7 +452,7 @@ export const LongContentScrolling: Story = {
 export const RichContentSidebar: Story = {
   render: () => (
     <AppLayout hasSider>
-      <Sidebar collapsible width="280px">
+      <Sidebar width="280px">
         <div style={{ padding: "1rem", display: "flex", flexDirection: "column", height: "100%" }}>
           <div style={{ marginBottom: "1.5rem", paddingBottom: "1rem", borderBottom: "1px solid var(--ui-border-base)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
@@ -580,10 +564,7 @@ export const FloatingModeDefault: Story = {
             <span>Floating Mode - Default Delays</span>
           </Topbar>
           <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-            <Sidebar 
-              collapsible 
-              collapsed={collapsed}
-              onCollapse={setCollapsed}
+            <Sidebar
               enableFloatingMode={true}
             >
               <nav style={{ padding: "1rem" }}>
@@ -663,10 +644,7 @@ export const FloatingModeCustomDelays: Story = {
             <span>Floating Mode - Custom Delays (Fast Open, Slow Close)</span>
           </Topbar>
           <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-            <Sidebar 
-              collapsible 
-              collapsed={collapsed}
-              onCollapse={setCollapsed}
+            <Sidebar
               enableFloatingMode={true}
               hoverOpenDelay={0}
               hoverCloseDelay={500}
@@ -732,7 +710,7 @@ export const FloatingModeCustomDelays: Story = {
  * 
  * Demonstrates sidebar with floating mode disabled:
  * - enableFloatingMode={false}
- * - Sidebar behaves like a traditional collapsible sidebar
+ * - Sidebar behaves like a traditional sidebar
  * - No hover expansion, only manual toggle via button
  */
 export const FloatingModeDisabled: Story = {
@@ -746,10 +724,7 @@ export const FloatingModeDisabled: Story = {
             <span>Floating Mode - Disabled (Traditional Sidebar)</span>
           </Topbar>
           <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-            <Sidebar 
-              collapsible 
-              collapsed={collapsed}
-              onCollapse={setCollapsed}
+            <Sidebar
               enableFloatingMode={false}
             >
               <nav style={{ padding: "1rem" }}>
@@ -826,10 +801,7 @@ export const FloatingModeMobileBreakpoint: Story = {
             <span>Floating Mode - Responsive Behavior</span>
           </Topbar>
           <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-            <Sidebar 
-              collapsible 
-              collapsed={collapsed}
-              onCollapse={setCollapsed}
+            <Sidebar
               enableFloatingMode={true}
             >
               <nav style={{ padding: "1rem" }}>
@@ -897,7 +869,7 @@ export const FloatingModeMobileBreakpoint: Story = {
 export const IconModeBaseline: Story = {
   render: () => (
     <AppLayout hasSider sidebarMode="icon" sidebarDefaultOpen={false}>
-      <Sidebar collapsible testId="storybook-icon-sidebar">
+      <Sidebar testId="storybook-icon-sidebar">
         <nav style={{ padding: "1rem" }}>
           <h3 style={{ marginBottom: "1rem", fontSize: "0.875rem" }}>Icon Rail</h3>
           <ul style={{ listStyle: "none", padding: 0 }}>

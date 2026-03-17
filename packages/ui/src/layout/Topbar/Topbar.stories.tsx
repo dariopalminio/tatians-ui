@@ -580,3 +580,25 @@ export const ThemedTopbar: Story = {
     </AppLayout>
   ),
 };
+
+// ---------------------------------------------------------------------------
+// Sidebar Toggle (layout-sidebar-topbar-refactor)
+// ---------------------------------------------------------------------------
+
+export const SidebarToggle: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Unified sidebar toggle in the Topbar. The button shows MenuBarIcon when the sidebar is closed and CloseIcon when open. Available in all breakpoints.",
+      },
+    },
+  },
+  render: () => (
+    <AppLayout hasSider sidebarMode="push" sidebarDefaultOpen={false}>
+      <Topbar sticky>
+        <span style={{ fontWeight: 600 }}>My App — toggle the sidebar →</span>
+      </Topbar>
+    </AppLayout>
+  ),
+};

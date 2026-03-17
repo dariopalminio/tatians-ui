@@ -106,7 +106,6 @@ export function SidebarDemo() {
 
   return (
     <Sidebar
-      collapsible
       aria-label="Demo navigation"
       testId='main-left-sidebar'
     >
