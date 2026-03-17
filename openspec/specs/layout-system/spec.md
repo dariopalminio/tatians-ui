@@ -1,15 +1,22 @@
 ## ADDED Requirements
 
 ### Requirement: AppLayout como contenedor raíz
-`AppLayout` SHALL ser el componente raíz del sistema de layout. Cuando `hasSider={false}` (default), renderiza un flex column. Cuando `hasSider={true}`, renderiza un flex row con sidebar. Proporciona `LayoutContext` a todos sus descendientes.
+`AppLayout` SHALL ser el componente raíz del sistema de layout. Usa siempre `flex-direction: column`. Proporciona `LayoutContext` a todos sus descendientes. Cuando `hasSider={true}`, el Topbar ocupa todo el ancho en la parte superior, y la zona inferior (`ui-app-layout__body`) usa `flex-direction: row` para alojar el Sidebar y el área Content/Footer en paralelo.
 
 #### Scenario: Layout sin sidebar es columna
+
 - **WHEN** se renderiza `<AppLayout>` sin hasSider
 - **THEN** el contenedor usa flex-direction: column
 
-#### Scenario: Layout con sidebar es fila
+#### Scenario: Layout con sidebar mantiene topbar a todo el ancho
+
 - **WHEN** se renderiza `<AppLayout hasSider>`
-- **THEN** el contenedor usa flex-direction: row
+- **THEN** el Topbar ocupa todo el ancho horizontal y el Sidebar queda debajo del Topbar, nunca superponiéndose verticalmente con él
+
+#### Scenario: Zona body con sidebar usa flex row
+
+- **WHEN** se renderiza `<AppLayout hasSider>` con Topbar, Sidebar, y Content como hijos
+- **THEN** la zona inferior al Topbar (`ui-app-layout__body`) usa flex-direction: row, con el Sidebar a la izquierda y el Content a la derecha
 
 ### Requirement: Cuatro modos de sidebar
 `AppLayout` SHALL aceptar `sidebarMode`: 'push' (default) | 'overlay' | 'icon' | 'none'. El modo define cómo el sidebar interactúa con el contenido:
@@ -73,14 +80,16 @@ Las animaciones del sidebar (apertura, cierre, expansión) SHALL durar 300ms con
 - **WHEN** el sistema tiene prefers-reduced-motion: reduce y el sidebar se abre
 - **THEN** la transición es instantánea sin animación
 
-### Requirement: Topbar con sticky y hamburguesa automática
-`Topbar` SHALL aceptar `sticky` (boolean, default: false) para hacer sticky el header. Cuando hay sidebar (`hasSider=true`) y el breakpoint es mobile, el Topbar SHALL renderizar automáticamente un botón hamburguesa que llama `toggleSidebar`.
+### Requirement: Topbar con toggle unificado del Sidebar
+`Topbar` SHALL aceptar `sticky` (boolean, default: false) para hacer sticky el header. Cuando hay sidebar (`hasSider=true`) y `sidebarMode !== 'none'`, el Topbar SHALL renderizar un botón de toggle que llama `toggleSidebar()`, visible en todos los breakpoints (mobile, tablet, desktop). El botón muestra `MenuBarIcon` cuando el Sidebar está cerrado y `CloseIcon` cuando está abierto.
 
-#### Scenario: Hamburguesa visible en mobile con sidebar
-- **WHEN** el viewport es mobile y `hasSider=true`
-- **THEN** el Topbar muestra un botón hamburguesa
+#### Scenario: Botón toggle visible en todos los breakpoints con sidebar
+
+- **WHEN** `hasSider=true`, `sidebarMode !== 'none'` y el viewport es mobile, tablet o desktop
+- **THEN** el Topbar muestra el botón de toggle con `data-testid="sidebar-toggle-btn"`
 
 #### Scenario: Topbar sticky al hacer scroll
+
 - **WHEN** `<Topbar sticky>` y el usuario hace scroll hacia abajo
 - **THEN** el topbar permanece fijo en la parte superior del viewport
 
