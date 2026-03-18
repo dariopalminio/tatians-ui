@@ -1,4 +1,4 @@
-# Sidebar Dropdown Mode
+# Sidebar Dropdown Mode (Idea a revisar si es factible y útil)
 
 ## Descripción
 

@@ -14,16 +14,15 @@
 - [x] **push** - Sidebar que desplaza contenido
 - [x] **overlay** - Sidebar flotante sobre contenido
 - [x] **icon** - Sidebar compacto (solo íconos)
-- [ ] **dropdown** - Sidebar como menú desplegable
 
 ## 🧭 Componentes de Navegación
 - [x] **Link** - Enlaces de navegación
 - [x] **Menu (vertical)** - Navegación lateral
+- [ ] **Dropdown** - Menús contextuales y de navegación
 - [ ] **Menu (horizontal)** - Navegación superior
 - [ ] **Navbar** - Barra de navegación principal (top)
 - [ ] **Breadcrumbs** - Navegación jerárquica (mover desde UI)
 - [ ] **Pagination** - Navegación entre páginas (mover desde UI)
-- [ ] **Dropdown** - Menús contextuales y de navegación
 - [ ] **Tabs** - Navegación entre secciones (mover desde UI)
 
 ## ✅ Componentes de Selección
@@ -40,10 +39,10 @@
 ### 📦 Contenedores y Superficies
 - [x] **Modal** - Diálogo modal
 - [x] **Card** - Contenedor de contenido
+- [ ] **Tooltip** - Ayuda contextual
 - [ ] **Accordion** - Secciones colapsables
 - [ ] **Drawer** - Panel lateral deslizable
 - [ ] **Popover** - Superposición contextual
-- [ ] **Tooltip** - Ayuda contextual
 
 ### 📝 Entrada de Datos (si no están en Forms)
 - [x] **Input** - Campo de texto de una sola línea
@@ -56,18 +55,18 @@
 ### 🔔 Feedback y Estado
 - [x] **Alert** - Mensajes importantes
 - [x] **Skeleton** - Placeholder de carga
+- [ ] **Progress** - Barra de progreso
 - [ ] **Toast** - Notificaciones temporales
 - [ ] **Spinner** - Indicador de carga
-- [ ] **Progress** - Barra de progreso
 - [ ] **Circular Progress** - Progreso circular
 
 ### 🖼️ Data Display
 - [x] **Code** - Bloque de código
+- [ ] **Image** - Visualización de imágenes
 - [ ] **Avatar** - Representación de usuario
 - [ ] **Badge** - Indicadores y contadores
 - [ ] **Chip** - Etiquetas interactivas
 - [ ] **Table** - Datos tabulares
-- [ ] **Image** - Visualización de imágenes
 - [ ] **Snippet** - Fragmento copiable
 - [ ] **User** - Perfil de usuario
 
