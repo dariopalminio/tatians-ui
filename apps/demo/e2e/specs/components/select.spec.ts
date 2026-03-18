@@ -200,9 +200,9 @@ test.describe("Select Component (library)", () => {
 
   test("Select page is reachable from sidebar", async ({ page }) => {
     await gotoWithRetry(page, "/");
-    const openSidebarButton = page.getByTestId("sidebar-toggle-open");
-    if (await openSidebarButton.isVisible()) {
-      await openSidebarButton.click();
+    const sidebarToggle = page.getByTestId("sidebar-toggle-btn");
+    if (await sidebarToggle.isVisible()) {
+      await sidebarToggle.click();
     }
     await page.getByTestId("ui-menu-item-select").click();
     await expect(

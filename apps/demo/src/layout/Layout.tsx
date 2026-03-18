@@ -3,9 +3,9 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { ThemeToggle, useLayoutContext } from '@tatians-react-ui-lib/ui';
 import { AppLayout, Topbar, Content, Footer } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
-import { SidebarDemo } from './SidebarDemo';
+import { DemoSidebar } from './DemoSidebar';
 import logo from '../assets/logo.svg';
-import { FooterContent, FooterData } from './FooterContent';
+import { FooterContent, FooterData } from '../components/FooterContent';
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../constants';
 
 // Demo-only context for sidebar mode and topbar behavior selection
@@ -25,7 +25,7 @@ const DemoModeContext = createContext<DemoModeContextValue>({
 
 export const useDemoMode = () => useContext(DemoModeContext);
 
-function LayoutContent() {
+function DemoLayoutContent() {
   const { sidebarMode, sidebarOpen, closeSidebar } = useLayoutContext();
   const { sidebarMode: requestedSidebarMode, topbarTransparent } = useDemoMode();
   const location = useLocation();
@@ -130,7 +130,7 @@ function LayoutContent() {
 
       {/* Body: flex row — Sidebar on left, scroll area on right */}
       <div className="ui-app-layout__body">
-        <SidebarDemo />
+        <DemoSidebar />
 
         {/*
           Scroll area: all scrolling happens here — Topbar listens to this element.
@@ -167,7 +167,7 @@ export function Layout() {
         sidebarDefaultOpen={false}
         testId="demo-layout"
       >
-        <LayoutContent />
+        <DemoLayoutContent />
       </AppLayout>
     </DemoModeContext.Provider>
   );

@@ -16,7 +16,7 @@ async function ensureClosed(layoutPage: LayoutPage) {
   const { page, layout } = layoutPage;
 
   if (await layout.evaluate((node) => node.classList.contains('ui-app-layout--sidebar-open'))) {
-    await page.getByRole('button', { name: '✕ Close Sidebar' }).click();
+    await page.getByTestId('sidebar-toggle-btn').click();
   }
 
   await expect(layout).toHaveClass(/ui-app-layout--sidebar-closed/);
@@ -180,7 +180,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     const xBefore = await xOf(mainContent);
     const classBefore = await layout.getAttribute('class');
 
-    await page.getByRole('button', { name: '☰ Open Sidebar' }).click();
+    await page.getByTestId('demo-btn-open-sidebar').click();
     await page.waitForTimeout(250);
 
     const xAfter = await xOf(mainContent);

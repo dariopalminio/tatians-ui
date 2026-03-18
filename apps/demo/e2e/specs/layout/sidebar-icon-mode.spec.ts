@@ -32,7 +32,7 @@ test.describe('Sidebar icon mode', () => {
   });
 
   test('Given icon mode on desktop, when sidebar is compact, then open trigger is visible exactly once', async ({ page }) => {
-    await expect(layoutPage.sidebarOpenButton).toBeHidden();
+    await expect(layoutPage.sidebarOpenButton).toBeVisible();
     await expect(layoutPage.sidebarIconOpenButton).toBeVisible();
     await expect(layoutPage.sidebarFloatingDetector).toBeHidden();
 
@@ -98,7 +98,9 @@ test.describe('Sidebar icon mode', () => {
     const contentAfter = await layoutPage.mainContent.boundingBox();
     const footerAfter = await layoutPage.footer.boundingBox();
 
-    expect((topbarAfter?.x ?? 0)).toBeGreaterThan(topbarBefore?.x ?? 0);
+    // Topbar is full-width (above the sidebar/content row) — its x stays fixed at 0.
+    expect(topbarAfter?.x ?? 0).toBe(topbarBefore?.x ?? 0);
+    // Content and footer shift right when sidebar expands.
     expect((contentAfter?.x ?? 0)).toBeGreaterThan(contentBefore?.x ?? 0);
     expect((footerAfter?.x ?? 0)).toBeGreaterThan(footerBefore?.x ?? 0);
 

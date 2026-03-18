@@ -1,5 +1,5 @@
 import { LayoutInfoDemo } from '../components/LayoutInfoDemo';
-import { useDemoMode } from '../components/Layout';
+import { useDemoMode } from '../layout/Layout';
 import { useLayoutContext } from '@tatians-react-ui-lib/ui';
 import type { SidebarMode } from '@tatians-react-ui-lib/ui';
 import { Button } from "@tatians-react-ui-lib/ui";

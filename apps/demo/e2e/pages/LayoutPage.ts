@@ -28,11 +28,13 @@ export class LayoutPage {
     this.topbar = page.getByTestId("main-topbar");
     this.footer = page.getByTestId("main-footer");
     this.modeSelect = page.locator("#mode-select");
-    // Feature 019: Updated testId to match Topbar component
-    this.sidebarOpenButton = page.getByTestId("sidebar-toggle-open");
-    this.sidebarIconOpenButton = page.getByTestId("sidebar-icon-open-btn");
-    this.sidebarCloseButton = page.getByTestId("sidebar-close-btn");
-    this.sidebarMobileToggle = page.getByTestId("sidebar-mobile-toggle");
+    // Unified topbar toggle — scoped to topbar to avoid collisions with demo page buttons.
+    // aria-label reflects state: "Open sidebar" when closed, "Close sidebar" when open.
+    const topbar = page.getByTestId('main-topbar');
+    this.sidebarOpenButton = topbar.getByRole('button', { name: 'Open sidebar' });
+    this.sidebarIconOpenButton = topbar.getByRole('button', { name: 'Open sidebar' });
+    this.sidebarCloseButton = topbar.getByRole('button', { name: 'Close sidebar' });
+    this.sidebarMobileToggle = page.getByTestId("sidebar-toggle-btn");
     this.sidebarFloatingDetector = page.getByTestId("sidebar-floating-detector");
     this.requestedModeBadge = page.getByText(/Requested:/);
     this.effectiveModeBadge = page.getByText(/Effective:/);

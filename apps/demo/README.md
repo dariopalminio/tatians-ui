@@ -53,6 +53,9 @@ apps/demo/
     │   └── SidebarDemo.tsx # Entrada en menú lateral
 	├── pages/                   # Páginas enrutables de cada demo
     │   └── ComponentNamePage.tsx # Página de demostración
+    ├── layout/
+    │   ├── Layout.tsx		  # Layout base
+    │   └── Sidebar.tsx
 	├── App.tsx                  # Definición de rutas y layout base
 	├── main.tsx                 # Entry point de React
 	└── main.css                 # Estilos globales de la demo, Rutas y menú lateral
@@ -69,6 +72,62 @@ apps/demo/
 	│   ├── components/          # Specs E2E de componentes
 	│   └── layout/              # Specs E2E del sistema de layout
 	└── utils/                   # Utilidades compartidas (navegación, helpers)
+```
+
+
+## Arquitectura de la aplicación
+
+```
+┌───────────────────────────────┐
+│        React App Root         │
+│          (main.tsx)           │
+└───────────────┬───────────────┘
+                │
+                ▼
+┌───────────────────────────────┐
+│        <BrowserRouter>        │
+│   (routing con React Router)  │
+└───────────────┬───────────────┘
+                │
+                ▼
+┌───────────────────────────────┐
+│            <App />            │
+└───────────────┬───────────────┘
+                │
+                ▼
+┌──────────────────────────────────────────────────────────┐
+│                    Layout (AppLayout)                    │
+│                                                          │
+│  ┌────────────────────────────────────────────────────┐  │
+│  │                   <Topbar />                       │  │
+│  └────────────────────────────────────────────────────┘  │
+│                                                          │
+│  ┌────────────────────────────────────────────────────┐  │
+│  │                   Main Area                        │  │
+│  │                                                    │  │
+│  │  ┌───────────────┐   ┌──────────────────────────┐  │  │
+│  │  │  <Sidebar />  │   │        <Content>         │  │  │
+│  │  │               │   │ padding="lg"             │  │  │
+│  │  │               │   │ testId="main-content"    │  │  │
+│  │  │               │   │                          │  │  │
+│  │  │               │   │   ┌──────────────────┐   │  │  │
+│  │  │               │   │   │    <Outlet />    │   │  │  │
+│  │  │               │   │   │ (render rutas)   │   │  │  │
+│  │  │               │   │   └─────────┬────────┘   │  │  │
+│  │  │               │   │             │            │  │  │
+│  │  │               │   │   ┌─────────▼────────┐   │  │  │
+│  │  │               │   │   │   <Home />       │   │  │  │
+│  │  │               │   │   │   <About />      │   │  │  │
+│  │  │               │   │   │   <Dashboard />  │   │  │  │
+│  │  │               │   │   └──────────────────┘   │  │  │
+│  │  └───────────────┘   └──────────────────────────┘  │  │
+│  └────────────────────────────────────────────────────┘  │
+│                                                          │
+│  ┌────────────────────────────────────────────────────┐  │
+│  │                    <Footer />                      │  │
+│  └────────────────────────────────────────────────────┘  │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ## URL local

@@ -88,7 +88,7 @@ function pathToMenuKey(pathname: string): string {
 
 }
 
-export function SidebarDemo() {
+export function DemoSidebar() {
   const { closeSidebar, sidebarMode, sidebarOpen } = useLayoutContext();
   const navigate = useNavigate();
   const location = useLocation();

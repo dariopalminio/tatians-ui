@@ -21,13 +21,10 @@ async function ensureMenuVisible(page: Page) {
     return;
   }
 
-  const openButton = page.getByTestId("sidebar-toggle-open");
-  const mobileToggle = page.getByTestId("sidebar-mobile-toggle");
+  const sidebarToggle = page.getByTestId("sidebar-toggle-btn");
 
-  if (await openButton.isVisible()) {
-    await openButton.click();
-  } else if (await mobileToggle.isVisible()) {
-    await mobileToggle.click();
+  if (await sidebarToggle.isVisible()) {
+    await sidebarToggle.click();
   }
 
   await expect(menu).toBeVisible();
