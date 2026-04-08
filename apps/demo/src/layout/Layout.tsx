@@ -7,6 +7,7 @@ import { DemoSidebar } from './DemoSidebar';
 import logo from '../assets/logo.svg';
 import { FooterContent, FooterData } from '../components/FooterContent';
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../constants';
+import {TatiansIcon} from '@tatians-react-ui-lib/ui';
 
 // Demo-only context for sidebar mode and topbar behavior selection
 interface DemoModeContextValue {
@@ -75,11 +76,7 @@ function DemoLayoutContent() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div className="flex items-center gap-3">
-              <img
-                src={logo}
-                alt="Tatians Logo"
-                className="w-9 h-9 rounded-full object-cover border border-neutral-200 shadow-sm"
-              />
+              <TatiansIcon />
               <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--brand-600)' }}>
                 Tatians UI Demo
               </span>

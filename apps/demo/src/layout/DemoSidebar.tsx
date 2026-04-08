@@ -21,6 +21,7 @@ import {
   StarIcon,
   PaletteIcon,
   LayoutIcon,
+  MessageSquareIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
 
@@ -43,6 +44,7 @@ const sidebarIcons = {
   code: <Code2Icon size={16} aria-hidden="true" />,
   link: <GlobeIcon size={16} aria-hidden="true" />,
   select: <EditIcon size={16} aria-hidden="true" />,
+  tooltip: <MessageSquareIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -68,6 +70,7 @@ const navItems: MenuItem[] = [
       { key: 'code', href: '/code', label: 'Code', startContent: sidebarIcons.code },
       { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
       { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
+      { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',

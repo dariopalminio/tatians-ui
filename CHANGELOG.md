@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-04-07 — release/v1.0
+
+### Added
+
+- **Tooltip component**: New compound component `Tooltip` for displaying informative text on hover or focus. Exported as `import { Tooltip } from '@tatians-react-ui-lib/ui'`. Supports compound API with `Tooltip.Content`, `Tooltip.Trigger`, and `Tooltip.Arrow` sub-components. Features: four placement options (`top`, `bottom`, `left`, `right`), `hover` and `focus` trigger modes, configurable `delay` and `closeDelay`, `isDisabled` prop, enter/exit animations via `data-entering`/`data-exiting` attributes, `showArrow` support, full WCAG 2.1 AA accessibility (`role="tooltip"`, `aria-describedby`, Escape key dismissal, `prefers-reduced-motion`), and `testId` prop. Zero external dependencies.
+
+---
+
 ## [Unreleased] — 2026-03-17 — feat/layout-sidebar-topbar-refactor
 
 ### Added

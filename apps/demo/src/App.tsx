@@ -24,6 +24,7 @@ import { SkeletonPage } from './pages/SkeletonPage';
 import { CodePage } from './pages/CodePage';
 import { LinkPage } from './pages/LinkPage';
 import { SelectPage } from './pages/SelectPage';
+import { TooltipPage } from './pages/TooltipPage';
 import { HomePage } from './pages/HomePage';
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
           <Route path="code" element={<CodePage />} />
           <Route path="link" element={<LinkPage />} />
           <Route path="select" element={<SelectPage />} />
+          <Route path="tooltip" element={<TooltipPage />} />
 
           {/* Aquí puedes agregar más rutas para nuevas páginas de componentes a medida que los desarrollas */}
         </Route>

@@ -84,8 +84,9 @@ export {
   MessageSquareIcon,
   type MessageSquareIconProps,
   SparklesIcon,
-  type SparklesIconProps
-  
+  type SparklesIconProps,
+  TatiansIcon,
+  type TatiansIconProps,
 } from "./components/icons";
 
 export {
@@ -229,6 +230,16 @@ export {
   type SelectOption,
   type SelectSectionGroup,
 } from "./components/Select";
+
+export {
+  Tooltip,
+  type TooltipProps,
+  type TooltipContentProps,
+  type TooltipTriggerProps,
+  type TooltipArrowProps,
+  type TooltipPlacement,
+  type TooltipTriggerType,
+} from "./components/Tooltip";
 
 // Layout System (007-layout-system)
 export {

@@ -1,0 +1,133 @@
+/* ==========================================
+   Tooltip Component — BEM + CSS Tokens
+   ========================================== */
+
+/* ── Root wrapper ──────────────────────────────── */
+
+.ui-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+/* ── Content panel ─────────────────────────────── */
+
+.ui-tooltip__content {
+  position: absolute;
+  z-index: 50;
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  background-color: var(--ui-fg-default);
+  color: var(--ui-bg-surface);
+  border-radius: var(--ui-radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--ui-shadow-sm, 0 1px 4px rgb(0 0 0 / 0.15));
+
+  /* Default transition for open state */
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+/* ── Placement: top (default) ──────────────────── */
+
+.ui-tooltip__content--top {
+  bottom: calc(100% + var(--ui-tooltip-offset, 8px));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-tooltip__content--top[data-entering],
+.ui-tooltip__content--top[data-exiting] {
+  opacity: 0;
+  transform: translateX(-50%) translateY(4px);
+}
+
+/* ── Placement: bottom ─────────────────────────── */
+
+.ui-tooltip__content--bottom {
+  top: calc(100% + var(--ui-tooltip-offset, 8px));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-tooltip__content--bottom[data-entering],
+.ui-tooltip__content--bottom[data-exiting] {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* ── Placement: left ───────────────────────────── */
+
+.ui-tooltip__content--left {
+  right: calc(100% + var(--ui-tooltip-offset, 8px));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ui-tooltip__content--left[data-entering],
+.ui-tooltip__content--left[data-exiting] {
+  opacity: 0;
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* ── Placement: right ──────────────────────────── */
+
+.ui-tooltip__content--right {
+  left: calc(100% + var(--ui-tooltip-offset, 8px));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ui-tooltip__content--right[data-entering],
+.ui-tooltip__content--right[data-exiting] {
+  opacity: 0;
+  transform: translateY(-50%) translateX(-4px);
+}
+
+/* ── Arrow ─────────────────────────────────────── */
+
+.ui-tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--ui-fg-default);
+  transform-origin: center;
+}
+
+/* Arrow — top placement (arrow points down toward trigger) */
+.ui-tooltip__content--top .ui-tooltip__arrow {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Arrow — bottom placement (arrow points up toward trigger) */
+.ui-tooltip__content--bottom .ui-tooltip__arrow {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Arrow — left placement (arrow points right toward trigger) */
+.ui-tooltip__content--left .ui-tooltip__arrow {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Arrow — right placement (arrow points left toward trigger) */
+.ui-tooltip__content--right .ui-tooltip__arrow {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* ── Reduced motion ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip__content {
+    transition: none;
+  }
+}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button, SparklesIcon, ArrowRightIcon, Skeleton, Code } from "@tatians-react-ui-lib/ui";
 import { useNavigate } from 'react-router-dom';
 import { executeCtaNavigation } from './ctaNavigation';
+import logo from '../assets/tatians-ui-image-logo-v1-transparent.png';
 
 export const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -38,6 +39,11 @@ export default function App() {
               <SparklesIcon size={14} />
               AI-Friendly Bimodal Library
             </div>
+            
+              <img
+                src={logo}
+                alt="Tatians Logo" height={124}
+              />
             <h1 id="home-hero-title" className="text-6xl md:text-8xl font-display font-bold tracking-tighter leading-[0.9] mb-8 gradient-text">
               The UI Foundation <br /> for Modern <br /> Enterprise.
             </h1>

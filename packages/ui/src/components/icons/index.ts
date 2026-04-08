@@ -45,3 +45,4 @@ export { MenuIcon, type MenuIconProps } from "./MenuIcon";
 export { ComponentIcon, type ComponentIconProps } from "./ComponentIcon";
 export { MessageSquareIcon, type MessageSquareIconProps } from "./MessageSquareIcon";
 export { SparklesIcon, type SparklesIconProps } from "./SparklesIcon";
+export { TatiansIcon, type TatiansIconProps } from "./TatiansIcon";

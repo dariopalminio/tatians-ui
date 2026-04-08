@@ -15,3 +15,4 @@
 @import "./tokens/radius.css";
 @import "./tokens/shadows.css";
 @import "./tokens/layout.css";
+@import "./components/Tooltip/Tooltip.css";
