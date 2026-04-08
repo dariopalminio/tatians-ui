@@ -39,7 +39,7 @@
 ### 📦 Contenedores y Superficies
 - [x] **Modal** - Diálogo modal
 - [x] **Card** - Contenedor de contenido
-- [ ] **Tooltip** - Ayuda contextual
+- [x] **Tooltip** - Ayuda contextual
 - [ ] **Accordion** - Secciones colapsables
 - [ ] **Drawer** - Panel lateral deslizable
 - [ ] **Popover** - Superposición contextual
