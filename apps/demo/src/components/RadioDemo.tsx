@@ -33,15 +33,15 @@ export function RadioDemo() {
             }}
           >
             <label style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", cursor: "pointer" }}>
-              <input type="checkbox" checked={isDisabled} onChange={(e) => setIsDisabled(e.target.checked)} />
+              <input data-testid="radio-demo-control-disabled" type="checkbox" checked={isDisabled} onChange={(e) => setIsDisabled(e.target.checked)} />
               isDisabled
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", cursor: "pointer" }}>
-              <input type="checkbox" checked={isReadOnly} onChange={(e) => setIsReadOnly(e.target.checked)} />
+              <input data-testid="radio-demo-control-readonly" type="checkbox" checked={isReadOnly} onChange={(e) => setIsReadOnly(e.target.checked)} />
               isReadOnly
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: "0.375rem", fontSize: "0.875rem", cursor: "pointer" }}>
-              <input type="checkbox" checked={isInvalid} onChange={(e) => setIsInvalid(e.target.checked)} />
+              <input data-testid="radio-demo-control-invalid" type="checkbox" checked={isInvalid} onChange={(e) => setIsInvalid(e.target.checked)} />
               isInvalid
             </label>
           </div>
@@ -98,7 +98,7 @@ export function RadioDemo() {
               color: "var(--ui-fg-muted)",
             }}
           >
-            Seleccionado: <strong style={{ color: "var(--ui-fg-default)" }}>{selected}</strong>
+            Seleccionado: <strong data-testid="radio-demo-selected-value" style={{ color: "var(--ui-fg-default)" }}>{selected}</strong>
           </p>
         </div>
       </section>

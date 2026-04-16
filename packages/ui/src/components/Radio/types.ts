@@ -58,7 +58,7 @@ export interface RadioProps {
 
   /**
    * When true, the radio is focusable but its value cannot be changed.
-   * Simulated via `onChange` interception + `aria-readonly`.
+  * Simulated via `onChange` interception plus readonly state data attributes.
    * @default false
    */
   isReadOnly?: boolean;

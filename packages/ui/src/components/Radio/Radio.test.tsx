@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Radio } from "./Radio";
 
@@ -91,7 +91,9 @@ describe("Radio", () => {
       render(<Radio value="x">Label</Radio>);
       const input = screen.getByRole("radio");
       expect(input).not.toBeChecked();
-      await user.click(input);
+      await act(async () => {
+        await user.click(input);
+      });
       expect(input).toBeChecked();
     });
   });
@@ -107,7 +109,9 @@ describe("Radio", () => {
           Label
         </Radio>
       );
-      await user.click(screen.getByRole("radio"));
+      await act(async () => {
+        await user.click(screen.getByRole("radio"));
+      });
       expect(onChange).toHaveBeenCalledTimes(1);
     });
 
@@ -119,7 +123,9 @@ describe("Radio", () => {
           Label
         </Radio>
       );
-      await user.click(screen.getByRole("radio"));
+      await act(async () => {
+        await user.click(screen.getByRole("radio"));
+      });
       expect(onValueChange).toHaveBeenCalledWith(true);
     });
 
@@ -131,7 +137,9 @@ describe("Radio", () => {
           Label
         </Radio>
       );
-      await user.click(screen.getByRole("radio"));
+      await act(async () => {
+        await user.click(screen.getByRole("radio"));
+      });
       expect(onValueChange).toHaveBeenCalledWith(true);
     });
   });
@@ -162,7 +170,9 @@ describe("Radio", () => {
           Disabled
         </Radio>
       );
-      fireEvent.click(screen.getByRole("radio"));
+      act(() => {
+        fireEvent.click(screen.getByRole("radio"));
+      });
       expect(onChange).not.toHaveBeenCalled();
       expect(onValueChange).not.toHaveBeenCalled();
     });
@@ -171,9 +181,9 @@ describe("Radio", () => {
   // ─── Estado isReadOnly ───────────────────────────────────────────────────────
 
   describe("isReadOnly state", () => {
-    it("adds aria-readonly to root", () => {
+    it("adds readonly data attribute to root", () => {
       render(<Radio value="x" isReadOnly>ReadOnly</Radio>);
-      expect(screen.getByTestId("ui-radio")).toHaveAttribute("aria-readonly", "true");
+      expect(screen.getByTestId("ui-radio")).toHaveAttribute("data-readonly");
     });
 
     it("adds data-readonly attribute to root", () => {
@@ -190,7 +200,9 @@ describe("Radio", () => {
           ReadOnly
         </Radio>
       );
-      await user.click(screen.getByRole("radio"));
+      await act(async () => {
+        await user.click(screen.getByRole("radio"));
+      });
       expect(onChange).not.toHaveBeenCalled();
       expect(onValueChange).not.toHaveBeenCalled();
     });
@@ -236,7 +248,9 @@ describe("Radio", () => {
     it("is focusable via keyboard (Tab)", async () => {
       const user = userEvent.setup();
       render(<Radio value="x">Label</Radio>);
-      await user.tab();
+      await act(async () => {
+        await user.tab();
+      });
       expect(screen.getByRole("radio")).toHaveFocus();
     });
   });

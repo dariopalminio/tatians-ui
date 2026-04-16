@@ -168,7 +168,6 @@ export function Radio({
     <label
       className={rootClasses}
       data-testid={testId}
-      aria-readonly={isReadOnly ? "true" : undefined}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onMouseDown={handleMouseDown}
