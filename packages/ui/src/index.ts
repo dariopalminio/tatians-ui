@@ -247,6 +247,16 @@ export {
   type RadioSlot,
 } from "./components/Radio";
 
+export {
+  RadioGroup,
+  RadioGroupContext,
+  useRadioGroupContext,
+  type RadioGroupContextValue,
+  type RadioGroupProps,
+  type RadioGroupVariant,
+  type RadioGroupOrientation,
+} from "./components/RadioGroup";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

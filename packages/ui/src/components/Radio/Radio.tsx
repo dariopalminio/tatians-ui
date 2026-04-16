@@ -3,20 +3,24 @@
 import { useState, useRef, useCallback } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import type { RadioProps } from "./types";
+import { useRadioGroupContext } from "../RadioGroup/RadioGroupContext";
 import "./Radio.css";
 
 /**
  * Standalone Radio button component.
+ * When used inside a RadioGroup, state and shared props are coordinated via context.
  * Supports controlled (`isSelected`) and uncontrolled (`defaultSelected`) modes.
  * Implements WCAG 2.1 AA accessibility with ARIA attributes and keyboard navigation.
  *
  * @example
- * // Controlled
+ * // Standalone controlled
  * <Radio value="a" isSelected={selected === "a"} onValueChange={() => setSelected("a")}>Option A</Radio>
  *
  * @example
- * // Uncontrolled
- * <Radio value="b" defaultSelected>Option B</Radio>
+ * // Inside RadioGroup
+ * <RadioGroup value={plan} onChange={setPlan}>
+ *   <Radio value="monthly">Monthly</Radio>
+ * </RadioGroup>
  */
 export function Radio({
   value,
@@ -24,47 +28,70 @@ export function Radio({
   defaultSelected = false,
   onChange,
   onValueChange,
-  isDisabled = false,
-  isReadOnly = false,
-  isInvalid = false,
-  name,
+  isDisabled: isDisabledProp,
+  isReadOnly: isReadOnlyProp,
+  isInvalid: isInvalidProp,
+  name: nameProp,
   children,
   description,
   classNames,
   testId = "ui-radio",
 }: RadioProps) {
-  const isControlled = isSelectedProp !== undefined;
+  // ── Consume RadioGroupContext if available ────────────────────────────────
+  const groupContext = useRadioGroupContext();
+  const inGroup = groupContext !== null;
 
-  // Internal state for uncontrolled mode
+  // Resolve props: local props take precedence over group context
+  // For boolean props: undefined local prop defers to group; explicit local prop wins.
+  const isDisabled =
+    isDisabledProp !== undefined ? isDisabledProp : (groupContext?.isDisabled ?? false);
+  const isReadOnly =
+    isReadOnlyProp !== undefined ? isReadOnlyProp : (groupContext?.isReadOnly ?? false);
+  const isInvalid =
+    isInvalidProp !== undefined ? isInvalidProp : (groupContext?.isInvalid ?? false);
+  const name = nameProp !== undefined ? nameProp : groupContext?.name;
+
+  // ── Selection state ───────────────────────────────────────────────────────
+  // When inside a group: selected = group value matches this radio's value
+  // When standalone: use controlled (isSelectedProp) or uncontrolled (internalSelected)
+  const isControlled = !inGroup && isSelectedProp !== undefined;
   const [internalSelected, setInternalSelected] = useState(defaultSelected);
 
-  // Track whether last focus was via keyboard (for data-focus-visible)
-  const isKeyboardFocus = useRef(false);
+  const isSelected = inGroup
+    ? groupContext!.value === value
+    : isControlled
+    ? isSelectedProp!
+    : internalSelected;
 
-  // Interaction states
+  // ── Interaction state ─────────────────────────────────────────────────────
+  const isKeyboardFocus = useRef(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isFocusVisible, setIsFocusVisible] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
 
-  const isSelected = isControlled ? isSelectedProp : internalSelected;
-
+  // ── Change handler ────────────────────────────────────────────────────────
   const handleChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       if (isDisabled || isReadOnly) return;
 
-      const newValue = event.target.checked;
-
-      if (!isControlled) {
-        setInternalSelected(newValue);
+      if (inGroup) {
+        // Notify the group with the radio's string value
+        groupContext!.onChange(value);
+      } else {
+        // Standalone: update internal state + fire callbacks
+        const newValue = event.target.checked;
+        if (!isControlled) {
+          setInternalSelected(newValue);
+        }
+        onChange?.(event);
+        onValueChange?.(newValue);
       }
-
-      onChange?.(event);
-      onValueChange?.(newValue);
     },
-    [isDisabled, isReadOnly, isControlled, onChange, onValueChange]
+    [isDisabled, isReadOnly, inGroup, groupContext, value, isControlled, onChange, onValueChange]
   );
 
+  // ── Focus / keyboard ──────────────────────────────────────────────────────
   const handleKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === " " || event.key === "Enter") {
       isKeyboardFocus.current = true;
@@ -84,6 +111,14 @@ export function Radio({
     isKeyboardFocus.current = false;
   }, []);
 
+  const handleKeyUp = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Tab") {
+      isKeyboardFocus.current = true;
+      setIsFocusVisible(true);
+    }
+  }, []);
+
+  // ── Mouse ─────────────────────────────────────────────────────────────────
   const handleMouseDown = useCallback(() => {
     if (!isDisabled) {
       isKeyboardFocus.current = false;
@@ -91,9 +126,7 @@ export function Radio({
     }
   }, [isDisabled]);
 
-  const handleMouseUp = useCallback(() => {
-    setIsPressed(false);
-  }, []);
+  const handleMouseUp = useCallback(() => setIsPressed(false), []);
 
   const handleMouseEnter = useCallback(() => {
     if (!isDisabled) setIsHovered(true);
@@ -104,14 +137,7 @@ export function Radio({
     setIsPressed(false);
   }, []);
 
-  const handleKeyUp = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Tab") {
-      isKeyboardFocus.current = true;
-      setIsFocusVisible(true);
-    }
-  }, []);
-
-  // BEM classes for root element
+  // ── BEM classes ───────────────────────────────────────────────────────────
   const rootClasses = [
     "ui-radio",
     isDisabled && "ui-radio--disabled",
@@ -122,7 +148,7 @@ export function Radio({
     .filter(Boolean)
     .join(" ");
 
-  // Data attributes for conditional styling
+  // ── Data attributes ───────────────────────────────────────────────────────
   const dataAttrs: Record<string, string | undefined> = {
     "data-selected": isSelected ? "" : undefined,
     "data-disabled": isDisabled ? "" : undefined,
@@ -134,7 +160,6 @@ export function Radio({
     "data-pressed": isPressed ? "" : undefined,
   };
 
-  // Filter out undefined data attrs
   const definedDataAttrs = Object.fromEntries(
     Object.entries(dataAttrs).filter(([, v]) => v !== undefined)
   ) as Record<string, string>;
@@ -177,7 +202,6 @@ export function Radio({
           .join(" ")}
         aria-hidden="true"
       >
-        {/* Visual circular control */}
         <span
           className={["ui-radio__control", classNames?.control]
             .filter(Boolean)

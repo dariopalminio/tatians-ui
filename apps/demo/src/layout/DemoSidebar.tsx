@@ -73,6 +73,7 @@ const navItems: MenuItem[] = [
       { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
       { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
       { key: 'radio', href: '/radio', label: 'Radio', startContent: sidebarIcons.radio },
+      { key: 'radio-group', href: '/radio-group', label: 'RadioGroup', startContent: sidebarIcons.radio },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',

@@ -26,6 +26,7 @@ import { LinkPage } from './pages/LinkPage';
 import { SelectPage } from './pages/SelectPage';
 import { TooltipPage } from './pages/TooltipPage';
 import { RadioPage } from './pages/RadioPage';
+import { RadioGroupPage } from './pages/RadioGroupPage';
 import { HomePage } from './pages/HomePage';
 
 function App() {
@@ -54,6 +55,7 @@ function App() {
           <Route path="select" element={<SelectPage />} />
           <Route path="tooltip" element={<TooltipPage />} />
           <Route path="radio" element={<RadioPage />} />
+          <Route path="radio-group" element={<RadioGroupPage />} />
 
           {/* Aquí puedes agregar más rutas para nuevas páginas de componentes a medida que los desarrollas */}
         </Route>

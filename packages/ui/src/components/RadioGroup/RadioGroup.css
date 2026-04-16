@@ -1,0 +1,83 @@
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+
+.ui-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs, 0.25rem);
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0; /* reset fieldset min-inline-size */
+}
+
+/* ─── Legend ────────────────────────────────────────────────────────────────── */
+
+.ui-radio-group__legend {
+  font-size: var(--ui-font-size-sm, 0.875rem);
+  font-weight: 600;
+  color: var(--ui-fg-default);
+  padding: 0;
+  margin-bottom: var(--ui-space-sm, 0.5rem);
+  float: left; /* reset legend positioning */
+  width: 100%;
+}
+
+/* ─── Wrapper ────────────────────────────────────────────────────────────────── */
+
+.ui-radio-group__wrapper {
+  display: flex;
+  gap: var(--ui-space-sm, 0.5rem);
+}
+
+.ui-radio-group__wrapper--vertical {
+  flex-direction: column;
+}
+
+.ui-radio-group__wrapper--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* ─── Description ────────────────────────────────────────────────────────────── */
+
+.ui-radio-group__description {
+  font-size: var(--ui-font-size-xs, 0.75rem);
+  color: var(--ui-fg-muted);
+  margin-top: var(--ui-space-xs, 0.25rem);
+  line-height: 1.4;
+}
+
+/* ─── Error message ──────────────────────────────────────────────────────────── */
+
+.ui-radio-group__error {
+  font-size: var(--ui-font-size-xs, 0.75rem);
+  color: var(--ui-status-error);
+  margin-top: var(--ui-space-xs, 0.25rem);
+  line-height: 1.4;
+}
+
+/* ─── Disabled state ─────────────────────────────────────────────────────────── */
+
+.ui-radio-group--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ui-radio-group--disabled .ui-radio-group__legend {
+  color: var(--ui-fg-muted);
+}
+
+/* ─── Invalid state ──────────────────────────────────────────────────────────── */
+
+.ui-radio-group--invalid .ui-radio-group__legend {
+  color: var(--ui-status-error);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-radio-group {
+    transition: none;
+  }
+}

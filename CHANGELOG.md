@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-04-15 — feat/radio-group-component
+
+### Added
+
+- **RadioGroup component**: New `RadioGroup` container component that coordinates multiple `Radio` children via React Context. Exported as `import { RadioGroup } from '@tatians-react-ui-lib/ui'`. Supports controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) modes. Features: inherits `isDisabled`, `isReadOnly`, `isInvalid`, `isRequired`, `name`, and `orientation` to child `Radio` components (local props take precedence over group); `fieldset`/`legend` semantics when `label` prop is provided (`role="radiogroup"` on `div` otherwise); `description` and `errorMessage` slots; render prop API via `children` function; arrow-key keyboard navigation (ArrowDown/Up for vertical, ArrowRight/Left for horizontal) with circular wrapping and disabled-radio skipping; `testId` prop; plain CSS with BEM classes and semantic `--ui-*` tokens; full WCAG 2.1 AA accessibility (`aria-required`, `aria-disabled`, `aria-labelledby`). Zero external dependencies. Also exports `RadioGroupContext`, `useRadioGroupContext`, `RadioGroupContextValue`, `RadioGroupProps`.
+
+---
+
 ## [Unreleased] — 2026-04-15 — feat/radio-component
 
 ### Added
