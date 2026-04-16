@@ -50,7 +50,7 @@
 ## 10. Storybook
 
 - [x] 10.1 Crear `RadioGroup.stories.tsx` con stories: Default, Controlled, Uncontrolled, Horizontal, Disabled, ReadOnly, Invalid (con errorMessage), WithDescription, RenderProp
-- [ ] 10.2 Verificar que las stories se renderizan correctamente en Storybook
+- [x] 10.2 Verificar que las stories se renderizan correctamente en Storybook
 
 ## 11. Demo app
 
