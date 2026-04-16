@@ -1,0 +1,175 @@
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+
+.ui-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ui-space-sm, 0.5rem);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+/* ─── Hidden native input ───────────────────────────────────────────────────── */
+/* Positioned over the visual control for reliable pointer interaction          */
+
+.ui-radio__hidden-input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  z-index: 1;
+}
+
+/* ─── Visual wrapper ────────────────────────────────────────────────────────── */
+
+.ui-radio__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px; /* align with first line of label text */
+}
+
+/* ─── Visual circular control ───────────────────────────────────────────────── */
+
+.ui-radio__control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-border-default);
+  background-color: transparent;
+  box-sizing: border-box;
+  transition: border-color 150ms ease, background-color 150ms ease;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* Inner dot (shown when selected) */
+.ui-radio__control::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 150ms ease, transform 150ms ease;
+  transform: scale(0);
+}
+
+/* ─── Selected state ─────────────────────────────────────────────────────────── */
+
+.ui-radio[data-selected] .ui-radio__control {
+  border-color: var(--ui-action-primary);
+  background-color: transparent;
+}
+
+.ui-radio[data-selected] .ui-radio__control::after {
+  background-color: var(--ui-action-primary);
+  transform: scale(1);
+}
+
+/* ─── Hover state ────────────────────────────────────────────────────────────── */
+
+.ui-radio[data-hover]:not([data-disabled]) .ui-radio__control {
+  border-color: var(--ui-action-primary-hover);
+}
+
+.ui-radio[data-hover][data-selected]:not([data-disabled]) .ui-radio__control {
+  border-color: var(--ui-action-primary-hover);
+}
+
+.ui-radio[data-hover][data-selected]:not([data-disabled]) .ui-radio__control::after {
+  background-color: var(--ui-action-primary-hover);
+}
+
+/* ─── Focus visible ──────────────────────────────────────────────────────────── */
+
+.ui-radio[data-focus-visible] .ui-radio__control {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* ─── Pressed state ──────────────────────────────────────────────────────────── */
+
+.ui-radio[data-pressed]:not([data-disabled]) .ui-radio__control {
+  transform: scale(0.95);
+}
+
+/* ─── Disabled state ─────────────────────────────────────────────────────────── */
+
+.ui-radio--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Invalid state ──────────────────────────────────────────────────────────── */
+
+.ui-radio--invalid .ui-radio__control {
+  border-color: var(--ui-border-danger);
+}
+
+.ui-radio--invalid[data-selected] .ui-radio__control {
+  border-color: var(--ui-action-danger);
+}
+
+.ui-radio--invalid[data-selected] .ui-radio__control::after {
+  background-color: var(--ui-action-danger);
+}
+
+.ui-radio--invalid[data-hover]:not([data-disabled]) .ui-radio__control {
+  border-color: var(--ui-action-danger-hover);
+}
+
+/* ─── ReadOnly state ─────────────────────────────────────────────────────────── */
+
+.ui-radio--readonly {
+  cursor: default;
+}
+
+.ui-radio--readonly .ui-radio__hidden-input {
+  cursor: default;
+}
+
+/* ─── Label wrapper ──────────────────────────────────────────────────────────── */
+
+.ui-radio__label-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-xs, 0.25rem);
+}
+
+/* ─── Label ──────────────────────────────────────────────────────────────────── */
+
+.ui-radio__label {
+  font-size: var(--ui-font-size-sm, 0.875rem);
+  color: var(--ui-fg-default);
+  line-height: 1.5;
+}
+
+/* ─── Description ────────────────────────────────────────────────────────────── */
+
+.ui-radio__description {
+  font-size: var(--ui-font-size-xs, 0.75rem);
+  color: var(--ui-fg-muted);
+  line-height: 1.4;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-radio__control,
+  .ui-radio__control::after {
+    transition: none;
+  }
+}

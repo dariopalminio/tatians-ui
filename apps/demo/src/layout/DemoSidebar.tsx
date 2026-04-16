@@ -45,6 +45,7 @@ const sidebarIcons = {
   link: <GlobeIcon size={16} aria-hidden="true" />,
   select: <EditIcon size={16} aria-hidden="true" />,
   tooltip: <MessageSquareIcon size={16} aria-hidden="true" />,
+  radio: <CheckboxIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -71,6 +72,7 @@ const navItems: MenuItem[] = [
       { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
       { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
       { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
+      { key: 'radio', href: '/radio', label: 'Radio', startContent: sidebarIcons.radio },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',

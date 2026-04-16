@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-04-15 — feat/radio-component
+
+### Added
+
+- **Radio component**: New standalone `Radio` component for mutually exclusive selection. Exported as `import { Radio } from '@tatians-react-ui-lib/ui'`. Supports controlled (`isSelected`) and uncontrolled (`defaultSelected`) modes. Features: `isDisabled`, `isReadOnly`, `isInvalid` states; native `onChange` event + `onValueChange` callback for React Hook Form / Formik compatibility; slot system via `classNames` prop (`base`, `wrapper`, `hiddenInput`, `labelWrapper`, `label`, `control`, `description`); interactive data attributes (`data-selected`, `data-disabled`, `data-invalid`, `data-readonly`, `data-hover`, `data-focus`, `data-focus-visible`, `data-pressed`); full WCAG 2.1 AA accessibility (`role="radio"`, `aria-checked`, `aria-readonly`, `aria-invalid`, keyboard navigation); `testId` prop with default `"ui-radio"`; Plain CSS with semantic `--ui-*` tokens and automatic dark mode support. Zero external dependencies.
+
+---
+
 ## [Unreleased] — 2026-04-07 — release/v1.0
 
 ### Added

@@ -1,10 +1,13 @@
 {
   "name": "tatians-react-ui-lib-monorepo",
-  "private": true,
+  "private": false,
   "version": "1.0.0",
   "packageManager": "pnpm@8.0.0",
   "description": "Production-ready React UI component library",
   "license": "MIT",
+    "author": {
+    "name": "Dario Palminio"
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",

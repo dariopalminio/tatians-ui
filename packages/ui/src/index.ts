@@ -241,6 +241,12 @@ export {
   type TooltipTriggerType,
 } from "./components/Tooltip";
 
+export {
+  Radio,
+  type RadioProps,
+  type RadioSlot,
+} from "./components/Radio";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

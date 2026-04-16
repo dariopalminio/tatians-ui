@@ -29,7 +29,8 @@
 - [x] **Checkbox** - Selección binaria
 - [x] **Checkbox Group** - Selección múltiple
 - [x] **Select** - Lista desplegable de selección (Combo Box)
-- [ ] **Radio Group** - Selección exclusiva
+- [ ] **Radio** - Selección exclusiva
+- [ ] **Radio Group** - Grupo de selección exclusiva
 - [ ] **Listbox** - Lista seleccionable (base para Select)
 - [ ] **Switch** - Toggle binario (mover desde UI)
 - [ ] **Slider** - Selección por rango (mover desde UI)
