@@ -92,7 +92,7 @@ export function RadioGroupDemo() {
         <div style={{ marginTop: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.75rem" }}>vertical (default)</p>
-            <RadioGroup defaultValue="a" name="orient-v">
+            <RadioGroup defaultValue="a" name="orient-v" testId="radio-group-demo-vertical">
               <Radio value="a">Opción A</Radio>
               <Radio value="b">Opción B</Radio>
               <Radio value="c">Opción C</Radio>
@@ -100,7 +100,7 @@ export function RadioGroupDemo() {
           </div>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.75rem" }}>horizontal</p>
-            <RadioGroup defaultValue="a" orientation="horizontal" name="orient-h">
+            <RadioGroup defaultValue="a" orientation="horizontal" name="orient-h" testId="radio-group-demo-horizontal">
               <Radio value="a">A</Radio>
               <Radio value="b">B</Radio>
               <Radio value="c">C</Radio>
@@ -115,28 +115,28 @@ export function RadioGroupDemo() {
         <div style={{ marginTop: "0.75rem", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "1rem" }}>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.5rem" }}>Disabled</p>
-            <RadioGroup isDisabled defaultValue="a" name="state-dis">
+            <RadioGroup isDisabled defaultValue="a" name="state-dis" testId="radio-group-demo-disabled">
               <Radio value="a">Opción A</Radio>
               <Radio value="b">Opción B</Radio>
             </RadioGroup>
           </div>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.5rem" }}>ReadOnly</p>
-            <RadioGroup isReadOnly defaultValue="b" name="state-ro">
+            <RadioGroup isReadOnly defaultValue="b" name="state-ro" testId="radio-group-demo-readonly">
               <Radio value="a">Opción A</Radio>
               <Radio value="b">Opción B</Radio>
             </RadioGroup>
           </div>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.5rem" }}>Invalid</p>
-            <RadioGroup isInvalid errorMessage="Campo requerido" name="state-inv">
+            <RadioGroup isInvalid errorMessage="Campo requerido" name="state-inv" testId="radio-group-demo-invalid">
               <Radio value="a">Opción A</Radio>
               <Radio value="b">Opción B</Radio>
             </RadioGroup>
           </div>
           <div style={{ padding: "1rem", border: "1px solid var(--ui-border-default)", borderRadius: "8px" }}>
             <p style={{ fontSize: "0.75rem", color: "var(--ui-fg-muted)", marginBottom: "0.5rem" }}>Radio local sobrescribe grupo</p>
-            <RadioGroup isDisabled name="state-override">
+            <RadioGroup isDisabled name="state-override" testId="radio-group-demo-override">
               <Radio value="a">Deshabilitado</Radio>
               <Radio value="b" isDisabled={false}>Habilitado (override)</Radio>
             </RadioGroup>
@@ -155,7 +155,7 @@ export function RadioGroupDemo() {
             borderRadius: "8px",
           }}
         >
-          <RadioGroup value="b">
+          <RadioGroup value="b" testId="radio-group-demo-render-prop">
             {(ctx) => (
               <>
                 <Radio value="a">Opción A</Radio>

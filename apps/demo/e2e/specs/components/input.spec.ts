@@ -188,7 +188,6 @@ test.describe("Input Component", () => {
     
     // Click label and verify input receives focus
     await label.click();
-    await page.waitForTimeout(100); // Small delay for focus to be applied
     await expect(input).toBeFocused();
   });
 
@@ -200,7 +199,6 @@ test.describe("Input Component", () => {
     await expect(input).toBeVisible();
     
     await label.click();
-    await page.waitForTimeout(100); // Small delay for focus to be applied
     await expect(input).toBeFocused();
   });
 

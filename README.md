@@ -94,10 +94,15 @@ pnpm test
 # E2E tests
 pnpm test:e2e
 
-# E2E con playwright y un spec específico
-pnpm test:e2e -- --project=chromium --grep @input
-# o de esta manera
-px playwright test input.spec.ts
+# E2E con Playwright y un spec específico (desde apps/demo)
+cd apps/demo
+npx playwright test e2e/specs/components/input.spec.ts --project=chromium
+
+# E2E filtrando por tag (PowerShell: usar comillas)
+npx playwright test --project=firefox --grep "@sidebar"
+# o
+npx playwright test e2e/specs/components/input.spec.ts --project=firefox --workers=1
+
 ```
 ### Storybook
 ```bash

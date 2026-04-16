@@ -5,10 +5,10 @@ export default defineConfig({
   testDir: './e2e',
   
   // Global timeout settings
-  timeout: 30000, // 30 seconds per test
+  timeout: 45000, // 45 seconds per test (incluye hooks y teardown)
   
   // Limit workers to avoid overwhelming the dev server
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 1 : 2,
   
   // Retry failed tests
   retries: process.env.CI ? 2 : 0,

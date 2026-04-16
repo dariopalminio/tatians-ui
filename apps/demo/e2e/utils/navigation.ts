@@ -5,9 +5,9 @@ export async function gotoWithRetry(page: Page, path: string, attempts = 3) {
 
   for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
-      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await page.goto(path, { waitUntil: "domcontentloaded", timeout: 12000 });
       // Avoid networkidle in Vite+Playwright flows; Firefox can be flaky due to long-lived dev connections.
-      await expect(page.locator("body")).toBeVisible({ timeout: 5000 });
+      await expect(page.locator("body")).toBeVisible({ timeout: 8000 });
       return;
     } catch (error) {
       lastError = error;
