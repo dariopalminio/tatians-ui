@@ -31,7 +31,7 @@ Razon: patron esencial de navegacion intra-pagina; alto uso y complejidad contro
 
 ### Seleccion y Formularios
 
-- [x] Radio (componente standalone de seleccion exclusiva)
+- [x] Radio (FR-020) - componente standalone de seleccion exclusiva.
 Razon: completa la familia de seleccion binaria/exclusiva junto a Checkbox y Select.
 
 - [x] Radio Group (FR-020)

@@ -1,4 +1,4 @@
-# Release Spec: MVP
+# Release Spec: 1.0.0 - MVP
 
 ## Descripción General
 Versión actual: **1.0.0** — MVP con 23 componentes base + layout system

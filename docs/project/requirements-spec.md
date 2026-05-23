@@ -90,7 +90,7 @@ La librería se inserta en el ecosistema de desarrollo frontend moderno como una
 
 *   **FR-018: Checkbox.** La librería DEBE incluir un componente de casilla de verificación para selección binaria.
 *   **FR-019: Checkbox Group.** La librería DEBE incluir un componente para agrupar checkboxes y permitir la selección múltiple.
-*   **FR-020: Radio Group.** La librería DEBE incluir un componente para agrupar radios y permitir la selección exclusiva.
+*   **FR-020: Radio & Radio Group.** La librería DEBE incluir un componente para agrupar radios y permitir la selección exclusiva.
 *   **FR-021: Listbox.** La librería DEBE incluir un componente de lista seleccionable, que sirva como base para componentes de selección más complejos como `Select`.
 *   **FR-022: Select.** La librería DEBE incluir un componente de menú desplegable para la selección de una o múltiples opciones de una lista.
 *   **FR-023: Switch.** La librería DEBE incluir un componente de interruptor (toggle) para representar un estado binario.
