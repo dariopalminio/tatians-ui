@@ -18,7 +18,7 @@ test.describe("Card Component (library)", () => {
       await gotoWithRetry(page, "/home");
     });
 
-    test("renders card in the showcase section", async ({ page }) => {
+    test("renders card in the showcase section @core", async ({ page }) => {
       const section = page.locator("#components");
       await expect(section).toBeVisible();
       // The card image is inside the Cards showcase column
@@ -27,25 +27,25 @@ test.describe("Card Component (library)", () => {
       ).toBeVisible();
     });
 
-    test("card uses BEM base class from library", async ({ page }) => {
+    test("card uses BEM base class from library @core", async ({ page }) => {
       const section = page.locator("#components");
       const card = section.locator(".ui-card").first();
       await expect(card).toBeVisible();
     });
 
-    test("card header slot renders text content", async ({ page }) => {
+    test("card header slot renders text content @core", async ({ page }) => {
       const section = page.locator("#components");
       await expect(section.getByText("Tatians UI")).toBeVisible();
     });
 
-    test("card body slot renders description text", async ({ page }) => {
+    test("card body slot renders description text @core", async ({ page }) => {
       const section = page.locator("#components");
       await expect(
         section.getByText("Make beautiful websites regardless of your design experience.")
       ).toBeVisible();
     });
 
-    test("card footer slot renders link", async ({ page }) => {
+    test("card footer slot renders link @core", async ({ page }) => {
       const section = page.locator("#components");
       await expect(section.getByText(/Visit source code on GitHub/)).toBeVisible();
     });
@@ -60,7 +60,7 @@ test.describe("Card Component (library)", () => {
       await gotoWithRetry(page, "/home");
     });
 
-    test("renders principle cards from library", async ({ page }) => {
+    test("renders principle cards from library @full", async ({ page }) => {
       const section = page.locator("#principles");
       await expect(section).toBeVisible();
 
@@ -70,7 +70,7 @@ test.describe("Card Component (library)", () => {
       expect(await cards.count()).toBeGreaterThan(0);
     });
 
-    test("principle card header and body slots render content", async ({ page }) => {
+    test("principle card header and body slots render content @full", async ({ page }) => {
       const section = page.locator("#principles");
       // First principle: Accessibility First
       await expect(section.getByText("Accessibility First")).toBeVisible();
@@ -86,14 +86,14 @@ test.describe("Card Component (library)", () => {
       await gotoWithRetry(page, "/home");
     });
 
-    test("renders the AI card from library in AI section", async ({ page }) => {
+    test("renders the AI card from library in AI section @full", async ({ page }) => {
       const section = page.locator("#ai");
       await expect(section).toBeVisible();
       const card = section.locator(".ui-card").first();
       await expect(card).toBeVisible();
     });
 
-    test("AI card renders assistant header and code mock content", async ({ page }) => {
+    test("AI card renders assistant header and code mock content @full", async ({ page }) => {
       const section = page.locator("#ai");
       await expect(section.getByText("AI Assistant")).toBeVisible();
     });

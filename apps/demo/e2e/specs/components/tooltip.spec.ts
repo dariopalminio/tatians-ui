@@ -10,7 +10,7 @@ test.describe("Tooltip Component", () => {
   // Renders
   // ---------------------------------------------------------------------------
 
-  test("tooltip page renders without errors", async ({ page }) => {
+  test("tooltip page renders without errors @core", async ({ page }) => {
     await expect(page.getByRole("heading", { name: /tooltip component/i })).toBeVisible();
   });
 
@@ -18,7 +18,7 @@ test.describe("Tooltip Component", () => {
   // Hover activation
   // ---------------------------------------------------------------------------
 
-  test("shows tooltip content when hovering a trigger (delay=0)", async ({ page }) => {
+  test("shows tooltip content when hovering a trigger (delay=0) @core", async ({ page }) => {
     // The first ui-tooltip has delay=0 (Placement demo - "Top" button)
     const firstTrigger = page.locator(".ui-tooltip").first();
     await firstTrigger.hover();
@@ -27,7 +27,7 @@ test.describe("Tooltip Component", () => {
     await expect(page.getByRole("tooltip").first()).toBeVisible({ timeout: 2000 });
   });
 
-  test("tooltip content disappears when mouse leaves trigger", async ({ page }) => {
+  test("tooltip content disappears when mouse leaves trigger @core", async ({ page }) => {
     const firstTrigger = page.locator(".ui-tooltip").first();
     await firstTrigger.hover();
     await expect(page.getByRole("tooltip").first()).toBeVisible({ timeout: 2000 });
@@ -41,7 +41,7 @@ test.describe("Tooltip Component", () => {
   // Placement classes
   // ---------------------------------------------------------------------------
 
-  test("top placement tooltip has correct CSS class", async ({ page }) => {
+  test("top placement tooltip has correct CSS class @full", async ({ page }) => {
     // First tooltip in the Placement demo is "Top"
     const firstWrapper = page.locator(".ui-tooltip").first();
     await firstWrapper.hover();
@@ -55,7 +55,7 @@ test.describe("Tooltip Component", () => {
   // data-testid
   // ---------------------------------------------------------------------------
 
-  test("tooltip content renders with data-testid attribute", async ({ page }) => {
+  test("tooltip content renders with data-testid attribute @core", async ({ page }) => {
     const firstWrapper = page.locator(".ui-tooltip").first();
     await firstWrapper.hover();
 
@@ -68,7 +68,7 @@ test.describe("Tooltip Component", () => {
   // isDisabled
   // ---------------------------------------------------------------------------
 
-  test("disabled tooltip does not appear on hover", async ({ page }) => {
+  test("disabled tooltip does not appear on hover @full", async ({ page }) => {
     // The "Disabled" section has isDisabled=true on its tooltip
     const disabledSection = page.getByText("Disabled").last();
     await disabledSection.scrollIntoViewIfNeeded();
@@ -93,7 +93,7 @@ test.describe("Tooltip Component", () => {
   // ARIA
   // ---------------------------------------------------------------------------
 
-  test("visible tooltip has role='tooltip'", async ({ page }) => {
+  test("visible tooltip has role='tooltip' @core", async ({ page }) => {
     const firstWrapper = page.locator(".ui-tooltip").first();
     await firstWrapper.hover();
 
@@ -102,7 +102,7 @@ test.describe("Tooltip Component", () => {
     await expect(tooltip).toHaveAttribute("role", "tooltip");
   });
 
-  test("visible tooltip content has an id attribute", async ({ page }) => {
+  test("visible tooltip content has an id attribute @full", async ({ page }) => {
     const firstWrapper = page.locator(".ui-tooltip").first();
     await firstWrapper.hover();
 
@@ -116,7 +116,7 @@ test.describe("Tooltip Component", () => {
   // Escape key
   // ---------------------------------------------------------------------------
 
-  test("pressing Escape closes the tooltip", async ({ page }) => {
+  test("pressing Escape closes the tooltip @core", async ({ page }) => {
     const firstWrapper = page.locator(".ui-tooltip").first();
     await firstWrapper.hover();
 

@@ -13,7 +13,7 @@ test.describe("Icon Button Components Integration", () => {
   // Button isIconOnly - US1
   // ---------------------------------------------------------------------------
 
-  test("Button isIconOnly is keyboard accessible (Tab, Enter, Space)", async ({ page }) => {
+  test("Button isIconOnly is keyboard accessible (Tab, Enter, Space) @core", async ({ page }) => {
     const iconOnlyButton = iconsPage.iconOnlyButton;
     await expect(iconOnlyButton).toBeVisible();
 
@@ -44,7 +44,7 @@ test.describe("Icon Button Components Integration", () => {
     expect(Number(clickCountAfterSpace)).toBeGreaterThan(Number(clickCountAfterEnter));
   });
 
-  test("Button isIconOnly maintains 44x44px minimum touch target (WCAG 2.5.5)", async () => {
+  test("Button isIconOnly maintains 44x44px minimum touch target (WCAG 2.5.5) @core", async () => {
     const iconOnlyButton = iconsPage.iconOnlyButton;
     
     await expect(iconOnlyButton).toBeVisible();
@@ -79,7 +79,7 @@ test.describe("Icon Button Components Integration", () => {
   // ButtonGroup - US2
   // ---------------------------------------------------------------------------
 
-  test("ButtonGroup toolbar navigation works with multiple icon buttons", async ({ page }) => {
+  test("ButtonGroup toolbar navigation works with multiple icon buttons @full", async ({ page }) => {
     // Find the toolbar demo section with ButtonGroup
     const buttonGroup = iconsPage.buttonGroupToolbar;
     await expect(buttonGroup).toBeVisible();
@@ -113,7 +113,7 @@ test.describe("Icon Button Components Integration", () => {
     }
   });
 
-  test("ButtonGroup disabled state prevents all button clicks", async () => {
+  test("ButtonGroup disabled state prevents all button clicks @core", async () => {
     // Find a disabled ButtonGroup demo
     const disabledButton = iconsPage.buttonGroupDisabled;
     
@@ -142,7 +142,7 @@ test.describe("Icon Button Components Integration", () => {
   // MenuBarIcon - US3
   // ---------------------------------------------------------------------------
 
-  test("MenuBarIcon in Button renders and is clickable", async ({ page }) => {
+  test("MenuBarIcon in Button renders and is clickable @core", async ({ page }) => {
     // MenuBarIcon demos are on the /icons page
     await iconsPage.gotoIcons();
 
@@ -174,7 +174,7 @@ test.describe("Icon Button Components Integration", () => {
   // Complete Integration Workflow
   // ---------------------------------------------------------------------------
 
-  test("Complete workflow: ButtonGroup with MenuBarIcon buttons in toolbar", async ({ page }) => {
+  test("Complete workflow: ButtonGroup with MenuBarIcon buttons in toolbar @full", async ({ page }) => {
     // This test verifies the full integration:
     // ButtonGroup container + Button isIconOnly prop + MenuBarIcon component
     
@@ -244,7 +244,7 @@ test.describe("Icon Button Components Integration", () => {
   // Accessibility Edge Cases
   // ---------------------------------------------------------------------------
 
-  test("Disabled MenuBarIcon button is not keyboard accessible", async () => {
+  test("Disabled MenuBarIcon button is not keyboard accessible @full", async () => {
     // MenuBarIcon demos are on the /icons page
     await iconsPage.gotoIcons();
 
@@ -268,7 +268,7 @@ test.describe("Icon Button Components Integration", () => {
     expect(isFocused).toBe(false);
   });
 
-  test("Icon-only buttons have accessible labels", async () => {
+  test("Icon-only buttons have accessible labels @core", async () => {
     const iconButton = iconsPage.iconOnlyButton;
     
     await expect(iconButton).toBeVisible();

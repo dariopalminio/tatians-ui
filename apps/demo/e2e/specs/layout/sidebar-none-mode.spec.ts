@@ -9,7 +9,7 @@ test.describe('Sidebar - None Mode', () => {
   });
 
   test.describe('@sidebar @none-mode @critical', () => {
-    test('Renderizado inicial del layout modo none', async ({ page }) => {
+    test('Renderizado inicial del layout modo none @core', async ({ page }) => {
       // Given: el layout está configurado con sidebarMode = "none"
       await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
@@ -35,7 +35,7 @@ test.describe('Sidebar - None Mode', () => {
   });
 
   test.describe('@sidebar @none-mode @critical @transition', () => {
-    test('Cambio programático a modo none', async ({ page }) => {
+    test('Cambio programático a modo none @core', async ({ page }) => {
       // Given: el layout estaba en modo "push" con sidebar abierto
       await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('push');
@@ -91,7 +91,7 @@ test.describe('Sidebar - None Mode', () => {
   });
 
   test.describe('@sidebar @none-mode @responsive', () => {
-    test('Modo none en diferentes viewports', async ({ page }) => {
+    test('Modo none en diferentes viewports @full', async ({ page }) => {
       // Given: el modo none está activo
       await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
@@ -138,7 +138,7 @@ test.describe('Sidebar - None Mode', () => {
   });
 
   test.describe('Additional None Mode Validations', () => {
-    test('should not render any sidebar-related aria attributes when mode is none', async ({ page }) => {
+    test('should not render any sidebar-related aria attributes when mode is none @full', async ({ page }) => {
       await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
       await page.waitForTimeout(300);
@@ -148,7 +148,7 @@ test.describe('Sidebar - None Mode', () => {
       await expect(navigationElements).toHaveCount(0);
     });
 
-    test('should maintain layout structure without sidebar in mode none', async ({ page }) => {
+    test('should maintain layout structure without sidebar in mode none @core', async ({ page }) => {
       await layoutPage.goto('/layout-page');
       await layoutPage.modeSelect.selectOption('none');
       await page.waitForTimeout(300);

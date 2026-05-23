@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Showcase', () => {
-  test('renders components section with representative content', async ({ page }) => {
+  test('renders components section with representative content @core', async ({ page }) => {
     await gotoWithRetry(page, '/');
 
     const section = page.locator('#components');

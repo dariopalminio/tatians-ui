@@ -17,24 +17,24 @@ test.describe("Skeleton Component (library)", () => {
   // US1: Loading state & data-loaded
   // ---------------------------------------------------------------------------
 
-  test("renders the skeleton page", async ({ page }) => {
+  test("renders the skeleton page @core", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Skeleton", level: 1 })).toBeVisible();
   });
 
-  test("skeleton placeholder is visible while loading", async ({ page }) => {
+  test("skeleton placeholder is visible while loading @core", async ({ page }) => {
     const sk = page.getByTestId("sk-title-loading");
     await expect(sk).toBeVisible();
     await expect(sk).toHaveAttribute("data-loaded", "false");
     await expect(sk).toHaveClass(/ui-skeleton--loading/);
   });
 
-  test("skeleton without children shows placeholder", async ({ page }) => {
+  test("skeleton without children shows placeholder @core", async ({ page }) => {
     const sk = page.getByTestId("sk-no-children-rect");
     await expect(sk).toBeVisible();
     await expect(sk).toHaveAttribute("data-loaded", "false");
   });
 
-  test("loaded skeleton reveals content and removes loading class", async ({ page }) => {
+  test("loaded skeleton reveals content and removes loading class @core", async ({ page }) => {
     const sk = page.getByTestId("sk-title-loaded");
     await expect(sk).toHaveAttribute("data-loaded", "true");
     await expect(sk).not.toHaveClass(/ui-skeleton--loading/);
@@ -45,7 +45,7 @@ test.describe("Skeleton Component (library)", () => {
   // US1: Toggle — loading → loaded transition
   // ---------------------------------------------------------------------------
 
-  test("toggles loading state on button click", async ({ page }) => {
+  test("toggles loading state on button click @core", async ({ page }) => {
     const btn = page.getByTestId("btn-toggle-1");
     const avatar = page.getByTestId("sk-avatar");
 
@@ -67,7 +67,7 @@ test.describe("Skeleton Component (library)", () => {
   // US2: Multiple independent instances
   // ---------------------------------------------------------------------------
 
-  test("multiple skeleton instances operate independently", async ({ page }) => {
+  test("multiple skeleton instances operate independently @full", async ({ page }) => {
     const btnCol1 = page.getByTestId("btn-toggle-col1");
     const btnCol2 = page.getByTestId("btn-toggle-col2");
     const sk1 = page.getByTestId("sk-multi-1");
@@ -96,7 +96,7 @@ test.describe("Skeleton Component (library)", () => {
   // US3: Consumption from library — Hero section
   // ---------------------------------------------------------------------------
 
-  test("Hero uses Skeleton from library (data-loaded present)", async ({ page }) => {
+  test("Hero uses Skeleton from library (data-loaded present) @full", async ({ page }) => {
     await gotoWithRetry(page, "/home");
     // The Hero renders Skeleton elements with data-loaded attribute from the library
     const skeletons = page.locator("[data-loaded]");
@@ -104,7 +104,7 @@ test.describe("Skeleton Component (library)", () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  test("Hero skeleton auto-reveals content after delay", async ({ page }) => {
+  test("Hero skeleton auto-reveals content after delay @full", async ({ page }) => {
     await gotoWithRetry(page, "/home");
     // Wait for the 2000ms auto-load timer in Hero
     await page.waitForTimeout(2500);

@@ -8,7 +8,7 @@ test.describe('Layout modes', () => {
     layoutPage = new LayoutPage(page);
   });
 
-  test('changes between supported modes and keeps base layout structure', async ({ page }) => {
+  test('changes between supported modes and keeps base layout structure @smoke', async ({ page }) => {
     await layoutPage.goto('/layout-page');
 
     await expect(layoutPage.topbar).toBeVisible();

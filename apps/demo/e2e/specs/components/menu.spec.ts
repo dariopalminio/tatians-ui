@@ -31,7 +31,7 @@ async function ensureMenuVisible(page: Page) {
 }
 
 test.describe("Menu component", () => {
-  test("renders menu in sidebar and supports expand/collapse", async ({ page }) => {
+  test("renders menu in sidebar and supports expand/collapse @smoke", async ({ page }) => {
     await gotoWithRetry(page, "/");
 
     await ensureMenuVisible(page);
@@ -44,7 +44,7 @@ test.describe("Menu component", () => {
     await expect(page.getByTestId("ui-menu-item-button")).toBeVisible();
   });
 
-  test("supports data-testid contract", async ({ page }) => {
+  test("supports data-testid contract @core", async ({ page }) => {
     await gotoWithRetry(page, "/");
 
     await ensureMenuVisible(page);

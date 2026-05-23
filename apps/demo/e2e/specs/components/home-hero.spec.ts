@@ -7,18 +7,18 @@ test.describe('Home Hero', () => {
     await expect(page.locator('#hero')).toBeVisible();
   });
 
-  test('renders hero section with title and CTA actions', async ({ page }) => {
+  test('renders hero section with title and CTA actions @smoke', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('[data-testid="landing-hero-get-started"]')).toBeVisible();
     await expect(page.locator('[data-testid="landing-hero-view-components"]')).toBeVisible();
   });
 
-  test('navigates to internal route with Get Started', async ({ page }) => {
+  test('navigates to internal route with Get Started @smoke', async ({ page }) => {
     await page.locator('[data-testid="landing-hero-get-started"]').click();
     await expect(page).toHaveURL(/\/button$/);
   });
 
-  test('navigates to components section with View Components', async ({ page }) => {
+  test('navigates to components section with View Components @core', async ({ page }) => {
     await page.locator('[data-testid="landing-hero-view-components"]').click();
     await expect(page).toHaveURL(/\/#components$/);
     await expect(page.locator('#components')).toBeVisible();

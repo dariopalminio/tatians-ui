@@ -27,7 +27,7 @@ test.describe('Sidebar Overlay Mode - Basic Functionality', () => {
     }
   });
 
-  test('sidebar opens on button click and displays backdrop', async ({ page }) => {
+  test('sidebar opens on button click and displays backdrop @smoke', async ({ page }) => {
     // The topbar toggle is the unified open/close button
     const toggleButton = page.getByTestId('sidebar-toggle-btn');
 
@@ -51,7 +51,7 @@ test.describe('Sidebar Overlay Mode - Basic Functionality', () => {
     await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-open/, { timeout: 3000 });
   });
 
-  test('sidebar closes with close button', async ({ page }) => {
+  test('sidebar closes with close button @core', async ({ page }) => {
     const toggleButton = page.getByTestId('sidebar-toggle-btn');
 
     // Open sidebar first
@@ -73,7 +73,7 @@ test.describe('Sidebar Overlay Mode - Basic Functionality', () => {
     await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-closed/, { timeout: 3000 });
   });
 
-  test('sidebar closes with Escape key', async ({ page }) => {
+  test('sidebar closes with Escape key @core', async ({ page }) => {
     const toggleButton = page.getByTestId('sidebar-toggle-btn');
 
     // Open sidebar first
@@ -93,7 +93,7 @@ test.describe('Sidebar Overlay Mode - Basic Functionality', () => {
     await expect(layoutPage.layout).toHaveClass(/ui-app-layout--sidebar-closed/, { timeout: 3000 });
   });
 
-  test('sidebar closes on backdrop click', async ({ page }) => {
+  test('sidebar closes on backdrop click @core', async ({ page }) => {
     const toggleButton = page.getByTestId('sidebar-toggle-btn');
 
     // Open sidebar first

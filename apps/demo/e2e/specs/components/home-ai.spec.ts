@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home AI Section', () => {
-  test('renders AI section and static mock blocks', async ({ page }) => {
+  test('renders AI section and static mock blocks @full', async ({ page }) => {
     const aiRequests: string[] = [];
 
     page.on('request', (request) => {

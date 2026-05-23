@@ -13,6 +13,10 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",
+    "test:component": "turbo run test",
+    "test:e2e:smoke": "cd apps/demo && npx playwright test --grep \"@smoke\" --project=chromium",
+    "test:e2e:core": "cd apps/demo && npx playwright test --grep \"@smoke|@core\"",
+    "test:e2e:full": "cd apps/demo && npx playwright test",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
     "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml"
   },

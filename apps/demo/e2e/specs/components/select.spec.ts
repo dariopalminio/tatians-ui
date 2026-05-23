@@ -17,7 +17,7 @@ test.describe("Select Component (library)", () => {
   // Page render
   // ---------------------------------------------------------------------------
 
-  test("renders the Select demo page", async ({ page }) => {
+  test("renders the Select demo page @smoke", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "Select", level: 1 })
     ).toBeVisible();
@@ -27,20 +27,20 @@ test.describe("Select Component (library)", () => {
   // US1: Single selection
   // ---------------------------------------------------------------------------
 
-  test("opens dropdown on trigger click", async ({ page }) => {
+  test("opens dropdown on trigger click @smoke", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.click();
     await expect(page.getByRole("listbox").first()).toBeVisible();
   });
 
-  test("selects an option and shows it in trigger", async ({ page }) => {
+  test("selects an option and shows it in trigger @smoke", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.click();
     await page.getByRole("option", { name: "Mexico" }).click();
     await expect(trigger).toHaveText("Mexico");
   });
 
-  test("closes dropdown after selecting in single mode", async ({ page }) => {
+  test("closes dropdown after selecting in single mode @smoke", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.click();
     await page.getByRole("option", { name: "Canada" }).click();
@@ -51,7 +51,7 @@ test.describe("Select Component (library)", () => {
   // US1: Multiple selection
   // ---------------------------------------------------------------------------
 
-  test("keeps dropdown open after selecting in multiple mode", async ({ page }) => {
+  test("keeps dropdown open after selecting in multiple mode @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-multiple").getByRole("combobox");
     await trigger.click();
     const listbox = page.getByRole("listbox");
@@ -59,7 +59,7 @@ test.describe("Select Component (library)", () => {
     await expect(listbox).toBeVisible();
   });
 
-  test("shows comma-separated values after multiple selections", async ({ page }) => {
+  test("shows comma-separated values after multiple selections @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-multiple").getByRole("combobox");
     await trigger.click();
     const listbox = page.getByRole("listbox");
@@ -73,7 +73,7 @@ test.describe("Select Component (library)", () => {
   // US2: Sections
   // ---------------------------------------------------------------------------
 
-  test("renders section headings in dropdown", async ({ page }) => {
+  test("renders section headings in dropdown @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-sections").getByRole("combobox");
     await trigger.click();
     await expect(page.getByText("Frontend")).toBeVisible();
@@ -81,7 +81,7 @@ test.describe("Select Component (library)", () => {
     await expect(page.getByText("Databases")).toBeVisible();
   });
 
-  test("can select item from section", async ({ page }) => {
+  test("can select item from section @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-sections").getByRole("combobox");
     await trigger.click();
     await page.getByRole("option", { name: "React" }).click();
@@ -92,7 +92,7 @@ test.describe("Select Component (library)", () => {
   // US2: Dynamic options
   // ---------------------------------------------------------------------------
 
-  test("renders dynamic options and updates list", async ({ page }) => {
+  test("renders dynamic options and updates list @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-dynamic").getByRole("combobox");
     await trigger.click();
     // Default 3 options
@@ -110,7 +110,7 @@ test.describe("Select Component (library)", () => {
     await expect(listbox.getByRole("option")).toHaveCount(5);
   });
 
-  test("shows empty state when no dynamic options", async ({ page }) => {
+  test("shows empty state when no dynamic options @core", async ({ page }) => {
     await page.getByRole("button", { name: "Empty" }).click();
     const trigger = page.getByTestId("demo-select-dynamic").getByRole("combobox");
     await trigger.click();
@@ -121,14 +121,14 @@ test.describe("Select Component (library)", () => {
   // US3: Controlled selection
   // ---------------------------------------------------------------------------
 
-  test("reflects externally set value in trigger", async ({ page }) => {
+  test("reflects externally set value in trigger @core", async ({ page }) => {
     // Click "active" button — use exact to avoid matching "inactive"
     await page.getByRole("button", { name: "active", exact: true }).click();
     const trigger = page.getByTestId("demo-select-controlled").getByRole("combobox");
     await expect(trigger).toHaveText("Active");
   });
 
-  test("updates trigger when external control changes value", async ({ page }) => {
+  test("updates trigger when external control changes value @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-controlled").getByRole("combobox");
     await page.getByRole("button", { name: "active", exact: true }).click();
     await expect(trigger).toHaveText("Active");
@@ -140,14 +140,14 @@ test.describe("Select Component (library)", () => {
   // US3: Controlled open state
   // ---------------------------------------------------------------------------
 
-  test("opens dropdown via external button in controlled mode", async ({ page }) => {
+  test("opens dropdown via external button in controlled mode @full", async ({ page }) => {
     await page.getByTestId("demo-external-open-toggle").click();
     // Scope to the controlled-open Select to avoid strict-mode violations
     const controlledSelect = page.getByTestId("demo-select-controlled-open");
     await expect(controlledSelect.getByRole("listbox")).toBeVisible();
   });
 
-  test("closes dropdown via external button in controlled mode", async ({ page }) => {
+  test("closes dropdown via external button in controlled mode @full", async ({ page }) => {
     const toggleBtn = page.getByTestId("demo-external-open-toggle");
     const controlledSelect = page.getByTestId("demo-select-controlled-open");
     await toggleBtn.click(); // open
@@ -160,33 +160,33 @@ test.describe("Select Component (library)", () => {
   // Accessibility
   // ---------------------------------------------------------------------------
 
-  test("trigger has role=combobox and aria-haspopup=listbox", async ({ page }) => {
+  test("trigger has role=combobox and aria-haspopup=listbox @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await expect(trigger).toHaveAttribute("aria-haspopup", "listbox");
   });
 
-  test("aria-expanded reflects open state", async ({ page }) => {
+  test("aria-expanded reflects open state @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("listbox options have role=option", async ({ page }) => {
+  test("listbox options have role=option @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.click();
     const options = page.getByRole("option");
     await expect(options.first()).toBeVisible();
   });
 
-  test("opens with ArrowDown key", async ({ page }) => {
+  test("opens with ArrowDown key @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.focus();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("listbox")).toBeVisible();
   });
 
-  test("closes listbox with Escape key", async ({ page }) => {
+  test("closes listbox with Escape key @core", async ({ page }) => {
     const trigger = page.getByTestId("demo-select-simple").getByRole("combobox");
     await trigger.click();
     await expect(page.getByRole("listbox")).toBeVisible();
@@ -198,7 +198,7 @@ test.describe("Select Component (library)", () => {
   // Navigation
   // ---------------------------------------------------------------------------
 
-  test("Select page is reachable from sidebar", async ({ page }) => {
+  test("Select page is reachable from sidebar @full", async ({ page }) => {
     await gotoWithRetry(page, "/");
     const sidebarToggle = page.getByTestId("sidebar-toggle-btn");
     if (await sidebarToggle.isVisible()) {

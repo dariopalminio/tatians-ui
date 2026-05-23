@@ -72,7 +72,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     layoutPage = new LayoutPage(page);
   });
 
-  test('abre push por botón de topbar, desplaza contenido y alterna controles', async ({ page }) => {
+  test('abre push por botón de topbar, desplaza contenido y alterna controles @core', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await configurePushMode(layoutPage, 'push');
     await ensureClosed(layoutPage);
@@ -104,7 +104,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     await expect(layoutPage.sidebarOpenButton).toHaveCount(0);
   });
 
-  test('abre push manteniendo datos y posición de scroll en contenido principal', async ({ page }) => {
+  test('abre push manteniendo datos y posición de scroll en contenido principal @full', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await configurePushMode(layoutPage, 'push');
     await ensureClosed(layoutPage);
@@ -149,7 +149,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     expect(Math.abs(afterScroll - beforeScroll)).toBeLessThanOrEqual(40);
   });
 
-  test('abre push con atajo de teclado si la app lo soporta (Ctrl+B)', async ({ page }) => {
+  test('abre push con atajo de teclado si la app lo soporta (Ctrl+B) @full', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await configurePushMode(layoutPage, 'push');
     await ensureClosed(layoutPage);
@@ -164,7 +164,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     await expect(layoutPage.leftSidebar).toHaveClass(/ui-sidebar--open/);
   });
 
-  test('si ya está abierto, reintento de apertura mantiene estado y layout sin cambios', async ({ page }) => {
+  test('si ya está abierto, reintento de apertura mantiene estado y layout sin cambios @full', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await configurePushMode(layoutPage, 'push');
     await ensureClosed(layoutPage);
@@ -192,7 +192,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
   });
 
   for (const width of [240, 280, 320, 384]) {
-    test(`abre push con ancho configurado ${width}px y ajusta espacio restante`, async ({ page }) => {
+    test(`abre push con ancho configurado ${width}px y ajusta espacio restante @full`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await configurePushMode(layoutPage, 'push');
       await ensureClosed(layoutPage);
@@ -226,7 +226,7 @@ test.describe('@sidebar @push-mode @interaction Sidebar Push Mode - Apertura', (
     { viewport: 768, expectedMode: 'overlay' },
     { viewport: 375, expectedMode: 'overlay' },
   ]) {
-    test(`abre sidebar en viewport ${item.viewport}px y aplica modo esperado ${item.expectedMode}`, async ({ page }) => {
+    test(`abre sidebar en viewport ${item.viewport}px y aplica modo esperado ${item.expectedMode} @full`, async ({ page }) => {
       await page.setViewportSize({ width: item.viewport, height: 900 });
       await configurePushMode(layoutPage, item.expectedMode as 'push' | 'overlay');
       await ensureClosed(layoutPage);

@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Hero Accessibility', () => {
-  test('exposes semantic landmarks and visible keyboard focus', async ({ page }) => {
+  test('exposes semantic landmarks and visible keyboard focus @core', async ({ page }) => {
     await gotoWithRetry(page, '/');
 
     await expect(page.getByTestId('main-topbar')).toBeVisible();
@@ -17,7 +17,7 @@ test.describe('Home Hero Accessibility', () => {
     expect(activeTag).not.toBe('BODY');
   });
 
-  test('has no critical accessibility violations in hero section', async ({ page }) => {
+  test('has no critical accessibility violations in hero section @full', async ({ page }) => {
     await gotoWithRetry(page, '/');
 
     const results = await new AxeBuilder({ page })

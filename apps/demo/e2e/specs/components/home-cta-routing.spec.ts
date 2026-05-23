@@ -2,14 +2,14 @@ import { test, expect } from '@playwright/test';
 import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home CTA Routing', () => {
-  test('routes Get Started Now to internal button page', async ({ page }) => {
+  test('routes Get Started Now to internal button page @smoke', async ({ page }) => {
     await gotoWithRetry(page, '/');
 
     await page.locator('[data-testid="landing-cta-get-started-now"]').click();
     await expect(page).toHaveURL(/\/button$/);
   });
 
-  test('opens external documentation for Read Documentation', async ({ page }) => {
+  test('opens external documentation for Read Documentation @core', async ({ page }) => {
     await page.addInitScript(() => {
       const calls: Array<[string, string, string]> = [];
       (window as Window & { __openCalls?: Array<[string, string, string]> }).__openCalls = calls;

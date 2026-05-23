@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { gotoWithRetry } from '../../utils/navigation';
 
 test.describe('Home Footer', () => {
-  test('renders footer section and main groups', async ({ page }) => {
+  test('renders footer section and main groups @core', async ({ page }) => {
     await gotoWithRetry(page, '/');
     const footer = page.getByTestId('main-footer');
 

@@ -13,22 +13,22 @@ test.describe("Button Component", () => {
   // Color variants
   // ---------------------------------------------------------------------------
 
-  test("renders primary color variant", async () => {
+  test("renders primary color variant @smoke", async () => {
     await expect(buttonPage.primaryButton).toBeVisible();
     await expect(buttonPage.primaryButton).toHaveClass(/ui-button--primary/);
   });
 
-  test("renders secondary color variant", async () => {
+  test("renders secondary color variant @core", async () => {
     await expect(buttonPage.secondaryButton).toBeVisible();
     await expect(buttonPage.secondaryButton).toHaveClass(/ui-button--secondary/);
   });
 
-  test("renders danger color variant", async () => {
+  test("renders danger color variant @core", async () => {
     await expect(buttonPage.dangerButton).toBeVisible();
     await expect(buttonPage.dangerButton).toHaveClass(/ui-button--danger/);
   });
 
-  test("should render all 6 semantic color variants", async () => {
+  test("should render all 6 semantic color variants @core", async () => {
     const variants = ["default", "primary", "secondary", "success", "warning", "danger"];
     
     for (const variant of variants) {
@@ -38,7 +38,7 @@ test.describe("Button Component", () => {
     }
   });
 
-  test("should display distinct visual styles for each variant", async () => {
+  test("should display distinct visual styles for each variant @full", async () => {
     const variants = ["default", "primary", "secondary", "success", "warning", "danger"];
     const colors: string[] = [];
 
@@ -65,17 +65,17 @@ test.describe("Button Component", () => {
   // Size variants
   // ---------------------------------------------------------------------------
 
-  test("renders sm size variant", async () => {
+  test("renders sm size variant @smoke", async () => {
     await expect(buttonPage.smButton).toBeVisible();
     await expect(buttonPage.smButton).toHaveClass(/ui-button--sm/);
   });
 
-  test("renders md size variant", async () => {
+  test("renders md size variant @smoke", async () => {
     await expect(buttonPage.mdButton).toBeVisible();
     await expect(buttonPage.mdButton).toHaveClass(/ui-button--md/);
   });
 
-  test("renders lg size variant", async () => {
+  test("renders lg size variant @core", async () => {
     await expect(buttonPage.lgButton).toBeVisible();
     await expect(buttonPage.lgButton).toHaveClass(/ui-button--lg/);
   });
@@ -84,7 +84,7 @@ test.describe("Button Component", () => {
   // Disabled state
   // ---------------------------------------------------------------------------
 
-  test("renders disabled button with disabled attribute", async () => {
+  test("renders disabled button with disabled attribute @smoke", async () => {
     await expect(buttonPage.disabledButton).toBeVisible();
     await expect(buttonPage.disabledButton).toBeDisabled();
     await expect(buttonPage.disabledButton).toHaveClass(/ui-button--disabled/);
@@ -94,7 +94,7 @@ test.describe("Button Component", () => {
   // Custom testId
   // ---------------------------------------------------------------------------
 
-  test("supports custom testId via the testId prop", async () => {
+  test("supports custom testId via the testId prop @core", async () => {
     await expect(buttonPage.primaryButton).toBeVisible();
   });
 
@@ -102,11 +102,11 @@ test.describe("Button Component", () => {
   // Accessibility
   // ---------------------------------------------------------------------------
 
-  test("disabled button has aria-disabled attribute", async () => {
+  test("disabled button has aria-disabled attribute @core", async () => {
     await expect(buttonPage.disabledButton).toHaveAttribute("aria-disabled", "true");
   });
 
-  test("renders semantic <button> elements", async () => {
+  test("renders semantic <button> elements @smoke", async () => {
     const tagName = await buttonPage.primaryButton.evaluate((el) => el.tagName);
     expect(tagName).toBe("BUTTON");
   });

@@ -8,7 +8,7 @@ test.describe('Sidebar interactions', () => {
     layoutPage = new LayoutPage(page);
   });
 
-  test('closes overlay mode with Escape key', async ({ page }) => {
+  test('closes overlay mode with Escape key @core', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await layoutPage.goto('/layout-page');
 

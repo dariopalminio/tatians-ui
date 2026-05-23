@@ -18,7 +18,7 @@ test.describe("Link Component (library)", () => {
   // Demo page
   // ---------------------------------------------------------------------------
 
-  test("renders the Link demo page", async ({ page }) => {
+  test("renders the Link demo page @core", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Link", level: 1 })).toBeVisible();
   });
 
@@ -26,23 +26,23 @@ test.describe("Link Component (library)", () => {
   // US1: Semantic rendering
   // ---------------------------------------------------------------------------
 
-  test("renders as <a> by default", async ({ page }) => {
+  test("renders as <a> by default @core", async ({ page }) => {
     const el = page.getByTestId("demo-basic-internal");
     await expect(el).toBeVisible();
     const tagName = await el.evaluate((node) => node.tagName.toLowerCase());
     expect(tagName).toBe("a");
   });
 
-  test("applies base ui-link class", async ({ page }) => {
+  test("applies base ui-link class @core", async ({ page }) => {
     const el = page.getByTestId("demo-basic-internal");
     await expect(el).toHaveClass(/ui-link/);
   });
 
-  test("renders children text", async ({ page }) => {
+  test("renders children text @core", async ({ page }) => {
     await expect(page.getByTestId("demo-basic-internal")).toHaveText("documentación");
   });
 
-  test("sets href attribute on normal link", async ({ page }) => {
+  test("sets href attribute on normal link @core", async ({ page }) => {
     const el = page.getByTestId("demo-basic-internal");
     await expect(el).toHaveAttribute("href", "/docs");
   });
@@ -51,7 +51,7 @@ test.describe("Link Component (library)", () => {
   // US2: Color variants
   // ---------------------------------------------------------------------------
 
-  test("renders all color variants", async ({ page }) => {
+  test("renders all color variants @full", async ({ page }) => {
     for (const color of ["foreground", "primary", "secondary", "success", "warning", "danger"]) {
       const el = page.getByTestId(`demo-color-${color}`);
       await expect(el).toBeVisible();
@@ -63,7 +63,7 @@ test.describe("Link Component (library)", () => {
   // US2: Size variants
   // ---------------------------------------------------------------------------
 
-  test("renders all size variants", async ({ page }) => {
+  test("renders all size variants @full", async ({ page }) => {
     for (const size of ["sm", "md", "lg"]) {
       const el = page.getByTestId(`demo-size-${size}`);
       await expect(el).toBeVisible();
@@ -75,7 +75,7 @@ test.describe("Link Component (library)", () => {
   // US2: Underline modes
   // ---------------------------------------------------------------------------
 
-  test("renders all underline mode variants", async ({ page }) => {
+  test("renders all underline mode variants @full", async ({ page }) => {
     for (const mode of ["none", "hover", "always", "active", "focus"]) {
       const el = page.getByTestId(`demo-underline-${mode}`);
       await expect(el).toBeVisible();
@@ -87,13 +87,13 @@ test.describe("Link Component (library)", () => {
   // US2: isExternal
   // ---------------------------------------------------------------------------
 
-  test("isExternal link has target=_blank and rel=noopener noreferrer", async ({ page }) => {
+  test("isExternal link has target=_blank and rel=noopener noreferrer @core", async ({ page }) => {
     const el = page.getByTestId("demo-external-valid");
     await expect(el).toHaveAttribute("target", "_blank");
     await expect(el).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  test("isExternal without href does not set target=_blank", async ({ page }) => {
+  test("isExternal without href does not set target=_blank @full", async ({ page }) => {
     const el = page.getByTestId("demo-external-no-href");
     await expect(el).not.toHaveAttribute("target", "_blank");
   });
@@ -102,18 +102,18 @@ test.describe("Link Component (library)", () => {
   // US2: isDisabled
   // ---------------------------------------------------------------------------
 
-  test("disabled link has aria-disabled and removes href", async ({ page }) => {
+  test("disabled link has aria-disabled and removes href @core", async ({ page }) => {
     const el = page.getByTestId("demo-disabled");
     await expect(el).toHaveAttribute("aria-disabled", "true");
     await expect(el).not.toHaveAttribute("href");
   });
 
-  test("disabled link has ui-link--disabled class", async ({ page }) => {
+  test("disabled link has ui-link--disabled class @core", async ({ page }) => {
     const el = page.getByTestId("demo-disabled");
     await expect(el).toHaveClass(/ui-link--disabled/);
   });
 
-  test("disabled external link does not open new tab", async ({ page }) => {
+  test("disabled external link does not open new tab @full", async ({ page }) => {
     const el = page.getByTestId("demo-ext-disabled");
     await expect(el).not.toHaveAttribute("target", "_blank");
     await expect(el).toHaveAttribute("aria-disabled", "true");
@@ -123,7 +123,7 @@ test.describe("Link Component (library)", () => {
   // US2: isBlock
   // ---------------------------------------------------------------------------
 
-  test("block link has ui-link--block class", async ({ page }) => {
+  test("block link has ui-link--block class @full", async ({ page }) => {
     const el = page.getByTestId("demo-block-1");
     await expect(el).toHaveClass(/ui-link--block/);
   });
@@ -132,14 +132,14 @@ test.describe("Link Component (library)", () => {
   // US3: Polymorphic as prop
   // ---------------------------------------------------------------------------
 
-  test("as='span' renders a span element", async ({ page }) => {
+  test("as='span' renders a span element @full", async ({ page }) => {
     const el = page.getByTestId("demo-as-span");
     const tagName = await el.evaluate((node) => node.tagName.toLowerCase());
     expect(tagName).toBe("span");
     await expect(el).toHaveClass(/ui-link/);
   });
 
-  test("as='button' renders a button element", async ({ page }) => {
+  test("as='button' renders a button element @full", async ({ page }) => {
     const el = page.getByTestId("demo-as-button");
     const tagName = await el.evaluate((node) => node.tagName.toLowerCase());
     expect(tagName).toBe("button");
@@ -150,7 +150,7 @@ test.describe("Link Component (library)", () => {
   // Navigation
   // ---------------------------------------------------------------------------
 
-  test("Link page is reachable from sidebar menu", async ({ page }) => {
+  test("Link page is reachable from sidebar menu @full", async ({ page }) => {
     await gotoWithRetry(page, "/");
     const sidebarToggle = page.getByTestId("sidebar-toggle-btn");
     if (await sidebarToggle.isVisible()) {

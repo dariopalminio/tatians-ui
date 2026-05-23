@@ -10,7 +10,7 @@ test.describe("@radio Radio Component", () => {
     await radioPage.goto();
   });
 
-  test("renders the interactive radio playground", async () => {
+  test("renders the interactive radio playground @smoke", async () => {
     await expect(radioPage.heading).toBeVisible();
     await expect(radioPage.monthlyRadioRoot).toBeVisible();
     await expect(radioPage.annualRadioRoot).toBeVisible();
@@ -22,7 +22,7 @@ test.describe("@radio Radio Component", () => {
     await expect(radioPage.selectedValue).toHaveText("monthly");
   });
 
-  test("updates the selected plan when another radio is chosen", async () => {
+  test("updates the selected plan when another radio is chosen @smoke", async () => {
     await radioPage.selectPlan("annual");
 
     await expect(radioPage.monthlyRadio).not.toBeChecked();
@@ -31,7 +31,7 @@ test.describe("@radio Radio Component", () => {
     await expect(radioPage.selectedValue).toHaveText("annual");
   });
 
-  test("applies disabled state from the playground controls", async () => {
+  test("applies disabled state from the playground controls @core", async () => {
     await radioPage.setDisabled(true);
 
     await expect(radioPage.monthlyRadio).toBeDisabled();
@@ -44,7 +44,7 @@ test.describe("@radio Radio Component", () => {
     await expect(radioPage.selectedValue).toHaveText("monthly");
   });
 
-  test("does not change selection when readonly is enabled", async () => {
+  test("does not change selection when readonly is enabled @core", async () => {
     await radioPage.setReadOnly(true);
 
     await expect(radioPage.monthlyRadioRoot).toHaveAttribute("data-readonly", "");
@@ -57,7 +57,7 @@ test.describe("@radio Radio Component", () => {
     await expect(radioPage.selectedValue).toHaveText("monthly");
   });
 
-  test("has no automatically detectable accessibility violations on the radio page", async () => {
+  test("has no automatically detectable accessibility violations on the radio page @full", async () => {
     const accessibilityScanResults = await new AxeBuilder({ page: radioPage.page })
       .include("[data-testid='radio-page']")
       .analyze();

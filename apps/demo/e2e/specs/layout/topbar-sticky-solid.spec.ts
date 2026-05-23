@@ -27,7 +27,7 @@ test.describe("US1: Topbar surface mode — transparent ↔ solid (resolve-surfa
     await topbarPage.selectTopbarMode("transparent");
   });
 
-  test("topbar shows transparent state at scroll top (SC-001)", async () => {
+  test("topbar shows transparent state at scroll top (SC-001) @core", async () => {
     await topbarPage.scrollToTop();
 
     await expect(topbarPage.topbar).toHaveAttribute("data-surface", "transparent");
@@ -35,7 +35,7 @@ test.describe("US1: Topbar surface mode — transparent ↔ solid (resolve-surfa
     await expect(topbarPage.topbar).not.toHaveClass(/ui-topbar--solid/);
   });
 
-  test("topbar transitions to solid state after scrolling past threshold (SC-001)", async () => {
+  test("topbar transitions to solid state after scrolling past threshold (SC-001) @core", async () => {
     await topbarPage.scrollToTop();
     // Scroll well past the 64px demo threshold
     await topbarPage.scrollBy(120);
@@ -45,7 +45,7 @@ test.describe("US1: Topbar surface mode — transparent ↔ solid (resolve-surfa
     await expect(topbarPage.topbar).not.toHaveClass(/ui-topbar--transparent/);
   });
 
-  test("topbar returns to transparent when scrolled back above threshold (SC-001)", async () => {
+  test("topbar returns to transparent when scrolled back above threshold (SC-001) @core", async () => {
     // Start scrolled down
     await topbarPage.scrollBy(120);
     await expect(topbarPage.topbar).toHaveAttribute("data-surface", "solid");
@@ -56,11 +56,11 @@ test.describe("US1: Topbar surface mode — transparent ↔ solid (resolve-surfa
     await expect(topbarPage.topbar).toHaveClass(/ui-topbar--transparent/);
   });
 
-  test("topbar has scroll-driven class when mode is active", async () => {
+  test("topbar has scroll-driven class when mode is active @core", async () => {
     await expect(topbarPage.topbar).toHaveClass(/ui-topbar--scroll-driven/);
   });
 
-  test("topbar remains visible during gradient mode (baseline, not scroll-driven)", async () => {
+  test("topbar remains visible during gradient mode (baseline, not scroll-driven) @full", async () => {
     // Switch back to gradient mode
     await topbarPage.selectTopbarMode("gradient");
 
@@ -75,7 +75,7 @@ test.describe("US1: Topbar surface mode — transparent ↔ solid (resolve-surfa
 // ---------------------------------------------------------------------------
 
 test.describe("US1: Edge case — short page without scroll", () => {
-  test("topbar stays transparent on short page that cannot be scrolled (edge case)", async ({ page }) => {
+  test("topbar stays transparent on short page that cannot be scrolled (edge case) @full", async ({ page }) => {
     const topbarPage = new TopbarPage(page);
     await topbarPage.goto("/layout-page");
     await topbarPage.selectTopbarMode("transparent");
@@ -102,7 +102,7 @@ test.describe("US2: Sticky visibility — topbar and sidebar remain accessible (
     await topbarPage.selectTopbarMode("transparent");
   });
 
-  test("topbar remains visible throughout scroll (SC-002)", async () => {
+  test("topbar remains visible throughout scroll (SC-002) @core", async () => {
     await topbarPage.scrollBy(200);
     await expect(topbarPage.topbar).toBeVisible();
 
@@ -110,7 +110,7 @@ test.describe("US2: Sticky visibility — topbar and sidebar remain accessible (
     await expect(topbarPage.topbar).toBeVisible();
   });
 
-  test("topbar is visible at scroll top and after extensive scroll (SC-002)", async () => {
+  test("topbar is visible at scroll top and after extensive scroll (SC-002) @core", async () => {
     // Visible at top
     await expect(topbarPage.topbar).toBeVisible();
 
@@ -123,7 +123,7 @@ test.describe("US2: Sticky visibility — topbar and sidebar remain accessible (
     await expect(topbarPage.topbar).toBeVisible();
   });
 
-  test("sidebar remains present alongside sticky topbar (SC-002)", async ({ page }) => {
+  test("sidebar remains present alongside sticky topbar (SC-002) @full", async ({ page }) => {
     const sidebar = page.getByTestId("main-left-sidebar");
     const isSidebarVisible = await sidebar.isVisible().catch(() => false);
 
@@ -149,7 +149,7 @@ test.describe("US3: Transition stability — no flicker, stable height (resolve-
     await topbarPage.selectTopbarMode("transparent");
   });
 
-  test("topbar height remains stable between transparent and solid states (SC-004, FR-006)", async () => {
+  test("topbar height remains stable between transparent and solid states (SC-004, FR-006) @full", async () => {
     await topbarPage.scrollToTop();
     const boxBefore = await topbarPage.getBoundingBox();
 
@@ -163,7 +163,7 @@ test.describe("US3: Transition stability — no flicker, stable height (resolve-
     expect(boxBefore?.y).toBe(boxAfter?.y);
   });
 
-  test("topbar alternates states stably across multiple scroll cycles (SC-004, NFR-002)", async ({ page }) => {
+  test("topbar alternates states stably across multiple scroll cycles (SC-004, NFR-002) @full", async ({ page }) => {
     // 10 scroll cycles to validate anti-flicker stability
     for (let i = 0; i < 10; i++) {
       await topbarPage.scrollBy(120);
@@ -178,7 +178,7 @@ test.describe("US3: Transition stability — no flicker, stable height (resolve-
     }
   });
 
-  test("no class collision during transition (solid and transparent not both present)", async () => {
+  test("no class collision during transition (solid and transparent not both present) @core", async () => {
     // At scroll top: only transparent
     await topbarPage.scrollToTop();
     const classesAtTop = await topbarPage.topbar.getAttribute("class");
@@ -192,7 +192,7 @@ test.describe("US3: Transition stability — no flicker, stable height (resolve-
     expect(classesScrolled).not.toContain("ui-topbar--transparent");
   });
 
-  test("CLS score <= 0.01: bounding box position is stable during transition (T049, SC-004)", async ({ page }) => {
+  test("CLS score <= 0.01: bounding box position is stable during transition (T049, SC-004) @full", async ({ page }) => {
     // Measure Y position before and after to approximate layout shift
     await topbarPage.scrollToTop();
     const before = await topbarPage.getBoundingBox();
@@ -218,7 +218,7 @@ test.describe("Accessibility: focus and ARIA in scroll-driven states (NFR-001)",
     await topbarPage.selectTopbarMode("transparent");
   });
 
-  test("topbar is navigable by keyboard in transparent state", async ({ page }) => {
+  test("topbar is navigable by keyboard in transparent state @core", async ({ page }) => {
     await topbarPage.scrollToTop();
 
     // Tab into topbar area
@@ -227,7 +227,7 @@ test.describe("Accessibility: focus and ARIA in scroll-driven states (NFR-001)",
     expect(focused).toBeTruthy();
   });
 
-  test("topbar is navigable by keyboard in solid state", async ({ page }) => {
+  test("topbar is navigable by keyboard in solid state @core", async ({ page }) => {
     await topbarPage.scrollBy(120);
     await expect(topbarPage.topbar).toHaveClass(/ui-topbar--solid/);
 
@@ -236,7 +236,7 @@ test.describe("Accessibility: focus and ARIA in scroll-driven states (NFR-001)",
     expect(focused).toBeTruthy();
   });
 
-  test("topbar has correct landmark role in both states", async () => {
+  test("topbar has correct landmark role in both states @core", async () => {
     // Transparent state
     await topbarPage.scrollToTop();
     await expect(topbarPage.topbar).toHaveAttribute("role", "banner");
@@ -252,7 +252,7 @@ test.describe("Accessibility: focus and ARIA in scroll-driven states (NFR-001)",
 // ---------------------------------------------------------------------------
 
 test.describe("data-testid contract — stable across states (T038)", () => {
-  test("topbar testId remains stable through state transitions", async ({ page }) => {
+  test("topbar testId remains stable through state transitions @full", async ({ page }) => {
     const topbarPage = new TopbarPage(page);
     await topbarPage.goto("/layout-page");
     await topbarPage.selectTopbarMode("transparent");
