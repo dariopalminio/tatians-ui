@@ -46,4 +46,5 @@ test.describe("Theme Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });

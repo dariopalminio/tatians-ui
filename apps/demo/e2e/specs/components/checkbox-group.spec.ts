@@ -63,4 +63,5 @@ test.describe("CheckboxGroup Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });

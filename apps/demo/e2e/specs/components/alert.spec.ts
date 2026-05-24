@@ -56,4 +56,5 @@ test.describe("Alert Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });

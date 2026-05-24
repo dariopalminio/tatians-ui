@@ -79,7 +79,8 @@ Every test must carry exactly one scope tag. This drives `--grep`-based regressi
 |-----|-------|-------------|
 | `@smoke` | ~2–3 per spec | Happy path: component/page renders and responds. Required on every spec. Runs on every deploy gate. |
 | `@core` | ~4–8 per spec | Variants, state transitions, keyboard interaction. |
-| `@full` | ~1–2 per spec | Accessibility scans (axe), visual regression, edge cases. |
+| `@full` | ~1–2 per spec | Accessibility scans (axe), edge cases. |
+| `@visual` | ~1 per spec | Screenshot pixel comparison (`toHaveScreenshot`). On-demand and in visual-review PRs. Requires `--update-snapshots` to regenerate baseline. Run in CI with a consistent OS (Docker). |
 
 **Format:** pass the tag as the second argument to `test()` (requires `@playwright/test >= 1.42`):
 
@@ -88,6 +89,7 @@ test.describe("MyComponent", () => {
   test("renders correctly", { tag: "@smoke" }, async ({ page }) => { ... });
   test("all size variants are visible", { tag: "@core" }, async ({ page }) => { ... });
   test("should not have accessibility violations", { tag: "@full" }, async ({ page }) => { ... });
+  test("matches visual snapshot", { tag: "@visual" }, async ({ page }) => { ... });
 });
 ```
 
@@ -112,7 +114,16 @@ npx playwright test --grep "@smoke"
 # PR validation — smoke + core
 npx playwright test --grep "@smoke|@core"
 
-# Full regression — all tags
+# Full regression (without visual) — smoke + core + full
+npx playwright test --grep "@smoke|@core|@full"
+
+# Visual regression only
+npx playwright test --grep "@visual"
+
+# Regenerate visual baselines
+npx playwright test --grep "@visual" --update-snapshots
+
+# Everything
 npx playwright test
 ```
 

@@ -57,4 +57,5 @@ test.describe("Icons Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });

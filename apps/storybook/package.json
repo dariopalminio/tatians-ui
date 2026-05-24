@@ -4,7 +4,9 @@
     "private": true,
     "scripts": {
         "dev": "pnpm exec sb dev -p 6006",
-        "build": "pnpm exec sb build"
+        "build": "pnpm exec sb build",
+        "test:visual": "playwright test --config=playwright.config.ts",
+        "test:visual:update": "playwright test --config=playwright.config.ts --update-snapshots"
     },
     "dependencies": {
         "@tatians-react-ui-lib/ui": "workspace:*",
@@ -23,6 +25,7 @@
         "@types/minimatch": "^6.0.0",
         "@types/react": "^18.0.0",
         "@types/react-dom": "^18.0.0",
-        "typescript": "^5.5.0"
+        "typescript": "^5.5.0",
+        "@playwright/test": "^1.42.0"
     }
 }

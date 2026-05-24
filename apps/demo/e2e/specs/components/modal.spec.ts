@@ -111,4 +111,5 @@ test.describe("Modal Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });

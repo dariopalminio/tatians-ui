@@ -37,4 +37,5 @@ test.describe("Divider Component", () => {
       .analyze();
     expect(results.violations).toEqual([]);
   });
+
 });
