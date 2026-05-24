@@ -17,6 +17,7 @@
     "test:e2e:smoke": "cd apps/demo && npx playwright test --grep \"@smoke\" --project=chromium",
     "test:e2e:core": "cd apps/demo && npx playwright test --grep \"@smoke|@core\"",
     "test:e2e:full": "cd apps/demo && npx playwright test",
+    "test:visual": "cd apps/storybook && pnpm run test:visual",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
     "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml"
   },
