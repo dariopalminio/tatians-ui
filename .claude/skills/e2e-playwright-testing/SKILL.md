@@ -1,5 +1,5 @@
 ---
-name: e2e-testing
+name: e2e-playwright-testing
 description: >-
   End-to-end testing patterns with Playwright for full-stack Python/React applications.
   Use when writing E2E tests for complete user workflows (login, CRUD, navigation),
@@ -8,7 +8,7 @@ description: >-
   auth state reuse, test data management, and CI integration. Does NOT cover unit tests
   or component tests (use pytest-patterns or react-testing-patterns).
 license: MIT
-compatibility: 'Playwright 1.40+, Node.js 20+'
+compatibility: 'Playwright 1.42+, Node.js 20+'
 metadata:
   author: platform-team
   version: '1.0.0'
@@ -17,7 +17,7 @@ allowed-tools: Read Edit Write Bash(npx:*) Bash(npm:*)
 context: fork
 ---
 
-# E2E Testing
+# E2E Playwright Testing
 
 ## When to Use
 
@@ -71,6 +71,53 @@ e2e/
 - Fixtures: `<concern>.fixture.ts`
 - Test names: human-readable sentences describing the user action and expected outcome
 
+### Test Tagging Strategy
+
+Every test must carry exactly one scope tag. This drives `--grep`-based regression runs without any extra Playwright config.
+
+| Tag | Scope | When to use |
+|-----|-------|-------------|
+| `@smoke` | ~2–3 per spec | Happy path: component/page renders and responds. Required on every spec. Runs on every deploy gate. |
+| `@core` | ~4–8 per spec | Variants, state transitions, keyboard interaction. |
+| `@full` | ~1–2 per spec | Accessibility scans (axe), visual regression, edge cases. |
+
+**Format:** pass the tag as the second argument to `test()` (requires `@playwright/test >= 1.42`):
+
+```typescript
+test.describe("MyComponent", () => {
+  test("renders correctly", { tag: "@smoke" }, async ({ page }) => { ... });
+  test("all size variants are visible", { tag: "@core" }, async ({ page }) => { ... });
+  test("should not have accessibility violations", { tag: "@full" }, async ({ page }) => { ... });
+});
+```
+
+Note for old versions: If `@playwright/test < 1.42` pass tag as part of the test name: `test("renders correctly @smoke", async () => { ... });`
+
+
+Multiple tags when a test fits more than one scope: `{ tag: ["@smoke", "@core"] }`.
+
+Apply at the `describe` level to tag every test in a suite at once:
+```typescript
+test.describe("Critical path", { tag: "@smoke" }, () => {
+  test("renders", async ({ page }) => { ... });
+  test("navigates", async ({ page }) => { ... });
+});
+```
+
+**Running by scope** (`--grep` matches both titles and structured tags):
+```bash
+# Deploy gate — smoke only
+npx playwright test --grep "@smoke"
+
+# PR validation — smoke + core
+npx playwright test --grep "@smoke|@core"
+
+# Full regression — all tags
+npx playwright test
+```
+
+**Minimum coverage rule:** every spec file must have at least one `@smoke` test. Specs without `@smoke` are excluded from deployment gates.
+
 ### Page Object Model
 
 Every page gets a page object class that encapsulates selectors and actions. Tests never interact with selectors directly.
@@ -117,6 +164,7 @@ export class UsersPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
+    // By test ID (good for dynamic content)
     this.createButton = page.getByTestId("create-user-btn");
     this.searchInput = page.getByRole("searchbox", { name: /search users/i });
     this.userTable = page.getByRole("table");
@@ -413,6 +461,12 @@ Use `scripts/run-e2e-with-report.sh` to run Playwright with HTML report output l
 
 ## Examples
 
+See `references/pattern-anti-patterns.md` for common mistakes to avoid.
 See `references/page-object-template.ts` for annotated page object class.
 See `references/e2e-test-template.ts` for annotated E2E test.
 See `references/playwright-config-example.ts` for production Playwright config.
+See `references/api-mocking.md` for API mocking examples.
+See `references/ci-integration.md` for CI workflow and config examples.
+See `references/visual-regression.md` for visual regression testing examples.
+
+
