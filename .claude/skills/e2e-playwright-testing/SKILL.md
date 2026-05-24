@@ -10,9 +10,9 @@ description: >-
 license: MIT
 compatibility: 'Playwright 1.42+, Node.js 20+'
 metadata:
-  author: platform-team
+  author: https://github.com/dariopalminio
   version: '1.0.0'
-  sdlc-phase: testing
+  sdlc-phase: implementing, testing
 allowed-tools: Read Edit Write Bash(npx:*) Bash(npm:*)
 context: fork
 ---

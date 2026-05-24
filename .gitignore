@@ -50,5 +50,9 @@ apps/demo/e2e/*-report.html
 apps/demo/test-results/
 apps/demo/playwright-report/
 
+# Cucumber - reportes generados
+apps/demo/e2e/reports/
+apps/demo/dist-cucumber/
+
 # Archivos de agentes/skills (¿deberían estar en el repo?)
 .cursor/

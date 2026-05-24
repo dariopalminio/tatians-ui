@@ -1,10 +1,22 @@
 {
   "version": 1,
   "skills": {
+    "cucumber-best-practices": {
+      "source": "thebushidocollective/han",
+      "sourceType": "github",
+      "skillPath": "plugins/tools/cucumber/skills/cucumber-best-practices/SKILL.md",
+      "computedHash": "6678e974427c4dac2296d7be52b496fb3af9100125ca2ac5afa0296ac471894c"
+    },
     "e2e-testing": {
       "source": "hieutrtr/ai1-skills",
       "sourceType": "github",
       "computedHash": "589373c5db3a01dcb5dfdd22b8fa7a07ee4b6650056c08742227d5e8996eaa03"
+    },
+    "playwright-cucumber-expert": {
+      "source": "jmr85/e2e-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/playwright-cucumber-expert/SKILL.md",
+      "computedHash": "b80769136e3e4bd59d791066f6c8c79ffa7af42682aec62f2eb97bd72ce4bc88"
     },
     "playwright-expert": {
       "source": "jeffallan/claude-skills",
