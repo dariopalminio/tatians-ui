@@ -1,6 +1,12 @@
 {
   "version": 1,
   "skills": {
+    "axe-core": {
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github",
+      "skillPath": "skills/accessibility/axe-core/SKILL.md",
+      "computedHash": "f4ce630deb492299e67a27eaec5c05ccf93a548f5ee85bf89bb30a485e04470f"
+    },
     "cucumber-best-practices": {
       "source": "thebushidocollective/han",
       "sourceType": "github",

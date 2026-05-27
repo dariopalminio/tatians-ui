@@ -43,27 +43,27 @@ module.exports = {
     ],
   },
 
-  // ── Core: smoke + variants/state — @smoke or @core ─────────────────────
-  core: {
+  // ── Sanity: smoke + variants/state — @smoke or @sanity ─────────────────────
+  sanity: {
     ...common,
     paths: ['tests/e2e/features/**/*.feature'],
-    tags: '(@smoke or @core) and not @wip',
+    tags: '(@smoke or @sanity) and not @wip',
     format: [
       'progress',
-      'html:e2e/reports/core-report.html',
-      'json:e2e/reports/core-report.json',
+      'html:e2e/reports/sanity-report.html',
+      'json:e2e/reports/sanity-report.json',
     ],
   },
 
-  // ── Full: complete regression — all non-wip scenarios ───────────────────
-  full: {
+  // ── Regression: complete regression — all non-wip scenarios ───────────────────
+  regression: {
     ...common,
     paths: ['tests/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
-      'html:e2e/reports/full-report.html',
-      'json:e2e/reports/full-report.json',
+      'html:e2e/reports/regression-report.html',
+      'json:e2e/reports/regression-report.json',
     ],
   },
 
