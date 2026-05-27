@@ -10,15 +10,15 @@
       "@tatians-react-ui-lib/ui": ["../../packages/ui/src"],
       "@ui-button": ["../../packages/cli/src/templates/button"],
       "@/*": ["./*"],
-      "@pages/*": ["e2e/pages/*"],
-      "@utils/*": ["e2e/utils/*"],
-      "@support/*": ["e2e/support/*"]
+      "@pages/*": ["tests/e2e/pages/*"],
+      "@utils/*": ["tests/e2e/utils/*"],
+      "@support/*": ["tests/e2e/support/*"]
     }
   },
   "ts-node": {
     "esm": true,
     "experimentalSpecifierResolution": "node"
   },
-  "include": ["e2e/**/*.ts"],
-  "exclude": ["node_modules", "dist", "dist-cucumber", "e2e/reports", "src"]
+  "include": ["tests/e2e/**/*.ts"],
+  "exclude": ["node_modules", "dist", "dist-cucumber", "tests/e2e/reports", "src"]
 }

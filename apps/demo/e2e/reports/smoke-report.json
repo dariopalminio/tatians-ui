@@ -1,0 +1,555 @@
+[
+  {
+    "description": "  As a developer using the UI library\n  I want to verify the ButtonGroup component renders correctly on the demo page\n  So that I can trust grouped button interactions work as expected in a real application",
+    "elements": [
+      {
+        "description": "",
+        "id": "buttongroup-component;text-button-group-renders-with-save,-cancel-and-delete-buttons",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Text button group renders with Save, Cancel and Delete buttons",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 329875600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the ButtonGroup demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1452204699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 14,
+            "name": "the text button group container should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4630099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "the \"Save\" button in the text group should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:23"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4887099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "the \"Cancel\" button in the text group should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:23"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5167099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "the \"Delete\" button in the text group should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:23"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4484699
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 50508100
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button-group",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 12
+          },
+          {
+            "name": "@happy",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "buttongroup-component;icon-only-toolbar-renders-with-bold,-italic-and-underline-buttons",
+        "keyword": "Scenario",
+        "line": 22,
+        "name": "Icon-only toolbar renders with bold, italic and underline buttons",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 203737700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the ButtonGroup demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 357504900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 23,
+            "name": "the icon toolbar group should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:31"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6085900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "the \"bold\" toolbar button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4038799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "the \"italic\" toolbar button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3923499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the \"underline\" toolbar button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button-group.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3655600
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 45950199
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button-group",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 21
+          },
+          {
+            "name": "@happy",
+            "line": 21
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "buttongroup-component",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "ButtonGroup Component",
+    "tags": [
+      {
+        "name": "@button-group",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\e2e\\features\\components\\button-group.feature"
+  },
+  {
+    "description": "  As a developer using the UI library\n  I want to verify the Button component renders correctly on the demo page\n  So that I can trust the component works as expected in a real application",
+    "elements": [
+      {
+        "description": "",
+        "id": "button-component;primary-button-is-visible-on-the-page",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Primary button is visible on the page",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 178281700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Button demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 372332599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 14,
+            "name": "the primary button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5957500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "the primary button should have the CSS class \"ui-button--primary\"",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:14"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5341500
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 43672300
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 12
+          },
+          {
+            "name": "@happy",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "button-component;small-size-button-is-visible-with-correct-size-class",
+        "keyword": "Scenario",
+        "line": 57,
+        "name": "Small size button is visible with correct size class",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 218624100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Button demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 323158100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 58,
+            "name": "the \"sm\" size button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4820399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "the \"sm\" size button should have the CSS class \"ui-button--sm\"",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:60"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4930000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 40028800
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 56
+          },
+          {
+            "name": "@variation",
+            "line": 56
+          },
+          {
+            "name": "@ui",
+            "line": 56
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "button-component;medium-size-button-is-visible-with-correct-size-class",
+        "keyword": "Scenario",
+        "line": 62,
+        "name": "Medium size button is visible with correct size class",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 201574599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Button demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 356368099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 63,
+            "name": "the \"md\" size button should be visible",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4564900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "the \"md\" size button should have the CSS class \"ui-button--md\"",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:60"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2854000
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 43233500
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 61
+          },
+          {
+            "name": "@variation",
+            "line": 61
+          },
+          {
+            "name": "@ui",
+            "line": 61
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "button-component;button-renders-as-a-semantic-button-element",
+        "keyword": "Scenario",
+        "line": 89,
+        "name": "Button renders as a semantic button element",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 157851200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "I navigate to the Button demo page",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:6"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 336086699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 90,
+            "name": "the primary button should render as a \"BUTTON\" element",
+            "match": {
+              "location": "tests\\e2e\\step_definitions\\components\\button.steps.ts:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26131699
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 42922700
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@button",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 88
+          },
+          {
+            "name": "@a11y",
+            "line": 88
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "button-component",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Button Component",
+    "tags": [
+      {
+        "name": "@button",
+        "line": 1
+      }
+    ],
+    "uri": "tests\\e2e\\features\\components\\button.feature"
+  }
+]

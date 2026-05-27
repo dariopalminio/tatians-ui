@@ -13,7 +13,7 @@
 // so that ts-node/esm picks up tsconfig.cucumber.json instead of tsconfig.json.
 // The npm scripts set this via cross-env.
 const common = {
-  import: ['e2e/support/hooks.ts', 'e2e/step_definitions/**/*.ts'],
+  import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],
   loader: ['ts-node/esm'],
   publishQuiet: true,
 };
@@ -22,7 +22,7 @@ module.exports = {
   // ── Default: run all scenarios except @wip ──────────────────────────────
   default: {
     ...common,
-    paths: ['e2e/features/**/*.feature'],
+    paths: ['tests/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
@@ -34,7 +34,7 @@ module.exports = {
   // ── Smoke: fast sanity check — @smoke tagged scenarios only ─────────────
   smoke: {
     ...common,
-    paths: ['e2e/features/**/*.feature'],
+    paths: ['tests/e2e/features/**/*.feature'],
     tags: '@smoke and not @wip',
     format: [
       'progress',
@@ -46,7 +46,7 @@ module.exports = {
   // ── Core: smoke + variants/state — @smoke or @core ─────────────────────
   core: {
     ...common,
-    paths: ['e2e/features/**/*.feature'],
+    paths: ['tests/e2e/features/**/*.feature'],
     tags: '(@smoke or @core) and not @wip',
     format: [
       'progress',
@@ -58,7 +58,7 @@ module.exports = {
   // ── Full: complete regression — all non-wip scenarios ───────────────────
   full: {
     ...common,
-    paths: ['e2e/features/**/*.feature'],
+    paths: ['tests/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
@@ -70,7 +70,7 @@ module.exports = {
   // ── CI: all non-wip with JUnit XML for GitHub Actions ───────────────────
   ci: {
     ...common,
-    paths: ['e2e/features/**/*.feature'],
+    paths: ['tests/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
