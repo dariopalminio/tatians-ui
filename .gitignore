@@ -56,4 +56,4 @@ apps/demo/dist-cucumber/
 
 # Archivos de agentes/skills (¿deberían estar en el repo?)
 .cursor/
-.claude/
+# .claude/
