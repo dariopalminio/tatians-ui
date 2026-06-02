@@ -152,3 +152,8 @@ Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/
 **Never create spec files at the project root or in `specs/feat/`.**
 
 Implementation branches must match the spec: `feat/{ID}-{name}` or `{ID}-{name}`.
+
+## SDDF Policies
+
+@docs/policies/constitution.md
+@docs/policies/definition-of-done-story.md

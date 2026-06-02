@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.29.3",
   "description": "Production-ready React UI component library",
   "license": "MIT",
-    "author": {
+  "author": {
     "name": "Dario Palminio"
   },
   "scripts": {
@@ -42,5 +42,8 @@
     "rimraf": "^5.0.0",
     "turbo": "^1.9.6",
     "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "agile-sddf": "^1.11.6"
   }
 }
