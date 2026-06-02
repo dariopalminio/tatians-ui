@@ -13,7 +13,9 @@
     "test:e2e:sanity": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile sanity",
     "test:e2e:regression": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile regression",
     "test:e2e:headed": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false cucumber-js --config cucumber.cjs",
-    "test:e2e:debug": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false SLOWMO=500 cucumber-js --config cucumber.cjs"
+    "test:e2e:debug": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false SLOWMO=500 cucumber-js --config cucumber.cjs",
+    "lint:e2e": "eslint tests/e2e",
+    "typecheck:e2e": "tsc --noEmit --project tsconfig.cucumber.json && echo \"Typecheck passed\""
   },
   "dependencies": {
     "@tatians-react-ui-lib/ui": "workspace:*",
@@ -27,8 +29,11 @@
     "@playwright/test": "1.60.0",
     "@types/node": "20.0.0",
     "@types/react-router-dom": "^5.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.60.1",
+    "@typescript-eslint/parser": "^8.60.1",
     "@vitejs/plugin-react": "^4.0.0",
     "cross-env": "^10.1.0",
+    "eslint": "^8.57.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.0",
     "vite": "^4.5.0"

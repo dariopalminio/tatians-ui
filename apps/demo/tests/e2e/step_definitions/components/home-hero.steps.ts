@@ -1,7 +1,6 @@
 import { Given, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PlaywrightWorld } from '../../support/world';
-import { gotoWithRetry } from '../../utils/navigation';
 
 Given('the hero section is visible', async function (this: PlaywrightWorld) {
   await expect(this.page.locator('#hero')).toBeVisible();
