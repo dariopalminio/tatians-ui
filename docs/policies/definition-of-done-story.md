@@ -3,8 +3,8 @@ alwaysApply: false
 type: definition-of-done
 slug: definition-of-done-story-template
 title: "Definition of Done"
-created: 2026-06-01
-updated: 2026-06-01
+created: 2026-06-02
+updated: 2026-06-02
 ---
 
 # Definition of Done (DoD) para Story
@@ -13,7 +13,7 @@ updated: 2026-06-01
 
 ---
 
-## 📝 SPECIFYING (Definición de Hecho para la fase de Especificación)
+## 📝 SPECIFY (Definición de Hecho para la fase de Especificación)
 
 ### ✅ Criterios de Especificación
 <!-- Criterios relacionados con la definición clara y completa de la historia. -->
@@ -126,4 +126,12 @@ updated: 2026-06-01
 
 <!-- Criterios específicos del proyecto que no encajan en las categorías anteriores. -->
 
-[Por completar]
+Criterios específicos del stack detectado (tatians-react-ui-lib-monorepo):
+
+- [ ] Los tests unitarios (Vitest) se ejecutan con `pnpm test` sin errores ni warnings
+- [ ] Los tests E2E (Playwright) pasan en `apps/demo` — ejecutar `cd apps/demo && pnpm test:e2e`
+- [ ] Los componentes superan la auditoría de accesibilidad con axe-core/vitest-axe sin violaciones (WCAG 2.1 AA)
+- [ ] Cada componente interactivo tiene al menos un test con @testing-library/react que verifica comportamiento de usuario
+- [ ] El componente tiene al menos una Story funcional en Storybook (`ComponentName.stories.tsx`) y se visualiza correctamente en `apps/storybook`
+- [ ] El componente tiene su demostración en `apps/demo` (ComponentNameDemo.tsx + ComponentNamePage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
+- [ ] El componente renderiza `data-testid` por defecto y acepta la prop `testId` (Testing IDs como API pública)

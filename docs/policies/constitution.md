@@ -3,8 +3,8 @@ alwaysApply: false
 type: constitution
 slug: constitution
 title: "Constitución del Proyecto"
-created: 2026-06-01
-updated: 2026-06-01
+created: 2026-06-02
+updated: 2026-06-02
 ---
 
 # Constitución del Proyecto
@@ -19,20 +19,29 @@ updated: 2026-06-01
 
 ### Lenguaje principal
 
-- **Lenguaje:** [ej. TypeScript 5.x / Python 3.12 / Go 1.22]
-- **Runtime / Entorno:** [ej. Node.js 20 LTS / CPython / GVM]
+- **Lenguaje:** TypeScript 5.5.0 — target ES2020, strict mode, jsx react-jsx
+- **Runtime / Entorno:** Node.js 18 LTS + pnpm 10.29.3 + Turborepo 1.9.6 (monorepo)
 
 ### Frameworks y librerías core
 
-- **[Nombre]:** [versión] — [propósito]
-- **[Nombre]:** [versión] — [propósito]
+- **React:** 18.2.0 — UI rendering (peer dependency)
+- **focus-trap-react:** 12.0.0 — Gestión accesible de foco (única excepción a Zero External Dependencies)
+- **tsup:** 8.0.0 — Build/bundler (ESM + CJS + types + CSS)
+- **Vitest:** 4.0.18 — Unit testing y coverage
+- **Playwright:** 1.40.0 — E2E testing
+- **Storybook:** 7.6.21 — Documentación interactiva de componentes
+- **Prettier:** 3.1.0 — Formateador de código
+- **ESLint:** 8.55.0 — Linter (con @typescript-eslint ^6.13.0, jsx-a11y ^6.8.0)
+- **Vite + @vitejs/plugin-react:** 4.0.0 — Dev server para apps/demo y apps/storybook
+- **axe-core / vitest-axe:** 4.11.1 / 0.1.0 — Accessibility testing en unit tests
+- **@testing-library/react:** 14.0.0 — Utilidades de testing de componentes
 
 ### Infraestructura y despliegue
 
-- **Base de datos:** [ej. PostgreSQL 16 / MongoDB 7 / SQLite]
-- **Cloud / Hosting:** [ej. AWS / GCP / Vercel / self-hosted]
-- **Contenedores:** [ej. Docker + docker-compose / Kubernetes]
-- **CI/CD:** [ej. GitHub Actions / GitLab CI]
+- **Base de datos:** [TBD]
+- **Cloud / Hosting:** [TBD]
+- **Contenedores:** [TBD]
+- **CI/CD:** GitHub Actions — 3 jobs en paralelo (lint, test, build) sobre ubuntu-latest + Node.js 18
 
 ---
 
@@ -42,23 +51,38 @@ updated: 2026-06-01
 
 ### Estilo y formato
 
-- **Formateador:** [ej. Prettier / Black / gofmt]
-- **Linter:** [ej. ESLint / Ruff / golangci-lint]
-- **Convención de nombres:** [ej. camelCase para variables, PascalCase para clases, kebab-case para archivos]
-- **Longitud máxima de línea:** [ej. 100 caracteres]
+- **Formateador:** Prettier 3.1.0 — aplica sobre `**/*.{ts,tsx,json,md,css}` vía `pnpm format`
+- **Linter:** ESLint 8.55.0 con @typescript-eslint + eslint-plugin-react + eslint-plugin-jsx-a11y
+- **Convención de nombres:** PascalCase para componentes React y sus archivos (.tsx, .css, .test.tsx, .stories.tsx); camelCase para variables, funciones, props y hooks; BEM simplificado con prefijo `ui-` para clases CSS (ej. `ui-button`, `ui-button--primary`)
+- **Longitud máxima de línea:** [TBD]
 
 ### Organización del código
 
-- **Estructura de directorios:** [describe la organización de módulos/paquetes]
-- **Convención de imports:** [ej. imports agrupados: estándar → externos → internos]
-- **Tamaño máximo de función:** [ej. 50 líneas / sin límite estricto]
+- **Estructura de directorios:**
+  ```
+  packages/ui/        — Librería core (@tatians-react-ui-lib/ui v2.0.0)
+  apps/demo/          — App de demostración (Vite + React, puerto 5173)
+  apps/storybook/     — Documentación interactiva (Storybook 7, puerto 6006)
+  packages/cli/       — CLI para copiado de componentes
+  ```
+  Cada componente sigue la estructura:
+  ```
+  components/ComponentName/
+  ├── ComponentName.tsx
+  ├── ComponentName.css
+  ├── ComponentName.test.tsx
+  ├── ComponentName.stories.tsx
+  └── index.ts   ("use client" directive)
+  ```
+- **Convención de imports:** [TBD] — se recomienda: estándar → externos → internos
+- **Tamaño máximo de función:** Sin límite estricto — funciones cortas y cohesivas siguiendo KISS/SRP
 
 ### Control de versiones
 
 - **Branch principal:** `main`
-- **Estrategia de branching:** [ej. Conventional Branch: main → release/X → feat/X]
-- **Formato de commits:** [ej. Conventional Commits: feat/fix/chore/docs/refactor]
-- **Pull requests:** [ej. se requiere al menos 1 aprobación + CI verde]
+- **Estrategia de branching:** Conventional Branch — `main` → `release/X` → `feat/NNN-name`; prefijos: `feat/`, `fix/`, `hotfix/`, `chore/`, `release/`
+- **Formato de commits:** Conventional Commits — `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`, `ci:`, `build:`, `perf:`, `style:`; `BREAKING CHANGE:` para cambios de API
+- **Pull requests:** CI verde requerido (lint + test + build); [TBD] política de aprobaciones mínimas
 
 ---
 
@@ -68,14 +92,14 @@ updated: 2026-06-01
 
 ### Código
 
-- **Comentarios:** [ej. solo cuando el WHY no es obvio; no comentar el QUÉ]
-- **Docstrings / JSDoc:** [ej. obligatorio en funciones públicas / no requerido]
-- **README:** [ej. actualizar con cada feature significativa]
+- **Comentarios:** Solo cuando el WHY no es obvio; no comentar el QUÉ; se permiten marcas `// AI:` para guiar a agentes
+- **Docstrings / JSDoc:** Obligatorio en APIs públicas (props, hooks, funciones exportadas); todas las Props tipadas con interface/type
+- **README:** Actualizar con cada feature significativa; CHANGELOG.md siguiendo Keep a Changelog
 
 ### Decisiones técnicas
 
-- **ADRs (Architecture Decision Records):** [ej. se registran en docs/adr/ para decisiones arquitectónicas relevantes]
-- **Diseño de features:** [ej. usando design.md del workflow SDD antes de implementar]
+- **ADRs (Architecture Decision Records):** [TBD]
+- **Diseño de features:** Usando design.md del workflow SDD antes de implementar (story → design → tasks → implement)
 
 ---
 
@@ -85,21 +109,24 @@ updated: 2026-06-01
 
 ### Proceso de desarrollo
 
-- **Metodología:** [ej. SDD (Spec-Driven Development) con workflow story → design → tasks → implement]
-- **Testing:** [ej. TDD — tests primero, código después; cobertura mínima 80%]
-- **Code review:** [ej. pair review para cambios críticos; self-review para cambios menores]
+- **Metodología:** SDD (Spec-Driven Development) con workflow story → design → tasks → implement; specs en `.specify/specs/{ID}-{name}/`
+- **Testing:** TDD — red-green-refactor; cobertura mínima 60% por componente en packages/ui; unit tests con Vitest, E2E con Playwright; accessibility testing con axe-core obligatorio
+- **Code review:** CI verde obligatorio (lint + test + build); revisión de cumplimiento de principios de constitución
 
 ### Patrones de arquitectura
 
-- **Patrón principal:** [ej. Clean Architecture / Hexagonal / MVC / serverless]
-- **Gestión de estado:** [ej. Redux / Zustand / Context API / ninguno]
-- **Comunicación entre módulos:** [ej. eventos / llamadas directas / message bus]
+- **Patrón principal:** Component Library — componentes como funciones puras (no React.FC), stateless por defecto, controlled component pattern; arquitectura bimodal AI-friendly
+- **Gestión de estado:** Sin estado propio en la librería — el consumidor controla el estado; excepción: Context providers usan `useMemo` y `useCallback`
+- **Comunicación entre módulos:** Exports directos desde `packages/ui/src/index.ts` (shallow namespace); no dependencias circulares
 
 ### Restricciones de diseño
 
-- [ej. No usar ORMs — queries SQL directas para mayor control]
-- [ej. No dependencias circulares entre módulos]
-- [ej. Toda operación de I/O debe ser asíncrona]
+- No CSS-in-JS con runtime en `packages/ui` (prohibido styled-components, emotion, etc.) — solo CSS plano + CSS Variables
+- No dependencias externas en runtime en `packages/ui` (excepción única: `focus-trap-react`)
+- No usar `any` en TypeScript — strict mode no negociable
+- No hardcodear valores visuales (colores, spacing, radius) — obligatorio usar tokens semánticos `--ui-*`
+- No re-renders innecesarios — sin `memo`/`useCallback` por defecto en componentes UI
+- No dependencias circulares entre módulos
 
 ---
 
@@ -107,9 +134,12 @@ updated: 2026-06-01
 
 <!-- Lista los principios que NO pueden violarse bajo ninguna circunstancia. -->
 
-1. **[Principio 1]:** [descripción y razón]
-2. **[Principio 2]:** [descripción y razón]
-3. **[Principio 3]:** [descripción y razón]
+1. **TypeScript Strict Mode:** `strict: true` obligatorio en todos los archivos TypeScript. Tipos explícitos para parámetros, sin `any`, exports de Props para cada componente público. Razón: previene bugs en compilación y habilita refactorización segura.
+2. **Zero External Dependencies:** El paquete `packages/ui` no puede tener dependencias de runtime externas. Excepción única documentada: `focus-trap-react`. Razón: bundle size mínimo, compatibilidad garantizada, sin riesgo de breaking changes upstream.
+3. **Accessibility-First (WCAG 2.1 AA):** Todos los componentes deben cumplir WCAG 2.1 AA — navegación por teclado, gestión de foco, ARIA correcto, soporte para `prefers-reduced-motion`. Razón: la accesibilidad no es opcional.
+4. **CSS plano + Zero-Runtime Styling:** Prohibido CSS-in-JS en `packages/ui`. Solo CSS Variables prefijadas `--ui-*` en dos niveles (primitivos: `--ui-palette-*` y semánticos: `--ui-{category}-{purpose}`). Razón: minimiza bundle, maximiza performance, compatibilidad Next.js App Router.
+5. **Testing IDs como API pública:** Todo componente interactivo debe renderizar `data-testid` y aceptar prop `testId`. Patrón librería: `ui-{component}-{variant}`; patrón consumidor: `{scope}-{element}-{action}`. Razón: contrato estable para QA y E2E testing.
+6. **Next.js Compatibility:** Directiva `"use client"` en todos los componentes interactivos. Dual export ESM + CJS. React 18.2.0+ como peer dependency. Razón: maximiza alcance, Next.js es el framework dominante.
 
 ---
 
@@ -117,4 +147,9 @@ updated: 2026-06-01
 
 <!-- Cualquier regla técnica que no encaja en las secciones anteriores. -->
 
-[Por completar]
+- **Design Token Architecture (dos niveles):** Primitivos (`--ui-palette-{color}-{scale}`) — nunca usar directamente en componentes. Semánticos (`--ui-{category}-{purpose}`) — únicos permitidos en componentes. Entry point único: `dist/styles.css`.
+- **Theming API:** `<ThemeProvider>` + `useTheme()` + `themeScript` anti-FOUC. Tema controlado por `data-theme="light|dark"` en `<html>`. Prioridad: localStorage → `prefers-color-scheme` → `light`.
+- **CLI de componentes copiables:** `npx tatians-ui add {componente}` — genera boilerplate que el usuario puede editar (estilo shadcn/ui, archivos físicos sin motor de templates).
+- **Librería bimodal AI-friendly:** Namespace superficial, anotaciones de tipo completas, comentarios `// AI:` estratégicos, estructura de archivos predecible y consistente en todos los componentes.
+- **Idioma:** Specs e historias en español; código, commits y props en inglés. La librería NO implementa i18n — textos visibles los provee el consumidor como props.
+- **Versionamiento Semver estricto:** MAJOR → cambios incompatibles de API; MINOR → componentes/props nuevos (backward-compatible); PATCH → bug fixes, docs, refactoring sin cambio de API.
