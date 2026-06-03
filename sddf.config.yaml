@@ -29,7 +29,7 @@ implement:
       skill: test-component-react-testing-library
       required: true
     - type: e2e
-      skill: test-e2e-playwright-cucumber
+      skill: test-playwright-cucumber
       required: true
     - type: eval
       skill: none

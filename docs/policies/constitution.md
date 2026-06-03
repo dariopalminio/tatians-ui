@@ -38,9 +38,9 @@ updated: 2026-06-02
 
 ### Infraestructura y despliegue
 
-- **Base de datos:** [TBD]
-- **Cloud / Hosting:** [TBD]
-- **Contenedores:** [TBD]
+- **Base de datos:** N/A — la librería no maneja datos ni estado propio
+- **Cloud / Hosting:** N/A — la librería no se despliega en la nube
+- **Contenedores:** N/A — la librería no utiliza contenedores
 - **CI/CD:** GitHub Actions — 3 jobs en paralelo (lint, test, build) sobre ubuntu-latest + Node.js 18
 
 ---

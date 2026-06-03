@@ -25,14 +25,17 @@ updated: 2026-06-02
 - [ ] La historia tiene el frontmatter completo con metadata correcta (status, substatus, tags, etc.)
 - [ ] La historia tiene el frontmatter con referencia a la épica padre si está incluida en un epic release (`release.md`)
 - [ ] La historia tiene referencias a historias relacionadas cercanas (historias hermanas de división por split)
+- [ ] Los componentes tienen su demostración en `apps/demo` (ComponentNameDemo.tsx + ComponentNamePage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
 
 ## 🗺️ PLAN (Definición de Hecho para la fase de Planificación)
-
 
 ### ✅Criterios de Planificación
 <!-- Criterios relacionados con la preparación de la historia para su desarrollo. -->
 - [ ] La historia tiene un diseño asociado en `design.md` si es necesario (UI/UX, arquitectura, etc.)
 - [ ] La historia tiene un `tasks.md` con las tareas necesarias para su implementación
+- [ ] Se planifican testcases para cada escenario de aceptación definido en `story.md`
+- [ ] Se planifican test de componentes para cada componente nuevo o modificado
+- [ ] Se planifican test e2e para cada componente en la demostración de `apps/demo` y para los flujos críticos de la historia
 
 ## 🛠️ IMPLEMENTING (Definición de Hecho para la fase de Implementación)
 
@@ -40,7 +43,6 @@ updated: 2026-06-02
 
 <!-- Criterios funcionales que toda historia debe cumplir. -->
 
-- [ ] Todos los escenarios Gherkin definidos en `story.md` pasan exitosamente
 - [ ] Los criterios no funcionales de `story.md` (performance, seguridad, UX) están verificados
 - [ ] El comportamiento coincide con lo especificado en `design.md`
 - [ ] No hay regresiones en las funcionalidades previamente trabajadas
@@ -60,7 +62,8 @@ updated: 2026-06-02
 <!-- Cobertura y calidad de las pruebas. -->
 
 - [ ] Existe al menos un test por escenario principal de `story.md`
-- [ ] Todos los tests existentes pasan (sin tests saltados sin justificación)
+- [ ] Todos los escenarios Gherkin e2e definidos en `story.md` de la `apps/demo` pasan exitosamente
+- [ ] Todos los tests de componentes existentes pasan (sin tests saltados sin justificación)
 - [ ] La cobertura de tests no disminuye respecto al baseline del proyecto
 - [ ] Los tests son deterministas (no flaky)
 - [ ] Los tests de integración cubren los flujos críticos de la historia
