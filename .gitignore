@@ -49,6 +49,10 @@ apps/demo/tests/e2e/playwright-report/
 apps/demo/tests/e2e/*-report.html
 apps/demo/test-results/
 apps/demo/playwright-report/
+**/reports/
+**/test-results/
+**/playwright-report/
+**/cucumber-report/
 
 # Cucumber - reportes generados
 apps/demo/tests/e2e/reports/
