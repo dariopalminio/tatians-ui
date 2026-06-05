@@ -37,6 +37,7 @@
     "@types/glob": "^8.0.0",
     "@vitejs/plugin-react": "^4.0.0",
     "@vitest/ui": "^4.0.18",
+    "vite": "^6.0.0",
     "axe-core": "^4.11.1",
     "fs-extra": "^11.0.0",
     "glob": "^10.0.0",

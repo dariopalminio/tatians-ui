@@ -3,7 +3,7 @@
  * These tests verify the spec: "Radio MODIFIED Requirements"
  */
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RadioGroup } from "./RadioGroup";
 import { Radio } from "../Radio/Radio";
@@ -30,7 +30,7 @@ describe("Radio inside RadioGroup (context integration)", () => {
         <Radio value="y">Y</Radio>
       </RadioGroup>
     );
-    await user.click(screen.getAllByRole("radio")[1]);
+    await act(async () => { await user.click(screen.getAllByRole("radio")[1]); });
     expect(onChange).toHaveBeenCalledWith("y");
   });
 
@@ -54,7 +54,7 @@ describe("Radio inside RadioGroup (context integration)", () => {
         Standalone
       </Radio>
     );
-    await user.click(screen.getByRole("radio"));
+    await act(async () => { await user.click(screen.getByRole("radio")); });
     expect(onValueChange).toHaveBeenCalledWith(true);
   });
 

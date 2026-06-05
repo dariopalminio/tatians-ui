@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Switch — BEM block
+   Single size: medium (40×22px track, 18px thumb)
+   ========================================================================== */
+
+/* Root — flex row wrapper */
+.ui-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  user-select: none;
+}
+
+/* Control — button track (CSS reset + pill shape) */
+.ui-switch__control {
+  /* Button reset */
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  /* Track layout */
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: var(--ui-radius-full, 9999px);
+  background-color: var(--ui-border-default);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+/* Track active color */
+.ui-switch--checked .ui-switch__control {
+  background-color: var(--ui-action-primary);
+}
+
+/* Thumb — sliding circle */
+.ui-switch__thumb {
+  display: block;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--ui-bg-surface-raised);
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform 150ms ease;
+  pointer-events: none;
+}
+
+/* Thumb checked position (40 - 18 - 2 = 20px from left → delta = 18px) */
+.ui-switch--checked .ui-switch__thumb {
+  transform: translateX(18px);
+}
+
+/* Content — label container */
+.ui-switch__content {
+  color: var(--ui-fg-default);
+  cursor: default;
+}
+
+/* Focus ring (keyboard-only, WCAG 2.1 §2.4.7) */
+.ui-switch__control:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.ui-switch--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ui-switch__control,
+  .ui-switch__thumb {
+    transition: none;
+  }
+}

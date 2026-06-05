@@ -22,7 +22,7 @@ Feature: Sidebar Icon Mode
 
   @sanity @regression
   Scenario: Disabled menu item cannot be navigated to in icon mode
-    When I click the components toggle menu
+    When I click the utilities toggle menu
     Then the disabled roadmap menu item should have aria-disabled "true"
     And clicking the disabled roadmap item should not change the URL
 

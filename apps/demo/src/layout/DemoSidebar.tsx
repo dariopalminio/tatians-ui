@@ -50,30 +50,80 @@ const sidebarIcons = {
 
 const navItems: MenuItem[] = [
   { key: 'home', href: '/home', label: 'Home', startContent: sidebarIcons.home },
-  { key: 'layout', href: '/layout-page', label: 'Layout', startContent: sidebarIcons.layout },
-  { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
   {
-    key: 'components',
-    label: 'Components',
+    key: 'system',
+    label: 'Design System',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'layout', href: '/layout-page', label: 'Layout', startContent: sidebarIcons.layout },
+      { key: 'theme', href: '/theme', label: 'Theme Info', startContent: sidebarIcons.theme },
+      { key: 'icons', href: '/icons', label: 'Icons', startContent: sidebarIcons.icons },
+    ],
+  },
+  {
+    key: 'actions',
+    label: 'Actions',
     startContent: sidebarIcons.components,
     children: [
       { key: 'button', href: '/button', label: 'Button', startContent: sidebarIcons.button },
       { key: 'button-group', href: '/button-group', label: 'Button Group', startContent: sidebarIcons.buttonGroup },
-      { key: 'icons', href: '/icons', label: 'Icons', startContent: sidebarIcons.icons },
-      { key: 'input', href: '/input', label: 'Input', startContent: sidebarIcons.input },
+    ],
+  },
+  {
+    key: 'selection',
+    label: 'Selection',
+    startContent: sidebarIcons.components,
+    children: [
       { key: 'checkbox', href: '/checkbox', label: 'Checkbox', startContent: sidebarIcons.checkbox },
       { key: 'checkbox-group', href: '/checkbox-group', label: 'CheckboxGroup', startContent: sidebarIcons.checkboxGroup },
-      { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
-      { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
-      { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
-      { key: 'card', href: '/card', label: 'Card', startContent: sidebarIcons.card },
-      { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
-      { key: 'code', href: '/code', label: 'Code', startContent: sidebarIcons.code },
-      { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
-      { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
-      { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
       { key: 'radio', href: '/radio', label: 'Radio', startContent: sidebarIcons.radio },
       { key: 'radio-group', href: '/radio-group', label: 'RadioGroup', startContent: sidebarIcons.radio },
+      { key: 'select', href: '/select', label: 'Select', startContent: sidebarIcons.select },
+      { key: 'switch', href: '/switch', label: 'Switch', startContent: sidebarIcons.button },
+    ],
+  },
+  {
+    key: 'containers',
+    label: 'Containers',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'modal', href: '/modal', label: 'Modal', startContent: sidebarIcons.modal },
+      { key: 'card', href: '/card', label: 'Card', startContent: sidebarIcons.card },
+    ],
+  },
+  {
+    key: 'feedback',
+    label: 'Feedback',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
+      { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
+    ],
+  },
+  {
+    key: 'data-enteries',
+    label: 'Data Entries',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'input', href: '/input', label: 'Input', startContent: sidebarIcons.input },
+    ],
+  },
+  {
+    key: 'navigation',
+    label: 'Navigation',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
+    ],
+  },
+  {
+    key: 'utilities',
+    label: 'Utilities',
+    startContent: sidebarIcons.components,
+    children: [
+      { key: 'divider', href: '/divider', label: 'Divider', startContent: sidebarIcons.divider },
+      { key: 'code', href: '/code', label: 'Code', startContent: sidebarIcons.code },
       {
         key: 'disabled-roadmap-entry',
         href: '/roadmap',
@@ -100,7 +150,10 @@ export function DemoSidebar() {
   const location = useLocation();
 
   const selectedKey = useMemo(() => pathToMenuKey(location.pathname), [location.pathname]);
-  const defaultOpenKeys = useMemo(() => ['components'], []);
+  const defaultOpenKeys = useMemo(
+    () => ['system', 'actions', 'selection', 'containers', 'feedback', 'data-enteries', 'navigation', 'utilities'],
+    []
+  );
   const isMenuCollapsed = sidebarMode !== 'icon' && !sidebarOpen;
 
   const handleNavClick = () => {

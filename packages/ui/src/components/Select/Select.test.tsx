@@ -5,7 +5,7 @@
 
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { render, screen, fireEvent, within, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Select } from "./Select";
 import { SelectItem } from "./SelectItem";
@@ -45,6 +45,10 @@ function queryListbox() {
   return screen.queryByRole("listbox");
 }
 
+async function click(el: Element) {
+  await act(async () => { await userEvent.click(el); });
+}
+
 // ─── US1: Single selection flow ───────────────────────────────────────────────
 
 describe("Select – single selection (US1)", () => {
@@ -57,46 +61,46 @@ describe("Select – single selection (US1)", () => {
   it("opens dropdown on trigger click", async () => {
     renderSimpleSelect();
     expect(queryListbox()).toBeNull();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(getListbox()).toBeInTheDocument();
     expect(screen.getByText("Apple")).toBeInTheDocument();
   });
 
   it("closes dropdown after selecting an option", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
     expect(queryListbox()).toBeNull();
   });
 
   it("shows selected value in trigger after selection", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Banana"));
+    await click(getTrigger());
+    await click(screen.getByText("Banana"));
     expect(getTrigger()).toHaveTextContent("Banana");
   });
 
   it("replaces previous selection when picking another option", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Banana"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Banana"));
     expect(getTrigger()).toHaveTextContent("Banana");
   });
 
   it("calls onSelectionChange with a string in single mode", async () => {
     const onChange = vi.fn();
     renderSimpleSelect({ onSelectionChange: onChange });
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Cherry"));
+    await click(getTrigger());
+    await click(screen.getByText("Cherry"));
     expect(onChange).toHaveBeenCalledOnce();
     expect(onChange).toHaveBeenCalledWith("cherry");
   });
 
   it("closes dropdown when clicking outside", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(getListbox()).toBeInTheDocument();
     fireEvent.click(document.body);
     expect(queryListbox()).toBeNull();
@@ -108,34 +112,34 @@ describe("Select – single selection (US1)", () => {
 describe("Select – multiple selection (US1)", () => {
   it("keeps dropdown open after selecting in multiple mode", async () => {
     renderMultipleSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
     expect(getListbox()).toBeInTheDocument();
   });
 
   it("shows comma-separated labels after multiple selections", async () => {
     renderMultipleSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
-    await userEvent.click(screen.getByText("Banana"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
+    await click(screen.getByText("Banana"));
     expect(getTrigger()).toHaveTextContent("Apple, Banana");
   });
 
   it("deselects an already-selected option on click", async () => {
     renderMultipleSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     // Select Apple
-    await userEvent.click(within(getListbox()).getByText("Apple"));
+    await click(within(getListbox()).getByText("Apple"));
     // Deselect Apple — use within(listbox) to avoid the trigger having same text
-    await userEvent.click(within(getListbox()).getByText("Apple"));
+    await click(within(getListbox()).getByText("Apple"));
     expect(getTrigger()).toHaveTextContent("Pick fruits");
   });
 
   it("calls onSelectionChange with Set<string> in multiple mode", async () => {
     const onChange = vi.fn();
     renderMultipleSelect({ onSelectionChange: onChange });
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
     expect(onChange).toHaveBeenCalledWith(new Set(["apple"]));
   });
 });
@@ -151,15 +155,15 @@ describe("Select – placeholder and label (US1)", () => {
   it("shows label always, even when selected", async () => {
     renderSimpleSelect({ label: "Fruit Label" });
     expect(screen.getByText("Fruit Label")).toBeInTheDocument();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
     expect(screen.getByText("Fruit Label")).toBeInTheDocument();
   });
 
   it("hides placeholder when a selection is active", async () => {
     renderSimpleSelect({ placeholder: "Choose one" });
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Apple"));
+    await click(getTrigger());
+    await click(screen.getByText("Apple"));
     expect(getTrigger()).not.toHaveTextContent("Choose one");
   });
 });
@@ -169,13 +173,13 @@ describe("Select – placeholder and label (US1)", () => {
 describe("Select – empty state (US1)", () => {
   it("shows 'No options available' when children is empty", async () => {
     render(<Select label="Empty" testId="select-empty" />);
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(screen.getByText("No options available")).toBeInTheDocument();
   });
 
   it("listbox is still rendered when there are no options", async () => {
     render(<Select label="Empty" testId="select-empty" />);
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(getListbox()).toBeInTheDocument();
   });
 });
@@ -200,20 +204,20 @@ describe("Select – accessibility (US1)", () => {
 
   it("trigger aria-expanded is true when open", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(getTrigger()).toHaveAttribute("aria-expanded", "true");
   });
 
   it("options have role=option", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     const options = screen.getAllByRole("option");
     expect(options.length).toBe(3);
   });
 
   it("selected option has aria-selected=true", async () => {
     renderSimpleSelect({ defaultSelectedKeys: "apple" });
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     const appleOption = screen.getAllByRole("option").find(
       (el) => el.textContent?.includes("Apple")
     );
@@ -222,14 +226,14 @@ describe("Select – accessibility (US1)", () => {
 
   it("opens with ArrowDown key press on trigger", async () => {
     renderSimpleSelect();
-    getTrigger().focus();
+    act(() => { getTrigger().focus(); });
     fireEvent.keyDown(getTrigger(), { key: "ArrowDown" });
     expect(getListbox()).toBeInTheDocument();
   });
 
   it("closes listbox with Escape key", async () => {
     renderSimpleSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     fireEvent.keyDown(getListbox(), { key: "Escape" });
     expect(queryListbox()).toBeNull();
   });
@@ -326,23 +330,23 @@ describe("Select – sections (US2)", () => {
 
   it("renders section headings when dropdown is open", async () => {
     renderSectionSelect();
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(screen.getByText("Land animals")).toBeInTheDocument();
     expect(screen.getByText("Sea animals")).toBeInTheDocument();
   });
 
   it("can select items from a section", async () => {
     renderSectionSelect();
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Shark"));
+    await click(getTrigger());
+    await click(screen.getByText("Shark"));
     expect(getTrigger()).toHaveTextContent("Shark");
   });
 
   it("all options from sections are selectable", async () => {
     const onChange = vi.fn();
     renderSectionSelect({ onSelectionChange: onChange });
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Cat"));
+    await click(getTrigger());
+    await click(screen.getByText("Cat"));
     expect(onChange).toHaveBeenCalledWith("cat");
   });
 });
@@ -394,8 +398,8 @@ describe("Select – controlled selection (US3)", () => {
       </Select>
     );
 
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Banana"));
+    await click(getTrigger());
+    await click(screen.getByText("Banana"));
     expect(onChange).toHaveBeenCalledWith("banana");
     // selectedKeys still "apple" because consumer didn't update
     expect(getTrigger()).toHaveTextContent("Apple");
@@ -435,7 +439,7 @@ describe("Select – controlled open state (US3)", () => {
         <SelectItem key="apple">Apple</SelectItem>
       </Select>
     );
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 });
@@ -527,8 +531,8 @@ describe("Select – disabled option", () => {
         <SelectItem key="banana" disabled>Banana</SelectItem>
       </Select>
     );
-    await userEvent.click(getTrigger());
-    await userEvent.click(screen.getByText("Banana"));
+    await click(getTrigger());
+    await click(screen.getByText("Banana"));
     expect(onChange).not.toHaveBeenCalled();
   });
 
@@ -539,7 +543,7 @@ describe("Select – disabled option", () => {
         <SelectItem key="banana" disabled>Banana</SelectItem>
       </Select>
     );
-    await userEvent.click(getTrigger());
+    await click(getTrigger());
     const bananaOption = screen.getAllByRole("option").find(
       (el) => el.textContent?.includes("Banana")
     );

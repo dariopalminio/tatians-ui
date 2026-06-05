@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createEvent, fireEvent, render, screen } from "@testing-library/react";
+import { act, createEvent, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { Menu } from "./Menu";
@@ -36,7 +36,7 @@ describe("Menu", () => {
 
     render(<Menu items={items} onSelect={onSelect} />);
 
-    await user.click(screen.getByTestId("ui-menu-item-layout"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-item-layout")); });
 
     expect(onSelect).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -77,10 +77,10 @@ describe("Menu", () => {
 
     render(<Menu items={accordionItems} />);
 
-    await user.click(screen.getByTestId("ui-menu-toggle-a"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-toggle-a")); });
     expect(screen.getByText("A1")).toBeInTheDocument();
 
-    await user.click(screen.getByTestId("ui-menu-toggle-b"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-toggle-b")); });
     const subA = screen.getByText("A1").closest("ul");
     const subB = screen.getByText("B1").closest("ul");
 
@@ -153,14 +153,14 @@ describe("Menu", () => {
     const layoutItem = screen.getByTestId("ui-menu-item-layout");
     const componentsToggle = screen.getByTestId("ui-menu-toggle-components");
 
-    layoutItem.focus();
-    await user.keyboard("{ArrowDown}");
+    act(() => { layoutItem.focus(); });
+    await act(async () => { await user.keyboard("{ArrowDown}"); });
     expect(componentsToggle).toHaveFocus();
 
-    await user.keyboard("{ArrowRight}");
+    await act(async () => { await user.keyboard("{ArrowRight}"); });
     expect(componentsToggle).toHaveAttribute("aria-expanded", "true");
 
-    await user.keyboard("{Escape}");
+    await act(async () => { await user.keyboard("{Escape}"); });
     expect(componentsToggle).toHaveAttribute("aria-expanded", "false");
   });
 
@@ -171,10 +171,10 @@ describe("Menu", () => {
 
     render(<Menu items={items} onOpenChange={onOpenChange} onSelect={onSelect} />);
 
-    await user.click(screen.getByTestId("ui-menu-toggle-components"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-toggle-components")); });
     expect(onOpenChange).toHaveBeenCalledWith(["components"]);
 
-    await user.click(screen.getByTestId("ui-menu-item-layout"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-item-layout")); });
     expect(onSelect).toHaveBeenCalledWith(
       expect.objectContaining({
         key: "layout",

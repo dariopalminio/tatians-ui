@@ -119,7 +119,7 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    await user.click(screen.getByTestId("set-dark"));
+    await act(async () => { await user.click(screen.getByTestId("set-dark")); });
     expect(screen.getByTestId("current-theme")).toHaveTextContent("dark");
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
@@ -139,10 +139,10 @@ describe("ThemeProvider", () => {
 
     expect(screen.getByTestId("current-theme")).toHaveTextContent("light");
 
-    await user.click(screen.getByTestId("toggle"));
+    await act(async () => { await user.click(screen.getByTestId("toggle")); });
     expect(screen.getByTestId("current-theme")).toHaveTextContent("dark");
 
-    await user.click(screen.getByTestId("toggle"));
+    await act(async () => { await user.click(screen.getByTestId("toggle")); });
     expect(screen.getByTestId("current-theme")).toHaveTextContent("light");
   });
 
@@ -159,7 +159,7 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    await user.click(screen.getByTestId("set-dark"));
+    await act(async () => { await user.click(screen.getByTestId("set-dark")); });
     expect(localStorage.getItem(STORAGE_KEY)).toBe("dark");
   });
 
@@ -172,7 +172,7 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    await user.click(screen.getByTestId("set-dark"));
+    await act(async () => { await user.click(screen.getByTestId("set-dark")); });
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
@@ -212,7 +212,7 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    await user.click(screen.getByTestId("set-dark"));
+    await act(async () => { await user.click(screen.getByTestId("set-dark")); });
     expect(handleChange).toHaveBeenCalledWith("dark");
   });
 
@@ -230,7 +230,7 @@ describe("ThemeProvider", () => {
       </ThemeProvider>,
     );
 
-    await user.click(screen.getByTestId("toggle"));
+    await act(async () => { await user.click(screen.getByTestId("toggle")); });
     expect(handleChange).toHaveBeenCalledWith("dark");
   });
 

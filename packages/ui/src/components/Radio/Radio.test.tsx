@@ -288,9 +288,9 @@ describe("Radio", () => {
     it("adds data-hover on mouseenter and removes on mouseleave", () => {
       render(<Radio value="x">Label</Radio>);
       const root = screen.getByTestId("ui-radio");
-      fireEvent.mouseEnter(root);
+      act(() => { fireEvent.mouseEnter(root); });
       expect(root).toHaveAttribute("data-hover");
-      fireEvent.mouseLeave(root);
+      act(() => { fireEvent.mouseLeave(root); });
       expect(root).not.toHaveAttribute("data-hover");
     });
 
@@ -298,18 +298,18 @@ describe("Radio", () => {
       render(<Radio value="x">Label</Radio>);
       const root = screen.getByTestId("ui-radio");
       const input = screen.getByRole("radio");
-      fireEvent.focus(input);
+      act(() => { fireEvent.focus(input); });
       expect(root).toHaveAttribute("data-focus");
-      fireEvent.blur(input);
+      act(() => { fireEvent.blur(input); });
       expect(root).not.toHaveAttribute("data-focus");
     });
 
     it("adds data-pressed on mousedown and removes on mouseup", () => {
       render(<Radio value="x">Label</Radio>);
       const root = screen.getByTestId("ui-radio");
-      fireEvent.mouseDown(root);
+      act(() => { fireEvent.mouseDown(root); });
       expect(root).toHaveAttribute("data-pressed");
-      fireEvent.mouseUp(root);
+      act(() => { fireEvent.mouseUp(root); });
       expect(root).not.toHaveAttribute("data-pressed");
     });
   });

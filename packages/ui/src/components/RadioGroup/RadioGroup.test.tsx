@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RadioGroup } from "./RadioGroup";
 import { Radio } from "../Radio/Radio";
@@ -78,7 +78,7 @@ describe("RadioGroup", () => {
       render(<ThreeRadios defaultValue="a" />);
       const inputs = screen.getAllByRole("radio");
 
-      await user.click(inputs[1]); // click B
+      await act(async () => { await user.click(inputs[1]); }); // click B
       expect(inputs[0]).not.toBeChecked();
       expect(inputs[1]).toBeChecked();
     });
@@ -92,7 +92,7 @@ describe("RadioGroup", () => {
       const user = userEvent.setup();
       render(<ThreeRadios onChange={onChange} />);
 
-      await user.click(screen.getAllByRole("radio")[2]); // click C
+      await act(async () => { await user.click(screen.getAllByRole("radio")[2]); }); // click C
       expect(onChange).toHaveBeenCalledWith("c");
     });
   });
@@ -141,7 +141,7 @@ describe("RadioGroup", () => {
       const onChange = vi.fn();
       const user = userEvent.setup();
       render(<ThreeRadios isReadOnly value="a" onChange={onChange} />);
-      await user.click(screen.getAllByRole("radio")[1]);
+      await act(async () => { await user.click(screen.getAllByRole("radio")[1]); });
       expect(onChange).not.toHaveBeenCalled();
     });
   });
@@ -240,8 +240,8 @@ describe("RadioGroup", () => {
       render(<ThreeRadios defaultValue="a" onChange={onChange} />);
       const inputs = screen.getAllByRole("radio");
 
-      inputs[0].focus();
-      await user.keyboard("{ArrowDown}");
+      act(() => { inputs[0].focus(); });
+      await act(async () => { await user.keyboard("{ArrowDown}"); });
       expect(onChange).toHaveBeenCalledWith("b");
     });
 
@@ -251,8 +251,8 @@ describe("RadioGroup", () => {
       render(<ThreeRadios defaultValue="b" onChange={onChange} />);
       const inputs = screen.getAllByRole("radio");
 
-      inputs[1].focus();
-      await user.keyboard("{ArrowUp}");
+      act(() => { inputs[1].focus(); });
+      await act(async () => { await user.keyboard("{ArrowUp}"); });
       expect(onChange).toHaveBeenCalledWith("a");
     });
 
@@ -262,8 +262,8 @@ describe("RadioGroup", () => {
       render(<ThreeRadios defaultValue="c" onChange={onChange} />);
       const inputs = screen.getAllByRole("radio");
 
-      inputs[2].focus();
-      await user.keyboard("{ArrowDown}");
+      act(() => { inputs[2].focus(); });
+      await act(async () => { await user.keyboard("{ArrowDown}"); });
       expect(onChange).toHaveBeenCalledWith("a");
     });
   });

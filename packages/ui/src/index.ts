@@ -257,6 +257,17 @@ export {
   type RadioGroupOrientation,
 } from "./components/RadioGroup";
 
+export {
+  Switch,
+  SwitchControl,
+  SwitchThumb,
+  SwitchContent,
+  type SwitchProps,
+  type SwitchControlProps,
+  type SwitchThumbProps,
+  type SwitchContentProps,
+} from "./components/Switch";
+
 // Layout System (007-layout-system)
 export {
   AppLayout,

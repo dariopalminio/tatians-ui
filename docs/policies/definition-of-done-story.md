@@ -36,6 +36,8 @@ updated: 2026-06-02
 - [ ] Se planifican testcases para cada escenario de aceptación definido en `story.md`
 - [ ] Se planifican test de componentes para cada componente nuevo o modificado
 - [ ] Se planifican test e2e para cada componente en la demostración de `apps/demo` y para los flujos críticos de la historia
+- [ ] Los componentes tienen su demostración en `apps/demo` (ComponentNameDemo.tsx + ComponentNamePage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
+- [ ] Storybook stories para componentes nuevos o modificados (ComponentName.stories.tsx) y se visualizan correctamente en `apps/storybook`
 
 ## 🛠️ IMPLEMENTING (Definición de Hecho para la fase de Implementación)
 

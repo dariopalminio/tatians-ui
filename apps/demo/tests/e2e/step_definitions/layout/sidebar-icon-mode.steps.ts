@@ -21,8 +21,8 @@ Then('the layout menu item {string} should have title {string}', async function 
   await expect(this.page.getByTestId(`ui-menu-item-${key}`)).toHaveAttribute('title', title);
 });
 
-When('I click the components toggle menu', async function (this: PlaywrightWorld) {
-  await this.page.getByTestId('ui-menu-toggle-components').click();
+When('I click the utilities toggle menu', async function (this: PlaywrightWorld) {
+  await this.page.getByTestId('ui-menu-toggle-utilities').click();
 });
 
 Then('the disabled roadmap menu item should have aria-disabled {string}', async function (this: PlaywrightWorld, value: string) {

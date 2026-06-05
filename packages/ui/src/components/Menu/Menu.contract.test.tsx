@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Menu } from "./Menu";
 import type { MenuItem } from "./Menu.types";
@@ -20,7 +20,7 @@ describe("Menu contract payload", () => {
 
     render(<Menu items={items} onSelect={onSelect} />);
 
-    await user.click(screen.getByTestId("ui-menu-item-layout"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-item-layout")); });
 
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith(
@@ -41,7 +41,7 @@ describe("Menu contract payload", () => {
 
     render(<Menu items={items} onOpenChange={onOpenChange} />);
 
-    await user.click(screen.getByTestId("ui-menu-toggle-components"));
+    await act(async () => { await user.click(screen.getByTestId("ui-menu-toggle-components")); });
 
     expect(onOpenChange).toHaveBeenCalledWith(["components"]);
   });

@@ -32,7 +32,7 @@
 - [x] **Radio** - Selección exclusiva
 - [x] **Radio Group** - Grupo de selección exclusiva
 - [ ] **Listbox** - Lista seleccionable (base para Select)
-- [ ] **Switch** - Toggle binario (mover desde UI)
+- [x] **Switch** - Toggle binario (mover desde UI)
 - [ ] **Slider** - Selección por rango (mover desde UI)
 
 ## 🧩 Componentes UI
@@ -40,7 +40,6 @@
 ### 📦 Contenedores y Superficies
 - [x] **Modal** - Diálogo modal
 - [x] **Card** - Contenedor de contenido
-- [x] **Tooltip** - Ayuda contextual
 - [ ] **Accordion** - Secciones colapsables
 - [ ] **Drawer** - Panel lateral deslizable
 - [ ] **Popover** - Superposición contextual
@@ -56,6 +55,7 @@
 ### 🔔 Feedback y Estado
 - [x] **Alert** - Mensajes importantes
 - [x] **Skeleton** - Placeholder de carga
+- [x] **Tooltip** - Ayuda contextual
 - [ ] **Progress** - Barra de progreso
 - [ ] **Toast** - Notificaciones temporales
 - [ ] **Spinner** - Indicador de carga

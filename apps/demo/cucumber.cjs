@@ -26,8 +26,8 @@ module.exports = {
     tags: 'not @wip',
     format: [
       'progress',
-      'html:e2e/reports/cucumber-report.html',
-      'json:e2e/reports/cucumber-report.json',
+      'html:tests/e2e/reports/cucumber-report.html',
+      'json:tests/e2e/reports/cucumber-report.json',
     ],
   },
 
@@ -38,8 +38,8 @@ module.exports = {
     tags: '@smoke and not @wip',
     format: [
       'progress',
-      'html:e2e/reports/smoke-report.html',
-      'json:e2e/reports/smoke-report.json',
+      'html:tests/e2e/reports/smoke-report.html',
+      'json:tests/e2e/reports/smoke-report.json',
     ],
   },
 
@@ -50,8 +50,8 @@ module.exports = {
     tags: '(@smoke or @sanity) and not @wip',
     format: [
       'progress',
-      'html:e2e/reports/sanity-report.html',
-      'json:e2e/reports/sanity-report.json',
+      'html:tests/e2e/reports/sanity-report.html',
+      'json:tests/e2e/reports/sanity-report.json',
     ],
   },
 
@@ -62,8 +62,8 @@ module.exports = {
     tags: 'not @wip',
     format: [
       'progress',
-      'html:e2e/reports/regression-report.html',
-      'json:e2e/reports/regression-report.json',
+      'html:tests/e2e/reports/regression-report.html',
+      'json:tests/e2e/reports/regression-report.json',
     ],
   },
 
@@ -74,9 +74,10 @@ module.exports = {
     tags: 'not @wip',
     format: [
       'progress',
-      'html:e2e/reports/cucumber-report.html',
-      'json:e2e/reports/cucumber-report.json',
-      'junit:e2e/reports/junit-report.xml',
+      'html:tests/e2e/reports/cucumber-report.html',
+      'json:tests/e2e/reports/cucumber-report.json',
+      'junit:tests/e2e/reports/junit-report.xml',
     ],
   },
+
 };

@@ -12,7 +12,7 @@ Feature: Menu Component
     When I ensure the menu is visible
     Then the sidebar menu should be visible
     And the layout menu item should be visible
-    When I click the components menu toggle
+    When I click the actions menu toggle
     Then the button menu item should be visible
 
   # ── data-testid contract ─────────────────────────────────────────────────────
@@ -22,5 +22,5 @@ Feature: Menu Component
     Given I navigate to the Home page
     When I ensure the menu is visible
     Then the element with testId "ui-menu" should be visible
-    And the element with testId "ui-menu-toggle-components" should be visible
+    And the element with testId "ui-menu-toggle-actions" should be visible
     And the element with testId "ui-menu-item-layout" should be visible

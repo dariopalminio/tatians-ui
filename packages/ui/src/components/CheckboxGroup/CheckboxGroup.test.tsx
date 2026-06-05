@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CheckboxGroup } from "./CheckboxGroup";
 import { CHECKBOX_GROUP_CSS_CLASSES } from "./CheckboxGroup";
@@ -51,7 +51,7 @@ describe("CheckboxGroup", () => {
       renderGroup({ defaultValue: ["buenos-aires"] });
 
       const checkboxes = screen.getAllByRole("checkbox");
-      await user.click(checkboxes[2]); // sydney
+      await act(async () => { await user.click(checkboxes[2]); }); // sydney
 
       expect(checkboxes[2]).toBeChecked();
     });
@@ -61,7 +61,7 @@ describe("CheckboxGroup", () => {
       renderGroup({ defaultValue: ["buenos-aires", "london"] });
 
       const checkboxes = screen.getAllByRole("checkbox");
-      await user.click(checkboxes[1]); // london
+      await act(async () => { await user.click(checkboxes[1]); }); // london
 
       expect(checkboxes[1]).not.toBeChecked();
     });
@@ -92,7 +92,7 @@ describe("CheckboxGroup", () => {
       renderGroup({ value: ["sydney"], onValueChange });
 
       const checkboxes = screen.getAllByRole("checkbox");
-      await user.click(checkboxes[0]); // buenos-aires
+      await act(async () => { await user.click(checkboxes[0]); }); // buenos-aires
 
       expect(onValueChange).toHaveBeenCalledWith(["sydney", "buenos-aires"]);
     });
@@ -103,7 +103,7 @@ describe("CheckboxGroup", () => {
       renderGroup({ value: ["sydney", "buenos-aires"], onValueChange });
 
       const checkboxes = screen.getAllByRole("checkbox");
-      await user.click(checkboxes[2]); // sydney
+      await act(async () => { await user.click(checkboxes[2]); }); // sydney
 
       expect(onValueChange).toHaveBeenCalledWith(["buenos-aires"]);
     });
@@ -345,10 +345,10 @@ describe("CheckboxGroup", () => {
       const user = userEvent.setup();
       renderGroup();
 
-      await user.tab();
+      await act(async () => { await user.tab(); });
       expect(screen.getAllByRole("checkbox")[0]).toHaveFocus();
 
-      await user.tab();
+      await act(async () => { await user.tab(); });
       expect(screen.getAllByRole("checkbox")[1]).toHaveFocus();
     });
 
@@ -380,9 +380,9 @@ describe("CheckboxGroup", () => {
       renderGroup({ defaultValue: [], onValueChange });
 
       const checkboxes = screen.getAllByRole("checkbox");
-      await user.click(checkboxes[0]); // buenos-aires
-      await user.click(checkboxes[1]); // london
-      await user.click(checkboxes[2]); // sydney
+      await act(async () => { await user.click(checkboxes[0]); }); // buenos-aires
+      await act(async () => { await user.click(checkboxes[1]); }); // london
+      await act(async () => { await user.click(checkboxes[2]); }); // sydney
 
       expect(onValueChange).toHaveBeenCalledTimes(3);
     });

@@ -28,8 +28,8 @@ Then('the layout menu item should be visible', async function (this: PlaywrightW
   await expect(this.page.getByTestId('ui-menu-item-layout')).toBeVisible();
 });
 
-When('I click the components menu toggle', async function (this: PlaywrightWorld) {
-  await this.page.getByTestId('ui-menu-toggle-components').click();
+When('I click the actions menu toggle', async function (this: PlaywrightWorld) {
+  await this.page.getByTestId('ui-menu-toggle-actions').click();
 });
 
 Then('the button menu item should be visible', async function (this: PlaywrightWorld) {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "../ThemeProvider/ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
@@ -70,7 +70,7 @@ describe("ThemeToggle", () => {
     renderToggle();
 
     const toggle = screen.getByRole("switch");
-    await user.click(toggle);
+    await act(async () => { await user.click(toggle); });
 
     expect(toggle).toHaveAttribute("aria-checked", "true");
   });
@@ -80,7 +80,7 @@ describe("ThemeToggle", () => {
     renderToggle();
 
     const toggle = screen.getByRole("switch");
-    await user.click(toggle);
+    await act(async () => { await user.click(toggle); });
 
     expect(toggle).toHaveAttribute("aria-label", "Switch to light theme");
   });
@@ -93,7 +93,7 @@ describe("ThemeToggle", () => {
     const user = userEvent.setup();
     renderToggle();
 
-    await user.click(screen.getByRole("switch"));
+    await act(async () => { await user.click(screen.getByRole("switch")); });
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
 
@@ -102,8 +102,8 @@ describe("ThemeToggle", () => {
     renderToggle();
 
     const toggle = screen.getByRole("switch");
-    await user.click(toggle);
-    await user.click(toggle);
+    await act(async () => { await user.click(toggle); });
+    await act(async () => { await user.click(toggle); });
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
   });
 
@@ -117,7 +117,7 @@ describe("ThemeToggle", () => {
 
     renderToggle({ onThemeChange: handleChange });
 
-    await user.click(screen.getByRole("switch"));
+    await act(async () => { await user.click(screen.getByRole("switch")); });
     expect(handleChange).toHaveBeenCalledWith("dark");
   });
 
@@ -128,8 +128,8 @@ describe("ThemeToggle", () => {
     renderToggle({ onThemeChange: handleChange });
 
     const toggle = screen.getByRole("switch");
-    await user.click(toggle);
-    await user.click(toggle);
+    await act(async () => { await user.click(toggle); });
+    await act(async () => { await user.click(toggle); });
 
     expect(handleChange).toHaveBeenCalledTimes(2);
     expect(handleChange).toHaveBeenLastCalledWith("light");
@@ -144,8 +144,8 @@ describe("ThemeToggle", () => {
     renderToggle();
 
     const toggle = screen.getByRole("switch");
-    toggle.focus();
-    await user.keyboard("{Enter}");
+    act(() => { toggle.focus(); });
+    await act(async () => { await user.keyboard("{Enter}"); });
 
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
@@ -155,8 +155,8 @@ describe("ThemeToggle", () => {
     renderToggle();
 
     const toggle = screen.getByRole("switch");
-    toggle.focus();
-    await user.keyboard(" ");
+    act(() => { toggle.focus(); });
+    await act(async () => { await user.keyboard(" "); });
 
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
@@ -174,7 +174,7 @@ describe("ThemeToggle", () => {
     const user = userEvent.setup();
     renderToggle();
 
-    await user.click(screen.getByRole("switch"));
+    await act(async () => { await user.click(screen.getByRole("switch")); });
     expect(screen.getByRole("switch")).toHaveClass("ui-theme-toggle--dark");
   });
 });

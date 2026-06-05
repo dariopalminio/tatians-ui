@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Card, CardHeader, CardBody, CardFooter } from "./Card";
 
@@ -177,7 +177,7 @@ describe("Card", () => {
       const onPress = vi.fn();
       const user = userEvent.setup();
       render(<Card isPressable onPress={onPress}>Content</Card>);
-      await user.click(screen.getByRole("button"));
+      await act(async () => { await user.click(screen.getByRole("button")); });
       expect(onPress).toHaveBeenCalledTimes(1);
     });
 
@@ -185,8 +185,8 @@ describe("Card", () => {
       const onPress = vi.fn();
       const user = userEvent.setup();
       render(<Card isPressable onPress={onPress}>Content</Card>);
-      screen.getByRole("button").focus();
-      await user.keyboard("{Enter}");
+      act(() => { screen.getByRole("button").focus(); });
+      await act(async () => { await user.keyboard("{Enter}"); });
       expect(onPress).toHaveBeenCalledTimes(1);
     });
 
@@ -194,8 +194,8 @@ describe("Card", () => {
       const onPress = vi.fn();
       const user = userEvent.setup();
       render(<Card isPressable onPress={onPress}>Content</Card>);
-      screen.getByRole("button").focus();
-      await user.keyboard(" ");
+      act(() => { screen.getByRole("button").focus(); });
+      await act(async () => { await user.keyboard(" "); });
       expect(onPress).toHaveBeenCalledTimes(1);
     });
 
@@ -211,7 +211,7 @@ describe("Card", () => {
       const onPress = vi.fn();
       const user = userEvent.setup();
       render(<Card isPressable isDisabled onPress={onPress}>Content</Card>);
-      screen.getByTestId("ui-card").focus();
+      act(() => { screen.getByTestId("ui-card").focus(); });
       await user.keyboard("{Enter}");
       expect(onPress).not.toHaveBeenCalled();
     });

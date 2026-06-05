@@ -48,12 +48,45 @@ Then('all code radius variants should be visible with correct attributes', async
 });
 
 When('I open the sidebar if collapsed', async function (this: PlaywrightWorld) {
+  // sidebar-toggle-btn is always rendered by the Topbar when a sidebar is present (Topbar.tsx:209).
+  // It is visible when sidebarOpen=false and changes aria-label to "Close sidebar" when open.
   const sidebarToggle = this.page.getByTestId('sidebar-toggle-btn');
   if (await sidebarToggle.isVisible()) {
     await sidebarToggle.click();
+    // Wait until the menu loses the collapsed class (items at depth>0 become available in DOM)
+    await this.page
+      .locator('[data-testid="ui-menu"]:not(.ui-menu--collapsed)')
+      .waitFor({ state: 'attached', timeout: 3000 });
   }
 });
 
 When('I click the sidebar menu item {string}', async function (this: PlaywrightWorld, testId: string) {
-  await this.page.getByTestId(testId).click();
+  const item = this.page.getByTestId(testId);
+
+  // If the item is inside a collapsed submenu, find and expand its parent toggle first.
+  // Strategy: snapshot all collapsed toggle testIds, then for each derive the submenu key
+  // and look for the item inside that submenu's ul (items are in DOM even when hidden).
+  if (!await item.isVisible()) {
+    const collapsedToggleIds: string[] = await this.page
+      .locator('[aria-expanded="false"][data-testid^="ui-menu-toggle-"]')
+      .evaluateAll((els) =>
+        els.map((el) => el.getAttribute('data-testid') ?? '').filter(Boolean),
+      );
+
+    for (const toggleId of collapsedToggleIds) {
+      const submenuKey = toggleId.replace('ui-menu-toggle-', '');
+      const submenuId = `ui-menu-submenu-${submenuKey}`;
+      const itemInsideSubmenu = await this.page
+        .locator(`#${submenuId} [data-testid="${testId}"]`)
+        .count();
+
+      if (itemInsideSubmenu > 0) {
+        await this.page.getByTestId(toggleId).click();
+        await item.waitFor({ state: 'visible', timeout: 3000 });
+        break;
+      }
+    }
+  }
+
+  await item.click();
 });

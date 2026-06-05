@@ -13,6 +13,41 @@ updated: 2026-06-02
 
 ---
 
+## 📜 Project
+
+### Purpose
+
+Este documento sirve como fuente de la verdad (**single source of truth (SSOT)**) tanto para **agentes de IA** como para **desarrolladores humanos** que trabajan en este proyecto.
+
+#### For AI Agents 🤖
+
+- **Read this first** before any task
+- **Follow these rules** for all code generation and file operations
+- **Reference this document** when unsure about conventions
+- **Do not override** these rules unless explicitly instructed
+
+#### Para desarrolladores 👨‍💻
+
+- **Comprende los estándares** antes de contribuir
+- **Sigue estas pautas** para mantener la coherencia
+- **Actualiza este documento** cuando cambien las reglas
+- **Consúltalo** durante las revisiones de código
+
+## #Descripción general del proyecto
+
+#### Visión
+
+Tatians React UI Library es una librería de componentes React moderna y una librería bimodal AI-friendly, accesible y personalizable, diseñada como punto de partida para una librería de componentes para aplicaciones web de nivel empresarial y amigable con la IA.
+
+El proyecto utiliza las mejores prácticas actuales en desarrollo frontend, incluyendo configuración de monorepo, testing automatizado y documentación con Storybook.
+
+La librería busca habilitar el desarrollo rápido de aplicaciones web (React y Next.js) sin invertir tanto esfuerzo en desarrollo UI y facilitar el desarrollo asistido con IA.
+
+#### Metáfora y productos semejantes
+Esta librería es como HeroUI, más simple pero completa. Se inspira en productos tipo "React UI library" como: HeroUI, Ant Design (antd), Material UI (MUI) y Chakra UI.
+
+---
+
 ## 🧱 Stack Tecnológico
 
 <!-- Define el stack técnico del proyecto. Sé específico: lenguaje, versión, frameworks, runtime. -->

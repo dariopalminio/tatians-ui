@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Input } from './Input';
 import { Label } from './Label';
@@ -125,7 +125,7 @@ describe('Input', () => {
       const firstInput = screen.getByPlaceholderText('First');
       const secondInput = screen.getByPlaceholderText('Second');
       
-      firstInput.focus();
+      act(() => { firstInput.focus(); });
       expect(firstInput).toHaveFocus();
       
       await user.tab();
@@ -140,15 +140,15 @@ describe('Input', () => {
       const toggleButton = screen.getByRole('button', { name: /show password/i });
       
       // Focus the toggle button
-      toggleButton.focus();
+      act(() => { toggleButton.focus(); });
       expect(toggleButton).toHaveFocus();
       
       // Press Enter to toggle
-      await user.keyboard('{Enter}');
+      await act(async () => { await user.keyboard('{Enter}'); });
       expect(screen.getByRole('button', { name: /hide password/i })).toBeInTheDocument();
-      
+
       // Press Space to toggle back
-      await user.keyboard(' ');
+      await act(async () => { await user.keyboard(' '); });
       expect(screen.getByRole('button', { name: /show password/i })).toBeInTheDocument();
     });
 
@@ -165,7 +165,7 @@ describe('Input', () => {
       const passwordInput = screen.getByPlaceholderText('Password');
       const nextInput = screen.getByPlaceholderText('Next field');
       
-      passwordInput.focus();
+      act(() => { passwordInput.focus(); });
       expect(passwordInput).toHaveFocus();
       
       // Tab should skip the toggle button and go to next input
