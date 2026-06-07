@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       agile-sddf:
-        specifier: ^1.11.6
-        version: 1.11.6
+        specifier: ^1.11.9
+        version: 1.11.9
     devDependencies:
       '@playwright/test':
         specifier: ^1.40.0
@@ -2791,8 +2791,8 @@ packages:
     resolution: {integrity: sha512-4I7Td01quW/RpocfNayFdFVk1qSuoh0E7JrbRJ16nH01HhKFQ88INq9Sd+nd72zqRySlr9BmDA8xlEJ6vJMrYA==}
     engines: {node: '>=8'}
 
-  agile-sddf@1.11.6:
-    resolution: {integrity: sha512-afLMxgokmaufplPZ8tJCcJd4nOS0QXSLKUQIwRHgbKSOgQxspvueU8KUEpZFc5rEmqs7L0XLBc/RQtfGqVYWPA==}
+  agile-sddf@1.11.9:
+    resolution: {integrity: sha512-JUKVbwcQAxF8uPF5O5A/hKhEHT4QP5s7ogd9BuAL/L7pAqvLnv80IDPm+ODw8u8RuvwVwqfaxiLCqyt3UN2jKg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -9098,7 +9098,7 @@ snapshots:
       clean-stack: 2.2.0
       indent-string: 4.0.0
 
-  agile-sddf@1.11.6:
+  agile-sddf@1.11.9:
     dependencies:
       fs-extra: 11.3.5
 

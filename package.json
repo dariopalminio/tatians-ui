@@ -46,6 +46,6 @@
     "typescript": "^5.5.0"
   },
   "dependencies": {
-    "agile-sddf": "^1.11.6"
+    "agile-sddf": "^1.11.9"
   }
 }
