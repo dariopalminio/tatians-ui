@@ -39,7 +39,7 @@ updated: 2026-06-02
 - [ ] Los componentes tienen su demostración en `apps/demo` (ComponentNameDemo.tsx + ComponentNamePage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
 - [ ] Storybook stories para componentes nuevos o modificados (ComponentName.stories.tsx) y se visualizan correctamente en `apps/storybook`
 
-## 🛠️ IMPLEMENTING (Definición de Hecho para la fase de Implementación)
+## 🛠️ IMPLEMENT (Definición de Hecho para la fase de Implementación)
 
 ### ✅ Criterios de Aceptación
 
@@ -92,7 +92,7 @@ updated: 2026-06-02
 
 ## 🔍 CODE-REVIEW (Definición de Hecho para la fase de Revisión de Código)
 
-- [ ] Definition of Done para el estado IMPLEMENTING es satisfactorio
+- [ ] Definition of Done para el estado IMPLEMENT es satisfactorio
 - [ ] Se cumplen los estándares del proyecto (`constitution.md`)
 - [ ] Cada escenario Gherkin tiene correspondencia en el código
 - [ ] Los componentes respetan la arquitectura de `design.md`

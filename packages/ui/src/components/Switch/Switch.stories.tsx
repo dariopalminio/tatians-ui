@@ -81,3 +81,83 @@ export const WithLabel: Story = {
     </div>
   ),
 };
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+      <Switch size="small">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Small</Label>
+        </Switch.Content>
+      </Switch>
+      <Switch size="medium">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Medium (default)</Label>
+        </Switch.Content>
+      </Switch>
+      <Switch size="large">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Large</Label>
+        </Switch.Content>
+      </Switch>
+    </div>
+  ),
+};
+
+export const LabelPlacement: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", alignItems: "flex-start" }}>
+      <Switch>
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Right (default)</Label>
+        </Switch.Content>
+      </Switch>
+      <Switch labelPlacement="left">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Left</Label>
+        </Switch.Content>
+      </Switch>
+      <Switch labelPlacement="top">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Top</Label>
+        </Switch.Content>
+      </Switch>
+      <Switch labelPlacement="bottom">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Bottom</Label>
+        </Switch.Content>
+      </Switch>
+    </div>
+  ),
+};
+
+export const WithAriaLabel: Story = {
+  render: () => (
+    <Switch aria-label="Activar notificaciones">
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+    </Switch>
+  ),
+};

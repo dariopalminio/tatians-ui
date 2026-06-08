@@ -1,6 +1,6 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../support/world';
 import { RadioGroupPage } from '../../pages/RadioGroupPage';
 

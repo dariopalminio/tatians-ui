@@ -23,6 +23,9 @@ function SwitchRoot({
   testId,
   children,
   className,
+  size,
+  labelPlacement,
+  'aria-label': ariaLabel,
 }: SwitchProps) {
   const [isChecked, setIsChecked] = useState<boolean>(defaultSelected);
   const uid = useId();
@@ -39,13 +42,18 @@ function SwitchRoot({
     "ui-switch",
     isChecked && "ui-switch--checked",
     isDisabled && "ui-switch--disabled",
+    size === "small" && "ui-switch--small",
+    size === "large" && "ui-switch--large",
+    labelPlacement === "left" && "ui-switch--label-left",
+    labelPlacement === "top" && "ui-switch--label-top",
+    labelPlacement === "bottom" && "ui-switch--label-bottom",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <SwitchContext.Provider value={{ isChecked, isDisabled, switchId, toggleChecked }}>
+    <SwitchContext.Provider value={{ isChecked, isDisabled, switchId, toggleChecked, ariaLabel }}>
       <div className={rootClasses} data-testid={testId ?? "ui-switch"}>
         {children}
       </div>

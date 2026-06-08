@@ -19,6 +19,7 @@ const common = {
 };
 
 module.exports = {
+
   // ── Default: run all scenarios except @wip ──────────────────────────────
   default: {
     ...common,
@@ -78,6 +79,13 @@ module.exports = {
       'json:tests/e2e/reports/cucumber-report.json',
       'junit:tests/e2e/reports/junit-report.xml',
     ],
+  },
+
+  single: {
+    ...common,
+    paths: [],                         // vacío para no interferir
+    // sin paths fijos, se usará el argumento de CLI
+    format: ['progress'],             // opcional, puedes personalizar
   },
 
 };

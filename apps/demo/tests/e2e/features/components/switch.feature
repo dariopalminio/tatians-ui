@@ -33,3 +33,34 @@ Feature: Switch Component
   Scenario: Pre-checked switch has aria-checked true and visible label
     Then the checked switch should have aria-checked "true"
     And the checked switch label "Dark mode" should be visible
+
+  # ── FEAT-027: Tamaños y posición de etiqueta ───────────────────────────────
+
+  @feat027 @sanity
+  Scenario: Switch size small renders correct dimensions
+    Then the small switch should be visible
+    And the small switch root should have BEM class "ui-switch--small"
+    And the small switch root should not have BEM class "ui-switch--large"
+
+  @feat027 @sanity
+  Scenario: Switch size medium renders default dimensions
+    Then the medium switch should be visible
+    And the medium switch root should not have BEM class "ui-switch--small"
+    And the medium switch root should not have BEM class "ui-switch--large"
+
+  @feat027 @sanity
+  Scenario: Switch size large renders correct dimensions
+    Then the large switch should be visible
+    And the large switch root should have BEM class "ui-switch--large"
+    And the large switch root should not have BEM class "ui-switch--small"
+
+  @feat027 @sanity
+  Scenario: Switch with label placement left positions label on the left
+    Then the label-left switch should be visible
+    And the label-left switch root should have BEM class "ui-switch--label-left"
+    And the label-left switch label "WiFi" should be visible
+
+  @feat027 @sanity
+  Scenario: Switch without label uses aria-label for accessibility
+    Then the no-label switch control should have aria-label "Activar notificaciones"
+    And the no-label switch should not contain a visible label element

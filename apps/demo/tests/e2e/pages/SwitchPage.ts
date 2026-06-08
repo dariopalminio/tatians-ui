@@ -16,6 +16,29 @@ export class SwitchPage {
   readonly disabledOffSwitch: Locator;
   readonly disabledOffControl: Locator;
 
+  // ── FEAT-027: size variants ─────────────────────────────────────────────────
+  // size="small" — track 28×16px, thumb 12×12px, label "Compact mode"
+  readonly smallSwitch: Locator;
+  readonly smallSwitchControl: Locator;
+
+  // size="medium" (explicit default) — track 40×22px, thumb 18×18px, label "Standard mode"
+  readonly mediumSwitch: Locator;
+  readonly mediumSwitchControl: Locator;
+
+  // size="large" — track 52×28px, thumb 24×24px, label "Large mode"
+  readonly largeSwitch: Locator;
+  readonly largeSwitchControl: Locator;
+
+  // ── FEAT-027: labelPlacement variant ───────────────────────────────────────
+  // labelPlacement="left" — label "WiFi" positioned to the left of the control
+  readonly labelLeftSwitch: Locator;
+  readonly labelLeftSwitchControl: Locator;
+
+  // ── FEAT-027: aria-label (no visible label) ────────────────────────────────
+  // aria-label="Activar notificaciones" — no Switch.Content child
+  readonly noLabelSwitch: Locator;
+  readonly noLabelSwitchControl: Locator;
+
   constructor(page: Page) {
     this.page = page;
 
@@ -27,6 +50,22 @@ export class SwitchPage {
 
     this.disabledOffSwitch = page.getByTestId("switch-demo-disabled-off");
     this.disabledOffControl = this.disabledOffSwitch.getByRole("switch");
+
+    // FEAT-027 locators
+    this.smallSwitch = page.getByTestId("switch-demo-small");
+    this.smallSwitchControl = this.smallSwitch.getByRole("switch");
+
+    this.mediumSwitch = page.getByTestId("switch-demo-medium");
+    this.mediumSwitchControl = this.mediumSwitch.getByRole("switch");
+
+    this.largeSwitch = page.getByTestId("switch-demo-large");
+    this.largeSwitchControl = this.largeSwitch.getByRole("switch");
+
+    this.labelLeftSwitch = page.getByTestId("switch-demo-label-left");
+    this.labelLeftSwitchControl = this.labelLeftSwitch.getByRole("switch");
+
+    this.noLabelSwitch = page.getByTestId("switch-demo-no-label");
+    this.noLabelSwitchControl = this.noLabelSwitch.getByRole("switch");
   }
 
   async goto() {
@@ -41,5 +80,31 @@ export class SwitchPage {
   async focusAndPressSpace(control: Locator) {
     await control.focus();
     await this.page.keyboard.press("Space");
+  }
+
+  // ── FEAT-027 helpers ────────────────────────────────────────────────────────
+
+  /** Returns true if the root element of the given switch container has the BEM class. */
+  async switchRootHasClass(switchContainer: Locator, bemClass: string): Promise<boolean> {
+    // The root element of the Switch compound is the direct child of the container
+    // identified by data-testid — it is the element that receives modifier classes.
+    const classList = await switchContainer.evaluate(
+      (el) => Array.from(el.classList)
+    );
+    return classList.includes(bemClass);
+  }
+
+  /** Returns the aria-label attribute value of the control (button[role="switch"]). */
+  async getControlAriaLabel(control: Locator): Promise<string | null> {
+    return control.getAttribute("aria-label");
+  }
+
+  /** Returns true when the switch container has no visible Switch.Content element. */
+  async switchHasNoVisibleLabelElement(switchContainer: Locator): Promise<boolean> {
+    // Switch.Content renders a <span> with class "ui-switch__content".
+    // If absent the switch was composed without Switch.Content.
+    const contentEl = switchContainer.locator(".ui-switch__content");
+    const count = await contentEl.count();
+    return count === 0;
   }
 }

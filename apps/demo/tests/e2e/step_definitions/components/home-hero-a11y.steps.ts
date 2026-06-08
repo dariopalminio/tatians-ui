@@ -1,6 +1,6 @@
 import { When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../support/world';
 
 Then('the main topbar should be visible', async function (this: PlaywrightWorld) {

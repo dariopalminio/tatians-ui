@@ -59,3 +59,72 @@ Then('the checked switch should have aria-checked {string}', async function (thi
 Then('the checked switch label {string} should be visible', async function (this: SwitchWorld, label: string) {
   await expect(this.switchPage.checkedSwitch.getByText(label)).toBeVisible();
 });
+
+// ── FEAT-027: size small ──────────────────────────────────────────────────────
+
+Then('the small switch should be visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.smallSwitch).toBeVisible();
+});
+
+Then('the small switch root should have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.smallSwitch, bemClass);
+  expect(hasClass).toBe(true);
+});
+
+Then('the small switch root should not have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.smallSwitch, bemClass);
+  expect(hasClass).toBe(false);
+});
+
+// ── FEAT-027: size medium ─────────────────────────────────────────────────────
+
+Then('the medium switch should be visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.mediumSwitch).toBeVisible();
+});
+
+Then('the medium switch root should not have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.mediumSwitch, bemClass);
+  expect(hasClass).toBe(false);
+});
+
+// ── FEAT-027: size large ──────────────────────────────────────────────────────
+
+Then('the large switch should be visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.largeSwitch).toBeVisible();
+});
+
+Then('the large switch root should have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.largeSwitch, bemClass);
+  expect(hasClass).toBe(true);
+});
+
+Then('the large switch root should not have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.largeSwitch, bemClass);
+  expect(hasClass).toBe(false);
+});
+
+// ── FEAT-027: labelPlacement left ────────────────────────────────────────────
+
+Then('the label-left switch should be visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.labelLeftSwitch).toBeVisible();
+});
+
+Then('the label-left switch root should have BEM class {string}', async function (this: SwitchWorld, bemClass: string) {
+  const hasClass = await this.switchPage.switchRootHasClass(this.switchPage.labelLeftSwitch, bemClass);
+  expect(hasClass).toBe(true);
+});
+
+Then('the label-left switch label {string} should be visible', async function (this: SwitchWorld, label: string) {
+  await expect(this.switchPage.labelLeftSwitch.getByText(label)).toBeVisible();
+});
+
+// ── FEAT-027: aria-label (no visible label) ───────────────────────────────────
+
+Then('the no-label switch control should have aria-label {string}', async function (this: SwitchWorld, ariaLabel: string) {
+  await expect(this.switchPage.noLabelSwitchControl).toHaveAttribute('aria-label', ariaLabel);
+});
+
+Then('the no-label switch should not contain a visible label element', async function (this: SwitchWorld) {
+  const hasNoLabel = await this.switchPage.switchHasNoVisibleLabelElement(this.switchPage.noLabelSwitch);
+  expect(hasNoLabel).toBe(true);
+});

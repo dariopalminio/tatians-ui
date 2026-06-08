@@ -3,8 +3,12 @@ import type { SwitchControlProps } from "./types";
 
 /** Interactive button track. Renders role="switch" with ARIA attributes from context. */
 export function SwitchControl({ children, className }: SwitchControlProps) {
-  const { isChecked, isDisabled, switchId, toggleChecked } = useSwitchContext();
+  const { isChecked, isDisabled, switchId, toggleChecked, ariaLabel } = useSwitchContext();
   const classes = ["ui-switch__control", className].filter(Boolean).join(" ");
+
+  const ariaProps = ariaLabel
+    ? { 'aria-label': ariaLabel }
+    : { 'aria-labelledby': `${switchId}-content` };
 
   return (
     <button
@@ -12,7 +16,7 @@ export function SwitchControl({ children, className }: SwitchControlProps) {
       role="switch"
       className={classes}
       aria-checked={isChecked}
-      aria-labelledby={`${switchId}-content`}
+      {...ariaProps}
       aria-disabled={isDisabled}
       tabIndex={isDisabled ? -1 : 0}
       disabled={isDisabled}

@@ -41,7 +41,7 @@ verify:
 implement:
   test_generators:
     - type: component
-      skill: test-component-react-testing-library
+      skill: test-react-testing-library
       required: true
     - type: e2e
       skill: test-playwright-cucumber

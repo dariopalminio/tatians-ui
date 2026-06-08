@@ -4,10 +4,13 @@ export interface SwitchContextValue {
   isDisabled: boolean;
   switchId: string;
   toggleChecked: () => void;
+  /** Forwarded desde SwitchProps['aria-label'] para uso en SwitchControl. */
+  ariaLabel?: string;
 }
 
 /** Props for the root Switch compound component. */
 export interface SwitchProps {
+  // ── Base props ──────────────────────────────────────────────────────────
   /** Initial checked state (uncontrolled). @default false */
   defaultSelected?: boolean;
   /** Disables interaction and applies muted styles. */
@@ -16,6 +19,13 @@ export interface SwitchProps {
   testId?: string;
   children?: React.ReactNode;
   className?: string;
+  // ── FEAT-027: size, label placement & accessible name ───────────────────
+  /** Visual size of the switch track and thumb. @default 'medium' */
+  size?: 'small' | 'medium' | 'large';
+  /** Position of Switch.Content relative to the control. @default 'right' */
+  labelPlacement?: 'right' | 'left' | 'top' | 'bottom';
+  /** Accessible name when no visible Switch.Content is rendered. */
+  'aria-label'?: string;
 }
 
 /** Props for Switch.Control — the interactive button track. */

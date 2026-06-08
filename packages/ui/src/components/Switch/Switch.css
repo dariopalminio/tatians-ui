@@ -1,17 +1,47 @@
 /* ==========================================================================
    Switch — BEM block
-   Single size: medium (40×22px track, 18px thumb)
+   Sizes: small (28×16px), medium (40×22px, default), large (52×28px)
    ========================================================================== */
 
-/* Root — flex row wrapper */
+/* ── Root ───────────────────────────────────────────────────────────────── */
+
 .ui-switch {
+  /* Size custom properties — medium values (retrocompatible defaults) */
+  --_track-w: 40px;
+  --_track-h: 22px;
+  --_thumb-size: 18px;
+  --_thumb-translate: 18px;
+
   display: inline-flex;
   align-items: center;
   gap: var(--ui-space-sm);
   user-select: none;
 }
 
-/* Control — button track (CSS reset + pill shape) */
+/* ── Size modifiers ─────────────────────────────────────────────────────── */
+
+.ui-switch--small {
+  --_track-w: 28px;
+  --_track-h: 16px;
+  --_thumb-size: 12px;
+  --_thumb-translate: 12px;
+}
+
+.ui-switch--large {
+  --_track-w: 52px;
+  --_track-h: 28px;
+  --_thumb-size: 24px;
+  --_thumb-translate: 24px;
+}
+
+/* ── Label placement modifiers ──────────────────────────────────────────── */
+
+.ui-switch--label-left   { flex-direction: row-reverse; }
+.ui-switch--label-top    { flex-direction: column-reverse; }
+.ui-switch--label-bottom { flex-direction: column; }
+
+/* ── Control (button track: CSS reset + pill shape) ────────────────────── */
+
 .ui-switch__control {
   /* Button reset */
   background: none;
@@ -25,8 +55,8 @@
   box-sizing: border-box;
   display: inline-block;
   position: relative;
-  width: 40px;
-  height: 22px;
+  width: var(--_track-w);
+  height: var(--_track-h);
   flex-shrink: 0;
   border-radius: var(--ui-radius-full, 9999px);
   background-color: var(--ui-border-default);
@@ -45,8 +75,8 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 18px;
-  height: 18px;
+  width: var(--_thumb-size);
+  height: var(--_thumb-size);
   border-radius: 50%;
   background-color: var(--ui-bg-surface-raised);
   box-shadow: var(--ui-shadow-sm);
@@ -54,9 +84,9 @@
   pointer-events: none;
 }
 
-/* Thumb checked position (40 - 18 - 2 = 20px from left → delta = 18px) */
+/* Thumb checked position — uses scoped custom property */
 .ui-switch--checked .ui-switch__thumb {
-  transform: translateX(18px);
+  transform: translateX(var(--_thumb-translate));
 }
 
 /* Content — label container */

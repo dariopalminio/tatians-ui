@@ -1,7 +1,12 @@
 import { Before, After, BeforeAll, AfterAll, Status } from '@cucumber/cucumber';
 import { chromium } from '@playwright/test';
 import { PlaywrightWorld } from './world';
-import { config } from '../utils/config';
+
+// ❌ Incorrecto para ESM
+//import { config } from '../utils/config';
+// ✅ Correcto para ESM (usa extensión .js, aunque el archivo sea .ts)
+import { config } from '../utils/config.js';
+
 
 // ── Global setup (runs once before ALL scenarios) ──────────────────────────
 BeforeAll(async function () {
