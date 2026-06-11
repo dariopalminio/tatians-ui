@@ -6,6 +6,8 @@ export interface SwitchContextValue {
   toggleChecked: () => void;
   /** Forwarded desde SwitchProps['aria-label'] para uso en SwitchControl. */
   ariaLabel?: string;
+  /** ID del elemento de descripción, si description está presente. */
+  descriptionId?: string;
 }
 
 /** Props for the root Switch compound component. */
@@ -26,6 +28,13 @@ export interface SwitchProps {
   labelPlacement?: 'right' | 'left' | 'top' | 'bottom';
   /** Accessible name when no visible Switch.Content is rendered. */
   'aria-label'?: string;
+  // ── FEAT-028: controlled mode & description ─────────────────────────────────
+  /** Controlled checked state; when set, parent owns the state. */
+  isSelected?: boolean;
+  /** Called with the new value when the user toggles. Required in controlled mode. */
+  onChange?: (checked: boolean) => void;
+  /** Secondary text rendered below the switch; linked via aria-describedby. */
+  description?: string;
 }
 
 /** Props for Switch.Control — the interactive button track. */

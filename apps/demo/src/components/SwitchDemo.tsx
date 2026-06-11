@@ -1,4 +1,25 @@
+import { useState } from "react";
 import { Switch, Label } from "@tatians-react-ui-lib/ui";
+
+function ControlledSwitchExample() {
+  const [value, setValue] = useState(false);
+  return (
+    <div>
+      {/* @ts-expect-error RED: props isSelected/onChange no existen hasta FEAT-028 */}
+      <Switch isSelected={value} onChange={setValue} testId="switch-demo-controlled">
+        <Switch.Control>
+          <Switch.Thumb />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>Two-factor authentication</Label>
+        </Switch.Content>
+      </Switch>
+      <p data-testid="switch-demo-controlled-value" style={{ marginTop: "0.5rem", fontSize: "0.875rem" }}>
+        {String(value)}
+      </p>
+    </div>
+  );
+}
 
 export function SwitchDemo() {
   return (
@@ -109,6 +130,42 @@ export function SwitchDemo() {
             <Switch.Control>
               <Switch.Thumb />
             </Switch.Control>
+          </Switch>
+
+        </div>
+      </section>
+
+      {/* ── FEAT-028: Modo controlado y descripción accesible ─────────────────────────
+          RED phase: props isSelected, onChange, description no existen en types.ts.
+      ────────────────────────────────────────────────────────────────────────────── */}
+      <section>
+        <h2 style={{ marginBottom: "1rem", fontSize: "1.125rem", fontWeight: 600 }}>
+          FEAT-028: Modo controlado y descripción
+        </h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+
+          {/* E2E-001 — switch controlado */}
+          <ControlledSwitchExample />
+
+          {/* E2E-002 — switch no controlado con defaultSelected */}
+          <Switch defaultSelected testId="switch-demo-uncontrolled28">
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>Uncontrolled 28</Label>
+            </Switch.Content>
+          </Switch>
+
+          {/* E2E-003 — switch con descripción */}
+          {/* @ts-expect-error RED: prop description no existe hasta FEAT-028 */}
+          <Switch description="Two-factor authentication adds extra security" testId="switch-demo-description">
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>2FA</Label>
+            </Switch.Content>
           </Switch>
 
         </div>

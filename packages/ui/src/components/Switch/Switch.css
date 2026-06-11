@@ -108,6 +108,20 @@
   pointer-events: none;
 }
 
+/* ── Description ────────────────────────────────────────────────────────── */
+
+.ui-switch--with-description {
+  flex-wrap: wrap;
+}
+
+.ui-switch__description {
+  flex: 0 0 100%;
+  font-size: var(--ui-text-sm, 0.875rem);
+  color: var(--ui-fg-muted);
+  margin-top: var(--ui-space-xs, 0.25rem);
+  line-height: var(--ui-line-height-normal, 1.5);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .ui-switch__control,

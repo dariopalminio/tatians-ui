@@ -39,6 +39,20 @@ export class SwitchPage {
   readonly noLabelSwitch: Locator;
   readonly noLabelSwitchControl: Locator;
 
+  // ── FEAT-028: controlled mode ────────────────────────────────────────────────
+  readonly controlledSwitch: Locator;
+  readonly controlledSwitchControl: Locator;
+  readonly controlledValueDisplay: Locator;
+
+  // ── FEAT-028: uncontrolled with defaultSelected ──────────────────────────────
+  readonly uncontrolled28Switch: Locator;
+  readonly uncontrolled28SwitchControl: Locator;
+
+  // ── FEAT-028: switch with description ───────────────────────────────────────
+  readonly descriptionSwitch: Locator;
+  readonly descriptionSwitchControl: Locator;
+  readonly descriptionElement: Locator;
+
   constructor(page: Page) {
     this.page = page;
 
@@ -66,6 +80,18 @@ export class SwitchPage {
 
     this.noLabelSwitch = page.getByTestId("switch-demo-no-label");
     this.noLabelSwitchControl = this.noLabelSwitch.getByRole("switch");
+
+    // FEAT-028 locators
+    this.controlledSwitch = page.getByTestId("switch-demo-controlled");
+    this.controlledSwitchControl = this.controlledSwitch.getByRole("switch");
+    this.controlledValueDisplay = page.getByTestId("switch-demo-controlled-value");
+
+    this.uncontrolled28Switch = page.getByTestId("switch-demo-uncontrolled28");
+    this.uncontrolled28SwitchControl = this.uncontrolled28Switch.getByRole("switch");
+
+    this.descriptionSwitch = page.getByTestId("switch-demo-description");
+    this.descriptionSwitchControl = this.descriptionSwitch.getByRole("switch");
+    this.descriptionElement = this.descriptionSwitch.locator(".ui-switch__description");
   }
 
   async goto() {

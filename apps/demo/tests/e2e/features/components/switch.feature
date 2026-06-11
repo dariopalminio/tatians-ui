@@ -64,3 +64,23 @@ Feature: Switch Component
   Scenario: Switch without label uses aria-label for accessibility
     Then the no-label switch control should have aria-label "Activar notificaciones"
     And the no-label switch should not contain a visible label element
+
+  # ── FEAT-028: Modo controlado y descripción accesible ─────────────────────
+  # RED phase: props isSelected, onChange, description not yet implemented in Switch.
+
+  @feat028 @sanity
+  Scenario: Controlled switch reflects isSelected prop and invokes onChange on click
+    Then the controlled switch should have aria-checked "false"
+    When I click the controlled switch
+    Then the controlled value display should show "true"
+
+  @feat028 @sanity
+  Scenario: Uncontrolled switch with defaultSelected toggles internal state on click
+    Then the uncontrolled28 switch should have aria-checked "true"
+    When I click the uncontrolled28 switch
+    Then the uncontrolled28 switch should have aria-checked "false"
+
+  @feat028 @sanity
+  Scenario: Switch with description shows visible description text and aria-describedby
+    Then the description switch description text should be visible
+    And the description switch control should have an aria-describedby attribute

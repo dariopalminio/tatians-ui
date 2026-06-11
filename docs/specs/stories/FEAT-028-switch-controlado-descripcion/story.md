@@ -4,8 +4,8 @@ type: story
 id: FEAT-028
 slug: FEAT-028-switch-controlado-descripcion
 title: "Switch en modo controlado con descripción accesible"
-status: SPECIFY
-substatus: IN-PROGRESS
+status: IMPLEMENT
+substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-07
 updated: 2026-06-07

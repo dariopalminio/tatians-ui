@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "../../../vitest.setup";
@@ -424,4 +424,231 @@ describe("Switch", () => {
     });
 
   });
+
+  // ─── FEAT-028 — Modo controlado y descripción accesible ───────────────────
+  // RED phase: these tests FAIL until FEAT-028 props are implemented.
+  // Props isSelected, onChange and description do not exist yet in types.ts.
+
+  describe("FEAT-028 — Modo controlado y descripción accesible", () => {
+
+    // ── UT: Lógica de toggleChecked y detección de modo ─────────────────────
+
+    describe("UT — Modo controlado vs no controlado", () => {
+      // RED: fallará hasta FEAT-028 — prop isSelected no existe en SwitchProps
+      it("UT-001: isSelected definido → aria-checked refleja la prop, no estado interno", () => {
+        render(
+          // @ts-expect-error RED: prop isSelected no existe hasta FEAT-028
+          <Switch isSelected={false}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Controlled</Switch.Content>
+          </Switch>
+        );
+        expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+      });
+
+      it("UT-002: sin isSelected → aria-checked refleja estado interno (defaultSelected)", () => {
+        renderSwitch({ defaultSelected: true });
+        expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+      });
+
+      // RED: fallará hasta FEAT-028 — props isSelected y onChange no existen en SwitchProps
+      it("UT-003: toggleChecked en modo controlado llama onChange(!isSelected)", async () => {
+        const user = userEvent.setup();
+        const handleChange = vi.fn();
+        render(
+          // @ts-expect-error RED: props isSelected y onChange no existen hasta FEAT-028
+          <Switch isSelected={false} onChange={handleChange}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Controlled</Switch.Content>
+          </Switch>
+        );
+        const switchEl = screen.getByRole("switch");
+        await act(async () => { await user.click(switchEl); });
+        expect(handleChange).toHaveBeenCalledTimes(1);
+        expect(handleChange).toHaveBeenCalledWith(true);
+      });
+
+      it("UT-004: toggleChecked en modo no controlado actualiza estado interno sin llamar onChange externo", async () => {
+        const user = userEvent.setup();
+        const handleChange = vi.fn();
+        renderSwitch({ defaultSelected: false });
+        const switchEl = screen.getByRole("switch");
+        await act(async () => { await user.click(switchEl); });
+        expect(switchEl).toHaveAttribute("aria-checked", "true");
+        expect(handleChange).not.toHaveBeenCalled();
+      });
+
+      // RED: fallará hasta FEAT-028 — props isSelected y onChange no existen en SwitchProps
+      it("UT-005: onChange no se invoca cuando isDisabled=true", async () => {
+        const handleChange = vi.fn();
+        render(
+          // @ts-expect-error RED: props isSelected y onChange no existen hasta FEAT-028
+          <Switch isSelected={false} onChange={handleChange} isDisabled={true}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Disabled Controlled</Switch.Content>
+          </Switch>
+        );
+        const switchEl = screen.getByRole("switch");
+        fireEvent.click(switchEl);
+        expect(handleChange).not.toHaveBeenCalled();
+      });
+
+      // RED: fallará hasta FEAT-028 — prop isSelected no existe en SwitchProps
+      it("UT-006: Switch controlado sin onChange no lanza error; switch permanece en valor de isSelected", async () => {
+        const user = userEvent.setup();
+        expect(() =>
+          render(
+            // @ts-expect-error RED: prop isSelected no existe hasta FEAT-028
+            <Switch isSelected={true}>
+              <Switch.Control><Switch.Thumb /></Switch.Control>
+              <Switch.Content>Read-only controlled</Switch.Content>
+            </Switch>
+          )
+        ).not.toThrow();
+        const switchEl = screen.getByRole("switch");
+        await act(async () => { await user.click(switchEl); });
+        // Sin onChange, el valor controlado no cambia
+        expect(switchEl).toHaveAttribute("aria-checked", "true");
+      });
+    });
+
+    // ── CT: Rendering con isSelected y description ───────────────────────────
+
+    describe("CT — Rendering controlado y descripción", () => {
+      // RED: fallará hasta FEAT-028 — prop isSelected no existe en SwitchProps
+      it("CT-001: isSelected=false → aria-checked='false' en el button", () => {
+        render(
+          // @ts-expect-error RED: prop isSelected no existe hasta FEAT-028
+          <Switch isSelected={false}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Off</Switch.Content>
+          </Switch>
+        );
+        expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+      });
+
+      // RED: fallará hasta FEAT-028 — prop isSelected no existe en SwitchProps
+      it("CT-002: isSelected=true → aria-checked='true' en el button", () => {
+        render(
+          // @ts-expect-error RED: prop isSelected no existe hasta FEAT-028
+          <Switch isSelected={true}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>On</Switch.Content>
+          </Switch>
+        );
+        expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+      });
+
+      it("CT-003: modo no controlado con defaultSelected=true alterna con clics sucesivos (true→false→true)", async () => {
+        const user = userEvent.setup();
+        renderSwitch({ defaultSelected: true });
+        const switchEl = screen.getByRole("switch");
+        expect(switchEl).toHaveAttribute("aria-checked", "true");
+        await act(async () => { await user.click(switchEl); });
+        expect(switchEl).toHaveAttribute("aria-checked", "false");
+        await act(async () => { await user.click(switchEl); });
+        expect(switchEl).toHaveAttribute("aria-checked", "true");
+      });
+
+      // RED: fallará hasta FEAT-028 — prop description no existe en SwitchProps
+      it("CT-004: description='Habilitar 2FA' → root tiene clase ui-switch--with-description y el texto es visible", () => {
+        render(
+          // @ts-expect-error RED: prop description no existe hasta FEAT-028
+          <Switch description="Habilitar 2FA">
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>2FA</Switch.Content>
+          </Switch>
+        );
+        const root = screen.getByTestId("ui-switch");
+        expect(root).toHaveClass("ui-switch--with-description");
+        expect(screen.getByText("Habilitar 2FA")).toBeInTheDocument();
+      });
+
+      it("CT-005: sin description → no existe elemento .ui-switch__description en el DOM", () => {
+        renderSwitch();
+        const span = document.querySelector(".ui-switch__description");
+        expect(span).not.toBeInTheDocument();
+      });
+
+      // RED: fallará hasta FEAT-028 — prop description no existe en SwitchProps
+      it("CT-006: span de descripción tiene id que termina en '-description'", () => {
+        render(
+          // @ts-expect-error RED: prop description no existe hasta FEAT-028
+          <Switch description="Texto descriptivo">
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Label</Switch.Content>
+          </Switch>
+        );
+        const span = document.querySelector(".ui-switch__description");
+        expect(span).toBeInTheDocument();
+        expect(span?.id).toMatch(/-description$/);
+      });
+
+      // RED: fallará hasta FEAT-028 — prop description no existe en SwitchProps
+      it("CT-007: SwitchControl tiene aria-describedby cuando description está definido", () => {
+        render(
+          // @ts-expect-error RED: prop description no existe hasta FEAT-028
+          <Switch description="Descripción accesible">
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Label</Switch.Content>
+          </Switch>
+        );
+        const button = screen.getByRole("switch");
+        const span = document.querySelector(".ui-switch__description");
+        expect(button).toHaveAttribute("aria-describedby");
+        expect(button.getAttribute("aria-describedby")).toBe(span?.id);
+      });
+
+      it("CT-008: SwitchControl NO tiene aria-describedby cuando description es undefined", () => {
+        renderSwitch();
+        const button = screen.getByRole("switch");
+        expect(button).not.toHaveAttribute("aria-describedby");
+      });
+
+      it("CT-009: retrocompatibilidad — sin isSelected ni description, el componente no tiene clases extra ni aria-describedby", () => {
+        renderSwitch();
+        const root = screen.getByTestId("ui-switch");
+        const button = screen.getByRole("switch");
+        expect(root).not.toHaveClass("ui-switch--with-description");
+        expect(button).not.toHaveAttribute("aria-describedby");
+      });
+    });
+
+    // ── IT: Integración SwitchRoot → SwitchControl vía contexto ─────────────
+
+    describe("IT — Integración SwitchRoot → SwitchControl vía contexto", () => {
+      // RED: fallará hasta FEAT-028 — prop description no existe en SwitchProps
+      // y SwitchContextValue no tiene el campo descriptionId todavía
+      it("IT-001: description en root → descriptionId en contexto → SwitchControl aplica aria-describedby apuntando al span correcto", () => {
+        render(
+          // @ts-expect-error RED: prop description no existe hasta FEAT-028
+          <Switch description="Descripción via contexto">
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Label</Switch.Content>
+          </Switch>
+        );
+        const button = screen.getByRole("switch");
+        const span = document.querySelector(".ui-switch__description");
+        expect(span).toBeInTheDocument();
+        expect(span?.id).toMatch(/-description$/);
+        expect(button.getAttribute("aria-describedby")).toBe(span?.id);
+      });
+
+      // RED: fallará hasta FEAT-028 — prop isSelected no existe en SwitchProps
+      // y SwitchContextValue no recibe isChecked desde isSelected todavía
+      it("IT-002: isSelected en root → isChecked en contexto → SwitchControl refleja aria-checked correcto", () => {
+        render(
+          // @ts-expect-error RED: prop isSelected no existe hasta FEAT-028
+          <Switch isSelected={true}>
+            <Switch.Control><Switch.Thumb /></Switch.Control>
+            <Switch.Content>Controlled via context</Switch.Content>
+          </Switch>
+        );
+        const button = screen.getByRole("switch");
+        expect(button).toHaveAttribute("aria-checked", "true");
+      });
+    });
+
+  });
+
 });

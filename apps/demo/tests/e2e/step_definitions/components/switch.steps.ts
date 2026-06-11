@@ -128,3 +128,38 @@ Then('the no-label switch should not contain a visible label element', async fun
   const hasNoLabel = await this.switchPage.switchHasNoVisibleLabelElement(this.switchPage.noLabelSwitch);
   expect(hasNoLabel).toBe(true);
 });
+
+// ── FEAT-028: controlled switch ──────────────────────────────────────────────
+
+Then('the controlled switch should have aria-checked {string}', async function (this: SwitchWorld, value: string) {
+  await expect(this.switchPage.controlledSwitchControl).toHaveAttribute('aria-checked', value);
+});
+
+When('I click the controlled switch', async function (this: SwitchWorld) {
+  await this.switchPage.controlledSwitchControl.click();
+});
+
+Then('the controlled value display should show {string}', async function (this: SwitchWorld, value: string) {
+  await expect(this.switchPage.controlledValueDisplay).toHaveText(value);
+});
+
+// ── FEAT-028: uncontrolled28 switch ──────────────────────────────────────────
+
+Then('the uncontrolled28 switch should have aria-checked {string}', async function (this: SwitchWorld, value: string) {
+  await expect(this.switchPage.uncontrolled28SwitchControl).toHaveAttribute('aria-checked', value);
+});
+
+When('I click the uncontrolled28 switch', async function (this: SwitchWorld) {
+  await this.switchPage.uncontrolled28SwitchControl.click();
+});
+
+// ── FEAT-028: description switch ─────────────────────────────────────────────
+
+Then('the description switch description text should be visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.descriptionElement).toBeVisible();
+});
+
+Then('the description switch control should have an aria-describedby attribute', async function (this: SwitchWorld) {
+  const ariaDescribedBy = await this.switchPage.descriptionSwitchControl.getAttribute('aria-describedby');
+  expect(ariaDescribedBy).toBeTruthy();
+});
