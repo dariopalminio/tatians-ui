@@ -48,7 +48,7 @@ Razon: pieza estructural para aplicaciones multipagina; reutiliza layout y menu 
 - [ ] Tabs (FR-017)
 Razon: patron esencial de navegacion intra-pagina; alto uso y complejidad controlada.
 
-### Seleccion y Formularios
+### Seleccion
 
 - [x] Radio (FR-020) - componente standalone de seleccion exclusiva.
 Razon: completa la familia de seleccion binaria/exclusiva junto a Checkbox y Select.
@@ -62,21 +62,25 @@ Razon: control moderno para estados booleanos en settings/preferencias.
 - [x] SwitchGroup (FR-023), FEAT-029
 Razon: control moderno para estados booleanos en settings/preferencias.
 
+### Formulario y entrada de datos
+
+- [s] Label
+
 - [ ] Textarea (FR-032)
 Razon: requerido para formularios de contenido largo.
 
 - [ ] Number Input (FR-033)
-Razon: entrada numerica validada sin depender de componentes de fecha.
+Razon: entrada numérica validada, por ejemplo los susados en carritos de compra para incrementar o decrementa un producto.
 
 ### Feedback y Estado
 
 - [ ] Toast (FR-038)
 Razon: feedback no bloqueante indispensable para acciones exitosas/error en UX moderna.
 
-- [ ] Spinner (FR-039)
+- [s] Spinner (FR-039)
 Razon: indicador de carga basico para estados asincronos.
 
-- [ ] Progress (FR-040)
+- [s] Progress (FR-040)
 Razon: feedback de avance en uploads/procesos largos.
 
 ### Data Display Basico

@@ -18,12 +18,12 @@
 ## 🧭 Componentes de Navegación
 - [x] **Link** - Enlaces de navegación
 - [x] **Menu (vertical)** - Navegación lateral
-- [ ] **Dropdown** - Menús contextuales y de navegación
+- [x] **Dropdown** - Menús contextuales y de navegación
 - [ ] **Menu (horizontal)** - Navegación superior
 - [ ] **Navbar** - Barra de navegación principal (top)
 - [ ] **Breadcrumbs** - Navegación jerárquica (mover desde UI)
 - [ ] **Pagination** - Navegación entre páginas (mover desde UI)
-- [ ] **Tabs** - Navegación entre secciones (mover desde UI)
+- [x] **Tabs** - Navegación entre secciones (mover desde UI)
 
 ## ✅ Componentes de Selección
 - [x] **Checkbox** - Selección binaria
@@ -46,8 +46,8 @@
 
 ### 📝 Entrada de Datos (si no están en Forms)
 - [x] **Input** - Campo de texto de una sola línea
-- [ ] **Textarea** - Texto multilínea
-- [ ] **Number Input** - Entrada numérica
+- [x] **Textarea** - Texto multilínea
+- [x] **Number Input** - Entrada numérica
 - [ ] **Date Input** - Entrada de fecha
 - [ ] **Time Input** - Entrada de hora
 - [ ] **Input OTP** - Códigos de verificación
@@ -57,15 +57,15 @@
 - [x] **Skeleton** - Placeholder de carga
 - [x] **Tooltip** - Ayuda contextual
 - [ ] **Progress** - Barra de progreso
-- [ ] **Toast** - Notificaciones temporales
+- [x] **Toast** - Notificaciones temporales
 - [ ] **Spinner** - Indicador de carga
 - [ ] **Circular Progress** - Progreso circular
 
 ### 🖼️ Data Display
 - [x] **Code** - Bloque de código
 - [ ] **Image** - Visualización de imágenes
-- [ ] **Avatar** - Representación de usuario
-- [ ] **Badge** - Indicadores y contadores
+- [x] **Avatar** - Representación de usuario
+- [x] **Badge** - Indicadores y contadores
 - [ ] **Chip** - Etiquetas interactivas
 - [ ] **Table** - Datos tabulares
 - [ ] **Snippet** - Fragmento copiable
