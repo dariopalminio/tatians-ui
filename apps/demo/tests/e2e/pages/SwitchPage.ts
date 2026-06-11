@@ -53,6 +53,18 @@ export class SwitchPage {
   readonly descriptionSwitchControl: Locator;
   readonly descriptionElement: Locator;
 
+  // ── FEAT-029: thumbIcon and SwitchGroup orientation ──────────────────────────
+  // Switch with thumbIcon — a sun/moon icon centred inside the thumb
+  readonly thumbIconSwitch: Locator;
+  readonly thumbIconControl: Locator;
+  readonly thumbIconElement: Locator;
+
+  // SwitchGroup with orientation="horizontal"
+  readonly groupHorizontal: Locator;
+
+  // SwitchGroup without orientation (default: vertical)
+  readonly groupVertical: Locator;
+
   constructor(page: Page) {
     this.page = page;
 
@@ -92,6 +104,14 @@ export class SwitchPage {
     this.descriptionSwitch = page.getByTestId("switch-demo-description");
     this.descriptionSwitchControl = this.descriptionSwitch.getByRole("switch");
     this.descriptionElement = this.descriptionSwitch.locator(".ui-switch__description");
+
+    // FEAT-029 locators
+    this.thumbIconSwitch = page.getByTestId("switch-demo-thumb-icon-switch");
+    this.thumbIconControl = page.getByTestId("switch-demo-thumb-icon-control");
+    this.thumbIconElement = this.thumbIconSwitch.locator("span.ui-switch__thumb-icon");
+
+    this.groupHorizontal = page.getByTestId("switch-demo-group-horizontal");
+    this.groupVertical = page.getByTestId("switch-demo-group-vertical");
   }
 
   async goto() {

@@ -209,3 +209,96 @@ export const WithDescription: Story = {
     </div>
   ),
 };
+
+// ── FEAT-029: Thumb icon & group orientation ─────────────────────────────────
+
+const SunIcon = () => (
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const ThumbIconSwitch = () => {
+  const [isOn, setIsOn] = useState(false);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+      <Switch isSelected={isOn} onChange={setIsOn}>
+        <Switch.Control>
+          <Switch.Thumb thumbIcon={<SunIcon />} />
+        </Switch.Control>
+        <Switch.Content>
+          <Label>{isOn ? "Light mode (on)" : "Light mode (off)"}</Label>
+        </Switch.Content>
+      </Switch>
+      <p style={{ fontSize: "0.875rem", color: "#666" }}>
+        thumbIcon updates with state: <strong>{String(isOn)}</strong>
+      </p>
+    </div>
+  );
+};
+
+export const WithThumbIcon: Story = {
+  render: () => <ThumbIconSwitch />,
+};
+
+export const WithGroup: Story = {
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+      <div>
+        <p style={{ marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: 600 }}>
+          Horizontal group
+        </p>
+        <Switch.Group orientation="horizontal">
+          <Switch defaultSelected>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>WiFi</Label>
+            </Switch.Content>
+          </Switch>
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>Bluetooth</Label>
+            </Switch.Content>
+          </Switch>
+          <Switch isDisabled>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>Airplane mode</Label>
+            </Switch.Content>
+          </Switch>
+        </Switch.Group>
+      </div>
+      <div>
+        <p style={{ marginBottom: "0.5rem", fontSize: "0.875rem", fontWeight: 600 }}>
+          Vertical group (default)
+        </p>
+        <Switch.Group>
+          <Switch defaultSelected>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>Notifications</Label>
+            </Switch.Content>
+          </Switch>
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb />
+            </Switch.Control>
+            <Switch.Content>
+              <Label>Sounds</Label>
+            </Switch.Content>
+          </Switch>
+        </Switch.Group>
+      </div>
+    </div>
+  ),
+};

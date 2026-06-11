@@ -4,6 +4,7 @@ import { SwitchContext } from "./SwitchContext";
 import { SwitchControl } from "./SwitchControl";
 import { SwitchThumb } from "./SwitchThumb";
 import { SwitchContent } from "./SwitchContent";
+import { SwitchGroup } from "./SwitchGroup";
 import "./Switch.css";
 
 /**
@@ -101,9 +102,11 @@ SwitchRoot.displayName = "Switch";
  * - `Switch.Control` — interactive `<button role="switch">`
  * - `Switch.Thumb`   — sliding visual indicator
  * - `Switch.Content` — label container (aria-labelledby target)
+ * - `Switch.Group`   — layout container for multiple switches (FEAT-029)
  */
 export const Switch = Object.assign(SwitchRoot, {
   Control: SwitchControl,
   Thumb: SwitchThumb,
   Content: SwitchContent,
+  Group: SwitchGroup,
 });

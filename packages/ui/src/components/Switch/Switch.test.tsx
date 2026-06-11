@@ -425,6 +425,216 @@ describe("Switch", () => {
 
   });
 
+  // ─── FEAT-029 — Icono en thumb y grupo con orientación ───────────────────
+  // RED phase: these tests FAIL until FEAT-029 props/components are implemented.
+  // thumbIcon prop on SwitchThumb and SwitchGroup component do not exist yet.
+
+  describe("FEAT-029 — Icono en thumb y grupo con orientación", () => {
+
+    // ── UT: SwitchThumb con y sin thumbIcon ─────────────────────────────────
+
+    describe("UT — SwitchThumb thumbIcon", () => {
+      // UT-001: SwitchThumb sin thumbIcon no renderiza wrapper interno
+      it("UT-001: SwitchThumb sin thumbIcon no contiene hijo .ui-switch__thumb-icon", () => {
+        const { container } = render(<Switch.Thumb />);
+        const thumb = container.querySelector(".ui-switch__thumb");
+        expect(thumb).toBeInTheDocument();
+        const iconWrapper = container.querySelector(".ui-switch__thumb-icon");
+        expect(iconWrapper).not.toBeInTheDocument();
+      });
+
+      // UT-002: SwitchThumb con thumbIcon renderiza el wrapper span interior
+      it("UT-002: SwitchThumb con thumbIcon renderiza span.ui-switch__thumb-icon con el icono", () => {
+        render(
+          <Switch.Thumb thumbIcon={<span data-testid="test-icon">★</span>} />
+        );
+        const iconWrapper = document.querySelector(".ui-switch__thumb-icon");
+        expect(iconWrapper).toBeInTheDocument();
+        expect(screen.getByTestId("test-icon")).toBeInTheDocument();
+      });
+
+      // UT-003: SwitchGroup sin orientation usa vertical como valor por defecto
+      it("UT-003: SwitchGroup sin orientation renderiza sin clase ui-switch-group--horizontal", () => {
+        render(
+          <Switch.Group>
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>A</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        const group = document.querySelector(".ui-switch-group");
+        expect(group).toBeInTheDocument();
+        expect(group).not.toHaveClass("ui-switch-group--horizontal");
+      });
+
+      // UT-004: SwitchGroup con orientation horizontal aplica modificador CSS correcto
+      it("UT-004: SwitchGroup con orientation='horizontal' tiene ambas clases ui-switch-group y ui-switch-group--horizontal", () => {
+        render(
+          <Switch.Group orientation="horizontal">
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>A</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        const group = document.querySelector(".ui-switch-group");
+        expect(group).toBeInTheDocument();
+        expect(group).toHaveClass("ui-switch-group--horizontal");
+      });
+    });
+
+    // ── CT: Renderizado y accesibilidad del thumbIcon ─────────────────────────
+
+    describe("CT — thumbIcon en SwitchThumb", () => {
+      // CT-001: thumbIcon tiene aria-hidden en el wrapper icono
+      it("CT-001: el span.ui-switch__thumb-icon tiene aria-hidden='true'", () => {
+        render(
+          <Switch.Thumb thumbIcon={<span>icono</span>} />
+        );
+        const iconWrapper = document.querySelector(".ui-switch__thumb-icon");
+        expect(iconWrapper).toBeInTheDocument();
+        expect(iconWrapper).toHaveAttribute("aria-hidden", "true");
+      });
+
+      // CT-002: thumbIcon no aparece en el accessible name del switch
+      it("CT-002: el texto del thumbIcon no forma parte del accessible name del button", () => {
+        render(
+          <Switch>
+            <Switch.Control>
+              <Switch.Thumb thumbIcon={<span>sol</span>} />
+            </Switch.Control>
+            <Switch.Content>Tema claro</Switch.Content>
+          </Switch>
+        );
+        const button = screen.getByRole("switch");
+        // El accessible name debe ser solo el texto de la etiqueta, sin "sol"
+        expect(button).toHaveAccessibleName("Tema claro");
+        expect(button).not.toHaveAccessibleName("sol");
+      });
+
+      // CT-003: SwitchThumb sin thumbIcon renderiza DOM idéntico a FEAT-026
+      it("CT-003: SwitchThumb sin thumbIcon mantiene estructura de FEAT-026 (span sin hijos)", () => {
+        const { container } = render(<Switch.Thumb />);
+        const thumb = container.querySelector(".ui-switch__thumb");
+        expect(thumb).toBeInTheDocument();
+        expect(thumb?.tagName).toBe("SPAN");
+        expect(thumb).toHaveAttribute("aria-hidden", "true");
+        // Sin thumbIcon, el span no tiene hijos
+        expect(thumb?.children).toHaveLength(0);
+      });
+
+      // CT-004: SwitchGroup orientación vertical no contiene clase --horizontal
+      it("CT-004: SwitchGroup sin orientation (vertical) no contiene clase ui-switch-group--horizontal", () => {
+        render(
+          <Switch.Group>
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>WiFi</Switch.Content></Switch>
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>BT</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        const group = document.querySelector(".ui-switch-group");
+        expect(group).not.toHaveClass("ui-switch-group--horizontal");
+      });
+
+      // CT-005: SwitchGroup orientación horizontal contiene clase --horizontal
+      it("CT-005: SwitchGroup con orientation='horizontal' contiene clase ui-switch-group--horizontal", () => {
+        render(
+          <Switch.Group orientation="horizontal">
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>WiFi</Switch.Content></Switch>
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>BT</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        const group = document.querySelector(".ui-switch-group");
+        expect(group).toHaveClass("ui-switch-group--horizontal");
+      });
+
+      // CT-006: SwitchGroup renderiza data-testid por defecto
+      it("CT-006: SwitchGroup renderiza data-testid='ui-switch-group' por defecto", () => {
+        render(
+          <Switch.Group>
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>A</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        expect(screen.getByTestId("ui-switch-group")).toBeInTheDocument();
+      });
+
+      // CT-007: SwitchGroup acepta testId personalizado
+      it("CT-007: SwitchGroup con testId='my-group' renderiza data-testid='my-group'", () => {
+        render(
+          <Switch.Group testId="my-group">
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>A</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        expect(screen.getByTestId("my-group")).toBeInTheDocument();
+      });
+
+      // CT-008: Switch.Group es accesible como subcomponente compound
+      it("CT-008: Switch.Group está disponible como subcomponente compound vía Object.assign", () => {
+        expect(Switch.Group).toBeDefined();
+        render(
+          <Switch.Group orientation="horizontal">
+            <Switch><Switch.Control><Switch.Thumb /></Switch.Control><Switch.Content>Test</Switch.Content></Switch>
+          </Switch.Group>
+        );
+        const group = document.querySelector(".ui-switch-group--horizontal");
+        expect(group).toBeInTheDocument();
+      });
+    });
+
+    // ── IT: Integración thumb con icono y grupo independiente de estados ──────
+
+    describe("IT — Integración FEAT-029", () => {
+      // IT-001: thumbIcon en SwitchThumb no interfiere con aria-checked del control padre
+      it("IT-001: Switch con thumbIcon conserva aria-checked correcto y el icono tiene aria-hidden", () => {
+        render(
+          <Switch defaultSelected={false}>
+            <Switch.Control>
+              <Switch.Thumb thumbIcon={<span>☀</span>} />
+            </Switch.Control>
+            <Switch.Content>Tema claro</Switch.Content>
+          </Switch>
+        );
+        const button = screen.getByRole("switch");
+        // aria-checked correcto, no contaminado por el icono
+        expect(button).toHaveAttribute("aria-checked", "false");
+        // El wrapper del icono tiene aria-hidden
+        const iconWrapper = document.querySelector(".ui-switch__thumb-icon");
+        expect(iconWrapper).toBeInTheDocument();
+        expect(iconWrapper).toHaveAttribute("aria-hidden", "true");
+      });
+
+      // IT-002: SwitchGroup con dos switches conserva estados independientes
+      it("IT-002: SwitchGroup con dos switches: clic en uno no altera el estado del otro", async () => {
+        const user = userEvent.setup();
+        render(
+          <Switch.Group>
+            <Switch defaultSelected={false} testId="switch-a">
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <Switch.Content>WiFi</Switch.Content>
+            </Switch>
+            <Switch defaultSelected={true} testId="switch-b">
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <Switch.Content>Bluetooth</Switch.Content>
+            </Switch>
+          </Switch.Group>
+        );
+
+        const switches = screen.getAllByRole("switch");
+        const switchA = switches[0];
+        const switchB = switches[1];
+
+        expect(switchA).toHaveAttribute("aria-checked", "false");
+        expect(switchB).toHaveAttribute("aria-checked", "true");
+
+        // Clic en switchA — solo debe cambiar switchA
+        await act(async () => { await user.click(switchA); });
+
+        expect(switchA).toHaveAttribute("aria-checked", "true");
+        // switchB no debe haber cambiado
+        expect(switchB).toHaveAttribute("aria-checked", "true");
+      });
+    });
+
+  });
+
   // ─── FEAT-028 — Modo controlado y descripción accesible ───────────────────
   // RED phase: these tests FAIL until FEAT-028 props are implemented.
   // Props isSelected, onChange and description do not exist yet in types.ts.

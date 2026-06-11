@@ -32,7 +32,7 @@ updated: 2026-06-02
 ### ✅Criterios de Planificación
 <!-- Criterios relacionados con la preparación de la historia para su desarrollo. -->
 - [ ] La historia tiene un diseño asociado en `design.md` si es necesario (UI/UX, arquitectura, etc.)
-- [ ] La historia tiene un `tasks.md` con las tareas necesarias para su implementación
+- [ ] La historia tiene un `tasks.md` con las tareas necesarias para su implementación o un `testcases.md` con los casos de prueba definidos para implementar los tests
 - [ ] Se planifican testcases para cada escenario de aceptación definido en `story.md`
 - [ ] Se planifican test de componentes para cada componente nuevo o modificado
 - [ ] Se planifican test e2e para cada componente en la demostración de `apps/demo` y para los flujos críticos de la historia

@@ -1,25 +1,25 @@
 ---
 alwaysApply: false
 type: story
-id: FEAT-024
-slug: FEAT-024-switch-icono-thumb-orientacion
+id: FEAT-029
+slug: FEAT-029-switch-icono-thumb-orientacion
 title: "Switch con icono en thumb y orientación de grupo"
-status: SPECIFY
-substatus: IN-PROGRESS
+status: COMPLETED
+substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-07
-updated: 2026-06-07
+updated: 2026-06-10
 related:
-  - FEAT-021-switch-componente-basico
-  - FEAT-022-switch-tamanios-posicion-etiqueta
-  - FEAT-023-switch-controlado-descripcion
+  - FEAT-026-switch-componente-basico
+  - FEAT-027-switch-tamanios-posicion-etiqueta
+  - FEAT-028-switch-controlado-descripcion
 ---
 **FINVEST Score:** [pendiente — ejecutar /story-evaluation]
 **FINVEST Decisión:** [pendiente]
 ---
-[[FEAT-021-switch-componente-basico]]
-[[FEAT-022-switch-tamanios-posicion-etiqueta]]
-[[FEAT-023-switch-controlado-descripcion]]
+[[FEAT-026-switch-componente-basico]]
+[[FEAT-027-switch-tamanios-posicion-etiqueta]]
+[[FEAT-028-switch-controlado-descripcion]]
 
 # 📖 Historia: Switch con icono en thumb y orientación de grupo
 

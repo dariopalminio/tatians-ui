@@ -46,7 +46,19 @@ export interface SwitchControlProps {
 
 /** Props for Switch.Thumb — the sliding visual indicator. */
 export interface SwitchThumbProps {
+  /** Optional React node rendered centered inside the thumb circle. Purely decorative. */
+  thumbIcon?: React.ReactNode;
   className?: string;
+}
+
+/** Props for Switch.Group — layout container that arranges switches in a row or column. */
+export interface SwitchGroupProps {
+  /** Layout direction. @default 'vertical' */
+  orientation?: 'horizontal' | 'vertical';
+  children: React.ReactNode;
+  className?: string;
+  /** data-testid for E2E selectors. @default 'ui-switch-group' */
+  testId?: string;
 }
 
 /** Props for Switch.Content — the label container associated via aria-labelledby. */

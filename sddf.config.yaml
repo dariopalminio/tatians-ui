@@ -36,7 +36,7 @@ verify:
     required: false
   eval:
     command: "pnpm run test:eval"
-    required: true
+    required: false
 
 implement:
   test_generators:

@@ -84,3 +84,25 @@ Feature: Switch Component
   Scenario: Switch with description shows visible description text and aria-describedby
     Then the description switch description text should be visible
     And the description switch control should have an aria-describedby attribute
+
+  # ── FEAT-029: Icono en thumb y orientación de grupo ───────────────────────────
+  # RED phase: thumbIcon prop, SwitchGroup component and demo examples not yet implemented.
+
+  @feat029 @sanity
+  Scenario: Switch con thumbIcon muestra icono dentro del thumb con aria-hidden
+    When el componente switch-demo-thumb-icon-switch se renderiza
+    Then el thumb del switch contiene un elemento span.ui-switch__thumb-icon visible
+    And ese elemento tiene aria-hidden="true"
+
+  @feat029 @sanity
+  Scenario: Grupo de switches con orientacion horizontal dispone switches en fila
+    When el grupo switch-demo-group-horizontal se renderiza
+    Then el grupo tiene la clase CSS ui-switch-group--horizontal
+    And el grupo contiene dos o mas switches visibles
+
+  @feat029 @sanity
+  Scenario: Grupo de switches sin orientation dispone switches en columna por defecto
+    When el grupo switch-demo-group-vertical se renderiza
+    Then el grupo tiene la clase CSS ui-switch-group
+    And el grupo no tiene la clase CSS ui-switch-group--horizontal
+    And el grupo contiene dos o mas switches visibles

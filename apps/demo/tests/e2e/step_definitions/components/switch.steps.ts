@@ -1,9 +1,9 @@
 import { Given, When, Then } from '@cucumber/cucumber';
-import { expect } from '@playwright/test';
+import { expect, type Locator } from '@playwright/test';
 import { PlaywrightWorld } from '../../support/world';
 import { SwitchPage } from '../../pages/SwitchPage';
 
-type SwitchWorld = PlaywrightWorld & { switchPage: SwitchPage };
+type SwitchWorld = PlaywrightWorld & { switchPage: SwitchPage; activeGroup?: Locator };
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
@@ -162,4 +162,62 @@ Then('the description switch description text should be visible', async function
 Then('the description switch control should have an aria-describedby attribute', async function (this: SwitchWorld) {
   const ariaDescribedBy = await this.switchPage.descriptionSwitchControl.getAttribute('aria-describedby');
   expect(ariaDescribedBy).toBeTruthy();
+});
+
+// ── FEAT-029: thumbIcon and SwitchGroup orientation ───────────────────────────
+
+Given('que el usuario navega a la demo del Switch', async function (this: SwitchWorld) {
+  this.switchPage = new SwitchPage(this.page);
+  await this.switchPage.goto();
+});
+
+When('el componente switch-demo-thumb-icon-switch se renderiza', async function (this: SwitchWorld) {
+  await expect(this.switchPage.thumbIconSwitch).toBeVisible();
+});
+
+Then('el thumb del switch contiene un elemento span.ui-switch__thumb-icon visible', async function (this: SwitchWorld) {
+  await expect(this.switchPage.thumbIconElement).toBeVisible();
+});
+
+Then('ese elemento tiene aria-hidden="true"', async function (this: SwitchWorld) {
+  await expect(this.switchPage.thumbIconElement).toHaveAttribute('aria-hidden', 'true');
+});
+
+When('el grupo switch-demo-group-horizontal se renderiza', async function (this: SwitchWorld) {
+  await expect(this.switchPage.groupHorizontal).toBeVisible();
+  this.activeGroup = this.switchPage.groupHorizontal;
+});
+
+Then('el grupo tiene la clase CSS ui-switch-group--horizontal', async function (this: SwitchWorld) {
+  const classList = await this.switchPage.groupHorizontal.evaluate(
+    (el) => Array.from(el.classList)
+  );
+  expect(classList).toContain('ui-switch-group--horizontal');
+});
+
+Then('el grupo contiene dos o mas switches visibles', async function (this: SwitchWorld) {
+  // activeGroup is set by the preceding When step for each scenario
+  const group = this.activeGroup!;
+  const switchControls = group.getByRole('switch');
+  const count = await switchControls.count();
+  expect(count).toBeGreaterThanOrEqual(2);
+});
+
+When('el grupo switch-demo-group-vertical se renderiza', async function (this: SwitchWorld) {
+  await expect(this.switchPage.groupVertical).toBeVisible();
+  this.activeGroup = this.switchPage.groupVertical;
+});
+
+Then('el grupo tiene la clase CSS ui-switch-group', async function (this: SwitchWorld) {
+  const classList = await this.switchPage.groupVertical.evaluate(
+    (el) => Array.from(el.classList)
+  );
+  expect(classList).toContain('ui-switch-group');
+});
+
+Then('el grupo no tiene la clase CSS ui-switch-group--horizontal', async function (this: SwitchWorld) {
+  const classList = await this.switchPage.groupVertical.evaluate(
+    (el) => Array.from(el.classList)
+  );
+  expect(classList).not.toContain('ui-switch-group--horizontal');
 });

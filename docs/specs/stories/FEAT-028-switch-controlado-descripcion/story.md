@@ -4,7 +4,7 @@ type: story
 id: FEAT-028
 slug: FEAT-028-switch-controlado-descripcion
 title: "Switch en modo controlado con descripción accesible"
-status: IMPLEMENT
+status: COMPLETED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-07
@@ -12,16 +12,18 @@ updated: 2026-06-07
 related:
   - EPIC-002-fundation
   - FEAT-026-switch-componente-basico
-  - FEAT-027-switch-tamanios-label-icono-controlado-design
-  - FEAT-029-switch-icono-thumb-orientacion-design
+  - FEAT-027-switch-tamanios-posicion-etiqueta
+  - FEAT-028-switch-controlado-descripcion
+  - FEAT-029-switch-icono-thumb-orientacion
 ---
 **FINVEST Score:** [pendiente — ejecutar /story-evaluation]
 **FINVEST Decisión:** [pendiente]
 ---
 [[EPIC-002-fundation]]
 [[FEAT-026-switch-componente-basico]]
-[[FEAT-027-switch-tamanios-label-icono-controlado-design]]
-[[FEAT-029-switch-icono-thumb-orientacion-design]]
+[[FEAT-027-switch-tamanios-posicion-etiqueta]]
+[[FEAT-028-switch-controlado-descripcion]]
+[[FEAT-029-switch-icono-thumb-orientacion]]
 
 # 📖 Historia: Switch en modo controlado con descripción accesible
 

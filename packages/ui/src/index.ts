@@ -262,10 +262,12 @@ export {
   SwitchControl,
   SwitchThumb,
   SwitchContent,
+  SwitchGroup,
   type SwitchProps,
   type SwitchControlProps,
   type SwitchThumbProps,
   type SwitchContentProps,
+  type SwitchGroupProps,
 } from "./components/Switch";
 
 // Layout System (007-layout-system)

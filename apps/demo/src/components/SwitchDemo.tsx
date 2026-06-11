@@ -1,11 +1,25 @@
 import { useState } from "react";
-import { Switch, Label } from "@tatians-react-ui-lib/ui";
+import { Switch, Label, SwitchGroup } from "@tatians-react-ui-lib/ui";
+
+function ThemeIconSwitchExample() {
+  const [isOn, setIsOn] = useState(false);
+  const icon = isOn ? <span>🌙</span> : <span>☀</span>;
+  return (
+    <Switch isSelected={isOn} onChange={setIsOn} testId="switch-demo-thumb-icon-switch">
+      <Switch.Control>
+        <Switch.Thumb thumbIcon={icon} />
+      </Switch.Control>
+      <Switch.Content>
+        <Label>{isOn ? "Dark mode" : "Light mode"}</Label>
+      </Switch.Content>
+    </Switch>
+  );
+}
 
 function ControlledSwitchExample() {
   const [value, setValue] = useState(false);
   return (
     <div>
-      {/* @ts-expect-error RED: props isSelected/onChange no existen hasta FEAT-028 */}
       <Switch isSelected={value} onChange={setValue} testId="switch-demo-controlled">
         <Switch.Control>
           <Switch.Thumb />
@@ -158,7 +172,6 @@ export function SwitchDemo() {
           </Switch>
 
           {/* E2E-003 — switch con descripción */}
-          {/* @ts-expect-error RED: prop description no existe hasta FEAT-028 */}
           <Switch description="Two-factor authentication adds extra security" testId="switch-demo-description">
             <Switch.Control>
               <Switch.Thumb />
@@ -167,6 +180,71 @@ export function SwitchDemo() {
               <Label>2FA</Label>
             </Switch.Content>
           </Switch>
+
+        </div>
+      </section>
+
+      {/* ── FEAT-029: Icono en thumb y grupo con orientación ──────────────────────
+          GREEN phase: thumbIcon en SwitchThumb y SwitchGroup implementados.
+      ─────────────────────────────────────────────────────────────────────────── */}
+      <section>
+        <h2 style={{ marginBottom: "1rem", fontSize: "1.125rem", fontWeight: 600 }}>
+          FEAT-029: Icono en thumb y grupo con orientación
+        </h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+
+          {/* E2E-001 — switch con thumbIcon (sol/luna según estado) */}
+          <ThemeIconSwitchExample />
+
+          {/* E2E-002 — grupo horizontal */}
+          <div>
+            <p style={{ marginBottom: "0.5rem", fontSize: "0.875rem", color: "var(--ui-fg-muted)" }}>
+              Grupo horizontal
+            </p>
+            <SwitchGroup orientation="horizontal" testId="switch-demo-group-horizontal">
+              <Switch defaultSelected={false} testId="switch-demo-group-h-wifi">
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                <Switch.Content>
+                  <Label>WiFi</Label>
+                </Switch.Content>
+              </Switch>
+              <Switch defaultSelected={true} testId="switch-demo-group-h-bt">
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                <Switch.Content>
+                  <Label>Bluetooth</Label>
+                </Switch.Content>
+              </Switch>
+            </SwitchGroup>
+          </div>
+
+          {/* E2E-003 — grupo vertical (por defecto) */}
+          <div>
+            <p style={{ marginBottom: "0.5rem", fontSize: "0.875rem", color: "var(--ui-fg-muted)" }}>
+              Grupo vertical (por defecto)
+            </p>
+            <Switch.Group testId="switch-demo-group-vertical">
+              <Switch defaultSelected={false} testId="switch-demo-group-v-notif">
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                <Switch.Content>
+                  <Label>Notificaciones</Label>
+                </Switch.Content>
+              </Switch>
+              <Switch defaultSelected={false} testId="switch-demo-group-v-sounds">
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                <Switch.Content>
+                  <Label>Sonidos</Label>
+                </Switch.Content>
+              </Switch>
+            </Switch.Group>
+          </div>
 
         </div>
       </section>
