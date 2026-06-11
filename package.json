@@ -44,8 +44,5 @@
     "rimraf": "^5.0.0",
     "turbo": "^1.9.6",
     "typescript": "^5.5.0"
-  },
-  "dependencies": {
-    "agile-sddf": "^1.11.9"
   }
 }
