@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-06-10 — release/fundation
+
+### Added
+
+- **Switch — `thumbIcon` prop (FEAT-029)**: Nueva prop `thumbIcon?: React.ReactNode` en `SwitchThumb` para renderizar un icono personalizable dentro del thumb del Switch. El icono se envuelve en `<span class="ui-switch__thumb-icon" aria-hidden="true">` para no contaminar el nombre accesible del control. Retrocompatible: `SwitchThumb` sin `thumbIcon` mantiene el DOM idéntico a FEAT-026.
+
+- **SwitchGroup component (FEAT-029)**: Nuevo componente `SwitchGroup` exportado desde `@tatians-react-ui-lib/ui`. Contenedor de layout flexible para agrupar switches con prop `orientation?: 'horizontal' | 'vertical'` (default `'vertical'`). Usa `display: flex` con `gap` tokenizado (`--ui-space-sm` / `--ui-space-md`). Clases BEM: `.ui-switch-group`, `.ui-switch-group--horizontal`. Acepta `className`, `testId` (default `'ui-switch-group'`).
+
+- **Switch.Group compound sub-component (FEAT-029)**: `Switch.Group = SwitchGroup` añadido via `Object.assign` en `Switch.tsx`, coherente con el patrón de `Switch.Control`, `Switch.Thumb` y `Switch.Content`.
+
+- **Switch CSS — thumb flex layout (FEAT-029)**: `.ui-switch__thumb` recibe `display: flex`, `align-items: center`, `justify-content: center`, `overflow: hidden` para alojar el icono interno. Nueva regla `.ui-switch__thumb-icon` con `--_thumb-icon-size` (12px default).
+
+- **Switch.stories.tsx (FEAT-029)**: Nuevas stories `WithThumbIcon` (sol/luna según estado) y `WithGroup` (grupo horizontal + grupo vertical).
+
+- **Demo — SwitchDemo FEAT-029 section**: Ejemplo de `ThumbIconSwitchExample` (icono sol/luna según estado), grupo horizontal (`data-testid="switch-demo-group-horizontal"`) y grupo vertical (`data-testid="switch-demo-group-vertical"`).
+
+- **E2E — switch.feature `@feat029` (FEAT-029)**: 3 nuevos escenarios `@feat029 @sanity`: E2E-001 (thumbIcon visible + aria-hidden), E2E-002 (grupo horizontal con clase `ui-switch-group--horizontal`), E2E-003 (grupo vertical sin modificador `--horizontal`).
+
+---
+
 ## [Unreleased] — 2026-04-15 — feat/radio-group-component
 
 ### Added
