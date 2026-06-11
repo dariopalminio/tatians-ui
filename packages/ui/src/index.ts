@@ -87,6 +87,10 @@ export {
   type SparklesIconProps,
   TatiansIcon,
   type TatiansIconProps,
+  SunIcon,
+  type SunIconProps,
+  MoonIcon,
+  type MoonIconProps,
 } from "./components/icons";
 
 export {

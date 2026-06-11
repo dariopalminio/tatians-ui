@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Switch, Label, SwitchGroup } from "@tatians-react-ui-lib/ui";
+import { Switch, Label, SwitchGroup, SunIcon, MoonIcon } from "@tatians-react-ui-lib/ui";
 
 function ThemeIconSwitchExample() {
   const [isOn, setIsOn] = useState(false);
-  const icon = isOn ? <span>🌙</span> : <span>☀</span>;
+  const icon = isOn ? <MoonIcon size={12} /> : <SunIcon size={12} />;
   return (
     <Switch isSelected={isOn} onChange={setIsOn} testId="switch-demo-thumb-icon-switch">
       <Switch.Control>

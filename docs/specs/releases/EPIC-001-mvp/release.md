@@ -50,7 +50,7 @@ Versión actual: **1.0.0** — MVP con 23 componentes base + layout system
 - [x] Footer - Pie de página
 
 ### Utilidad
-- [x] icons/ - Librería de iconos
+- [x] icons/ - Librería de iconos (AddIcon, AlertIcon, ButtonGroupIcon, ButtonIcon, CheckboxGroupIcon, CheckboxIcon, CloseIcon, ComponentsIcon, DividerIcon, EditIcon, HomeIcon, MenuBarIcon, ModalIcon, StarIcon, PaletteIcon, TrashIcon, ArrowRightIcon, AccessibilityIcon, BoxIcon, CheckCircle2Icon, Code2Icon, ComponentIcon, CpuIcon, DiscordIcon, GithubIcon, GlobeIcon, ShieldCheckIcon, SparklesIcon, TerminalIcon, TwitterIcon, ZapIcon)
 
 ### Aplicación Demo de Componentes
 - [x] **App Demo Base** - Aplicación react de demostración con estructura de navegación y layout base.

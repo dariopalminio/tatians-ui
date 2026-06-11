@@ -31,6 +31,9 @@ Se excluyen explicitamente los componentes ya incluidos en el MVP (1.0.0): Alert
 
 ## Componentes Propuestos para Release 02 (Alta Prioridad)
 
+
+- [x] icons/ - Agregar iconos nuevos a la Librería de iconos: SunIcon, MoonIcon.
+
 ### Navegacion
 
 - [ ] Dropdown (FR-016)

@@ -46,3 +46,5 @@ export { ComponentIcon, type ComponentIconProps } from "./ComponentIcon";
 export { MessageSquareIcon, type MessageSquareIconProps } from "./MessageSquareIcon";
 export { SparklesIcon, type SparklesIconProps } from "./SparklesIcon";
 export { TatiansIcon, type TatiansIconProps } from "./TatiansIcon";
+export { SunIcon, type SunIconProps } from "./SunIcon";
+export { MoonIcon, type MoonIconProps } from "./MoonIcon";

@@ -28,9 +28,10 @@ import {
   GlobeIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  SunIcon,
+  MoonIcon,
   TerminalIcon,
   TwitterIcon,
-  XIcon,
   ZapIcon,
 } from "@tatians-react-ui-lib/ui";
 
@@ -147,6 +148,8 @@ npx tatians-ui@latest add menu-bar-icon`}</code>
           <div style={ICON_CARD_STYLE}><ShieldCheckIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ShieldCheckIcon</p></div>
           <div style={ICON_CARD_STYLE}><SparklesIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>SparklesIcon</p></div>
           <div style={ICON_CARD_STYLE}><StarIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>StarIcon</p></div>
+          <div style={ICON_CARD_STYLE}><SunIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>SunIcon</p></div>
+          <div style={ICON_CARD_STYLE}><MoonIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>MoonIcon</p></div>
           <div style={ICON_CARD_STYLE}><TerminalIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>TerminalIcon</p></div>
           <div style={ICON_CARD_STYLE}><TwitterIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>TwitterIcon</p></div>
           <div style={ICON_CARD_STYLE}><ZapIcon size={16} aria-hidden="true" /><p style={ICON_NAME_STYLE}>ZapIcon</p></div>
