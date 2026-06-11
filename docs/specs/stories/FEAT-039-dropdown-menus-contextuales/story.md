@@ -12,7 +12,7 @@ updated: 2026-06-11
 related:
   - EPIC-002-fundation
 ---
-**FINVEST Score:** 4.08 / 5.0
+**FINVEST Score:** 4.25 / 5.0
 **FINVEST Decisión:** APROBADA
 ---
 [[EPIC-002-fundation]]

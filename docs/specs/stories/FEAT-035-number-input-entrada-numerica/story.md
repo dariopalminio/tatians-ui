@@ -12,7 +12,7 @@ updated: 2026-06-11
 related:
   - EPIC-002-fundation
 ---
-**FINVEST Score:** 4.42 / 5.0
+**FINVEST Score:** 4.50 / 5.0
 **FINVEST Decisión:** APROBADA
 ---
 <!-- Referencias: colocar referencias solo si existe release relacionado -->
