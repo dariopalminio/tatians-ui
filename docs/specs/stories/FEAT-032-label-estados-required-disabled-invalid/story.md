@@ -4,7 +4,7 @@ type: story
 id: FEAT-032
 slug: FEAT-032-label-estados-required-disabled-invalid
 title: "Label — estados required, disabled e invalid"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10

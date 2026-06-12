@@ -4,7 +4,7 @@ type: story
 id: FEAT-034
 slug: FEAT-034-textarea-texto-multilinea
 title: "Textarea — texto multilínea con estados y validación"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

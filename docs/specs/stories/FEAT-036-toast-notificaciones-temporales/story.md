@@ -4,7 +4,7 @@ type: story
 id: FEAT-036
 slug: FEAT-036-toast-notificaciones-temporales
 title: "Toast — notificaciones temporales de feedback"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

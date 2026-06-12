@@ -4,7 +4,7 @@ type: story
 id: FEAT-038
 slug: FEAT-038-avatar-representacion-usuario
 title: "Avatar — representación visual del usuario con fallback"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

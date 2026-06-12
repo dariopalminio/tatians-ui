@@ -4,7 +4,7 @@ type: story
 id: FEAT-035
 slug: FEAT-035-number-input-entrada-numerica
 title: "Number Input: entrada numérica validada con stepper para cantidades de producto"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

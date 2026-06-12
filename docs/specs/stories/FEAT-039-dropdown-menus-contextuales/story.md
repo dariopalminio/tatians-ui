@@ -4,7 +4,7 @@ type: story
 id: FEAT-039
 slug: FEAT-039-dropdown-menus-contextuales
 title: "Implementar componente Dropdown (menú contextual de acciones)"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

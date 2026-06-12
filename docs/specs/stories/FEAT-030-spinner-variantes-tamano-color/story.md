@@ -4,8 +4,8 @@ type: story
 id: FEAT-030
 slug: FEAT-030-spinner-variantes-tamano-color
 title: "Spinner — variantes de tamaño y color"
-status: SPECIFY
-substatus: IN-PROGRESS
+status: READY-FOR-IMPLEMENT
+substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10
 updated: 2026-06-10

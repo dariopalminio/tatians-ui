@@ -4,7 +4,7 @@ type: story
 id: FEAT-031
 slug: FEAT-031-progress-bar-anatomia-tamanos-colores
 title: "ProgressBar — anatomía compuesta, tamaños y colores"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10

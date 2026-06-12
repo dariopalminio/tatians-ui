@@ -4,7 +4,7 @@ type: story
 id: FEAT-037
 slug: FEAT-037-badge-indicadores-contadores
 title: "Badge — indicadores y contadores superpuestos"
-status: SPECIFY
+status: READY-FOR-IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
