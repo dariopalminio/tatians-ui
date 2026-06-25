@@ -13,7 +13,7 @@
 // so that ts-node/esm picks up tsconfig.cucumber.json instead of tsconfig.json.
 // The npm scripts set this via cross-env.
 const common = {
-  import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],
+  import: ['test/e2e/support/hooks.ts', 'test/e2e/step_definitions/**/*.ts'],
   loader: ['ts-node/esm'],
   publishQuiet: true,
 };
@@ -23,61 +23,61 @@ module.exports = {
   // ── Default: run all scenarios except @wip ──────────────────────────────
   default: {
     ...common,
-    paths: ['tests/e2e/features/**/*.feature'],
+    paths: ['test/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
-      'html:tests/e2e/reports/cucumber-report.html',
-      'json:tests/e2e/reports/cucumber-report.json',
+      'html:test/e2e/reports/cucumber-report.html',
+      'json:test/e2e/reports/cucumber-report.json',
     ],
   },
 
   // ── Smoke: fast sanity check — @smoke tagged scenarios only ─────────────
   smoke: {
     ...common,
-    paths: ['tests/e2e/features/**/*.feature'],
+    paths: ['test/e2e/features/**/*.feature'],
     tags: '@smoke and not @wip',
     format: [
       'progress',
-      'html:tests/e2e/reports/smoke-report.html',
-      'json:tests/e2e/reports/smoke-report.json',
+      'html:test/e2e/reports/smoke-report.html',
+      'json:test/e2e/reports/smoke-report.json',
     ],
   },
 
   // ── Sanity: smoke + variants/state — @smoke or @sanity ─────────────────────
   sanity: {
     ...common,
-    paths: ['tests/e2e/features/**/*.feature'],
+    paths: ['test/e2e/features/**/*.feature'],
     tags: '(@smoke or @sanity) and not @wip',
     format: [
       'progress',
-      'html:tests/e2e/reports/sanity-report.html',
-      'json:tests/e2e/reports/sanity-report.json',
+      'html:test/e2e/reports/sanity-report.html',
+      'json:test/e2e/reports/sanity-report.json',
     ],
   },
 
   // ── Regression: complete regression — all non-wip scenarios ───────────────────
   regression: {
     ...common,
-    paths: ['tests/e2e/features/**/*.feature'],
+    paths: ['test/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
-      'html:tests/e2e/reports/regression-report.html',
-      'json:tests/e2e/reports/regression-report.json',
+      'html:test/e2e/reports/regression-report.html',
+      'json:test/e2e/reports/regression-report.json',
     ],
   },
 
   // ── CI: all non-wip with JUnit XML for GitHub Actions ───────────────────
   ci: {
     ...common,
-    paths: ['tests/e2e/features/**/*.feature'],
+    paths: ['test/e2e/features/**/*.feature'],
     tags: 'not @wip',
     format: [
       'progress',
-      'html:tests/e2e/reports/cucumber-report.html',
-      'json:tests/e2e/reports/cucumber-report.json',
-      'junit:tests/e2e/reports/junit-report.xml',
+      'html:test/e2e/reports/cucumber-report.html',
+      'json:test/e2e/reports/cucumber-report.json',
+      'junit:test/e2e/reports/junit-report.xml',
     ],
   },
 

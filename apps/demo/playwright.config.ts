@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   // Directorio donde están tus tests (ya está bien)
-  testDir: './tests/e2e',
+  testDir: './test/e2e',
   
   // Global timeout settings
   timeout: 45000, // 45 seconds per test (incluye hooks y teardown)
@@ -13,18 +13,18 @@ export default defineConfig({
   // Retry failed tests
   retries: process.env.CI ? 2 : 0,
   
-  // ✅ REPORTER: HTML dentro de tests/e2e/playwright-report
+  // ✅ REPORTER: HTML dentro de test/e2e/playwright-report
   reporter: [
-    ['html', { outputFolder: 'tests/e2e/playwright-report' }],
-    ['json', { outputFile: 'tests/e2e/test-results/results.json' }],
-    ['junit', { outputFile: 'tests/e2e/test-results/junit.xml' }],
+    ['html', { outputFolder: 'test/e2e/playwright-report' }],
+    ['json', { outputFile: 'test/e2e/test-results/results.json' }],
+    ['junit', { outputFile: 'test/e2e/test-results/junit.xml' }],
   ],
   
-  // ✅ OUTPUT: Traces, screenshots, videos en tests/e2e/test-results
-  outputDir: 'tests/e2e/test-results',
+  // ✅ OUTPUT: Traces, screenshots, videos en test/e2e/test-results
+  outputDir: 'test/e2e/test-results',
   
-  // ✅ SNAPSHOTS: Para testing visual en tests/e2e/snapshots
-  snapshotDir: 'tests/e2e/snapshots',
+  // ✅ SNAPSHOTS: Para testing visual en test/e2e/snapshots
+  snapshotDir: 'test/e2e/snapshots',
   
   // ... resto de tu configuración existente
   use: {

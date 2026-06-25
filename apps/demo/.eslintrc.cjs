@@ -30,7 +30,7 @@ module.exports = {
     'dist/',
     'dist-cucumber/',
     'node_modules/',
-    'tests/e2e/reports/',
-    'tests/e2e/test-results/',
+    'test/e2e/reports/',
+    'test/e2e/test-results/',
   ],
 };

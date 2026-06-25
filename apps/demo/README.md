@@ -64,7 +64,7 @@ apps/demo/
 ## Estructura de directorios (Testing E2E)
 
 ```text
-apps/demo/
+apps/demo/test/
 └── e2e/
 	├── pages/                   # Implementación del patrón Page Object
     │   └── ComponentNamePage.js # Abstracción de la página del componente demo (selectores y métodos)

@@ -15,7 +15,7 @@
     "test:e2e:headed": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false cucumber-js --config cucumber.cjs",
     "test:e2e:debug": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false SLOWMO=500 cucumber-js --config cucumber.cjs",
     "test:e2e:single": "cucumber-js --",
-    "lint:e2e": "eslint tests/e2e",
+    "lint:e2e": "eslint test/e2e",
     "typecheck:e2e": "tsc --noEmit --project tsconfig.cucumber.json && echo \"Typecheck passed\""
   },
   "dependencies": {
