@@ -58,7 +58,8 @@ apps/demo/playwright-report/
 apps/demo/test/e2e/reports/
 apps/demo/dist-cucumber/
 
-# Archivos de agentes/skills (¿deberían estar en el repo?)
-.cursor/
-.claude/
+# Archivos de agentes/skills 
+.cursor
+.claude
 .agents
+.continue
