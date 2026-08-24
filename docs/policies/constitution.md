@@ -156,6 +156,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 
 ### Restricciones de diseño
 
+- Respetar DESIGN.md
 - No CSS-in-JS con runtime en `packages/ui` (prohibido styled-components, emotion, etc.) — solo CSS plano + CSS Variables
 - No dependencias externas en runtime en `packages/ui` (excepción única: `focus-trap-react`)
 - No usar `any` en TypeScript — strict mode no negociable

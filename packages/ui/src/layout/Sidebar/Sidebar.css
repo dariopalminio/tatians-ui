@@ -9,7 +9,7 @@
 
 .ui-sidebar {
   /* Dimensions */
-  --sidebar-width: var(--ui-sidebar-width, 280px);
+  --sidebar-width: var(--ui-sidebar-width, 240px);
   --sidebar-mini-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
   --sidebar-collapsed-width: var(--ui-sidebar-icon-width, var(--ui-sidebar-mini-width, 64px));
 

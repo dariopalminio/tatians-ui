@@ -14,7 +14,9 @@
   --ui-sidebar-width-collapsed: 64px;
   --ui-sidebar-icon-width: var(--ui-sidebar-width-collapsed);
   --ui-sidebar-icon-expanded-width: var(--ui-sidebar-width);
-  
+  /* Public override alias consumed by AppLayout's `sidebarMiniWidth` prop */
+  --ui-sidebar-mini-width: var(--ui-sidebar-width-collapsed);
+
   /* Component Heights */
   --ui-topbar-height: 64px;
   --ui-footer-height: 48px;
@@ -22,17 +24,21 @@
   /* Z-Index Layering (prevents stacking conflicts)
    *
    * Stacking order (low → high):
-   *   content (0) < sidebar-inline (90) < topbar (100)
-   *   < backdrop (250) < floating-sidebar (300) < drawer (400)
+   *   content (0) < sidebar-inline (90) < topbar (100) < dropdown (200)
+   *   < backdrop (250) < floating-sidebar (300) < drawer (400) < tooltip (500)
    *
    * Backdrop must be above topbar so modal-like overlays darken the full page.
    * Floating sidebar must be above backdrop so sidebar content is reachable.
    * Mobile drawer must be above backdrop for same reason.
+   * Tooltip tops the stack: it is transient and non-interactive, so it must
+   * stay readable even when raised from inside a drawer or over the topbar.
    */
   --ui-z-index-sidebar: 90;
   --ui-z-index-topbar: 100;
+  --ui-z-index-dropdown: 200;
   --ui-z-index-backdrop: 250;
   --ui-z-index-drawer: 400;
+  --ui-z-index-tooltip: 500;
 
   /* Z-Index for Floating Sidebar (Feature 008) — must be > topbar and > backdrop */
   --ui-sidebar-floating-z: 300;

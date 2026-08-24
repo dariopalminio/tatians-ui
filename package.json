@@ -16,10 +16,9 @@
     "test:unit": "turbo run test",
     "test:component": "turbo run test --",
     "test:component:file": "vitest run",
-    "test:e2e:smoke": "cd apps/demo && npx playwright test --grep \"@smoke\" --project=chromium",
-    "test:e2e:core": "cd apps/demo && npx playwright test --grep \"@smoke|@sanity\"",
-    "test:e2e:full": "cd apps/demo && npx playwright test",
-    "test:e2e:file": "cd apps/demo && npx playwright test",
+    "test:e2e:smoke": "cd apps/demo && pnpm run test:e2e:smoke",
+    "test:e2e:sanity": "cd apps/demo && pnpm run test:e2e:sanity",
+    "test:e2e:regression": "cd apps/demo && pnpm run test:e2e:regression",
     "test:visual": "cd apps/storybook && pnpm run test:visual",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
     "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml"

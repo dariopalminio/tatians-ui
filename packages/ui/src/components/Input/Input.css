@@ -48,26 +48,26 @@
 .ui-input__field:-webkit-autofill,
 .ui-input__field:-webkit-autofill:hover,
 .ui-input__field:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px var(--ui-bg-surface-raised, #ffffff) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--ui-bg-surface-raised) inset;
   -webkit-text-fill-color: var(--ui-fg-default);
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* Size Variants (8px grid system)
+/* Size Variants (4-point grid: 2/3/4 × --ui-space-xs)
    ========================================================================== */
 .ui-input--sm {
   height: var(--ui-input-height-sm);
-  padding: 0 calc(var(--ui-spacing-unit) * 2);
+  padding: 0 calc(var(--ui-space-xs) * 2);
 }
 
 .ui-input--md {
   height: var(--ui-input-height-md);
-  padding: 0 calc(var(--ui-spacing-unit) * 3);
+  padding: 0 calc(var(--ui-space-xs) * 3);
 }
 
 .ui-input--lg {
   height: var(--ui-input-height-lg);
-  padding: 0 calc(var(--ui-spacing-unit) * 4);
+  padding: 0 calc(var(--ui-space-xs) * 4);
 }
 
 /* Variant: Outline (default)
@@ -75,8 +75,8 @@
    ========================================================================== */
 .ui-input--outline {
   border: 1px solid var(--ui-border-default);
-  border-radius: 0.5rem; /* 8px default, overridden by radius modifiers */
-  background: var(--ui-bg-surface-raised, #ffffff);
+  border-radius: var(--ui-radius-md); /* default, overridden by radius modifiers */
+  background: var(--ui-bg-surface-raised);
 }
 
 .ui-input--outline:hover:not(.ui-input--disabled) {
@@ -84,19 +84,19 @@
 }
 
 .ui-input--outline:focus-within {
-  border-color: var(--ui-border-focus, #3b82f6);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--ui-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-border-focus) 10%, transparent);
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
 
 .ui-input--outline.ui-input--invalid {
-  border-color: var(--ui-border-danger, #ef4444);
+  border-color: var(--ui-border-danger);
 }
 
 .ui-input--outline.ui-input--invalid:focus-within {
-  border-color: var(--ui-border-danger, #ef4444);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  border-color: var(--ui-border-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-border-danger) 10%, transparent);
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
@@ -108,7 +108,7 @@
   background: var(--ui-bg-muted);
   border: none;
   border-bottom: 2px solid var(--ui-border-default);
-  border-radius: 0.5rem 0.5rem 0 0;
+  border-radius: var(--ui-radius-md) var(--ui-radius-md) 0 0;
 }
 
 .ui-input--filled:hover:not(.ui-input--disabled) {
@@ -117,7 +117,7 @@
 
 .ui-input--filled:focus-within {
   border-bottom-color: var(--ui-border-focus);
-  background: var(--ui-bg-surface-raised, #ffffff);
+  background: var(--ui-bg-surface-raised);
 }
 
 .ui-input--filled.ui-input--invalid {
@@ -131,7 +131,7 @@
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--ui-border-default);
-  border-radius: 0;
+  border-radius: var(--ui-radius-none);
 }
 
 .ui-input--flushed:focus-within {
@@ -149,51 +149,51 @@
 .ui-input--unstyled {
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: var(--ui-radius-none);
 }
 
 /* Border Radius Modifiers
    Override default radius for outline variant
    ========================================================================== */
 .ui-input--radius-none {
-  border-radius: 0;
+  border-radius: var(--ui-radius-none);
 }
 
 .ui-input--radius-sm {
-  border-radius: 0.25rem; /* 4px */
+  border-radius: var(--ui-radius-sm);
 }
 
 .ui-input--radius-md {
-  border-radius: 0.5rem; /* 8px */
+  border-radius: var(--ui-radius-md);
 }
 
 .ui-input--radius-lg {
-  border-radius: 0.75rem; /* 12px */
+  border-radius: var(--ui-radius-lg);
 }
 
 .ui-input--radius-full {
-  border-radius: 9999px;
+  border-radius: var(--ui-radius-full);
 }
 
 /* Special case: filled variant with radius preserves top rounding */
 .ui-input--filled.ui-input--radius-none {
-  border-radius: 0;
+  border-radius: var(--ui-radius-none);
 }
 
 .ui-input--filled.ui-input--radius-sm {
-  border-radius: 0.25rem 0.25rem 0 0;
+  border-radius: var(--ui-radius-sm) var(--ui-radius-sm) 0 0;
 }
 
 .ui-input--filled.ui-input--radius-md {
-  border-radius: 0.5rem 0.5rem 0 0;
+  border-radius: var(--ui-radius-md) var(--ui-radius-md) 0 0;
 }
 
 .ui-input--filled.ui-input--radius-lg {
-  border-radius: 0.75rem 0.75rem 0 0;
+  border-radius: var(--ui-radius-lg) var(--ui-radius-lg) 0 0;
 }
 
 .ui-input--filled.ui-input--radius-full {
-  border-radius: 9999px 9999px 0 0;
+  border-radius: var(--ui-radius-full) var(--ui-radius-full) 0 0;
 }
 
 /* Icon Support
@@ -248,18 +248,18 @@
   font-size: 1.125rem;
   transition: color 0.2s ease;
   flex-shrink: 0;
-  border-radius: 0.25rem;
+  border-radius: var(--ui-radius-sm);
 }
 
 .ui-input__password-toggle:hover {
   color: var(--ui-fg-default);
-  background: var(--ui-bg-surface-hover, rgba(0, 0, 0, 0.05));
+  background: var(--ui-bg-surface-hover);
 }
 
 .ui-input__password-toggle:focus-visible {
-  outline: 2px solid var(--ui-border-focus, #3b82f6);
+  outline: 2px solid var(--ui-border-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-border-focus) 20%, transparent);
 }
 
 /* Loading Spinner

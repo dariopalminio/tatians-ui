@@ -24,6 +24,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **E2E — switch.feature `@feat029` (FEAT-029)**: 3 nuevos escenarios `@feat029 @sanity`: E2E-001 (thumbIcon visible + aria-hidden), E2E-002 (grupo horizontal con clase `ui-switch-group--horizontal`), E2E-003 (grupo vertical sin modificador `--horizontal`).
 
+- **DESIGN.md**: Nuevo documento en la raíz que registra el lenguaje de diseño de la librería (tokens semánticos, temas claro/oscuro, contratos de layout, elevación, formas y componentes) en el formato DESIGN.md, como contexto persistente para agentes de IA.
+
+### Fixed
+
+- **Input — padding de tamaño**: `.ui-input--sm/md/lg` calculaban su padding con `var(--ui-spacing-unit)`, una variable que no existía en ningún archivo de tokens; la declaración era inválida y el padding caía a `0`, de modo que el texto tocaba el borde. Ahora se calcula con `calc(var(--ui-space-xs) * 2|3|4)` → 8px / 12px / 16px.
+
+- **Input y Select — foco con color de marca**: los anillos y halos de foco estaban escritos como literales de Tailwind (`#3b82f6`, `rgba(59, 130, 246, 0.1)`, `#ef4444`, `rgba(239, 68, 68, 0.1)`), por lo que el foco se veía azul en lugar del violeta de la marca. Sustituidos por `var(--ui-border-focus)` / `var(--ui-border-danger)` y `color-mix(in srgb, …)`, conservando la opacidad original de cada halo.
+
+- **Select — tokens de color inexistentes**: `--ui-fg-danger`, `--ui-fg-success` y `--ui-fg-warning` no estaban definidos y se renderizaban sus fallbacks hardcodeados. Mapeados a `--ui-status-error`, `--ui-action-success` y `--ui-action-warning`. También se eliminaron fallbacks que contradecían el valor real del token (`var(--ui-space-md, 12px)` cuando el token vale 16px, entre otros).
+
+- **Tooltip — capa de apilamiento**: usaba `z-index: 50`, por debajo del sidebar (90) y del topbar (100), de modo que un tooltip lanzado desde el topbar quedaba tapado. Ahora usa el nuevo token `--ui-z-index-tooltip` (500). Su tipografía pasa a la escala del sistema (`--ui-font-size-xs`, `--ui-line-height-tight`) y su sombra a `--ui-shadow-sm` sin fallback fijo, recuperando la adaptación por tema.
+
+- **`--ui-sidebar-width` duplicado**: estaba definido en `tokens/spacing.css` (280px) y en `tokens/layout.css` (240px); ganaba 240px por orden de `@import`. Se elimina el duplicado de `spacing.css`, que queda como escala de 4-point grid pura, y `--ui-sidebar-mini-width` se traslada a `layout.css` derivándose de `--ui-sidebar-width-collapsed` (mantiene la prop pública `sidebarMiniWidth` de `AppLayout`).
+
+- **CLI — plantilla `input`**: arrastraba el mismo padding inválido y los mismos literales de color, de modo que `npx tatians-ui add input` copiaba el defecto al proyecto del consumidor.
+
+### Added (tokens)
+
+- `--ui-z-index-tooltip: 500` y `--ui-z-index-dropdown: 200` en `tokens/layout.css`, completando el contrato de apilamiento documentado: content 0 < sidebar 90 < topbar 100 < dropdown 200 < backdrop 250 < floating-sidebar 300 < drawer 400 < tooltip 500.
+
 ---
 
 ## [Unreleased] — 2026-04-15 — feat/radio-group-component

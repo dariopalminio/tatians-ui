@@ -94,12 +94,15 @@ components:
   input-sm:
     height: 32px
     rounded: "{rounded.md}"
+    padding: 8px
   input-md:
     height: 40px
     rounded: "{rounded.md}"
+    padding: 12px
   input-lg:
     height: 48px
     rounded: "{rounded.md}"
+    padding: 16px
   card:
     backgroundColor: "{colors.bg-surface-raised}"
     rounded: "{rounded.lg}"
@@ -176,7 +179,7 @@ Both families are OS font stacks with no webfont loading; do not introduce a web
 - Spacing follows a 4-point grid: the `spacing` scale is the only source for padding, margin, and gap. A value that does not exist on the scale is a signal the layout is wrong, not a reason to hardcode one.
 - The application shell is fixed-dimension, not fluid: sidebar 240px expanded and 64px collapsed, topbar 64px, footer 48px. Content sizes itself against those reserved dimensions.
 - Desktop begins at a 1024px min-width media query, and the same breakpoint is read in JavaScript through the sidebar hooks. Below it the sidebar becomes an overlay drawer instead of an inline column.
-- Stacking order is a fixed contract, not a per-component decision: content 0 < inline sidebar 90 < topbar 100 < backdrop 250 < floating sidebar 300 < drawer 400. The backdrop sits above the topbar so overlays darken the full page; floating sidebar and drawer sit above the backdrop so their content stays reachable.
+- Stacking order is a fixed contract, not a per-component decision: content 0 < inline sidebar 90 < topbar 100 < dropdown 200 < backdrop 250 < floating sidebar 300 < drawer 400 < tooltip 500. The backdrop sits above the topbar so overlays darken the full page; floating sidebar and drawer sit above the backdrop so their content stays reachable. The tooltip tops the stack because it is transient and non-interactive, so it must stay readable over the topbar and from inside a drawer. A layer that needs a z-index takes one of these tokens; never write a raw value.
 - Shell transitions run at 300ms `cubic-bezier(0.4, 0, 0.2, 1)`; the floating sidebar uses 200ms and its icon rail 220ms. Under `prefers-reduced-motion: reduce` the floating duration collapses to 0ms and component transitions are removed rather than shortened.
 
 ## Elevation & Depth

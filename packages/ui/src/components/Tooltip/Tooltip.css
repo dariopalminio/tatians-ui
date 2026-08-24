@@ -13,16 +13,16 @@
 
 .ui-tooltip__content {
   position: absolute;
-  z-index: 50;
+  z-index: var(--ui-z-index-tooltip);
   padding: var(--ui-space-xs) var(--ui-space-sm);
   background-color: var(--ui-fg-default);
   color: var(--ui-bg-surface);
   border-radius: var(--ui-radius-sm);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-size: var(--ui-font-size-xs);
+  line-height: var(--ui-line-height-tight);
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: var(--ui-shadow-sm, 0 1px 4px rgb(0 0 0 / 0.15));
+  box-shadow: var(--ui-shadow-sm);
 
   /* Default transition for open state */
   transition:
@@ -33,7 +33,7 @@
 /* ── Placement: top (default) ──────────────────── */
 
 .ui-tooltip__content--top {
-  bottom: calc(100% + var(--ui-tooltip-offset, 8px));
+  bottom: calc(100% + var(--ui-tooltip-offset, var(--ui-space-sm)));
   left: 50%;
   transform: translateX(-50%);
 }
@@ -47,7 +47,7 @@
 /* ── Placement: bottom ─────────────────────────── */
 
 .ui-tooltip__content--bottom {
-  top: calc(100% + var(--ui-tooltip-offset, 8px));
+  top: calc(100% + var(--ui-tooltip-offset, var(--ui-space-sm)));
   left: 50%;
   transform: translateX(-50%);
 }
@@ -61,7 +61,7 @@
 /* ── Placement: left ───────────────────────────── */
 
 .ui-tooltip__content--left {
-  right: calc(100% + var(--ui-tooltip-offset, 8px));
+  right: calc(100% + var(--ui-tooltip-offset, var(--ui-space-sm)));
   top: 50%;
   transform: translateY(-50%);
 }
@@ -75,7 +75,7 @@
 /* ── Placement: right ──────────────────────────── */
 
 .ui-tooltip__content--right {
-  left: calc(100% + var(--ui-tooltip-offset, 8px));
+  left: calc(100% + var(--ui-tooltip-offset, var(--ui-space-sm)));
   top: 50%;
   transform: translateY(-50%);
 }
