@@ -4,7 +4,7 @@ id: EPIC-002
 slug: EPIC-002-fundation
 title: "Especificación de Requisitos"
 date: 2026-04-19
-status: COMPLETED
+status: IN-PROGRESS
 substatus: DONE
 parent: PROJ-001-tatians-ui
 branch: epic/fundation
