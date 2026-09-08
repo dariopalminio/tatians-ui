@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-012
+slug: FEAT-012-ai-friendly-button
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 # Feature Specification: Botón AI-friendly
 
 **Feature Branch**: `feat/015-ai-friendly-button`

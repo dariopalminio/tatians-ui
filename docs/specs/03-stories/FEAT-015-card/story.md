@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-015
+slug: FEAT-015-card
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Card como contenedor de composición

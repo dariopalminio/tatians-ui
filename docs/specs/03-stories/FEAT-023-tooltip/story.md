@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-023
+slug: FEAT-023-tooltip
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ### Requirement: Compound component API
 El sistema SHALL exportar `Tooltip` como un compound component con los sub-componentes `Tooltip.Content`, `Tooltip.Trigger` y `Tooltip.Arrow` accesibles desde la misma importación.
 

@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-013
+slug: FEAT-013-menu
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Menu jerárquico con items anidados

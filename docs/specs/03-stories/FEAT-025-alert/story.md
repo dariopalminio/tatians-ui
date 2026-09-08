@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-025
+slug: FEAT-025-alert
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Alert declarativo con role semántico

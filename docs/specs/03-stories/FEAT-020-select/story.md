@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-020
+slug: FEAT-020-select
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Select con selección simple y múltiple

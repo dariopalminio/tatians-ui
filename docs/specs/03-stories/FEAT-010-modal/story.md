@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-010
+slug: FEAT-010-modal
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Modal con portal y control de apertura

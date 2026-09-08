@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-024
+slug: FEAT-024-topbar-sidebar-toggle
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Topbar muestra botón de toggle del Sidebar

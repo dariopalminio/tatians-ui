@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-002
+slug: FEAT-002-button
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Componente Button stateless

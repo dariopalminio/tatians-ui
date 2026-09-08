@@ -7,6 +7,7 @@ date: 2026-04-19
 status: COMPLETED
 substatus: DONE
 parent: PROJ-001-tatians-ui
+branch: epic/fundation
 related:
   - PROJ-001-tatians-ui
 ---

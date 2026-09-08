@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-017
+slug: FEAT-017-code
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Modo inline para fragmentos de código

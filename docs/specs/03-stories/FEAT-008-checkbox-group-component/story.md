@@ -1,3 +1,22 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-008
+slug: FEAT-008-checkbox-group-component
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
+---
+alwaysApply: false
+type: story
+id: FEAT-008
+slug: FEAT-008-checkbox-group-component
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
 # Feature Specification: Componente CheckboxGroup
 
 **title**: Checkbox Group Component  

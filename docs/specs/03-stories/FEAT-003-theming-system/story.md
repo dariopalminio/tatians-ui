@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-003
+slug: FEAT-003-theming-system
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: ThemeProvider como contexto global

@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-022
+slug: FEAT-022-radio-group
+status: COMPLETED
+substatus: DONE
+parent: EPIC-002-foundation
+---
+
 ## ADDED Requirements
 
 ### Requirement: Renderizado base del grupo

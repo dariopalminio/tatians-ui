@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-006
+slug: FEAT-006-layout-system
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: AppLayout como contenedor raíz

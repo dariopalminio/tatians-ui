@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-011
+slug: FEAT-011-design-tokens
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Sistema de tokens de dos niveles

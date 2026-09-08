@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-007
+slug: FEAT-007-checkbox
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Checkbox como componente controlado

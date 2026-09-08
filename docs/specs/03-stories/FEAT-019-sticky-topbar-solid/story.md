@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-019
+slug: FEAT-019-sticky-topbar-solid
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 # Feature Specification: Sticky Transparent-to-Solid Topbar
 
 **Feature Branch**: `feat/027-sticky-topbar-solid`  

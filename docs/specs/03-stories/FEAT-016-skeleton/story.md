@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-016
+slug: FEAT-016-skeleton
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Skeleton como placeholder de carga animado

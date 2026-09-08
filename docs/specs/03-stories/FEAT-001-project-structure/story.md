@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-001
+slug: FEAT-001-project-structure
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Monorepo Turborepo + pnpm

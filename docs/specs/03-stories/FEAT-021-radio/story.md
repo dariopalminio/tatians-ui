@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-021
+slug: FEAT-021-radio
+status: COMPLETED
+substatus: DONE
+parent: EPIC-002-foundation
+---
+
 ## ADDED Requirements
 
 ### Requirement: Renderizado base del componente

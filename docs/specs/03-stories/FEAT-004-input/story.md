@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-004
+slug: FEAT-004-input
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Input con forwardRef y tipos HTML

@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-014
+slug: FEAT-014-app-demo-landing-page
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 # Feature Specification: App Demo Landing Page
 
 **Feature Branch**: `feat/022-app-demo-landing-page`  

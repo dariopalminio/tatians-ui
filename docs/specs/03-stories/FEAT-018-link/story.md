@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-018
+slug: FEAT-018-link
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Link polimórfico con prop as

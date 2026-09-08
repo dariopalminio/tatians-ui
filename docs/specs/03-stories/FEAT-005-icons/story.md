@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-005
+slug: FEAT-005-icons
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Iconos como componentes SVG inline

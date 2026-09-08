@@ -1,3 +1,13 @@
+---
+alwaysApply: false
+type: story
+id: FEAT-009
+slug: FEAT-009-divider
+status: COMPLETED
+substatus: DONE
+parent: EPIC-001-mvp
+---
+
 ## ADDED Requirements
 
 ### Requirement: Divider semántico horizontal y vertical
