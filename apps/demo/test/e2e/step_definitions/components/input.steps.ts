@@ -226,7 +226,7 @@ Then('the required input field should have the {string} attribute', async functi
 // ── Accessibility ────────────────────────────────────────────────────────────
 
 Then('the input demo section should have no accessibility violations', async function (this: InputWorld) {
-  await this.page.waitForLoadState('networkidle');
+  await this.inputPage.waitForNetworkIdle();
   const results = await new AxeBuilder({ page: this.page })
     .include("[data-testid='input-demo-section']")
     .analyze();

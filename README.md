@@ -56,8 +56,8 @@ tatians-ui/
 │       └── tsup.config.ts     # Production build config
 ├── apps/
 │   ├── demo/                  # Example Vite + React app
-│   ├── storybook/             # Component documentation
-│   └── e2e/                   # E2E tests (Playwright)
+│   │   └── test/e2e/          # E2E tests (Cucumber BDD + Playwright)
+│   └── storybook/             # Component documentation
 ├── package.json               # Root workspace config
 ├── pnpm-workspace.yaml        # pnpm workspace
 ├── turbo.json                 # Turborepo pipeline
@@ -91,18 +91,18 @@ pnpm build
 # Unit tests
 pnpm test
 
-# E2E tests
-pnpm test:e2e
+# E2E (Cucumber BDD + Playwright) — requiere el demo servido en :5173 (pnpm dev)
+pnpm test:e2e              # todos los escenarios excepto @wip
+pnpm test:e2e:smoke        # camino feliz crítico
+pnpm test:e2e:sanity       # smoke + variantes y errores de validación
+pnpm test:e2e:regression   # regresión completa
 
-# E2E con Playwright y un spec específico (desde apps/demo)
+# Una sola feature (perfil single: los demás perfiles fijan paths)
 cd apps/demo
-npx playwright test e2e/specs/components/input.spec.ts --project=chromium
+pnpm test:e2e:single test/e2e/features/components/input.feature
 
-# E2E filtrando por tag (PowerShell: usar comillas)
-npx playwright test --project=firefox --grep "@sidebar"
-# o
-npx playwright test e2e/specs/components/input.spec.ts --project=firefox --workers=1
-
+# Filtrando por tag (PowerShell: usar comillas)
+pnpm test:e2e -- --tags "@sidebar-push-open"
 ```
 ### Storybook
 ```bash
@@ -268,7 +268,7 @@ Component playground and documentation with Storybook 7.
 ## 🧪 Estrategia de pruebas
 
 - **Unit Tests**: Vitest + React Testing Library (components/utils)
-- **E2E Tests**: Cypress (demo app interactions)
+- **E2E Tests**: Cucumber BDD + Playwright (demo app interactions, `apps/demo/test/e2e/`)
 - **Accessibility**: Built-in a11y addon in Storybook
 
 ## 🎨 Sistema de Diseño (Design System)

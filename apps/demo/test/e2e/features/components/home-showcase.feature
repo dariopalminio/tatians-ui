@@ -4,7 +4,7 @@ Feature: Home Showcase Section
   I want the components showcase section to display representative UI components
   So that I can get a visual preview of the library's capabilities
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Showcase section renders with representative components
     Given I navigate to the Home page
     Then the components section should be visible

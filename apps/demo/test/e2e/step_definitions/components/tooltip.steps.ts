@@ -1,69 +1,56 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PlaywrightWorld } from '../../support/world';
+import { DemoPage } from '../../pages/DemoPage';
+import { TooltipPage } from '../../pages/TooltipPage';
 
-Given('I navigate to the Tooltip demo page', async function (this: PlaywrightWorld) {
-  await this.page.goto('/tooltip');
-  await this.page.waitForSelector('.ui-tooltip', { timeout: 5000 });
+type TooltipWorld = PlaywrightWorld & { tooltipPage: TooltipPage };
+
+Given('I navigate to the Tooltip demo page', async function (this: TooltipWorld) {
+  this.tooltipPage = new TooltipPage(this.page);
+  await this.tooltipPage.goto();
 });
 
-Then('the heading matching {string} should be visible', async function (this: PlaywrightWorld, text: string) {
-  await expect(this.page.getByRole('heading', { name: new RegExp(text, 'i') })).toBeVisible();
+Then('the heading matching {string} should be visible', async function (this: TooltipWorld, text: string) {
+  await expect(new DemoPage(this.page).headingMatching(text)).toBeVisible();
 });
 
-When('I hover over the first tooltip trigger', async function (this: PlaywrightWorld) {
-  const firstTrigger = this.page.locator('.ui-tooltip').first();
-  await firstTrigger.hover();
+When('I hover over the first tooltip trigger', async function (this: TooltipWorld) {
+  await this.tooltipPage.hoverFirstTrigger();
 });
 
-Then('the first tooltip should be visible', async function (this: PlaywrightWorld) {
-  await expect(this.page.getByRole('tooltip').first()).toBeVisible({ timeout: 2000 });
+Then('the first tooltip should be visible', async function (this: TooltipWorld) {
+  await expect(this.tooltipPage.firstTooltip).toBeVisible({ timeout: 2000 });
 });
 
-Then('the first tooltip should not be visible', async function (this: PlaywrightWorld) {
-  await expect(this.page.getByRole('tooltip').first()).not.toBeVisible({ timeout: 2000 });
+Then('the first tooltip should not be visible', async function (this: TooltipWorld) {
+  await expect(this.tooltipPage.firstTooltip).not.toBeVisible({ timeout: 2000 });
 });
 
-When('I move the mouse away from the trigger', async function (this: PlaywrightWorld) {
-  await this.page.mouse.move(0, 0);
+When('I move the mouse away from the trigger', async function (this: TooltipWorld) {
+  await this.tooltipPage.moveMouseAway();
 });
 
-Then('the first tooltip should have the CSS class {string}', async function (this: PlaywrightWorld, cssClass: string) {
-  await expect(this.page.getByRole('tooltip').first()).toHaveClass(new RegExp(cssClass));
+Then('the first tooltip should have the CSS class {string}', async function (this: TooltipWorld, cssClass: string) {
+  await expect(this.tooltipPage.firstTooltip).toHaveClass(new RegExp(cssClass));
 });
 
-Then('a tooltip content element with testId ending in {string} should be visible', async function (this: PlaywrightWorld, suffix: string) {
-  const content = this.page.locator(`[data-testid$='${suffix}']`).first();
-  await expect(content).toBeVisible({ timeout: 2000 });
+Then('a tooltip content element with testId ending in {string} should be visible', async function (this: TooltipWorld, suffix: string) {
+  await expect(this.tooltipPage.contentByTestIdSuffix(suffix)).toBeVisible({ timeout: 2000 });
 });
 
-When('I hover over the trigger in the disabled section', async function (this: PlaywrightWorld) {
-  const disabledSection = this.page.getByText('Disabled').last();
-  await disabledSection.scrollIntoViewIfNeeded();
-
-  const disabledWrapper = this.page
-    .locator('section')
-    .filter({ hasText: 'Disabled' })
-    .locator('.ui-tooltip')
-    .first();
-
-  if (await disabledWrapper.isVisible()) {
-    await disabledWrapper.hover();
-    await this.page.waitForTimeout(300);
-  }
+When('I hover over the trigger in the disabled section', async function (this: TooltipWorld) {
+  await this.tooltipPage.hoverDisabledTrigger();
 });
 
-Then('no tooltip should be visible', async function (this: PlaywrightWorld) {
-  const tooltips = this.page.getByRole('tooltip');
-  await expect(tooltips).toHaveCount(0);
+Then('no tooltip should be visible', async function (this: TooltipWorld) {
+  await expect(this.tooltipPage.tooltips).toHaveCount(0);
 });
 
-Then('the first tooltip should have attribute {string} with value {string}', async function (this: PlaywrightWorld, attr: string, value: string) {
-  await expect(this.page.getByRole('tooltip').first()).toHaveAttribute(attr, value);
+Then('the first tooltip should have attribute {string} with value {string}', async function (this: TooltipWorld, attr: string, value: string) {
+  await expect(this.tooltipPage.firstTooltip).toHaveAttribute(attr, value);
 });
 
-Then('the first tooltip should have a non-empty id attribute', async function (this: PlaywrightWorld) {
-  const tooltip = this.page.getByRole('tooltip').first();
-  const id = await tooltip.getAttribute('id');
-  expect(id).toBeTruthy();
+Then('the first tooltip should have a non-empty id attribute', async function (this: TooltipWorld) {
+  expect(await this.tooltipPage.tooltipId()).toBeTruthy();
 });

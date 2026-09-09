@@ -64,4 +64,9 @@ export class InputPage {
     await gotoWithRetry(this.page, "/input");
     await this.outlineInput.waitFor({ state: "visible", timeout: 5000 });
   }
+
+  /** Let the page settle before running the accessibility audit */
+  async waitForNetworkIdle() {
+    await this.page.waitForLoadState("networkidle");
+  }
 }

@@ -172,7 +172,7 @@ Given('que el usuario navega a la demo del Switch', async function (this: Switch
 });
 
 When('el componente switch-demo-thumb-icon-switch se renderiza', async function (this: SwitchWorld) {
-  await expect(this.switchPage.thumbIconSwitch).toBeVisible();
+  await this.switchPage.thumbIconSwitch.waitFor({ state: 'visible' });
 });
 
 Then('el thumb del switch contiene un elemento span.ui-switch__thumb-icon visible', async function (this: SwitchWorld) {
@@ -184,7 +184,7 @@ Then('ese elemento tiene aria-hidden="true"', async function (this: SwitchWorld)
 });
 
 When('el grupo switch-demo-group-horizontal se renderiza', async function (this: SwitchWorld) {
-  await expect(this.switchPage.groupHorizontal).toBeVisible();
+  await this.switchPage.groupHorizontal.waitFor({ state: 'visible' });
   this.activeGroup = this.switchPage.groupHorizontal;
 });
 
@@ -204,7 +204,7 @@ Then('el grupo contiene dos o mas switches visibles', async function (this: Swit
 });
 
 When('el grupo switch-demo-group-vertical se renderiza', async function (this: SwitchWorld) {
-  await expect(this.switchPage.groupVertical).toBeVisible();
+  await this.switchPage.groupVertical.waitFor({ state: 'visible' });
   this.activeGroup = this.switchPage.groupVertical;
 });
 

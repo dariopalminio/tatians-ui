@@ -4,7 +4,7 @@ Feature: Home AI Section
   I want the AI section to render static mock blocks without making real AI API calls
   So that I can see the AI-friendly design without incurring external dependencies
 
-  @regression @happy
+  @smoke @happy
   Scenario: AI section renders static mock blocks with no real AI API calls
     Given I navigate to the Home page tracking AI requests
     Then the AI section should be visible

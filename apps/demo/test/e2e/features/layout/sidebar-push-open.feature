@@ -5,14 +5,11 @@ Feature: Sidebar Push Mode - Opening
   So that I can trust the push sidebar behavior works as expected
 
   Background:
-    Given I set the viewport to 1280 by 900
-    And I navigate to the Layout demo page
-    And I select the layout mode "push"
-    And I ensure the push sidebar is closed
+    Given I navigate to the Layout demo page in push mode with the sidebar closed
 
   # ── Basic open ───────────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Opening push sidebar via topbar shows open state and close button
     When I open the sidebar via the topbar button
     Then the layout should have CSS class "ui-app-layout--sidebar-open"

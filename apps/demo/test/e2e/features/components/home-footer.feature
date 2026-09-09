@@ -4,7 +4,7 @@ Feature: Home Footer Section
   I want the footer to render with all main groups, logo, and links
   So that I can navigate to product, community, and legal information
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Footer renders with logo, section headings, and GitHub link
     Given I navigate to the Home page
     Then the main footer should be visible

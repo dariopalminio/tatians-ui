@@ -2,6 +2,7 @@ import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../support/world';
+import { DemoPage } from '../../pages/DemoPage';
 import { RadioGroupPage } from '../../pages/RadioGroupPage';
 
 type RadioGroupWorld = PlaywrightWorld & { radioGroupPage: RadioGroupPage };
@@ -39,8 +40,9 @@ Then('the monthly radio option should not be checked', async function (this: Rad
   await expect(this.radioGroupPage.getRadioInput(this.radioGroupPage.monthlyOption)).not.toBeChecked();
 });
 
+// Generic text assertion, shared with the select feature
 Then('the text {string} should be visible', async function (this: PlaywrightWorld, text: string) {
-  await expect(this.page.getByText(text)).toBeVisible();
+  await expect(new DemoPage(this.page).textContent(text)).toBeVisible();
 });
 
 Then('the vertical radio group should be visible', async function (this: RadioGroupWorld) {

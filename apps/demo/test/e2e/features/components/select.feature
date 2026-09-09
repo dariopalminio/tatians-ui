@@ -96,12 +96,12 @@ Feature: Select Component
 
   # ── Controlled open state ────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: External button opens the dropdown in controlled mode
     When I click the external open toggle
     Then the controlled-open listbox should be visible
 
-  @regression @regression
+  @regression
   Scenario: External button closes the dropdown in controlled mode
     When I click the external open toggle
     Then the controlled-open listbox should be visible
@@ -140,7 +140,7 @@ Feature: Select Component
 
   # ── Navigation ────────────────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Select page is reachable from sidebar
     Given I navigate to the Home page
     When I open the sidebar if collapsed

@@ -9,7 +9,7 @@ Feature: Icon Button Components Integration
 
   # ── Button isIconOnly - keyboard accessibility ───────────────────────────────
 
-  @sanity @a11y
+  @smoke @a11y
   Scenario: Icon-only button is keyboard accessible via Enter and Space keys
     Then the icon-only button should be visible
     When I focus the icon-only button

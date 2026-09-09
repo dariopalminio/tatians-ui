@@ -29,18 +29,37 @@ cd apps/demo
 pnpm build
 ```
 
-## E2E (Playwright)
+## E2E (Cucumber BDD + Playwright)
+
+El runner es `cucumber-js`, configurado en [cucumber.cjs](./cucumber.cjs). Los hooks levantan su
+propio Chromium pero **no sirven la app**: hace falta el demo corriendo en `http://localhost:5173`
+(`pnpm dev`), o exportar `BASE_URL`.
 
 ```bash
 cd apps/demo
-pnpm test:e2e
+pnpm test:e2e              # todos los escenarios excepto @wip
+pnpm test:e2e:smoke        # camino feliz crítico
+pnpm test:e2e:sanity       # smoke + variantes y errores de validación
+pnpm test:e2e:regression   # regresión completa
+pnpm test:e2e:headed       # con navegador visible
 ```
 
-Para ejecutar un spec específico:
+Para ejecutar una feature concreta hay que usar el perfil `single`: los demás perfiles fijan
+`paths` y un argumento posicional **no** lo sobreescribe.
 
 ```bash
 cd apps/demo
-npx playwright test e2e/specs/components/button.spec.ts
+pnpm test:e2e:single test/e2e/features/components/button.feature
+
+# Filtrar por tag sí funciona en cualquier perfil
+pnpm test:e2e -- --tags "@button and @smoke"
+```
+
+Calidad de la suite (mismas comprobaciones que ejecuta CI):
+
+```bash
+pnpm lint:e2e              # incluye las reglas bdd-* del guardrail
+pnpm typecheck:e2e
 ```
 
 ## Estructura de directorios (Código principal)
@@ -64,14 +83,19 @@ apps/demo/
 ## Estructura de directorios (Testing E2E)
 
 ```text
-apps/demo/test/
-└── e2e/
-	├── pages/                   # Implementación del patrón Page Object
-    │   └── ComponentNamePage.js # Abstracción de la página del componente demo (selectores y métodos)
-	├── specs/
-	│   ├── components/          # Specs E2E de componentes
-	│   └── layout/              # Specs E2E del sistema de layout
-	└── utils/                   # Utilidades compartidas (navegación, helpers)
+apps/demo/
+├── cucumber.cjs                 # Perfiles: default, smoke, sanity, regression, ci, single
+└── test/e2e/
+	├── features/
+	│   ├── components/          # Escenarios Gherkin de componentes
+	│   └── layout/              # Escenarios Gherkin del sistema de layout
+	├── step_definitions/        # Espeja la estructura de carpetas de features/
+	│   ├── components/          # ComponentName.steps.ts
+	│   └── layout/
+	├── pages/                   # Patrón Page Object
+	│   └── ComponentNamePage.ts # Locators y acciones de negocio (sin expect)
+	├── support/                 # world.ts (World de cucumber) y hooks.ts
+	└── utils/                   # config.ts (baseUrl, timeouts), navigation.ts, *-helpers.ts
 ```
 
 

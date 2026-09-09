@@ -55,7 +55,7 @@ Feature: Checkbox Component
 
   # ── Line-through style ──────────────────────────────────────────────────────
 
-  @regression @regression @ui
+  @regression @ui
   Scenario: Line-through style is applied when checked
     When I ensure line-through mode is enabled
     And I click the interactive checkbox

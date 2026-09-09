@@ -49,8 +49,8 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Structure & naming
 
-- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,test-data,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/demo/`) in a monorepo — glob (error)
-- [ ] `step_definitions/` mirrors the folder structure of `features/` — glob (error)
+- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/demo/`) in a monorepo. `test-data/` is required only once the suite uses fixtures — glob (error)
+- [ ] `step_definitions/` mirrors the **folder** structure of `features/` (`features/layout/` ↔ `step_definitions/layout/`). Within a folder, several features may share one step file when they drive the same surface and define no step of their own; each such feature must carry a header comment pointing at the file that owns its steps — glob (error)
 - [ ] Feature and step files are kebab-case: `<feature>.feature`, `<feature>.steps.ts` — glob (error)
 - [ ] Page Object file and class names match exactly and are PascalCase with a `Page` suffix: `LoginPage.ts` → `class LoginPage` — glob (warn)
 - [ ] Helper modules follow `<domain>-helpers.ts` / `<entity>-builder.ts` and use named exports — glob (warn)
@@ -67,7 +67,7 @@ greppable in the ESLint output. The full config is in *How to run the validation
 - [ ] `Scenario Outline` is used only for genuine variations of one behaviour, never to group unrelated cases.
 - [ ] Test data comes from factories or named entities, never from hardcoded database IDs.
 - [ ] Coverage includes the unhappy path (validation errors, API failures), not only the happy path.
-- [ ] Locators follow the priority `getByRole` > `getByLabel` / `getByPlaceholder` > `getByTestId` > `getByText` > CSS/XPath, with CSS/XPath as a last resort.
+- [ ] Locators follow the priority `getByRole` > `getByLabel` / `getByPlaceholder` > `getByTestId` > `getByText` > CSS/XPath, with CSS/XPath as a last resort. **Project exception:** where the project's constitution declares `data-testid` a public API and a stable contract for QA and E2E (see `docs/policies/constitution.md`, Principio Inamovible 5), `getByTestId` ranks alongside `getByRole` rather than below it. `getByRole` / `getByLabel` still win for elements that already expose an accessible role or label — buttons, links, headings, form fields — and `getByTestId` covers everything non-semantic. CSS/XPath remains the last resort in both readings.
 - [ ] `nth()`, `first()` and `last()` appear only where the position is semantically meaningful, with the reason stated in a comment.
 - [ ] The assigned run-level tag matches the real scope of the scenario: `@smoke` for the critical happy path, `@sanity` for variants and validation errors, `@regression` for edge cases, accessibility and integrations.
 - [ ] Page Objects expose business actions (`login()`, `checkout()`), not one-to-one wrappers over locators.
@@ -131,8 +131,10 @@ After(async function (this: PlaywrightWorld, scenario) {
 
 ## How to run the validation
 
-Run these from the package that owns the E2E suite (in a monorepo, `cd` into it first — the
-repository root only forwards the scripts it re-exports).
+Run these from the package that owns the E2E suite, or from the repository root when it re-exports
+the scripts (in this repo the root forwards `test:e2e`, `test:e2e:smoke`, `test:e2e:sanity` and
+`test:e2e:regression`). The suite needs the app served at the base URL from `utils/config.ts`;
+cucumber does not start it.
 
 ```bash
 # e2e
@@ -145,13 +147,22 @@ pnpm test:e2e:sanity
 pnpm test:e2e:regression
 ```
 
+Each package owning an E2E suite must expose a `lint` script running ESLint over `test/e2e`, so the
+`bdd-*` rules run in CI. A monorepo task runner silently skips packages that define no `lint`, which
+makes a green lint job meaningless.
+
 On ESLint 9+ the same blocks go into `eslint.config.mjs` as two flat-config entries, replacing each
 `overrides` item's `files` + `rules` with a top-level object of the same shape.
 
-`bdd-prefer-page-object-in-then` and `bdd-no-hardcoded-credentials` are the same mechanism at
-`warn` severity; add them with the selectors
-`CallExpression[callee.name='Then'] MemberExpression[object.object.type='ThisExpression'][object.property.name='page']`
-and a project-specific credential pattern.
+`bdd-no-hardcoded-credentials` is the same mechanism at `warn` severity, with a project-specific
+credential pattern.
+
+**`bdd-prefer-page-object-in-then` cannot be automated alongside the error-severity rules.**
+`no-restricted-syntax` accepts a single severity per file, and the `Given`/`When` selectors need
+`error`, so its `Then` selector
+(`CallExpression[callee.name='Then'] MemberExpression[object.object.type='ThisExpression'][object.property.name='page']`)
+would have to share that severity — which would wrongly block the assertion locators the rule
+explicitly permits. Treat it as a semantic review rule, or implement it as a custom ESLint rule.
 
 Note that `bdd-no-page-in-given-when` deliberately allows `new LoginPage(this.page)` and
 `expect(this.page)` — it only forbids driving the page directly from a step.

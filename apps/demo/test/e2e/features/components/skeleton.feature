@@ -9,7 +9,7 @@ Feature: Skeleton Component
 
   # ── Demo page render ─────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Skeleton demo page renders
     Then the page heading "Skeleton" at level 1 should be visible
 
@@ -46,7 +46,7 @@ Feature: Skeleton Component
 
   # ── Multiple independent instances ───────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Multiple skeleton instances operate independently
     Then the skeleton "sk-multi-1" should have attribute "data-loaded" with value "false"
     And the skeleton "sk-multi-2" should have attribute "data-loaded" with value "false"
@@ -62,12 +62,12 @@ Feature: Skeleton Component
 
   # ── Hero section integration ─────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Hero section uses Skeleton from library
     Given I navigate to the Home page
     Then at least one skeleton element with data-loaded attribute should be visible
 
-  @regression @regression
+  @regression
   Scenario: Hero skeleton auto-reveals content after delay
     Given I navigate to the Home page
     When I wait 2500 milliseconds

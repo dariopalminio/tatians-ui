@@ -1,3 +1,5 @@
+# Steps: layout/layout-modes.steps.ts (librería de steps compartida del dominio layout).
+# Esta feature no define ningún step propio.
 @sidebar-none-mode
 Feature: Sidebar None Mode
   As a developer using the UI library
@@ -10,7 +12,7 @@ Feature: Sidebar None Mode
 
   # ── Sidebar removal ──────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Sidebar is not attached to the DOM in none mode
     Then the left sidebar should not be attached to the DOM
     And the sidebar open button should not be visible

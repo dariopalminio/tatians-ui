@@ -9,7 +9,7 @@ Feature: Tooltip Component
 
   # ── Page render ───────────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Tooltip page renders without errors
     Then the heading matching "tooltip component" should be visible
 
@@ -44,7 +44,7 @@ Feature: Tooltip Component
 
   # ── isDisabled ───────────────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Disabled tooltip does not appear on hover
     When I hover over the trigger in the disabled section
     Then no tooltip should be visible

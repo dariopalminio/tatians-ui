@@ -85,6 +85,7 @@ module.exports = {
     ...common,
     paths: [],                         // vacío para no interferir
     // sin paths fijos, se usará el argumento de CLI
+    tags: 'not @wip',
     format: ['progress'],             // opcional, puedes personalizar
   },
 

@@ -57,4 +57,24 @@ export class ModalPage {
   getPlacementModal(placement: string): Locator {
     return this.page.getByTestId(`modal-demo-placement-${placement}`);
   }
+
+  async pressEscape() {
+    await this.page.keyboard.press("Escape");
+  }
+
+  /** Walk the focus trap by pressing Tab a number of times */
+  async pressTabTimes(times: number) {
+    for (let i = 0; i < times; i++) {
+      await this.page.keyboard.press("Tab");
+    }
+  }
+
+  /** Whether the focused element is still inside the basic modal (focus-trap check) */
+  async isFocusInsideBasicModal(): Promise<boolean> {
+    return this.page.evaluate(() => {
+      const activeEl = document.activeElement;
+      const modal = document.querySelector('[data-testid="modal-demo-basic"]');
+      return modal?.contains(activeEl) ?? false;
+    });
+  }
 }

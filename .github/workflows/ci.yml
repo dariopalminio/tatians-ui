@@ -21,6 +21,7 @@ jobs:
 
       - run: pnpm install
       - run: pnpm lint
+      - run: pnpm --filter demo-tatians-react-ui-lib typecheck:e2e
 
   test:
     runs-on: ubuntu-latest
@@ -51,3 +52,42 @@ jobs:
 
       - run: pnpm install
       - run: pnpm build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: pnpm
+
+      - run: pnpm install
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # El demo se sirve compilado: en build el alias apunta al dist de packages/ui
+      - run: pnpm build
+
+      - name: Serve demo on :5173
+        run: pnpm --filter demo-tatians-react-ui-lib preview --port 5173 --strictPort &
+
+      - name: Wait for demo server
+        run: timeout 60 sh -c 'until curl -sf http://localhost:5173 >/dev/null; do sleep 1; done'
+
+      # cucumber lanza su propio Chromium, pero no sirve la app (utils/config.ts -> :5173)
+      - name: E2E smoke
+        if: github.event_name == 'pull_request'
+        run: pnpm test:e2e:smoke
+
+      - name: E2E regression
+        if: github.event_name == 'push'
+        run: pnpm test:e2e:regression
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cucumber-report
+          path: apps/demo/test/e2e/reports/

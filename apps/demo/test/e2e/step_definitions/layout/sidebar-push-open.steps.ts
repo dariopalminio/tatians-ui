@@ -1,39 +1,36 @@
-import { When, Then } from '@cucumber/cucumber';
+import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { PlaywrightWorld } from '../../support/world';
+import { LayoutWorld, layoutPage } from '../../utils/layout-helpers';
 
-type PushWorld = PlaywrightWorld & {
+type PushWorld = LayoutWorld & {
   scrollBefore?: number;
   classBefore?: string | null;
   xBefore?: number;
 };
 
-async function getEffectiveScroll(page: import('@playwright/test').Page): Promise<number> {
-  const [windowScroll, contentScroll, scrollAreaScroll] = await Promise.all([
-    page.evaluate(() => window.scrollY),
-    page.getByTestId('main-content').evaluate((node) => (node as HTMLElement).scrollTop),
-    page.evaluate(() => {
-      const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
-      return el ? el.scrollTop : 0;
-    }),
-  ]);
-  return Math.max(windowScroll, contentScroll, scrollAreaScroll);
-}
+// ---------------------------------------------------------------------------
+// Navigation — single precondition step, mirroring the icon-mode feature
+// ---------------------------------------------------------------------------
+
+Given('I navigate to the Layout demo page in push mode with the sidebar closed', async function (this: PushWorld) {
+  const layout = layoutPage(this);
+  await layout.gotoInMode('push');
+  await layout.ensurePushSidebarClosed();
+});
 
 // ---------------------------------------------------------------------------
 // Content position tracking
 // ---------------------------------------------------------------------------
 
-When('I configure the sidebar width to {int} pixels', async function (this: PlaywrightWorld, width: number) {
-  await this.page.getByTestId('demo-layout').evaluate((node, w) => {
-    (node as HTMLElement).style.setProperty('--ui-sidebar-width', `${w}px`);
-  }, width);
+When('I configure the sidebar width to {int} pixels', async function (this: PushWorld, width: number) {
+  await layoutPage(this).setSidebarWidth(width);
 });
 
-Then('the left sidebar width should reach at least {int} pixels', async function (this: PlaywrightWorld, minWidth: number) {
+Then('the left sidebar width should reach at least {int} pixels', async function (this: PushWorld, minWidth: number) {
+  const layout = layoutPage(this);
   await expect
     .poll(async () => {
-      const box = await this.page.getByTestId('main-left-sidebar').boundingBox();
+      const box = await layout.sidebarBoundingBox();
       return box?.width ?? 0;
     }, { timeout: 5000, intervals: [100, 150, 200] })
     .toBeGreaterThanOrEqual(minWidth);
@@ -43,38 +40,20 @@ Then('the left sidebar width should reach at least {int} pixels', async function
 // Scroll preservation
 // ---------------------------------------------------------------------------
 
-When('I add content and scroll the main content area down', async function (this: PlaywrightWorld) {
-  const content = this.page.getByTestId('main-content');
-  await content.evaluate((node) => {
-    const element = node as HTMLElement;
-    const spacer = document.createElement('div');
-    spacer.setAttribute('data-testid', 'push-scroll-spacer');
-    spacer.style.height = '2800px';
-    spacer.textContent = 'scroll spacer';
-    element.appendChild(spacer);
-  });
-  await this.page.evaluate(() => window.scrollTo({ top: 420, behavior: 'auto' }));
-  await this.page.getByTestId('main-content').evaluate((node) => {
-    (node as HTMLElement).scrollTo({ top: 420, behavior: 'auto' });
-  });
-  await this.page.evaluate(() => {
-    const el = document.querySelector<HTMLElement>('[data-testid="main-scroll-area"]');
-    if (el) el.scrollTop = 420;
-  });
+When('I add content and scroll the main content area down', async function (this: PushWorld) {
+  const layout = layoutPage(this);
+  await layout.appendScrollSpacer();
+  await layout.scrollAllContainersTo(420);
 });
 
 When('I record the current scroll position', async function (this: PushWorld) {
-  await expect
-    .poll(async () => getEffectiveScroll(this.page), {
-      timeout: 3000,
-      intervals: [100, 150, 200],
-    })
-    .toBeGreaterThan(300);
-  this.scrollBefore = await getEffectiveScroll(this.page);
+  const layout = layoutPage(this);
+  await layout.waitForScrollBeyond(300);
+  this.scrollBefore = await layout.effectiveScroll();
 });
 
 Then('the scroll position should not have changed significantly', async function (this: PushWorld) {
-  const scrollAfter = await getEffectiveScroll(this.page);
+  const scrollAfter = await layoutPage(this).effectiveScroll();
   expect(scrollAfter).toBeGreaterThan(300);
   expect(Math.abs(scrollAfter - (this.scrollBefore ?? 0))).toBeLessThanOrEqual(40);
 });
@@ -84,22 +63,23 @@ Then('the scroll position should not have changed significantly', async function
 // ---------------------------------------------------------------------------
 
 When('I record the layout class and content position', async function (this: PushWorld) {
-  await this.page.waitForTimeout(250);
-  this.classBefore = await this.page.getByTestId('demo-layout').getAttribute('class');
-  const box = await this.page.getByTestId('main-content').boundingBox();
+  const layout = layoutPage(this);
+  await layout.settle();
+  this.classBefore = await layout.layoutClass();
+  const box = await layout.contentBoundingBox();
   this.xBefore = box?.x ?? 0;
 });
 
-When('I click the demo open sidebar button', async function (this: PlaywrightWorld) {
-  await this.page.getByTestId('demo-btn-open-sidebar').click();
-  await this.page.waitForTimeout(250);
+When('I click the demo open sidebar button', async function (this: PushWorld) {
+  await layoutPage(this).clickDemoOpenSidebarButton();
 });
 
 Then('the layout class and content position should be unchanged', async function (this: PushWorld) {
-  const classAfter = await this.page.getByTestId('demo-layout').getAttribute('class');
-  const box = await this.page.getByTestId('main-content').boundingBox();
+  const layout = layoutPage(this);
+  const classAfter = await layout.layoutClass();
+  const box = await layout.contentBoundingBox();
   const xAfter = box?.x ?? 0;
   expect(classAfter).toBe(this.classBefore);
   expect(xAfter).toBeCloseTo(this.xBefore ?? 0, 0);
-  await expect(this.page.getByTestId('demo-layout')).toHaveClass(/ui-app-layout--sidebar-open/);
+  await expect(layout.layout).toHaveClass(/ui-app-layout--sidebar-open/);
 });

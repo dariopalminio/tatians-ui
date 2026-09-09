@@ -81,4 +81,14 @@ export class IconsPage {
     await gotoWithRetry(this.page, "/icons");
     await this.iconLibraryGrid.waitFor({ state: "visible", timeout: 5000 });
   }
+
+  /** Send a key to the focused element */
+  async pressKey(key: string) {
+    await this.page.keyboard.press(key);
+  }
+
+  /** Let the click handler registered in the previous step run before reading its counter */
+  async settle(ms: number) {
+    await this.page.waitForTimeout(ms);
+  }
 }

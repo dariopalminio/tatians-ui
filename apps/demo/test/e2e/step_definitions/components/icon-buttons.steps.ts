@@ -33,16 +33,16 @@ Then('the icon-only button should be activatable via Enter key', async function 
       el.setAttribute('data-click-count', String(Number(el.getAttribute('data-click-count') || 0) + 1));
     });
   });
-  await this.page.keyboard.press('Enter');
-  await this.page.waitForTimeout(100);
+  await this.iconsPage.pressKey('Enter');
+  await this.iconsPage.settle(100);
   const clickCount = await this.iconsPage.iconOnlyButton.getAttribute('data-click-count');
   expect(Number(clickCount)).toBeGreaterThan(0);
 });
 
 Then('the icon-only button should be activatable via Space key', async function (this: IconButtonsWorld) {
   const countBefore = Number(await this.iconsPage.iconOnlyButton.getAttribute('data-click-count') ?? '0');
-  await this.page.keyboard.press('Space');
-  await this.page.waitForTimeout(100);
+  await this.iconsPage.pressKey('Space');
+  await this.iconsPage.settle(100);
   const clickCount = await this.iconsPage.iconOnlyButton.getAttribute('data-click-count');
   expect(Number(clickCount)).toBeGreaterThan(countBefore);
 });
@@ -123,7 +123,7 @@ Then('the primary MenuBarIcon button should be clickable', async function (this:
     });
   });
   await this.iconsPage.menuBarButtonPrimary.click();
-  await this.page.waitForTimeout(50);
+  await this.iconsPage.settle(50);
   const wasClicked = await this.iconsPage.menuBarButtonPrimary.getAttribute('data-was-clicked');
   expect(wasClicked).toBe('true');
 });

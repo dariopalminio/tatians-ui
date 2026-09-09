@@ -9,7 +9,7 @@ Feature: Link Component
 
   # ── Demo page ─────────────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Link demo page renders
     Then the page heading "Link" at level 1 should be visible
 
@@ -74,7 +74,7 @@ Feature: Link Component
     Then the element "demo-external-valid" should have attribute "target" with value "_blank"
     And the element "demo-external-valid" should have attribute "rel" with value "noopener noreferrer"
 
-  @regression @regression
+  @regression
   Scenario: External link without href does not have target=_blank
     Then the element "demo-external-no-href" should not have attribute "target" with value "_blank"
 
@@ -89,32 +89,32 @@ Feature: Link Component
   Scenario: Disabled link has ui-link--disabled class
     Then the element "demo-disabled" should have the CSS class "ui-link--disabled"
 
-  @regression @regression
+  @regression
   Scenario: Disabled external link does not open new tab
     Then the element "demo-ext-disabled" should not have attribute "target" with value "_blank"
     And the element "demo-ext-disabled" should have attribute "aria-disabled" with value "true"
 
   # ── isBlock ───────────────────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Block link has ui-link--block class
     Then the element "demo-block-1" should have the CSS class "ui-link--block"
 
   # ── Polymorphic as prop ───────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: as='span' renders a span element
     Then the element "demo-as-span" should render as a "span" element
     And the element "demo-as-span" should have the CSS class "ui-link"
 
-  @regression @regression
+  @regression
   Scenario: as='button' renders a button element
     Then the element "demo-as-button" should render as a "button" element
     And the element "demo-as-button" should have the CSS class "ui-link"
 
   # ── Navigation ────────────────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Link page is reachable from sidebar menu
     Given I navigate to the Home page
     When I open the sidebar if collapsed

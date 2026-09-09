@@ -9,7 +9,7 @@ Feature: Code Component
 
   # ── Demo page ─────────────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Code demo page renders
     Then the page heading "Code" at level 1 should be visible
 
@@ -35,7 +35,7 @@ Feature: Code Component
   Scenario: Empty Code renders without error
     Then the code element "demo-empty" should be visible
 
-  @regression @regression
+  @regression
   Scenario: Multiple inline instances render independently
     Then the code element "demo-multi-1" should have text "Card"
     And the code element "demo-multi-2" should have text "CardHeader"
@@ -61,7 +61,7 @@ Feature: Code Component
 
   # ── Navigation ────────────────────────────────────────────────────────────────
 
-  @regression @regression
+  @regression
   Scenario: Code page is reachable from sidebar menu
     Given I navigate to the Home page
     When I open the sidebar if collapsed

@@ -32,7 +32,7 @@ When('I click the cancel button', async function (this: ModalWorld) {
 });
 
 When('I press Escape', async function (this: ModalWorld) {
-  await this.page.keyboard.press('Escape');
+  await this.modalPage.pressEscape();
 });
 
 When('I click outside the modal content', async function (this: ModalWorld) {
@@ -88,18 +88,11 @@ When('I click outside the non-dismissable modal content', async function (this: 
 });
 
 When('I tab through the modal {int} times', async function (this: ModalWorld, times: number) {
-  for (let i = 0; i < times; i++) {
-    await this.page.keyboard.press('Tab');
-  }
+  await this.modalPage.pressTabTimes(times);
 });
 
 Then('the focused element should be inside the basic modal', async function (this: ModalWorld) {
-  const isInsideModal = await this.page.evaluate(() => {
-    const activeEl = document.activeElement;
-    const modal = document.querySelector('[data-testid="modal-demo-basic"]');
-    return modal?.contains(activeEl) ?? false;
-  });
-  expect(isInsideModal).toBe(true);
+  expect(await this.modalPage.isFocusInsideBasicModal()).toBe(true);
 });
 
 Then('I close the basic modal via cancel button', async function (this: ModalWorld) {

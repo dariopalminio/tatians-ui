@@ -58,6 +58,9 @@ apps/demo/playwright-report/
 apps/demo/test/e2e/reports/
 apps/demo/dist-cucumber/
 
+# E2E - estados de sesión almacenados (storageState de Playwright)
+**/*.auth.json
+
 # Archivos de agentes/skills 
 .cursor
 .claude

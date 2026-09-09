@@ -10,7 +10,7 @@ Feature: Topbar Sticky Transparent-to-Solid
 
   # ── US1: Surface mode transparent ↔ solid ───────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Topbar shows transparent state at scroll top
     When I scroll to the top
     Then the topbar should have data-surface attribute "transparent"

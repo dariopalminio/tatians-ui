@@ -4,7 +4,7 @@ Feature: Home Hero Accessibility
   I want the home page to expose correct semantic landmarks and keyboard navigation
   So that users with assistive technologies can navigate the page effectively
 
-  @sanity @a11y
+  @smoke @a11y
   Scenario: Home page exposes semantic landmarks and visible keyboard focus
     Given I navigate to the Home page
     Then the main topbar should be visible

@@ -1,3 +1,6 @@
+# Steps: layout/layout-modes.steps.ts (librería de steps compartida del dominio layout).
+# Esta feature no define ningún step propio; `I press the Escape key` vive en
+# components/select.steps.ts por ser un step de teclado page-agnostic.
 @sidebar-interactions
 Feature: Sidebar Interactions
   As a developer using the UI library
@@ -6,7 +9,7 @@ Feature: Sidebar Interactions
 
   # ── Keyboard control ─────────────────────────────────────────────────────────
 
-  @sanity @happy
+  @smoke @happy
   Scenario: Closing overlay sidebar with Escape key collapses it
     Given I set the viewport to 1280 by 900
     And I navigate to the Layout demo page

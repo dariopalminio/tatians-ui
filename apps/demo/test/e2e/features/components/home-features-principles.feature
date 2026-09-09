@@ -4,7 +4,7 @@ Feature: Home Features and Principles Sections
   I want the features and principles sections to render with their headings and content
   So that I can understand the library's design philosophy
 
-  @regression @happy
+  @smoke @happy
   Scenario: Features and principles sections render with correct content
     Given I navigate to the Home page
     Then the features section should be visible

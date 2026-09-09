@@ -80,4 +80,9 @@ export class TopbarPage {
   async getBoundingBox() {
     return this.topbar.boundingBox();
   }
+
+  /** Raw class attribute of the topbar, for include/exclude assertions */
+  async topbarClasses(): Promise<string | null> {
+    return this.topbar.getAttribute("class");
+  }
 }
