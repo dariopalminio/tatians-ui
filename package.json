@@ -16,6 +16,7 @@
     "test:unit": "turbo run test",
     "test:component": "turbo run test --",
     "test:component:file": "vitest run",
+    "test:e2e": "cd apps/demo && pnpm run test:e2e",
     "test:e2e:smoke": "cd apps/demo && pnpm run test:e2e:smoke",
     "test:e2e:sanity": "cd apps/demo && pnpm run test:e2e:sanity",
     "test:e2e:regression": "cd apps/demo && pnpm run test:e2e:regression",
