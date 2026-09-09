@@ -42,16 +42,6 @@ Base medida: 35 ficheros `.feature`, 260 escenarios, 33 ficheros `.steps.ts`, 15
 | 7 | `*.auth.json` git-ignored | error | No está en `.gitignore` (hoy no hay ficheros, es riesgo latente). |
 | 8 | Prioridad de locators | semántica | 305 `getByTestId` vs 92 `getByRole`. Además [selectors-locatores.md](apps/demo/test/e2e/pages/selectors-locatores.md) declara la misma prioridad y también se incumple. |
 
-## Donde el guardrail está mal, no el código
-
-- **`cucumber.js` en la raíz** → el proyecto usa `cucumber.cjs` porque `apps/demo` es
-  `"type": "module"`. El código tiene razón; la regla debe admitir `.cjs`.
-- **`tsconfig` `"commonjs"` o `"NodeNext"`** → [tsconfig.cucumber.json](apps/demo/tsconfig.cucumber.json)
-  usa `ESNext` + `moduleResolution: Node` + `ts-node/esm`. Funciona (imports con extensión `.js`
-  explícita), pero incumple la letra de la regla.
-- **Supuesto de raíz de proyecto** → el guardrail asume un proyecto único; aquí todo vive en
-  `apps/demo` dentro de un monorepo. No lo dice.
-
 ## Lo que hace que nada de esto se detecte
 
 - [.eslintrc.cjs](apps/demo/.eslintrc.cjs) **no tiene ni una sola** de las 8 reglas `bdd-*` ni
