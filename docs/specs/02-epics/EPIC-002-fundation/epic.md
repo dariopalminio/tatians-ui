@@ -78,7 +78,7 @@ Razon: entrada numérica validada, por ejemplo los susados en carritos de compra
 - [ ] Toast (FR-038)
 Razon: feedback no bloqueante indispensable para acciones exitosas/error en UX moderna.
 
-- [s] Spinner (FR-039)
+- [x] Spinner (FR-039), STORY-030
 Razon: indicador de carga basico para estados asincronos.
 
 - [s] Progress (FR-040)

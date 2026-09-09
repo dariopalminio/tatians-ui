@@ -206,6 +206,13 @@ export {
 } from "./components/Skeleton";
 
 export {
+  Spinner,
+  type SpinnerProps,
+  type SpinnerSize,
+  type SpinnerColor,
+} from "./components/Spinner";
+
+export {
   Code,
   type CodeProps,
   type CodeRadius,

@@ -21,6 +21,7 @@ import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
 import { CardPage } from './pages/CardPage';
 import { SkeletonPage } from './pages/SkeletonPage';
+import { SpinnerPage } from './pages/SpinnerPage';
 import { CodePage } from './pages/CodePage';
 import { LinkPage } from './pages/LinkPage';
 import { SelectPage } from './pages/SelectPage';
@@ -51,6 +52,7 @@ function App() {
           <Route path="alert" element={<AlertPage />} />
           <Route path="card" element={<CardPage />} />
           <Route path="skeleton" element={<SkeletonPage />} />
+          <Route path="spinner" element={<SpinnerPage />} />
           <Route path="code" element={<CodePage />} />
           <Route path="link" element={<LinkPage />} />
           <Route path="select" element={<SelectPage />} />

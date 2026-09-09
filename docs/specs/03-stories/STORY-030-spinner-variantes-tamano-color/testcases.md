@@ -73,33 +73,33 @@ related:
 
 <!-- Generado automáticamente por story-testcases. Actualizado por story-implement en fase GREEN.
      [x] = test pasó | [ ] = pendiente | [!] = test falló -->
-- [ ] CT-001: Renderizado por defecto sin props
-- [ ] CT-002: role y aria-label accesibles por defecto
-- [ ] CT-003: aria-label personalizable
-- [ ] CT-004: data-testid por defecto
-- [ ] CT-005: data-testid personalizado
-- [ ] CT-006: className adicional no altera BEM
-- [ ] CT-007: size="sm" aplica clase correcta
-- [ ] CT-008: size="md" aplica clase correcta
-- [ ] CT-009: size="lg" aplica clase correcta
-- [ ] CT-010: color="default" aplica clase correcta
-- [ ] CT-011: color="primary" aplica clase correcta
-- [ ] CT-012: color="secondary" aplica clase correcta
-- [ ] CT-013: color="warning" aplica clase correcta
-- [ ] CT-014: color="danger" aplica clase correcta
-- [ ] CT-015: color="success" aplica clase correcta
-- [ ] CT-016: Accesibilidad sin violaciones WCAG 2.1 AA
-- [ ] CT-017: No acepta children visibles
+- [x] CT-001: Renderizado por defecto sin props
+- [x] CT-002: role y aria-label accesibles por defecto
+- [x] CT-003: aria-label personalizable
+- [x] CT-004: data-testid por defecto
+- [x] CT-005: data-testid personalizado
+- [x] CT-006: className adicional no altera BEM
+- [x] CT-007: size="sm" aplica clase correcta
+- [x] CT-008: size="md" aplica clase correcta
+- [x] CT-009: size="lg" aplica clase correcta
+- [x] CT-010: color="default" aplica clase correcta
+- [x] CT-011: color="primary" aplica clase correcta
+- [x] CT-012: color="secondary" aplica clase correcta
+- [x] CT-013: color="warning" aplica clase correcta
+- [x] CT-014: color="danger" aplica clase correcta
+- [x] CT-015: color="success" aplica clase correcta
+- [x] CT-016: Accesibilidad sin violaciones WCAG 2.1 AA
+- [x] CT-017: No acepta children visibles
 - [ ] IT-001: Spinner disponible desde el paquete UI
 - [ ] IT-002: Spinner visible en apps/demo con todas las variantes
-- [ ] E2E-001: Renderizado por defecto en demo
-- [ ] E2E-002: className adicional no rompe estilos
-- [ ] E2E-003: size="sm" visible en demo
-- [ ] E2E-004: size="md" visible en demo
-- [ ] E2E-005: size="lg" visible en demo
-- [ ] E2E-006: color="default" visible en demo
-- [ ] E2E-007: color="primary" visible en demo
-- [ ] E2E-008: color="secondary" visible en demo
-- [ ] E2E-009: color="warning" visible en demo
-- [ ] E2E-010: color="danger" visible en demo
-- [ ] E2E-011: color="success" visible en demo
+- [x] E2E-001: Renderizado por defecto en demo
+- [x] E2E-002: className adicional no rompe estilos
+- [x] E2E-003: size="sm" visible en demo
+- [x] E2E-004: size="md" visible en demo
+- [x] E2E-005: size="lg" visible en demo
+- [x] E2E-006: color="default" visible en demo
+- [x] E2E-007: color="primary" visible en demo
+- [x] E2E-008: color="secondary" visible en demo
+- [x] E2E-009: color="warning" visible en demo
+- [x] E2E-010: color="danger" visible en demo
+- [x] E2E-011: color="success" visible en demo

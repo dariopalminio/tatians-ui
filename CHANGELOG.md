@@ -6,6 +6,51 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased] — 2026-09-09 — epic/fundation
+
+### Added
+
+- **Spinner component (STORY-030)**: Nuevo componente `Spinner` exportado desde `@tatians-react-ui-lib/ui`, junto con los tipos `SpinnerProps`, `SpinnerSize` y `SpinnerColor`. Indicador de carga puramente visual y sin estado: el consumidor decide cuándo mostrarlo y el componente no acepta `children`. Props: `size?: 'sm' | 'md' | 'lg'` (default `'md'`), `color?: 'default' | 'primary' | 'secondary' | 'warning' | 'danger' | 'success'` (default `'default'`, que hereda el color del contexto vía `currentColor`; el resto mapea a tokens semánticos `--ui-action-*`), `ariaLabel?: string` (default `'Cargando'`), `className?: string` y `testId?: string` (default `'ui-spinner'`). Clases BEM: `.ui-spinner`, `.ui-spinner--{size}`, `.ui-spinner--{color}`, `.ui-spinner__svg`, `.ui-spinner__track`, `.ui-spinner__indicator`. Accesibilidad: `role="status"` con `aria-label` configurable y SVG decorativo (`aria-hidden`); la animación se implementa con `@keyframes` en CSS puro (sin runtime JS) y se desactiva bajo `prefers-reduced-motion: reduce`. Valores de prop inválidos caen al default con `console.warn` en desarrollo. Demostración en `apps/demo` en la ruta `/spinner`.
+
+- **Reglas `bdd-*` automatizadas en ESLint (STORY-040)**: `apps/demo/.eslintrc.cjs` incorpora 8 de las 9 reglas deterministas del guardrail E2E vía `no-restricted-syntax` y `no-restricted-imports`, con el id de la regla como prefijo del mensaje para poder grepearlo: `bdd-no-page-in-given-when`, `bdd-no-assert-in-given-when`, `bdd-no-arrow-steps`, `bdd-no-module-state`, `bdd-no-hardcoded-url`, `bdd-no-assert-in-page-object` y `bdd-no-page-in-global-hooks`. `bdd-prefer-page-object-in-then` queda como revisión semántica: `no-restricted-syntax` sólo admite una severidad por fichero y los selectores de `Given`/`When` necesitan `error`.
+
+- **E2E en CI (STORY-040)**: Nuevo job `e2e` en `.github/workflows/ci.yml` — instala Chromium, compila, sirve el demo con `vite preview` en `:5173` y ejecuta `test:e2e:smoke` en pull request y `test:e2e:regression` en push a `main`, subiendo el reporte de cucumber como artefacto si falla. El job `lint` ejecuta además `typecheck:e2e`.
+
+- **8 Page Objects E2E nuevos (STORY-040)**: `DemoPage` (steps genéricos cross-page), `HomePage` (card y las 7 features `home-*`), `SelectPage`, `MenuPage`, `TooltipPage`, `CodePage`, `LinkPage` y `SkeletonPage`, más `utils/layout-helpers.ts` para la resolución perezosa de `LayoutPage`.
+
+- **Cobertura `@smoke` completa (STORY-040)**: Las 15 features que no tenían ningún escenario `@smoke` (`card`, `code`, `link`, `tooltip`, `skeleton`, `icon-buttons`, los 5 `home-*` y 4 de layout) promueven su camino feliz. El perfil smoke pasa de 41 a 56 escenarios.
+
+- **`**/*.auth.json` en `.gitignore` (STORY-040)**: Evita comprometer estados de sesión de Playwright (`storageState`).
+
+### Changed
+
+- **Suite E2E refactorizada al patrón Page Object (STORY-040)**: Los 23 ficheros de steps que manejaban `this.page.*` directamente pasan a delegar en Page Objects. De **214 usos a 0**; los Page Objects suben de 15 a 23. Los `.feature` no se tocaron salvo lo indicado abajo: mismo Gherkin y mismo resultado (274 escenarios en verde antes y después). Los steps con texto page-agnostic (teclado, headings, elementos por testId) viven en `DemoPage` porque los comparten varias features de dominios distintos.
+
+- **`Background` de `sidebar-push-open.feature` (STORY-040)**: De 4 steps a 1, con el `Given` compuesto `I navigate to the Layout demo page in push mode with the sidebar closed`, siguiendo el precedente de `sidebar-icon-mode.feature`. Cumple el límite de 3 steps del guardrail.
+
+- **Perfil `single` de `cucumber.cjs` (STORY-040)**: Declara `tags: 'not @wip'` como el resto de perfiles.
+
+- **Guardrail `docs/policies/test-e2e-checklist.md` (STORY-040)**: La regla de espejado pasa a ser explícitamente sobre **estructura de carpetas** y admite un fichero de steps compartido por dominio; la prioridad de localizadores mantiene el orden estándar y explica cuándo desviarse a `getByTestId`; `test-data/` pasa a ser requerido sólo cuando hay fixtures; se documenta que cada paquete con suite E2E debe exponer un script `lint`.
+
+### Fixed
+
+- **`pnpm lint` no ejecutaba ESLint (STORY-040)**: Es `turbo run lint` y **ningún** paquete declaraba un script `lint`, de modo que el job `lint` de CI pasaba en verde sin lintear nada. `apps/demo` ya declara `"lint": "eslint test/e2e"`. Pendiente: `packages/ui` sigue sin script `lint`.
+
+- **Script `test:e2e:single` (STORY-040)**: Era `cucumber-js --`, sin config ni perfil, por lo que no funcionaba. Ahora selecciona el perfil `single` — la única forma de ejecutar una feature suelta, ya que un argumento posicional no sobreescribe el `paths` de los demás perfiles.
+
+- **Tags de nivel duplicados (STORY-040)**: 20 escenarios declaraban `@regression @regression` en `card`, `checkbox`, `code`, `link`, `select`, `skeleton` y `tooltip`.
+
+### Removed
+
+- **`apps/demo/playwright.config.ts` (STORY-040)**: Código muerto. Declaraba `testDir: './test/e2e'` con tres proyectos y un `webServer`, pero no existe ni un solo `.spec.ts`: el runner real es `cucumber-js`. Inducía a error sobre qué se ejecuta. No afecta a `test:e2e:visual`, que usa el `playwright.config.ts` propio de `apps/storybook`.
+
+### Documentation
+
+- **Docs de testing E2E alineados con el código (STORY-040)**: `README.md` decía «E2E Tests: Cypress» y documentaba rutas `e2e/specs/*.spec.ts` con `npx playwright test`; `apps/demo/README.md` y `CLAUDE.md` apuntaban a `apps/demo/e2e/specs/`, ruta inexistente. Los tres se reescriben con el runner, la estructura de directorios, los perfiles y los comandos reales. `apps/demo/test/e2e/pages/selectors-locatores.md` incorpora el criterio de prioridad de localizadores vigente.
+
+- **Auditoría del guardrail E2E (STORY-040)**: `docs/specs/03-stories/STORY-040-refactor-e2e-tests/audit.md` registra los 8 incumplimientos detectados entre el guardrail y el código, su remediación y la deuda que queda abierta.
+
+
 ## [Unreleased] — 2026-06-10 — release/fundation
 
 ### Added

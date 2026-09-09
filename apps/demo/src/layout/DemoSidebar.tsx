@@ -22,6 +22,7 @@ import {
   PaletteIcon,
   LayoutIcon,
   MessageSquareIcon,
+  ZapIcon,
   type MenuItem,
 } from '@tatians-react-ui-lib/ui';
 
@@ -41,6 +42,7 @@ const sidebarIcons = {
   alert: <AlertIcon size={16} aria-hidden="true" />,
   card: <BoxIcon size={16} aria-hidden="true" />,
   skeleton: <LayersIcon size={16} aria-hidden="true" />,
+  spinner: <ZapIcon size={16} aria-hidden="true" />,
   code: <Code2Icon size={16} aria-hidden="true" />,
   link: <GlobeIcon size={16} aria-hidden="true" />,
   select: <EditIcon size={16} aria-hidden="true" />,
@@ -99,6 +101,7 @@ const navItems: MenuItem[] = [
       { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
       { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
+      { key: 'spinner', href: '/spinner', label: 'Spinner', startContent: sidebarIcons.spinner },
     ],
   },
   {

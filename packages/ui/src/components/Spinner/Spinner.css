@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Spinner Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Component-level tokens
+   ========================================================================== */
+
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --ui-spinner-color-default:   currentColor;
+  --ui-spinner-color-primary:   var(--ui-action-primary);
+  --ui-spinner-color-secondary: var(--ui-action-secondary);
+  --ui-spinner-color-warning:   var(--ui-action-warning);
+  --ui-spinner-color-danger:    var(--ui-action-danger);
+  --ui-spinner-color-success:   var(--ui-action-success);
+
+  --ui-spinner-size-sm: 16px;
+  --ui-spinner-size-md: 24px;
+  --ui-spinner-size-lg: 40px;
+}
+
+/* Base
+   ========================================================================== */
+
+.ui-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.ui-spinner__svg {
+  display: block;
+  animation: ui-spinner-rotate 0.75s linear infinite;
+}
+
+.ui-spinner__track {
+  stroke: currentColor;
+  opacity: 0.15;
+}
+
+.ui-spinner__indicator {
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+/* Size modifiers
+   ========================================================================== */
+
+.ui-spinner--sm .ui-spinner__svg {
+  width: var(--ui-spinner-size-sm);
+  height: var(--ui-spinner-size-sm);
+}
+
+.ui-spinner--md .ui-spinner__svg {
+  width: var(--ui-spinner-size-md);
+  height: var(--ui-spinner-size-md);
+}
+
+.ui-spinner--lg .ui-spinner__svg {
+  width: var(--ui-spinner-size-lg);
+  height: var(--ui-spinner-size-lg);
+}
+
+/* Color modifiers
+   ========================================================================== */
+
+.ui-spinner--default {
+  color: var(--ui-spinner-color-default);
+}
+
+.ui-spinner--primary {
+  color: var(--ui-spinner-color-primary);
+}
+
+.ui-spinner--secondary {
+  color: var(--ui-spinner-color-secondary);
+}
+
+.ui-spinner--warning {
+  color: var(--ui-spinner-color-warning);
+}
+
+.ui-spinner--danger {
+  color: var(--ui-spinner-color-danger);
+}
+
+.ui-spinner--success {
+  color: var(--ui-spinner-color-success);
+}
+
+/* Rotate keyframes
+   ========================================================================== */
+
+@keyframes ui-spinner-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion — stop the animation, keep a static ring
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner__svg {
+    animation: none;
+  }
+}

@@ -107,7 +107,7 @@ Each component needs:
 1. `apps/demo/src/components/ComponentNameDemo.tsx`
 2. `apps/demo/src/pages/ComponentNamePage.tsx`
 3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/demo/src/App.tsx`
-4. An entry in `apps/demo/src/components/SidebarDemo.tsx`
+4. An entry in `apps/demo/src/layout/DemoSidebar.tsx`
 
 E2E lives in `apps/demo/test/e2e/`: Gherkin in `features/{components,layout}/`, steps in `step_definitions/` (mirrors the features folders), Page Objects in `pages/`, World and hooks in `support/`, `config.ts` and helpers in `utils/`. Profiles are in `apps/demo/cucumber.cjs`. The suite expects the demo server at `http://localhost:5173` (override with `BASE_URL`) and does not start it.
 
