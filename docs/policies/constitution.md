@@ -189,3 +189,11 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Librería bimodal AI-friendly:** Namespace superficial, anotaciones de tipo completas, comentarios `// AI:` estratégicos, estructura de archivos predecible y consistente en todos los componentes.
 - **Idioma:** Specs e historias en español; código, commits y props en inglés. La librería NO implementa i18n — textos visibles los provee el consumidor como props.
 - **Versionamiento Semver estricto:** MAJOR → cambios incompatibles de API; MINOR → componentes/props nuevos (backward-compatible); PATCH → bug fixes, docs, refactoring sin cambio de API.
+
+## Guardrails y reglas a seguir
+
+- [Checklist de Seguridad de Código](docs/policies/code-security-checklist.md)
+- [Definition of Done para Story](docs/policies/definition-of-done-story.md)
+- [Test React Testing Library Checklist para pruebas unitarias de componentes de la librería](docs/policies/test-react-testing-library-checklist.md)
+- [Test Playwright Cucumber Checklist para pruebas e2e de apps/demo](docs/policies/test-e2e-checklist.md)
+
