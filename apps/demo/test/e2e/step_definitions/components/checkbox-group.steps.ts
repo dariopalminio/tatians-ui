@@ -70,11 +70,11 @@ Then('the validation checkbox group should be visible', async function (this: Ch
 });
 
 Then('the error message {string} should be visible', async function (this: CheckboxGroupWorld, message: string) {
-  await expect(this.checkboxGroupPage.page.getByText(message)).toBeVisible();
+  await expect(this.checkboxGroupPage.getValidationMessage(message)).toBeVisible();
 });
 
 Then('the checkbox group cities section should have no accessibility violations', async function (this: CheckboxGroupWorld) {
-  const results = await new AxeBuilder({ page: this.checkboxGroupPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .include('[data-testid="checkbox-group-demo-cities"]')
     .disableRules(['color-contrast'])
     .analyze();

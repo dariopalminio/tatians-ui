@@ -88,7 +88,7 @@ When('I click the annual radio root', async function (this: RadioWorld) {
 });
 
 Then('the radio page should have no accessibility violations', async function (this: RadioWorld) {
-  const results = await new AxeBuilder({ page: this.radioPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .include("[data-testid='radio-page']")
     .analyze();
   expect(results.violations).toEqual([]);

@@ -35,7 +35,7 @@ Then('the {string} divider should render as a {string} element', async function 
 });
 
 Then('the divider page should have no accessibility violations', async function (this: DividerWorld) {
-  const results = await new AxeBuilder({ page: this.dividerPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .disableRules(['color-contrast'])
     .analyze();
   expect(results.violations).toEqual([]);

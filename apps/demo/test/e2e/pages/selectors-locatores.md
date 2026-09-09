@@ -1,5 +1,19 @@
 ## 📘 Estándar de Selectores y Localizadores (Integrado con la Arquitectura de Page Objects)
 
+> Fuente de verdad: [test-e2e-checklist.md](../../../../../docs/policies/test-e2e-checklist.md).
+> El orden no es estético: clasifica los localizadores por **cuánto se parecen a cómo un usuario
+> encuentra el elemento**, y ese es el trade-off real entre acoplamiento y señal. Un `getByRole` que
+> se rompe suele ser un bug de accesibilidad — y esta librería se compromete con WCAG 2.1 AA
+> (Principio Inamovible 3). Un `getByTestId` es estable pero no verifica nada más allá de que el
+> nodo existe.
+>
+> **Cuándo sí `getByTestId`:** elementos sin rol significativo (wrappers, skeletons, dividers,
+> regiones de layout); para desambiguar entre instancias idénticas, donde **siempre gana a
+> `nth()`/`first()`**; y para el andamiaje de las páginas de demo.
+>
+> El Principio Inamovible 5 (`data-testid` como API pública) obliga a **exponer** los testId a los
+> consumidores de la librería; no dicta qué localizador usa esta suite.
+
 ### 🎯 Prioridad de Selectores (de mejor a peor)
 
 ```typescript

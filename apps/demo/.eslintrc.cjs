@@ -37,17 +37,22 @@ module.exports = {
       rules: {
         'no-restricted-syntax': [
           'error',
+          // Selector ancho a propósito: casa `this.page.*` y también `this.algunPage.page.*`,
+          // que atraviesa el Page Object para conducir la página igual de directamente.
+          // No casa lo que el guardrail permite (`new XPage(this.page)`, `expect(this.page)`,
+          // `new AxeBuilder({ page: this.xPage.page })`), donde `.page` no es el objeto de otro
+          // MemberExpression.
           {
             selector:
-              "CallExpression[callee.name='Given'] MemberExpression[object.object.type='ThisExpression'][object.property.name='page']",
+              "CallExpression[callee.name='Given'] MemberExpression[object.property.name='page']",
             message:
-              'bdd-no-page-in-given-when: un step Given no puede manejar this.page directamente; delega en un Page Object de test/e2e/pages.',
+              'bdd-no-page-in-given-when: un step Given no conduce la página (ni por this.page ni a través de un Page Object); delega en un método del Page Object.',
           },
           {
             selector:
-              "CallExpression[callee.name='When'] MemberExpression[object.object.type='ThisExpression'][object.property.name='page']",
+              "CallExpression[callee.name='When'] MemberExpression[object.property.name='page']",
             message:
-              'bdd-no-page-in-given-when: un step When no puede manejar this.page directamente; delega en un Page Object de test/e2e/pages.',
+              'bdd-no-page-in-given-when: un step When no conduce la página (ni por this.page ni a través de un Page Object); delega en un método del Page Object.',
           },
           {
             selector:

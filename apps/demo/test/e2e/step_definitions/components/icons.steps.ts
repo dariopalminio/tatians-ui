@@ -88,7 +88,7 @@ Then('the disabled MenuBarIcon button should have attribute {string} with value 
 });
 
 Then('the menubar icon button demo section should have no accessibility violations', async function (this: IconsWorld) {
-  const results = await new AxeBuilder({ page: this.iconsPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .include('[data-testid="menubar-icon-button-demo"]')
     .disableRules(['color-contrast'])
     .analyze();

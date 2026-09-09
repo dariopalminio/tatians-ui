@@ -1,6 +1,6 @@
 import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-import { AxeBuilder } from '@axe-core/playwright'; 
+import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../support/world';
 import { AlertPage } from '../../pages/AlertPage';
 
@@ -12,52 +12,49 @@ Given('I navigate to the Alert demo page', async function (this: AlertWorld) {
 });
 
 Then('all 6 alert color variants should be visible', async function (this: AlertWorld, dataTable: DataTable) {
-  const rows = dataTable.hashes();
-  for (const row of rows) {
-    await expect(this.alertPage.page.getByTestId(`alert-color-${row['color']}`)).toBeVisible();
+  for (const row of dataTable.hashes()) {
+    await expect(this.alertPage.colorVariant(row['color'])).toBeVisible();
   }
 });
 
 Then('all alert visual variants should be visible', async function (this: AlertWorld, dataTable: DataTable) {
-  const rows = dataTable.hashes();
-  for (const row of rows) {
-    await expect(this.alertPage.page.getByTestId(`alert-variant-${row['variant']}`)).toBeVisible();
+  for (const row of dataTable.hashes()) {
+    await expect(this.alertPage.visualVariant(row['variant'])).toBeVisible();
   }
 });
 
 Then('all alert border radius options should be visible', async function (this: AlertWorld, dataTable: DataTable) {
-  const rows = dataTable.hashes();
-  for (const row of rows) {
-    await expect(this.alertPage.page.getByTestId(`alert-radius-${row['radius']}`)).toBeVisible();
+  for (const row of dataTable.hashes()) {
+    await expect(this.alertPage.radiusVariant(row['radius'])).toBeVisible();
   }
 });
 
-Then('the controlled alert {string} should be visible', async function (this: AlertWorld, _id: string) {
-  await expect(this.alertPage.controlled1).toBeVisible();
+Then('the controlled alert {string} should be visible', async function (this: AlertWorld, id: string) {
+  await expect(this.alertPage.alert(id)).toBeVisible();
 });
 
-Then('the controlled alert {string} should be hidden', async function (this: AlertWorld, _id: string) {
-  await expect(this.alertPage.controlled1).toBeHidden();
+Then('the controlled alert {string} should be hidden', async function (this: AlertWorld, id: string) {
+  await expect(this.alertPage.alert(id)).toBeHidden();
 });
 
-When('I close the controlled alert {string}', async function (this: AlertWorld, _id: string) {
-  await this.alertPage.getCloseButton(this.alertPage.controlled1).click();
+When('I close the controlled alert {string}', async function (this: AlertWorld, id: string) {
+  await this.alertPage.closeAlert(id);
 });
 
-When('I click the first restore button', async function (this: AlertWorld) {
-  await this.alertPage.page.getByRole('button', { name: 'Restore' }).first().click();
+When('I restore the controlled alert {string}', async function (this: AlertWorld, id: string) {
+  await this.alertPage.restoreAlert(id);
 });
 
-Then('the alert {string} should be visible', async function (this: AlertWorld, _testId: string) {
-  await expect(this.alertPage.alertNoClose).toBeVisible();
+Then('the alert {string} should be visible', async function (this: AlertWorld, id: string) {
+  await expect(this.alertPage.alert(id)).toBeVisible();
 });
 
-Then('the alert {string} should have no close button', async function (this: AlertWorld, _testId: string) {
-  await expect(this.alertPage.getCloseButton(this.alertPage.alertNoClose)).toBeHidden();
+Then('the alert {string} should have no close button', async function (this: AlertWorld, id: string) {
+  await expect(this.alertPage.getCloseButton(this.alertPage.alert(id))).toBeHidden();
 });
 
 Then('the alert page should have no accessibility violations', async function (this: AlertWorld) {
-  const results = await new AxeBuilder({ page: this.alertPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .disableRules(['color-contrast'])
     .analyze();
   expect(results.violations).toEqual([]);

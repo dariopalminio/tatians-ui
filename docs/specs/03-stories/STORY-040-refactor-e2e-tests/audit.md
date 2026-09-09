@@ -6,8 +6,8 @@
 ## Veredicto
 
 **Coherente en arquitectura, incoherente en ~8 reglas concretas.**
-**Estado actual: los 8 incumplimientos están CERRADOS** — #1–#7 corrigiendo el código, #3 y #8
-precisando el guardrail por decisión documentada.
+**Estado actual: los 8 incumplimientos están CERRADOS** — #1, #2 y #4–#7 corrigiendo el código;
+#3 y #8 precisando el guardrail por decisión documentada.
 
 El guardrail describe correctamente el stack real (`@cucumber/cucumber` v12 + Playwright driver + TS,
 layout `test/e2e/{features,step_definitions,pages,support,utils}`, perfiles smoke/sanity/regression).
@@ -55,7 +55,7 @@ en verde (regresión), 56 escenarios en smoke.
 | 5 | Todos los perfiles con `not @wip` | error | ✅ **RESUELTO** | El perfil `single` ya declara `tags: 'not @wip'`. Además su script `test:e2e:single` estaba roto (`cucumber-js --`, sin config ni perfil) y ahora funciona.
 | 6 | `Background` ≤ 3 steps | warn | ✅ **RESUELTO** | El Background pasa de 4 steps a 1 con `Given I navigate to the Layout demo page in push mode with the sidebar closed`, siguiendo el precedente de `sidebar-icon-mode.feature`.
 | 7 | `*.auth.json` git-ignored | error | ✅ **RESUELTO** | `**/*.auth.json` añadido a `.gitignore` (verificado con `git check-ignore`).
-| 8 | Prioridad de locators | semántica | ✅ **RESUELTO** (decisión) | Documentada la excepción del proyecto en el guardrail: el **Principio Inamovible 5** de la constitución define `data-testid` como API pública y contrato estable de QA/E2E, así que `getByTestId` va al nivel de `getByRole`, que sigue siendo preferente donde ya hay rol o label accesible.
+| 8 | Prioridad de locators | semántica | ✅ **RESUELTO** (regla de decisión) | La prioridad estándar `getByRole` > `getByLabel` > `getByTestId` > `getByText` > CSS **se mantiene**. El guardrail explica ahora cuándo desviarse: `getByTestId` para elementos sin rol significativo, para desambiguar instancias idénticas (siempre mejor que `nth()`/`first()`) y para andamiaje de la demo. Ver [corrección](#corrección-de-la-decisión-del-8). |
 
 ## Lo que hacía que nada de esto se detectase — y cómo quedó
 
@@ -143,3 +143,65 @@ Las dos últimas filas reproducen en local el camino exacto del job `e2e` de CI 
   exigiría una regla ESLint propia vía `--rulesdir`.
 - El job `e2e` de CI está verificado en local paso a paso, pero **no se ha ejecutado todavía en un
   runner de GitHub**: falta confirmarlo en el primer PR.
+
+## Corrección de la decisión del #8
+
+La primera versión de esta decisión era **incorrecta y se ha revertido**. Decía que `getByTestId`
+va «al nivel de `getByRole`» porque el Principio Inamovible 5 declara `data-testid` API pública.
+
+El Principio 5 dice qué debe **exponer la librería a sus consumidores** («todo componente interactivo
+debe renderizar `data-testid` y aceptar prop `testId`... contrato estable para QA y E2E testing»).
+No dice nada sobre qué localizador debe preferir la suite E2E **propia**. Eran dos cosas distintas.
+
+Y para esta suite el argumento va justo al revés: el **Principio Inamovible 3** es *Accessibility-First
+(WCAG 2.1 AA)*, «no negociable». Que `getByRole('button', { name: 'Close' })` falle significa que se
+rompió el nombre accesible, y en esta librería eso **es un defecto de producto**. Un `getByTestId`
+equivalente ocultaría precisamente el fallo que la librería promete no tener. El orden estándar
+prioriza por **cuánto se parece el locator a cómo un usuario encuentra el elemento**, y ese es el
+trade-off real: acoplamiento contra señal.
+
+### Regla vigente
+
+`getByRole` / `getByLabel` siempre que el elemento exponga rol y nombre accesibles. `getByTestId`
+cuando (a) no hay rol significativo — wrappers, skeletons, dividers, regiones de layout;
+(b) hay que elegir una instancia entre varias idénticas, donde **siempre gana a `nth()`/`first()`**;
+(c) el objetivo es andamiaje de la app de demo, no superficie de la librería. `getByText` nunca para
+elementos accionables; CSS/XPath, último recurso.
+
+### Un agujero que esto destapó
+
+`bdd-no-page-in-given-when` sólo casaba `this.page.*`, **no** `this.<pom>.page.*`. Es decir, un step
+podía conducir la página igual de directamente con sólo atravesar el Page Object, y linteaba limpio:
+
+```ts
+// alert.steps.ts:48 — un `When` que pasaba el lint
+await this.alertPage.page.getByRole('button', { name: 'Restore' }).first().click();
+```
+
+Había 6 fugas así (1 en `When`, 5 en `Then`) en `alert`, `checkbox` y `checkbox-group` — los tres
+ficheros que el refactor del #1 no tocó precisamente porque *parecían* conformes.
+
+**Corregido** ampliando el selector a `MemberExpression[object.property.name='page']`, que casa
+cualquier `<lo que sea>.page.<algo>` y subsume el anterior. Verificado: caza la violación real y
+produce **cero falsos positivos** sobre lo que el guardrail sí permite (`new XPage(this.page)`,
+`expect(this.page)`, `new AxeBuilder({ page: this.page })`, `gotoWithRetry(this.page, …)`).
+
+### Efectos colaterales del arreglo
+
+- **`AlertPage` tenía 15 locators muertos** (`colorDefault`, `variantSolid`, `radiusNone`…): los steps
+  los reconstruían por plantilla a través de `.page`. Sustituidos por accesores parametrizados
+  (`colorVariant`, `visualVariant`, `radiusVariant`), el patrón que ya usaban `ButtonPage`,
+  `CodePage` y `LinkPage`.
+- **Tres steps aceptaban un parámetro y lo ignoraban** (`_id`, `_testId`) devolviendo siempre la
+  alerta `controlled-1`. Hoy usan el parámetro de verdad.
+- **Eliminado el `.first()` sin justificar** de `alert.steps.ts`. La demo renderiza un botón
+  «Restore» por alerta controlada, todos con el mismo nombre accesible, así que `AlertPage.restoreButton()`
+  acota por el párrafo que anuncia cuál se descartó. El Gherkin pasa de `When I click the first
+  restore button` (lenguaje posicional de UI, que la regla semántica prohíbe) a
+  `When I restore the controlled alert "controlled-1"`.
+
+### Fuera de alcance
+
+Migrar los ~212 `getByTestId` existentes a `getByRole` donde haya rol accesible es un refactor grande
+con riesgo de flakiness. La regla aplica a código nuevo y al que se toque; el resto queda como deuda
+registrada aquí, no como incumplimiento abierto.

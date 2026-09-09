@@ -87,12 +87,11 @@ When('I ensure line-through mode is enabled', async function (this: CheckboxWorl
 });
 
 Then('the interactive checkbox label should have line-through text decoration', async function (this: CheckboxWorld) {
-  const label = this.checkboxPage.page.getByText('Interactive Checkbox');
-  await expect(label).toHaveCSS('text-decoration-line', 'line-through');
+  await expect(this.checkboxPage.interactiveCheckboxLabel).toHaveCSS('text-decoration-line', 'line-through');
 });
 
 Then('the checkbox page should have no accessibility violations', async function (this: CheckboxWorld) {
-  const results = await new AxeBuilder({ page: this.checkboxPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .disableRules(['color-contrast'])
     .analyze();
   expect(results.violations).toEqual([]);

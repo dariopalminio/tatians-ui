@@ -6,6 +6,8 @@ export class CheckboxPage {
 
   // Interactive playground
   readonly interactiveCheckbox: Locator;
+  /** Texto de la etiqueta del checkbox interactivo — es donde aplica lineThrough */
+  readonly interactiveCheckboxLabel: Locator;
   readonly disableToggle: Locator;
   readonly lineThroughToggle: Locator;
 
@@ -26,6 +28,7 @@ export class CheckboxPage {
 
     // Interactive playground - uses testId
     this.interactiveCheckbox = page.getByTestId("checkbox-demo-interactive");
+    this.interactiveCheckboxLabel = this.interactiveCheckbox.getByText("Interactive Checkbox");
 
     // Controls below interactive checkbox - now use testIds
     this.disableToggle = page.getByTestId("checkbox-demo-control-disable");

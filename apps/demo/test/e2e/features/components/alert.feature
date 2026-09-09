@@ -55,7 +55,7 @@ Feature: Alert Component
   Scenario: Restore link brings alert-controlled-1 back
     When I close the controlled alert "controlled-1"
     Then the controlled alert "controlled-1" should be hidden
-    When I click the first restore button
+    When I restore the controlled alert "controlled-1"
     Then the controlled alert "controlled-1" should be visible
 
   @sanity @regression

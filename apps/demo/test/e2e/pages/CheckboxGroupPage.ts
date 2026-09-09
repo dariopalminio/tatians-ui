@@ -46,6 +46,11 @@ export class CheckboxGroupPage {
     return this.page.getByTestId(`checkbox-group-demo-color-${color}`);
   }
 
+  /** Mensaje de validación del grupo, que el componente renderiza dentro del propio grupo */
+  getValidationMessage(message: string): Locator {
+    return this.validationGroup.getByText(message);
+  }
+
   getCityCheckboxInput(cityLocator: Locator): Locator {
     return cityLocator.locator('input[type="checkbox"]');
   }

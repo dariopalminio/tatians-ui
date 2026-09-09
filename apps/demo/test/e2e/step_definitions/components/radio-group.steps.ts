@@ -106,7 +106,7 @@ Then('the render-prop group should have at least one radio input', async functio
 });
 
 Then('the radio group demo section should have no accessibility violations', async function (this: RadioGroupWorld) {
-  const results = await new AxeBuilder({ page: this.radioGroupPage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .include('[data-testid="radio-group-demo"]')
     .disableRules(['color-contrast'])
     .analyze();

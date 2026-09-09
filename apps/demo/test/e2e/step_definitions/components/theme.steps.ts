@@ -55,7 +55,7 @@ Then('at least one copy-color button should be enabled', async function (this: T
 });
 
 Then('the theme page should have no accessibility violations', async function (this: ThemeWorld) {
-  const results = await new AxeBuilder({ page: this.themePage.page })
+  const results = await new AxeBuilder({ page: this.page })
     .disableRules(['color-contrast', 'page-has-heading-one'])
     .analyze();
   expect(results.violations).toEqual([]);
