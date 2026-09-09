@@ -57,10 +57,10 @@ Razon: completa la familia de seleccion binaria/exclusiva junto a Checkbox y Sel
 - [x] Radio Group (FR-020)
 Razon: requisito formal de agrupacion y navegacion por teclado para radios.
 
-- [x] Switch (FR-023), FEAT-026, FEAT-027, FEAT-028, FEAT-029
+- [x] Switch (FR-023), STORY-026, STORY-027, STORY-028, STORY-029
 Razon: control moderno para estados booleanos en settings/preferencias.
 
-- [x] SwitchGroup (FR-023), FEAT-029
+- [x] SwitchGroup (FR-023), STORY-029
 Razon: control moderno para estados booleanos en settings/preferencias.
 
 ### Formulario y entrada de datos
