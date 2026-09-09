@@ -33,11 +33,12 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 - [ ] No literal `http://` or `https://` URL inside `step_definitions/`; base URL comes from `utils/config.ts` — ESLint: `bdd-no-hardcoded-url` (error)
 - [ ] No credential literal in `step_definitions/`; credentials come from `utils/config.ts` + env vars — ESLint: `bdd-no-hardcoded-credentials` (error)
-- [ ] Every profile in `cucumber.js` declares `publishQuiet: true` — grep (error)
+- [ ] Every profile in the Cucumber config file declares `publishQuiet: true` — grep (error)
+- [ ] The Cucumber config file is named `cucumber.js`, `cucumber.cjs` or `cucumber.mjs`, with the extension matching the host package: a package declaring `"type": "module"` MUST name a CommonJS config `.cjs` — glob (error)
 - [ ] Every profile excludes work in progress with `not @wip` in its tag expression — grep (error)
-- [ ] `package.json` defines `test:e2e:smoke`, `test:e2e:sanity` and `test:e2e:regression`, each selecting the `cucumber.js` profile of the same name — grep (error)
+- [ ] `package.json` defines `test:e2e:smoke`, `test:e2e:sanity` and `test:e2e:regression`, each selecting the Cucumber config profile of the same name — grep (error)
 - [ ] Those profiles' tag expressions are cumulative: `@smoke`, then `@smoke or @sanity`, then `@smoke or @sanity or @regression` (`not @wip` is an acceptable superset for the last) — grep (error)
-- [ ] `tsconfig` declares `"module": "commonjs"`, or `"NodeNext"` together with the `ts-node/esm` loader in ESM projects — grep (error)
+- [ ] `tsconfig` declares `"module": "commonjs"` in CommonJS projects, or an ESM module setting (`"NodeNext"`, `"ESNext"`) together with the `ts-node/esm` loader in ESM projects (`"type": "module"`) — grep (error)
 - [ ] `reports/` and `*.auth.json` are git-ignored — `git check-ignore` (error)
 
 #### Feature files & tags
@@ -48,7 +49,7 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Structure & naming
 
-- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,test-data,reports}` with `cucumber.js` at the project root — glob (error)
+- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,test-data,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/demo/`) in a monorepo — glob (error)
 - [ ] `step_definitions/` mirrors the folder structure of `features/` — glob (error)
 - [ ] Feature and step files are kebab-case: `<feature>.feature`, `<feature>.steps.ts` — glob (error)
 - [ ] Page Object file and class names match exactly and are PascalCase with a `Page` suffix: `LoginPage.ts` → `class LoginPage` — glob (warn)
@@ -75,8 +76,9 @@ greppable in the ESLint output. The full config is in *How to run the validation
 ## Minimum expected structure
 
 ```
-my-project/
-├── cucumber.js                       ← profiles, publishQuiet, tag expressions
+<e2e-package>/                        ← repo root, or apps/<app>/ in a monorepo
+├── cucumber.cjs                      ← profiles, publishQuiet, tag expressions
+│                                       (.js / .mjs per the package's "type")
 ├── tsconfig.json
 └── test/
     └── e2e/
@@ -128,6 +130,9 @@ After(async function (this: PlaywrightWorld, scenario) {
 ```
 
 ## How to run the validation
+
+Run these from the package that owns the E2E suite (in a monorepo, `cd` into it first — the
+repository root only forwards the scripts it re-exports).
 
 ```bash
 # e2e
