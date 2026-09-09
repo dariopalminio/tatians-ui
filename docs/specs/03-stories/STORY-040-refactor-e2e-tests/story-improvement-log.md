@@ -2,7 +2,7 @@
 
 Refactor E2E: eliminar `this.page.*` de los steps (regla `bdd-no-page-in-given-when`)
 
-## Incumplimiento 1: corregido y verificado.
+## Implementation 1: corregido y verificado.
 
 ### Resultado
 Verificación	Antes	Después
@@ -28,7 +28,7 @@ bdd-prefer-page-object-in-then (warn) no quedó automatizada. no-restricted-synt
 
 Un riesgo que el plan no preveía y que habría roto la suite: I press the Escape key está definido en select.steps.ts pero lo usan también tooltip, sidebar-interactions y sidebar-overlay-mode; y I set the viewport corre antes de cualquier navegación en sidebar-interactions.feature. Por eso los steps con texto page-agnostic van a DemoPage, y el LayoutPage se resuelve perezosamente vía utils/layout-helpers.ts en vez de asignarse desde un único Given.
 
-## Incumplimiento 2: Los 8 incumplimientos de la auditoría quedan cerrados.
+## Implementation 2: Los 8 incumplimientos de la auditoría quedan cerrados.
 
 ### Resultado
 Comprobación	Resultado
@@ -60,4 +60,20 @@ test:e2e:single estaba roto (cucumber-js --, sin config ni perfil). Lo descubrí
 El job e2e de CI no ha corrido en un runner de GitHub todavía. Está validado paso a paso en local y el YAML parsea, pero eso no sustituye a verlo verde en el primer PR.
 
 Los docs quedaron reescritos: README.md ya no dice «E2E Tests: Cypress», y apps/demo/README.md y CLAUDE.md ya no apuntan a apps/demo/e2e/specs/. La auditoría en audit.md refleja el estado final (el fichero lo renombraste tú desde insights-test-e2e-checklist.md; trabajé sobre el nombre nuevo).
+
+### Último Cambio agregado: Lo que cambió
+
+El guardrail vuelve a la prioridad estándar. Sustituí mi excepción por una regla de decisión: getByRole/getByLabel siempre que haya rol y nombre accesibles —en esta librería ese locator es además una aserción de accesibilidad—, y getByTestId para tres casos concretos: elementos sin rol significativo, desambiguar instancias idénticas (siempre mejor que nth()/first()), y andamiaje de la demo. Con la aclaración explícita de que el Principio 5 rige lo que la librería expone a sus consumidores, no lo que su propia suite prefiere.
+
+El agujero de la regla ESLint era real y está cerrado. Amplié el selector a MemberExpression[object.property.name='page']. La prueba: al aplicarlo cazó exactamente alert.steps.ts:48 —el When que conducía la página a través del POM— y cero falsos positivos en todo lo demás.
+
+Las 6 fugas están arregladas, y destaparon más de lo esperado:
+
+AlertPage tenía 15 locators muertos; los steps los reconstruían por plantilla. Ahora usa accesores parametrizados (colorVariant, visualVariant, radiusVariant), el patrón que ya existía en ButtonPage/CodePage/LinkPage.
+Tres steps aceptaban un parámetro y lo ignoraban (_id, _testId), devolviendo siempre controlled-1. Hoy lo usan de verdad. Hoy no cambiaba nada porque la feature sólo ejercita controlled-1, pero era un fallo silencioso esperando.
+El .first() sin justificar desapareció: restoreButton() acota por el párrafo que anuncia qué alerta se descartó. Y cambié esa línea del Gherkin, When I click the first restore button → When I restore the controlled alert "controlled-1", porque «first» es lenguaje posicional de UI que la propia regla semántica prohíbe. Es el único .feature que toqué.
+De paso, 7 ficheros pasaban { page: this.xPage.page } a AxeBuilder; ahora usan this.page.
+Documentado en audit.md (sección «Corrección de la decisión del #8», con la revocación explícita del razonamiento anterior), test-e2e-checklist.md y selectors-locatores.md.
+
+Sigue fuera de alcance migrar los ~212 getByTestId restantes: la regla aplica a código nuevo y al que se toque, y queda registrado como deuda, no como incumplimiento abierto.
 
