@@ -68,7 +68,7 @@ Entonces el control expone un atributo "aria-label" descriptivo provisto por el 
 
 ### Requerimiento: componente en la demo
 
-La demo en `apps/demo` (SwitchDemo.tsx + SwitchPage.tsx) DEBE incluir controles visuales para `size` (small/medium/large) y `labelPlacement` (right/left/top/bottom) con ejemplos de cada combinación.
+La demo en `apps/react-demo` (SwitchDemo.tsx + SwitchPage.tsx) DEBE incluir controles visuales para `size` (small/medium/large) y `labelPlacement` (right/left/top/bottom) con ejemplos de cada combinación.
 
 ### Requerimiento: componente en Storybook
 

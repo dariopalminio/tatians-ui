@@ -1,4 +1,4 @@
-﻿# Tatians UI - Library Constitution
+# Tatians UI - Library Constitution
 
 ## 📜 Purpose
 
@@ -260,7 +260,7 @@ Las aplicaciones que consumen la librería DEBEN inyectar el script anti-FOUC en
 El proyecto organiza dependencias y builds mediante Turborepo:
 - Workspace raíz: orchestración y configuración compartida
 - `packages/ui/`: librería de componentes pública
-- `apps/demo/`: aplicación de demostración (Vite)
+- `apps/react-demo/`: aplicación de demostración (Vite)
 - `apps/storybook/`: documentación interactiva (Storybook 7.6+)
 
 Cada workspace tiene su propio package.json, tsconfig.json, scripts.
@@ -330,10 +330,10 @@ packages/cli/src/templates/component-name/
 
 Garantizar que todos los componentes de la librería tengan una demostración funcional y accesible en la aplicación demo, facilitando su prueba, documentación y validación visual.
 
-Cada componente nuevo ComponentName DEBE tener una demostración implementada en `apps/demo/src/components/`, una página dedicada en `apps/demo/src/pages/` para mostrar su uso y una entrada 'Route' en apps/demo/src/App.tsx.
+Cada componente nuevo ComponentName DEBE tener una demostración implementada en `apps/react-demo/src/components/`, una página dedicada en `apps/react-demo/src/pages/` para mostrar su uso y una entrada 'Route' en apps/react-demo/src/App.tsx.
 
 ```
-apps/demo/src/
+apps/react-demo/src/
 ├── components/
 │   └── ComponentNameDemo.tsx      # Componente de demostración
 │   └── SidebarDemo.tsx # Entrada en menú lateral
@@ -343,7 +343,7 @@ apps/demo/src/
 ```
 
 Requisitos:
-* Cada componente tiene una entrada única en el menú lateral (una entrada 'Route' en `apps/demo/src/App.tsx`) que apunta a su página de demostración.
+* Cada componente tiene una entrada única en el menú lateral (una entrada 'Route' en `apps/react-demo/src/App.tsx`) que apunta a su página de demostración.
 * El label de la entrada en el menú lateral debe ser el nombre del componente (ej. "Button", "Input").
 * El path debe ser /{nombre-componente} en minúsculas
 * Incluye un icon representativo (puede ser emoji o icono de la librería)
@@ -419,11 +419,11 @@ Todo PR que agregue componentes nuevos debe verificar:
 - ✅ Los componentes DEBEN ser stateless por defecto ("Stateless components"), dejando el manejo del estado al consumidor.
 - ✅ Los componentes DEBEN implementar el patrón "controlled component" de React, dando control total al consumidor.
 - ✅ Documentado en Storybook
-- ✅ El componente tiene su demostración implementada en /apps/demo
+- ✅ El componente tiene su demostración implementada en /apps/react-demo
 - ✅ Usa exclusivamente tokens semánticos (nunca primitivos ni valores hardcodeados)
 - ✅ Todas las propiedades visuales usan tokens CSS (`--ui-*`)
 - ✅ Documentado en Storybook
-- ✅ Ejemplos de uso en la demo app (`apps/demo/src/App.tsx`)
+- ✅ Ejemplos de uso en la demo app (`apps/react-demo/src/App.tsx`)
 - ✅ Los componentes están exportados desde `packages/ui/src/index.ts` 
 - ✅ Los componentes respetan el Sistema de Design Tokens y Theming
 - ✅ Los componentes siguen la convención de clases BEM simplificada (`.ui-component`)

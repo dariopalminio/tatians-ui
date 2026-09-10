@@ -85,5 +85,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 3/3 ACs cubiertos |
 | Test de componentes | ✓ | 19 CT incluyendo gestión de foco, ARIA, keyboard nav, click-outside, axe-core |
 | Test E2E | ✓ | 8 E2E trazables a 3 escenarios Gherkin |
-| Demo en apps/demo | ✓ | DropdownDemo, DropdownPage, Route, SidebarDemo en Components Affected |
+| Demo en apps/react-demo | ✓ | DropdownDemo, DropdownPage, Route, SidebarDemo en Components Affected |
 | Storybook stories | ✓ | Dropdown.stories.tsx en Components Affected |

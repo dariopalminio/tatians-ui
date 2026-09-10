@@ -48,7 +48,7 @@ related:
 | CT-017 | Component | ArrowRight salta tabs deshabilitadas | Tab 2 isDisabled | ArrowRight desde Tab 1 | Foco pasa a Tab 3 (omite Tab 2) | AC-2, AC-3 |
 | CT-018 | Component | Accesibilidad axe-core sin violaciones | Tabs con 3 tabs y aria completo | Se ejecuta axe | Sin violaciones WCAG 2.1 AA | criterio no funcional |
 | IT-001 | Integration | Tabs importado desde paquete UI | `import { Tabs } from "@tatians-react-ui-lib/ui"` | Se renderiza en demo | Monta sin errores; alternancia de paneles funciona | design.md Components |
-| IT-002 | Integration | Tabs visible en apps/demo con variantes | TabsDemo con variantes y orientación | Navega a `/tabs` | Todas las variantes renderizan sin errores | requerimiento demo |
+| IT-002 | Integration | Tabs visible en apps/react-demo con variantes | TabsDemo con variantes y orientación | Navega a `/tabs` | Todas las variantes renderizan sin errores | requerimiento demo |
 | E2E-001 | End-to-End | Clic en pestaña muestra panel en demo | Demo con 3 pestañas | Clic en "Detalles" | Panel "Detalles" visible; otros ocultos | AC-1 |
 | E2E-002 | End-to-End | Pestaña deshabilitada no seleccionable en demo | Demo con tab disabled | Clic en tab disabled | Selección no cambia | AC-2 |
 | E2E-003 | End-to-End | ArrowRight mueve foco en demo | Foco en tablist | ArrowRight | Siguiente tab enfocada | AC-3 (ArrowRight) |
@@ -84,7 +84,7 @@ related:
 - [ ] CT-017: ArrowRight salta tabs deshabilitadas
 - [ ] CT-018: Accesibilidad axe-core sin violaciones
 - [ ] IT-001: Tabs importado desde paquete UI
-- [ ] IT-002: Tabs visible en apps/demo con variantes
+- [ ] IT-002: Tabs visible en apps/react-demo con variantes
 - [ ] E2E-001: Clic en pestaña muestra panel en demo
 - [ ] E2E-002: Pestaña deshabilitada no seleccionable en demo
 - [ ] E2E-003: ArrowRight mueve foco en demo

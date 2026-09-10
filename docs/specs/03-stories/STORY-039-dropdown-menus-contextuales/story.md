@@ -60,7 +60,7 @@ Entonces el foco recorre los ítems accionables omitiendo los deshabilitados
 - El panel soporta `placement` configurable (por ejemplo bottom-start, bottom-end) respecto al trigger.
 
 ### Requerimiento: componente en la demo
-- Los componentes tienen su demostración en `apps/demo` (DropdownDemo.tsx + DropdownPage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
+- Los componentes tienen su demostración en `apps/react-demo` (DropdownDemo.tsx + DropdownPage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx)
 
 ### Requerimiento: componente en Storybook
 - Storybook stories para el componente nuevo (Dropdown.stories.tsx) y se visualizan correctamente en `apps/storybook`

@@ -49,7 +49,7 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Structure & naming
 
-- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/demo/`) in a monorepo. `test-data/` is required only once the suite uses fixtures — glob (error)
+- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/react-demo/`) in a monorepo. `test-data/` is required only once the suite uses fixtures — glob (error)
 - [ ] `step_definitions/` mirrors the **folder** structure of `features/` (`features/layout/` ↔ `step_definitions/layout/`). Within a folder, several features may share one step file when they drive the same surface and define no step of their own; each such feature must carry a header comment pointing at the file that owns its steps — glob (error)
 - [ ] Feature and step files are kebab-case: `<feature>.feature`, `<feature>.steps.ts` — glob (error)
 - [ ] Page Object file and class names match exactly and are PascalCase with a `Page` suffix: `LoginPage.ts` → `class LoginPage` — glob (warn)

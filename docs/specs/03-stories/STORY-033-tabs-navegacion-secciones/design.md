@@ -47,8 +47,8 @@ El proyecto necesita un componente `<Tabs>` compuesto con patrón compound compo
 | `Tabs.stories.tsx` | crear | `packages/ui/src/components/Tabs/Tabs.stories.tsx` | requerimiento Storybook |
 | `Tabs.test.tsx` | crear | `packages/ui/src/components/Tabs/Tabs.test.tsx` | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar `Tabs`, `TabsProps` | — |
-| `TabsDemo.tsx` | crear | `apps/demo/src/components/TabsDemo.tsx` | requerimiento demo |
-| `TabsPage.tsx` | crear | `apps/demo/src/pages/TabsPage.tsx` | requerimiento demo |
+| `TabsDemo.tsx` | crear | `apps/react-demo/src/components/TabsDemo.tsx` | requerimiento demo |
+| `TabsPage.tsx` | crear | `apps/react-demo/src/pages/TabsPage.tsx` | requerimiento demo |
 | `App.tsx` | modificar | añadir `<Route path="/tabs">` | requerimiento demo |
 | `SidebarDemo.tsx` | modificar | añadir entrada Tabs | requerimiento demo |
 

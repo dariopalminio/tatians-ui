@@ -113,5 +113,5 @@ Sin inconsistencias bloqueantes detectadas.
 | Se planifican testcases para cada AC de `story.md` | ✓ | — | 3 ACs + requerimiento de exclusión cubiertos |
 | Se planifican test de componentes para componente modificado | ✓ | — | 16 CT incluyendo backward-compat y exclusión |
 | Se planifican test E2E para la demo | ✓ | — | 6 E2E trazables a Gherkin de `story.md` |
-| Componentes tienen demostración en `apps/demo` | ✓ | — | `design.md` Components: LabelDemo, LabelPage, Route, SidebarDemo |
+| Componentes tienen demostración en `apps/react-demo` | ✓ | — | `design.md` Components: LabelDemo, LabelPage, Route, SidebarDemo |
 | Storybook stories para componentes modificados | ✓ | — | `design.md` Components: `Label.stories.tsx` incluido |

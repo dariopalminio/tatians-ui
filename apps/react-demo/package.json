@@ -8,7 +8,6 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:e2e": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs",
-    "test:e2e:visual": "cd apps/storybook && pnpm run test:visual",
     "test:e2e:smoke": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile smoke",
     "test:e2e:sanity": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile sanity",
     "test:e2e:regression": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile regression",

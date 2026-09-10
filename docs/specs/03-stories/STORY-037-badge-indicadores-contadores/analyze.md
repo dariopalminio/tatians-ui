@@ -85,5 +85,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 3/3 ACs cubiertos |
 | Test de componentes | ✓ | 17 CT incluyendo test parametrizado de 6 colores y axe-core |
 | Test E2E | ✓ | 7 E2E trazables a escenarios Gherkin |
-| Demo en apps/demo | ✓ | BadgeDemo, BadgePage, Route, SidebarDemo en Components Affected |
+| Demo en apps/react-demo | ✓ | BadgeDemo, BadgePage, Route, SidebarDemo en Components Affected |
 | Storybook stories | ✓ | Badge.stories.tsx en Components Affected |

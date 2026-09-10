@@ -110,5 +110,5 @@ Sin inconsistencias bloqueantes detectadas.
 | Se planifican testcases para cada AC de `story.md` | ✓ | — | 3/3 ACs cubiertos |
 | Se planifican test de componentes para componente nuevo | ✓ | — | 19 CT cubren ProgressBar y sus sub-componentes |
 | Se planifican test E2E para la demo | ✓ | — | 7 E2E trazables a Gherkin de `story.md` |
-| Componentes tienen demostración en `apps/demo` | ✓ | — | `design.md` Components: ProgressBarDemo, ProgressBarPage, Route, SidebarDemo |
+| Componentes tienen demostración en `apps/react-demo` | ✓ | — | `design.md` Components: ProgressBarDemo, ProgressBarPage, Route, SidebarDemo |
 | Storybook stories para componentes nuevos | ✓ | — | `design.md` Components: `ProgressBar.stories.tsx` incluido |

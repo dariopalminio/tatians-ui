@@ -51,8 +51,8 @@ El Dropdown sigue el patrón compound component: `Dropdown` (root) + `Dropdown.T
 | `Dropdown.stories.tsx` | crear | Storybook | Storybook |
 | `Dropdown.test.tsx` | crear | Vitest | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar Dropdown, DropdownProps, etc. | — |
-| `DropdownDemo.tsx` | crear | `apps/demo/src/components/` | demo |
-| `DropdownPage.tsx` | crear | `apps/demo/src/pages/` | demo |
+| `DropdownDemo.tsx` | crear | `apps/react-demo/src/components/` | demo |
+| `DropdownPage.tsx` | crear | `apps/react-demo/src/pages/` | demo |
 | `App.tsx` | modificar | `<Route path="/dropdown">` | demo |
 | `SidebarDemo.tsx` | modificar | entrada | demo |
 

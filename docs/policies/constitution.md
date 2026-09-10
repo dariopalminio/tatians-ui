@@ -67,7 +67,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Storybook:** 7.6.21 — Documentación interactiva de componentes
 - **Prettier:** 3.1.0 — Formateador de código
 - **ESLint:** 8.55.0 — Linter (con @typescript-eslint ^6.13.0, jsx-a11y ^6.8.0)
-- **Vite + @vitejs/plugin-react:** 4.0.0 — Dev server para apps/demo y apps/storybook
+- **Vite + @vitejs/plugin-react:** 4.0.0 — Dev server para apps/react-demo y apps/storybook
 - **axe-core / vitest-axe:** 4.11.1 / 0.1.0 — Accessibility testing en unit tests
 - **@testing-library/react:** 14.0.0 — Utilidades de testing de componentes
 
@@ -96,7 +96,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Estructura de directorios:**
   ```
   packages/ui/        — Librería core (@tatians-react-ui-lib/ui v2.0.0)
-  apps/demo/          — App de demostración (Vite + React, puerto 5173)
+  apps/react-demo/          — App de demostración (Vite + React, puerto 5173)
   apps/storybook/     — Documentación interactiva (Storybook 7, puerto 6006)
   packages/cli/       — CLI para copiado de componentes
   ```
@@ -195,5 +195,5 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - [Checklist de Seguridad de Código](docs/policies/code-security-checklist.md)
 - [Definition of Done para Story](docs/policies/definition-of-done-story.md)
 - [Test React Testing Library Checklist para pruebas unitarias de componentes de la librería](docs/policies/test-react-testing-library-checklist.md)
-- [Test Playwright Cucumber Checklist para pruebas e2e de apps/demo](docs/policies/test-e2e-checklist.md)
+- [Test Playwright Cucumber Checklist para pruebas e2e de apps/react-demo](docs/policies/test-e2e-checklist.md)
 

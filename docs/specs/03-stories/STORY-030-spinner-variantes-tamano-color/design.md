@@ -37,7 +37,7 @@ Referencia de patrones existentes inspeccionados:
 - Clase BEM raíz `ui-spinner`; modificadores `ui-spinner--{size}` y `ui-spinner--{color}` // satisface: AC-3, AC-4
 - Prop `className` para extensibilidad por el consumidor // satisface: AC-2
 - Prop `testId` con default `"ui-spinner"` (Testing IDs como API pública)
-- Integración en `apps/demo` (SpinnerDemo + SpinnerPage + Route + SidebarDemo)
+- Integración en `apps/react-demo` (SpinnerDemo + SpinnerPage + Route + SidebarDemo)
 - Story en Storybook (`Spinner.stories.tsx`)
 
 **Non-Goals:**
@@ -57,10 +57,10 @@ Referencia de patrones existentes inspeccionados:
 | `Spinner.stories.tsx` | crear | `packages/ui/src/components/Spinner/Spinner.stories.tsx` | requerimiento Storybook |
 | `Spinner.test.tsx` | crear | `packages/ui/src/components/Spinner/Spinner.test.tsx` | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar `Spinner` y `SpinnerProps` | — |
-| `SpinnerDemo.tsx` | crear | `apps/demo/src/components/SpinnerDemo.tsx` | requerimiento demo |
-| `SpinnerPage.tsx` | crear | `apps/demo/src/pages/SpinnerPage.tsx` | requerimiento demo |
-| `App.tsx` | modificar | `apps/demo/src/App.tsx` — añadir `<Route>` | requerimiento demo |
-| `SidebarDemo.tsx` | modificar | `apps/demo/src/components/SidebarDemo.tsx` — añadir entrada | requerimiento demo |
+| `SpinnerDemo.tsx` | crear | `apps/react-demo/src/components/SpinnerDemo.tsx` | requerimiento demo |
+| `SpinnerPage.tsx` | crear | `apps/react-demo/src/pages/SpinnerPage.tsx` | requerimiento demo |
+| `App.tsx` | modificar | `apps/react-demo/src/App.tsx` — añadir `<Route>` | requerimiento demo |
+| `SidebarDemo.tsx` | modificar | `apps/react-demo/src/components/SidebarDemo.tsx` — añadir entrada | requerimiento demo |
 
 ---
 
@@ -218,7 +218,7 @@ Sin preguntas abiertas — todas las decisiones resueltas en este documento.
 | 4 | `color="default|primary|..."` → clase `ui-spinner--{color}` | Unit test parametrizado (6 casos) | AC-4 |
 | 5 | `data-testid="ui-spinner"` por defecto; acepta `testId` custom | Unit test | API pública |
 | 6 | Componente visible en Storybook con todas las variantes | Inspección manual en `apps/storybook` | Requerimiento Storybook |
-| 7 | Componente visible en `apps/demo` con ruta `/spinner` | Inspección manual + E2E smoke | Requerimiento demo |
+| 7 | Componente visible en `apps/react-demo` con ruta `/spinner` | Inspección manual + E2E smoke | Requerimiento demo |
 
 ---
 

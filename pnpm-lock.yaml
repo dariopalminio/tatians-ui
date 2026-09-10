@@ -73,7 +73,7 @@ importers:
         specifier: ^5.5.0
         version: 5.9.3
 
-  apps/demo:
+  apps/react-demo:
     dependencies:
       '@tatians-react-ui-lib/ui':
         specifier: workspace:*

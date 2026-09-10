@@ -46,7 +46,7 @@ related:
 | CT-015 | Component | data-testid="ui-textarea" por defecto | Sin testId | Se monta | `getByTestId("ui-textarea")` retorna el elemento | API pública |
 | CT-016 | Component | testId personalizado | `testId="my-ta"` | Se monta | `getByTestId("my-ta")` retorna el elemento | API pública |
 | CT-017 | Component | Accesibilidad axe-core sin violaciones | Textarea con label, states | axe-core | Sin violaciones WCAG 2.1 AA | criterio no funcional |
-| IT-001 | Integration | Textarea importado desde paquete UI | `import { Textarea }` en apps/demo | Se renderiza | Monta sin errores | design.md Components |
+| IT-001 | Integration | Textarea importado desde paquete UI | `import { Textarea }` en apps/react-demo | Se renderiza | Monta sin errores | design.md Components |
 | IT-002 | Integration | Textarea visible en demo con todos los estados | TextareaDemo | Navega a `/textarea` | Todos los estados visibles sin errores | requerimiento demo |
 | E2E-001 | End-to-End | Textarea controlado con label en demo | Demo con label="Comentarios" y value | La página carga | Label visible; textarea con valor; description visible | AC-1 |
 | E2E-002 | End-to-End | Textarea invalid con errorMessage en demo | Demo con isInvalid + errorMessage | La página carga | errorMessage visible; aria-invalid="true" en DOM | AC-2 |

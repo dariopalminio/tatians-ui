@@ -85,5 +85,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 3/3 ACs cubiertos |
 | Test de componentes | ✓ | 16 CT incluyendo test parametrizado size×shape, reinicio de hasFailed y axe-core |
 | Test E2E | ✓ | 6 E2E trazables a escenarios Gherkin |
-| Demo en apps/demo | ✓ | AvatarDemo, AvatarPage, Route, SidebarDemo en Components Affected |
+| Demo en apps/react-demo | ✓ | AvatarDemo, AvatarPage, Route, SidebarDemo en Components Affected |
 | Storybook stories | ✓ | Avatar.stories.tsx en Components Affected |

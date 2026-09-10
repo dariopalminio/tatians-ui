@@ -103,5 +103,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 3/3 ACs cubiertos |
 | Test de componentes | ✓ | 18 CT incluyendo roving tabindex y ARIA |
 | Test E2E | ✓ | 7 E2E trazables a Gherkin |
-| Demo en apps/demo | ✓ | TabsDemo, TabsPage, Route, SidebarDemo en design.md |
+| Demo en apps/react-demo | ✓ | TabsDemo, TabsPage, Route, SidebarDemo en design.md |
 | Storybook stories | ✓ | Tabs.stories.tsx en design.md |

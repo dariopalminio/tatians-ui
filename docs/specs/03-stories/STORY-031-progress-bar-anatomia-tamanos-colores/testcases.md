@@ -49,8 +49,8 @@ related:
 | CT-017 | Component | value 0 → fill 0% | `<ProgressBar value={0} />` con Fill | Se monta en el DOM | `--ui-progress-bar-value: 0%` | AC-1 |
 | CT-018 | Component | value 100 → fill 100% | `<ProgressBar value={100} />` con Fill | Se monta en el DOM | `--ui-progress-bar-value: 100%` | AC-1 |
 | CT-019 | Component | Accesibilidad sin violaciones WCAG 2.1 AA | `<ProgressBar value={50} aria-label="Progreso" />` | Se ejecuta auditoría axe-core | Sin violaciones de accesibilidad | criterio no funcional |
-| IT-001 | Integration | ProgressBar importado desde paquete UI | `import { ProgressBar } from "@tatians-react-ui-lib/ui"` en apps/demo | Se importa y renderiza en ProgressBarDemo | Monta sin errores; barra de relleno visible | design.md Components |
-| IT-002 | Integration | ProgressBar visible en apps/demo con todas las variantes | ProgressBarDemo con size y color de todas las variantes | Se navega a `/progress-bar` en apps/demo | Todas las variantes renderizan sin errores de consola | design.md Components |
+| IT-001 | Integration | ProgressBar importado desde paquete UI | `import { ProgressBar } from "@tatians-react-ui-lib/ui"` en apps/react-demo | Se importa y renderiza en ProgressBarDemo | Monta sin errores; barra de relleno visible | design.md Components |
+| IT-002 | Integration | ProgressBar visible en apps/react-demo con todas las variantes | ProgressBarDemo con size y color de todas las variantes | Se navega a `/progress-bar` en apps/react-demo | Todas las variantes renderizan sin errores de consola | design.md Components |
 | E2E-001 | End-to-End | Anatomía completa con valor en demo | Usuario navega a `/progress-bar` con ProgressBar value={60} | La página carga | Fill ocupa aprox. 60% del track; Output muestra "60%"; role="progressbar" presente | AC-1 |
 | E2E-002 | End-to-End | Sin label visible, aria-label en demo | Demo muestra ProgressBar sin Label | La página carga | Barra visible sin texto de etiqueta; aria-label presente en DOM | AC-2 |
 | E2E-003 | End-to-End | size="sm" visible en demo | Demo muestra ProgressBar con size="sm" | La página carga | Barra pequeña visible | AC-3 (sm) |
@@ -91,7 +91,7 @@ related:
 - [ ] CT-018: value 100 → fill 100%
 - [ ] CT-019: Accesibilidad sin violaciones WCAG 2.1 AA
 - [ ] IT-001: ProgressBar importado desde paquete UI
-- [ ] IT-002: ProgressBar visible en apps/demo con todas las variantes
+- [ ] IT-002: ProgressBar visible en apps/react-demo con todas las variantes
 - [ ] E2E-001: Anatomía completa con valor en demo
 - [ ] E2E-002: Sin label visible, aria-label en demo
 - [ ] E2E-003: size="sm" visible en demo

@@ -35,7 +35,7 @@ Esta historia cubre únicamente el modo determinado (value 0–100, minValue=0, 
 - Relleno (Fill) con ancho calculado en CSS variable o inline style a partir de `value` // satisface: AC-1, AC-2
 - Output formatea el valor como porcentaje con `Intl.NumberFormat` // satisface: AC-1
 - Animación de relleno con transición CSS — cero runtime JS // criterio no funcional
-- Integración en `apps/demo` y Storybook
+- Integración en `apps/react-demo` y Storybook
 
 **Non-Goals:**
 - Modo indeterminado (`isIndeterminate`) → STORY-032
@@ -59,10 +59,10 @@ Esta historia cubre únicamente el modo determinado (value 0–100, minValue=0, 
 | `ProgressBar.stories.tsx` | crear | `packages/ui/src/components/ProgressBar/ProgressBar.stories.tsx` | requerimiento Storybook |
 | `ProgressBar.test.tsx` | crear | `packages/ui/src/components/ProgressBar/ProgressBar.test.tsx` | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar `ProgressBar` y `ProgressBarProps` | — |
-| `ProgressBarDemo.tsx` | crear | `apps/demo/src/components/ProgressBarDemo.tsx` | requerimiento demo |
-| `ProgressBarPage.tsx` | crear | `apps/demo/src/pages/ProgressBarPage.tsx` | requerimiento demo |
-| `App.tsx` | modificar | `apps/demo/src/App.tsx` — añadir `<Route path="/progress-bar">` | requerimiento demo |
-| `SidebarDemo.tsx` | modificar | `apps/demo/src/components/SidebarDemo.tsx` — añadir entrada | requerimiento demo |
+| `ProgressBarDemo.tsx` | crear | `apps/react-demo/src/components/ProgressBarDemo.tsx` | requerimiento demo |
+| `ProgressBarPage.tsx` | crear | `apps/react-demo/src/pages/ProgressBarPage.tsx` | requerimiento demo |
+| `App.tsx` | modificar | `apps/react-demo/src/App.tsx` — añadir `<Route path="/progress-bar">` | requerimiento demo |
+| `SidebarDemo.tsx` | modificar | `apps/react-demo/src/components/SidebarDemo.tsx` — añadir entrada | requerimiento demo |
 
 ---
 
@@ -259,7 +259,7 @@ Sin preguntas abiertas — todas las decisiones resueltas en este documento.
 | 5 | color="default|primary|..." → clase `ui-progress-bar--{color}` | Unit test parametrizado | AC-1, AC-3 |
 | 6 | aria-label sin Label visible | Unit test — getByRole("progressbar", { name: "..." }) | AC-2 |
 | 7 | Componente visible en Storybook con todas las variantes | Inspección manual | Requerimiento Storybook |
-| 8 | Componente visible en apps/demo ruta `/progress-bar` | Inspección manual + E2E | Requerimiento demo |
+| 8 | Componente visible en apps/react-demo ruta `/progress-bar` | Inspección manual + E2E | Requerimiento demo |
 
 ---
 

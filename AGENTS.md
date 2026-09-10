@@ -30,13 +30,13 @@ cd packages/ui && pnpm test:watch
 # Unit test coverage
 cd packages/ui && pnpm test:coverage
 
-# E2E tests (Playwright, from apps/demo)
-pnpm test:e2e  # from root (not available — run from apps/demo)
-cd apps/demo && pnpm test:e2e
+# E2E tests (Cucumber BDD + Playwright) — needs the demo served at localhost:5173 (pnpm dev)
+pnpm test:e2e              # from root; also test:e2e:smoke / :sanity / :regression
+cd apps/react-demo && pnpm test:e2e
 
-# Run a specific E2E spec
-cd apps/demo && npx playwright test e2e/specs/components/button.spec.ts
-cd apps/demo && npx playwright test --project=chromium --grep @input
+# Run a specific E2E feature (only the `single` profile leaves `paths` open) or filter by tag
+cd apps/react-demo && pnpm test:e2e:single test/e2e/features/components/button.feature
+cd apps/react-demo && pnpm test:e2e -- --tags "@input"
 
 # Lint
 pnpm lint
@@ -54,7 +54,7 @@ This is a **Turborepo + pnpm workspaces** monorepo:
 
 ```
 packages/ui/        — Core component library (published as @tatians-react-ui-lib/ui)
-apps/demo/          — Vite + React app consuming the library (port 5173)
+apps/react-demo/          — Vite + React app consuming the library (port 5173)
 apps/storybook/     — Storybook 7 documentation (port 6006)
 ```
 
@@ -101,12 +101,12 @@ All CSS variables use the `--ui-` prefix. Dark mode is controlled via `data-them
 ### Demo app
 
 Each component needs:
-1. `apps/demo/src/components/ComponentNameDemo.tsx`
-2. `apps/demo/src/pages/ComponentNamePage.tsx`
-3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/demo/src/App.tsx`
-4. An entry in `apps/demo/src/components/SidebarDemo.tsx`
+1. `apps/react-demo/src/components/ComponentNameDemo.tsx`
+2. `apps/react-demo/src/pages/ComponentNamePage.tsx`
+3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/react-demo/src/App.tsx`
+4. An entry in `apps/react-demo/src/layout/DemoSidebar.tsx`
 
-E2E specs live in `apps/demo/e2e/specs/components/` and `apps/demo/e2e/specs/layout/`. Playwright config expects the demo server at `http://localhost:5173`.
+E2E lives in `apps/react-demo/test/e2e/`: Gherkin in `features/{components,layout}/`, steps in `step_definitions/` (mirrors the features folders), Page Objects in `pages/`, World and hooks in `support/`, `config.ts` and helpers in `utils/`. Profiles are in `apps/react-demo/cucumber.cjs`. The suite expects the demo server at `http://localhost:5173` (override with `BASE_URL`) and does not start it.
 
 ## Key conventions (from the Constitution)
 

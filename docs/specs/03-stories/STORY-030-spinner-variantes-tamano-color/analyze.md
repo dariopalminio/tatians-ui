@@ -114,5 +114,5 @@ Sin inconsistencias bloqueantes detectadas.
 | Se planifican testcases para cada escenario de aceptación de `story.md` | ✓ | — | Los 4 ACs tienen cobertura: AC-1→6 casos, AC-2→2 casos, AC-3→6 casos, AC-4→12 casos |
 | Se planifican test de componentes para cada componente nuevo o modificado | ✓ | — | 17 CT cubren Spinner (render, props, accesibilidad, testId, className) |
 | Se planifican test E2E para la demo y flujos críticos | ✓ | — | 11 E2E trazables 1-a-1 a los escenarios Gherkin de `story.md` |
-| Los componentes tienen demostración en `apps/demo` (Demo + Page + Route + Sidebar) | ✓ | — | `design.md` sección "Components Affected": SpinnerDemo, SpinnerPage, App.tsx route, SidebarDemo |
+| Los componentes tienen demostración en `apps/react-demo` (Demo + Page + Route + Sidebar) | ✓ | — | `design.md` sección "Components Affected": SpinnerDemo, SpinnerPage, App.tsx route, SidebarDemo |
 | Storybook stories para componentes nuevos (`Spinner.stories.tsx`) | ✓ | — | `design.md` sección "Components Affected": `Spinner.stories.tsx` incluido |

@@ -36,10 +36,10 @@ verify:
     command: "pnpm run test:e2e:regression"
     required: false
   e2e-single: # Ejecuta un solo archivo de feature con Cucumber, ideal para la etapa de implementación y debugging
-    # OJO: {{test_file_path}} debe ser relativo a apps/demo
+    # OJO: {{test_file_path}} debe ser relativo a apps/react-demo
     # (test/e2e/features/components/spinner.feature), NO a la raiz del monorepo.
     # El perfil "single" tiene paths: [] y toma el archivo del argumento CLI;
-    # common.import usa rutas relativas, por lo que el CWD debe ser apps/demo.
+    # common.import usa rutas relativas, por lo que el CWD debe ser apps/react-demo.
     command_template: "pnpm --filter demo-tatians-react-ui-lib run test:e2e:single {{test_file_path}}"
     required: true
   performance:
@@ -65,11 +65,11 @@ implement:
   # del test_generator de tipo e2e. Si se omite, el subagente explora el proyecto.
   e2e_context:
     framework: cucumber                                    # cucumber | playwright | cypress
-    base_path: apps/demo/test/e2e                         # Raíz relativa del directorio E2E
-    features_path: apps/demo/test/e2e/features/components # Donde van los *.feature files
-    steps_path: apps/demo/test/e2e/step_definitions/components  # Step definitions
-    pages_path: apps/demo/test/e2e/pages                  # Page Objects
-    support_path: apps/demo/test/e2e/support              # Hooks y World
+    base_path: apps/react-demo/test/e2e                         # Raíz relativa del directorio E2E
+    features_path: apps/react-demo/test/e2e/features/components # Donde van los *.feature files
+    steps_path: apps/react-demo/test/e2e/step_definitions/components  # Step definitions
+    pages_path: apps/react-demo/test/e2e/pages                  # Page Objects
+    support_path: apps/react-demo/test/e2e/support              # Hooks y World
 
   code_generators:
     - layer: frontend

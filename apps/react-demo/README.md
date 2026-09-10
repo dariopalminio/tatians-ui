@@ -18,14 +18,14 @@ pnpm dev
 Para ejecutar solo esta app:
 
 ```bash
-cd apps/demo
+cd apps/react-demo
 pnpm dev
 ```
 
 ## Build
 
 ```bash
-cd apps/demo
+cd apps/react-demo
 pnpm build
 ```
 
@@ -36,7 +36,7 @@ propio Chromium pero **no sirven la app**: hace falta el demo corriendo en `http
 (`pnpm dev`), o exportar `BASE_URL`.
 
 ```bash
-cd apps/demo
+cd apps/react-demo
 pnpm test:e2e              # todos los escenarios excepto @wip
 pnpm test:e2e:smoke        # camino feliz crítico
 pnpm test:e2e:sanity       # smoke + variantes y errores de validación
@@ -48,7 +48,7 @@ Para ejecutar una feature concreta hay que usar el perfil `single`: los demás p
 `paths` y un argumento posicional **no** lo sobreescribe.
 
 ```bash
-cd apps/demo
+cd apps/react-demo
 pnpm test:e2e:single test/e2e/features/components/button.feature
 
 # Filtrar por tag sí funciona en cualquier perfil
@@ -65,7 +65,7 @@ pnpm typecheck:e2e
 ## Estructura de directorios (Código principal)
 
 ```text
-apps/demo/
+apps/react-demo/
 └── src/
 	├── components/              # Demos reutilizables por componente
     │   ├── ComponentNameDemo.tsx      # Componente de demostración
@@ -83,7 +83,7 @@ apps/demo/
 ## Estructura de directorios (Testing E2E)
 
 ```text
-apps/demo/
+apps/react-demo/
 ├── cucumber.cjs                 # Perfiles: default, smoke, sanity, regression, ci, single
 └── test/e2e/
 	├── features/

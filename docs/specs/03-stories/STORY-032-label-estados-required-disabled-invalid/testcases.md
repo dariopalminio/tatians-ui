@@ -47,7 +47,7 @@ related:
 | CT-015 | Component | Accesibilidad sin violaciones WCAG 2.1 AA | `<Label isRequired isInvalid>Field</Label>` | Se ejecuta axe-core | Sin violaciones de accesibilidad | criterio no funcional |
 | CT-016 | Component | isRequired sin hideRequiredIndicator muestra asterisco | `<Label isRequired>X</Label>` sin hideRequiredIndicator | Se monta en el DOM | El span del asterisco está presente | AC-1 |
 | IT-001 | Integration | Label en contexto Input existente — sin regresión | `<Label htmlFor="email" isRequired />` junto a `<Input id="email" />` | Se renderiza el formulario | Input y Label coexisten sin errores; el asterisco es visible junto al label | criterio backward-compat |
-| IT-002 | Integration | Label con estados visible en apps/demo | LabelDemo con los tres estados (required, disabled, invalid) | Se navega a `/label` en apps/demo | Los tres estados renderizan visualmente correctos junto a controles Input | requerimiento demo |
+| IT-002 | Integration | Label con estados visible en apps/react-demo | LabelDemo con los tres estados (required, disabled, invalid) | Se navega a `/label` en apps/react-demo | Los tres estados renderizan visualmente correctos junto a controles Input | requerimiento demo |
 | E2E-001 | End-to-End | Label con isRequired en demo muestra asterisco | Demo con `<Label isRequired>Email</Label>` | La página `/label` carga | Asterisco visible junto al texto "Email"; aria-label="required" presente | AC-1 |
 | E2E-002 | End-to-End | Label con isInvalid en demo aplica color danger | Demo con `<Label isInvalid>Password</Label>` | La página `/label` carga | El texto del label es visible; aplica estilo de color danger | AC-2 |
 | E2E-003 | End-to-End | Label isRequired en demo | Demo con Label isRequired | La página `/label` carga | Clase `ui-label--required` presente en DOM | AC-3 (required) |
@@ -84,7 +84,7 @@ related:
 - [ ] CT-015: Accesibilidad sin violaciones WCAG 2.1 AA
 - [ ] CT-016: isRequired sin hideRequiredIndicator muestra asterisco
 - [ ] IT-001: Label en contexto Input existente — sin regresión
-- [ ] IT-002: Label con estados visible en apps/demo
+- [ ] IT-002: Label con estados visible en apps/react-demo
 - [ ] E2E-001: Label con isRequired en demo muestra asterisco
 - [ ] E2E-002: Label con isInvalid en demo aplica color danger
 - [ ] E2E-003: Label isRequired en demo

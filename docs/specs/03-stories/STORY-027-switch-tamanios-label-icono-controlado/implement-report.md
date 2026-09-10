@@ -26,10 +26,10 @@ cycle_status: DONE
 | Archivo | Cambio |
 |---------|--------|
 | `packages/ui/src/components/Switch/Switch.test.tsx` | +14 tests STORY-027 (8 RED + 6 GREEN inmediato) |
-| `apps/demo/tests/e2e/features/components/switch.feature` | +5 escenarios @feat027 |
-| `apps/demo/tests/e2e/step_definitions/components/switch.steps.ts` | +15 step definitions |
-| `apps/demo/tests/e2e/pages/SwitchPage.ts` | +10 locators + 3 métodos helper |
-| `apps/demo/src/components/SwitchDemo.tsx` | +sección STORY-027 con 5 instancias |
+| `apps/react-demo/tests/e2e/features/components/switch.feature` | +5 escenarios @feat027 |
+| `apps/react-demo/tests/e2e/step_definitions/components/switch.steps.ts` | +15 step definitions |
+| `apps/react-demo/tests/e2e/pages/SwitchPage.ts` | +10 locators + 3 métodos helper |
+| `apps/react-demo/src/components/SwitchDemo.tsx` | +sección STORY-027 con 5 instancias |
 | `.tmp/story-implement/red-phase-status.json` | Archivo de estado RED |
 
 ### Fase GREEN — Implementación
@@ -41,7 +41,7 @@ cycle_status: DONE
 | `packages/ui/src/components/Switch/SwitchControl.tsx` | Lógica condicional aria-label vs aria-labelledby |
 | `packages/ui/src/components/Switch/Switch.css` | CSS custom props (--_track-w, --_track-h, --_thumb-size, --_thumb-translate) + modificadores size/labelPlacement |
 | `packages/ui/src/components/Switch/Switch.stories.tsx` | +3 stories: Sizes, LabelPlacement, WithAriaLabel |
-| `apps/demo/src/components/SwitchDemo.tsx` | Eliminados @ts-expect-error tras implementación |
+| `apps/react-demo/src/components/SwitchDemo.tsx` | Eliminados @ts-expect-error tras implementación |
 
 ### Fase REFACTOR
 

@@ -42,13 +42,13 @@ El total agrega la suite unitaria completa (872) más los 11 escenarios E2E. Los
 | 1 | `unit` | `pnpm run test:unit` (→ `turbo run test`) | ✅ 36 archivos · 859 passed · 13 skipped · 0 failed (50.9s) |
 | 2 | `component` | `pnpm run test:component:file -- packages/ui/src/components/Spinner/Spinner.test.tsx` (comando literal del config) | ❌ Falla por defecto de tooling — ver finding MEDIUM-1 |
 | 2b | `component` (sustituto) | `npx vitest run src/components/Spinner/Spinner.test.tsx` desde `packages/ui` | ✅ 16/16 passed (2.6s) |
-| 3 | `e2e-single` | `pnpm run test:e2e:single test/e2e/features/components/spinner.feature` desde `apps/demo` | ✅ 11 escenarios · 36 steps · 0 fallidos (7.7s) |
+| 3 | `e2e-single` | `pnpm run test:e2e:single test/e2e/features/components/spinner.feature` desde `apps/react-demo` | ✅ 11 escenarios · 36 steps · 0 fallidos (7.7s) |
 
 El build de la librería se ejecutó como dependencia de `turbo run test` y también pasó (ESM 165.65 KB, CJS 179.97 KB, DTS 106.01 KB).
 
 ### Trazabilidad E2E → escenarios Gherkin
 
-Los 11 escenarios de `apps/demo/test/e2e/features/components/spinner.feature` pasaron, cubriendo 1-a-1 los escenarios de `story.md`:
+Los 11 escenarios de `apps/react-demo/test/e2e/features/components/spinner.feature` pasaron, cubriendo 1-a-1 los escenarios de `story.md`:
 
 | Escenario Gherkin de `story.md` | Escenarios E2E | Resultado |
 |---|---|---|

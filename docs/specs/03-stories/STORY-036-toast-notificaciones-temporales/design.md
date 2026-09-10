@@ -45,8 +45,8 @@ Esta historia cubre el componente de presentación base del Toast. No incluye si
 | `Toast.stories.tsx` | crear | Storybook | Storybook |
 | `Toast.test.tsx` | crear | Vitest | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar Toast, ToastProps | — |
-| `ToastDemo.tsx` | crear | `apps/demo/src/components/` | demo |
-| `ToastPage.tsx` | crear | `apps/demo/src/pages/` | demo |
+| `ToastDemo.tsx` | crear | `apps/react-demo/src/components/` | demo |
+| `ToastPage.tsx` | crear | `apps/react-demo/src/pages/` | demo |
 | `App.tsx` | modificar | `<Route path="/toast">` | demo |
 | `SidebarDemo.tsx` | modificar | entrada Toast | demo |
 

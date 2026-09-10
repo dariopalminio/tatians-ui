@@ -91,5 +91,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 3/3 ACs cubiertos |
 | Test de componentes | ✓ | 17 CT incluyendo ARIA, estados, auto-resize |
 | Test E2E | ✓ | 6 E2E trazables a Gherkin |
-| Demo en apps/demo | ✓ | TextareaDemo, TextareaPage, Route, SidebarDemo |
+| Demo en apps/react-demo | ✓ | TextareaDemo, TextareaPage, Route, SidebarDemo |
 | Storybook stories | ✓ | Textarea.stories.tsx |

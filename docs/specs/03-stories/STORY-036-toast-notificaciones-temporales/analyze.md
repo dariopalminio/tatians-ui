@@ -83,5 +83,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 2/2 ACs cubiertos |
 | Test de componentes | ✓ | 15 CT incluyendo fake timers, hover pause, ARIA |
 | Test E2E | ✓ | 4 E2E trazables a Gherkin |
-| Demo en apps/demo | ✓ | ToastDemo, ToastPage, Route, SidebarDemo |
+| Demo en apps/react-demo | ✓ | ToastDemo, ToastPage, Route, SidebarDemo |
 | Storybook stories | ✓ | Toast.stories.tsx |

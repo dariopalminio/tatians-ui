@@ -83,5 +83,5 @@ Sin inconsistencias bloqueantes.
 | Testcases por cada AC | ✓ | 2/2 ACs cubiertos |
 | Test de componentes | ✓ | 18 CT incluyendo ARIA spinbutton, clamp, teclado |
 | Test E2E | ✓ | 5 E2E trazables a Gherkin |
-| Demo en apps/demo | ✓ | NumberInputDemo, NumberInputPage, Route, SidebarDemo |
+| Demo en apps/react-demo | ✓ | NumberInputDemo, NumberInputPage, Route, SidebarDemo |
 | Storybook stories | ✓ | NumberInput.stories.tsx |

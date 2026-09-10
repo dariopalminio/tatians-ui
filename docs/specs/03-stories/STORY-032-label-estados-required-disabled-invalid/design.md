@@ -51,10 +51,10 @@ El comportamiento especial del asterisco (exclusión en contextos group/radio/ch
 | `types.ts` (Input) | modificar | `packages/ui/src/components/Input/types.ts` — añadir props a `LabelProps` | AC-1, AC-2, AC-3 |
 | `Label.test.tsx` | modificar | `packages/ui/src/components/Input/Label.test.tsx` | todos los ACs |
 | `Label.stories.tsx` | crear/modificar | `packages/ui/src/components/Input/Label.stories.tsx` | requerimiento Storybook |
-| `LabelDemo.tsx` | crear/modificar | `apps/demo/src/components/LabelDemo.tsx` | requerimiento demo |
-| `LabelPage.tsx` | crear/modificar | `apps/demo/src/pages/LabelPage.tsx` | requerimiento demo |
-| `App.tsx` | modificar | `apps/demo/src/App.tsx` — añadir `<Route path="/label">` si no existe | requerimiento demo |
-| `SidebarDemo.tsx` | modificar | `apps/demo/src/components/SidebarDemo.tsx` — añadir entrada si no existe | requerimiento demo |
+| `LabelDemo.tsx` | crear/modificar | `apps/react-demo/src/components/LabelDemo.tsx` | requerimiento demo |
+| `LabelPage.tsx` | crear/modificar | `apps/react-demo/src/pages/LabelPage.tsx` | requerimiento demo |
+| `App.tsx` | modificar | `apps/react-demo/src/App.tsx` — añadir `<Route path="/label">` si no existe | requerimiento demo |
+| `SidebarDemo.tsx` | modificar | `apps/react-demo/src/components/SidebarDemo.tsx` — añadir entrada si no existe | requerimiento demo |
 
 ---
 

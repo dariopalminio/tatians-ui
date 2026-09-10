@@ -45,8 +45,8 @@ El Badge es un componente wrapper que posiciona un indicador (contador o punto) 
 | `Badge.stories.tsx` | crear | Storybook | Storybook |
 | `Badge.test.tsx` | crear | Vitest | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar Badge, BadgeProps | — |
-| `BadgeDemo.tsx` | crear | `apps/demo/src/components/` | demo |
-| `BadgePage.tsx` | crear | `apps/demo/src/pages/` | demo |
+| `BadgeDemo.tsx` | crear | `apps/react-demo/src/components/` | demo |
+| `BadgePage.tsx` | crear | `apps/react-demo/src/pages/` | demo |
 | `App.tsx` | modificar | `<Route path="/badge">` | demo |
 | `SidebarDemo.tsx` | modificar | entrada | demo |
 

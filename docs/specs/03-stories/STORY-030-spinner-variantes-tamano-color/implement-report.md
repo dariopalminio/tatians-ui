@@ -34,14 +34,14 @@ updated: 2026-09-09
 
 **Fase RED (tests — contrato):**
 - `packages/ui/src/components/Spinner/Spinner.test.tsx` — CT-001…CT-017
-- `apps/demo/test/e2e/features/components/spinner.feature` — E2E-001…E2E-011
-- `apps/demo/test/e2e/step_definitions/components/spinner.steps.ts`
-- `apps/demo/test/e2e/pages/SpinnerPage.ts`
+- `apps/react-demo/test/e2e/features/components/spinner.feature` — E2E-001…E2E-011
+- `apps/react-demo/test/e2e/step_definitions/components/spinner.steps.ts`
+- `apps/react-demo/test/e2e/pages/SpinnerPage.ts`
 
 **Fase GREEN (producción):**
 - `packages/ui/src/components/Spinner/{Spinner.tsx, Spinner.css, Spinner.stories.tsx, index.ts}`
-- `apps/demo/src/components/SpinnerDemo.tsx`, `apps/demo/src/pages/SpinnerPage.tsx`
-- Modificados: `packages/ui/src/index.ts`, `apps/demo/src/App.tsx`, `apps/demo/src/layout/DemoSidebar.tsx`
+- `apps/react-demo/src/components/SpinnerDemo.tsx`, `apps/react-demo/src/pages/SpinnerPage.tsx`
+- Modificados: `packages/ui/src/index.ts`, `apps/react-demo/src/App.tsx`, `apps/react-demo/src/layout/DemoSidebar.tsx`
 
 **Documentación:**
 - `CHANGELOG.md` — entrada del componente nuevo (añadida al evaluar el DoD; ver más abajo)
@@ -58,7 +58,7 @@ Todas las comprobaciones se reejecutaron por el orquestador, no sólo por los su
 | `pnpm build` (raíz) | 4/4 tareas ok |
 | `cucumber-js --profile single spinner.feature` | **11/11 escenarios, 36/36 steps** |
 | `cucumber-js --dry-run` (suite E2E completa) | 285 escenarios / 1136 steps, 0 undefined, 0 ambiguous |
-| `pnpm lint:e2e` (`apps/demo`) | 0 errores |
+| `pnpm lint:e2e` (`apps/react-demo`) | 0 errores |
 | `pnpm lint` (raíz) | 0 errores |
 
 Los tests unitarios se ejecutaron 3 veces y el spec E2E 3 veces, siempre en verde.
@@ -117,11 +117,11 @@ Los tests unitarios se ejecutaron 3 veces y el spec E2E 3 veces, siempre en verd
 | Criterio | Estado | Observación |
 |---|---|---|
 | `pnpm test` sin errores ni warnings | ✓ | 2/2 tareas turbo. |
-| Tests E2E pasan en `apps/demo` | ✓ | 11/11 del spec de Spinner; dry-run global sin steps ambiguos. |
+| Tests E2E pasan en `apps/react-demo` | ✓ | 11/11 del spec de Spinner; dry-run global sin steps ambiguos. |
 | axe-core sin violaciones WCAG 2.1 AA | ✓ | CT-016. |
 | Test con `@testing-library/react` que verifica comportamiento | ✓ | 16 tests. |
 | Story funcional en Storybook y se visualiza correctamente | ⚠️ | `Spinner.stories.tsx` existe y el build de Storybook compila, pero **no se verificó visualmente** en `apps/storybook`. |
-| Demostración en `apps/demo` (Demo + Page + Route + entrada en sidebar) | ✓ | Las 4 piezas presentes. Nota: el fichero real del sidebar es `apps/demo/src/layout/DemoSidebar.tsx`; `CLAUDE.md` y el DoD siguen citando `apps/demo/src/components/SidebarDemo.tsx`, que **no existe** — desviación de documentación a corregir. |
+| Demostración en `apps/react-demo` (Demo + Page + Route + entrada en sidebar) | ✓ | Las 4 piezas presentes. Nota: el fichero real del sidebar es `apps/react-demo/src/layout/DemoSidebar.tsx`; `CLAUDE.md` y el DoD siguen citando `apps/react-demo/src/components/SidebarDemo.tsx`, que **no existe** — desviación de documentación a corregir. |
 | Renderiza `data-testid` por defecto y acepta `testId` | ✓ | CT-004 y CT-005. |
 
 **Resultado:** sin criterios en `❌`. `$DOD_BLOQUEADO = false`.

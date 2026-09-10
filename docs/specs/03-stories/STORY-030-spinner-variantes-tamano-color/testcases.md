@@ -47,9 +47,9 @@ related:
 | CT-015 | Component | color="success" aplica clase correcta | `<Spinner color="success" />` | Se renderiza en el DOM | El root tiene la clase `ui-spinner--success` | AC-4 |
 | CT-016 | Component | Accesibilidad sin violaciones WCAG 2.1 AA | `<Spinner />` | Se ejecuta auditoría axe-core | Sin violaciones de accesibilidad reportadas | AC-1, criterio no funcional |
 | CT-017 | Component | No acepta children visibles | `<Spinner>texto</Spinner>` (si TS lo permite) | Se renderiza en el DOM | El componente no renderiza children; es indicador visual puro | design.md Non-Goals |
-| IT-001 | Integration | Spinner disponible desde el paquete UI | `import { Spinner } from "@tatians-react-ui-lib/ui"` en apps/demo | Se importa y renderiza en SpinnerDemo | El componente se monta sin errores; animación visible | design.md Components |
-| IT-002 | Integration | Spinner visible en apps/demo con todas las variantes | SpinnerDemo con size y color de todas las variantes | Se navega a `/spinner` en apps/demo | Todas las variantes de tamaño y color renderizan sin errores de consola | design.md Components |
-| E2E-001 | End-to-End | Renderizado por defecto en demo | Usuario navega a `/spinner` en apps/demo | La página carga con `<Spinner />` sin props | Animación visible; `role="status"` presente; `aria-label="Cargando"` presente; tamaño mediano visible | AC-1 |
+| IT-001 | Integration | Spinner disponible desde el paquete UI | `import { Spinner } from "@tatians-react-ui-lib/ui"` en apps/react-demo | Se importa y renderiza en SpinnerDemo | El componente se monta sin errores; animación visible | design.md Components |
+| IT-002 | Integration | Spinner visible en apps/react-demo con todas las variantes | SpinnerDemo con size y color de todas las variantes | Se navega a `/spinner` en apps/react-demo | Todas las variantes de tamaño y color renderizan sin errores de consola | design.md Components |
+| E2E-001 | End-to-End | Renderizado por defecto en demo | Usuario navega a `/spinner` en apps/react-demo | La página carga con `<Spinner />` sin props | Animación visible; `role="status"` presente; `aria-label="Cargando"` presente; tamaño mediano visible | AC-1 |
 | E2E-002 | End-to-End | className adicional no rompe estilos | Spinner con `className="custom-loader"` en demo | La página carga | El spinner visible tiene la clase custom y mantiene la animación | AC-2 |
 | E2E-003 | End-to-End | size="sm" visible en demo | Demo muestra spinner con `size="sm"` | La página carga | El spinner pequeño es visible en la pantalla | AC-3 (sm) |
 | E2E-004 | End-to-End | size="md" visible en demo | Demo muestra spinner con `size="md"` | La página carga | El spinner mediano es visible en la pantalla | AC-3 (md) |
@@ -91,7 +91,7 @@ related:
 - [x] CT-016: Accesibilidad sin violaciones WCAG 2.1 AA
 - [x] CT-017: No acepta children visibles
 - [ ] IT-001: Spinner disponible desde el paquete UI
-- [ ] IT-002: Spinner visible en apps/demo con todas las variantes
+- [ ] IT-002: Spinner visible en apps/react-demo con todas las variantes
 - [x] E2E-001: Renderizado por defecto en demo
 - [x] E2E-002: className adicional no rompe estilos
 - [x] E2E-003: size="sm" visible en demo

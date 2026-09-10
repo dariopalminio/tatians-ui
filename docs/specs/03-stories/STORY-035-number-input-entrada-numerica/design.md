@@ -45,8 +45,8 @@ Tatians UI tiene `Input` y `Label` existentes. `NumberInput` es un componente nu
 | `NumberInput.stories.tsx` | crear | Storybook | Storybook |
 | `NumberInput.test.tsx` | crear | Vitest | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar NumberInput, NumberInputProps | — |
-| `NumberInputDemo.tsx` | crear | `apps/demo/src/components/` | demo |
-| `NumberInputPage.tsx` | crear | `apps/demo/src/pages/` | demo |
+| `NumberInputDemo.tsx` | crear | `apps/react-demo/src/components/` | demo |
+| `NumberInputPage.tsx` | crear | `apps/react-demo/src/pages/` | demo |
 | `App.tsx` | modificar | `<Route path="/number-input">` | demo |
 | `SidebarDemo.tsx` | modificar | entrada | demo |
 

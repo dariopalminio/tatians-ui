@@ -89,4 +89,4 @@ Use this when you only need targeted behavior changes.
 ## Related Docs
 
 - `docs/architecture/css-scope.md`
-- `apps/demo/README.md`
+- `apps/react-demo/README.md`

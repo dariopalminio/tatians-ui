@@ -44,8 +44,8 @@ Tatians UI ya tiene `<Input>` con `Label`, `HelperText` y estados. `<Textarea>` 
 | `Textarea.stories.tsx` | crear | `packages/ui/src/components/Textarea/Textarea.stories.tsx` | Storybook |
 | `Textarea.test.tsx` | crear | `packages/ui/src/components/Textarea/Textarea.test.tsx` | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar `Textarea`, `TextareaProps` | — |
-| `TextareaDemo.tsx` | crear | `apps/demo/src/components/TextareaDemo.tsx` | requerimiento demo |
-| `TextareaPage.tsx` | crear | `apps/demo/src/pages/TextareaPage.tsx` | requerimiento demo |
+| `TextareaDemo.tsx` | crear | `apps/react-demo/src/components/TextareaDemo.tsx` | requerimiento demo |
+| `TextareaPage.tsx` | crear | `apps/react-demo/src/pages/TextareaPage.tsx` | requerimiento demo |
 | `App.tsx` | modificar | `<Route path="/textarea">` | requerimiento demo |
 | `SidebarDemo.tsx` | modificar | entrada Textarea | requerimiento demo |
 

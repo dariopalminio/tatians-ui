@@ -1,5 +1,5 @@
 // cucumber.cjs — profile configuration for @cucumber/cucumber
-// NOTE: Using .cjs extension because apps/demo has "type": "module" in package.json.
+// NOTE: Using .cjs extension because apps/react-demo has "type": "module" in package.json.
 // Using --import with ts-node/esm loader (ESM-native TypeScript support).
 //
 // Usage:

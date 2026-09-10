@@ -66,4 +66,4 @@ Fuera de scope (historias futuras):
 
 Inspiración de diseño: componente Toast de HeroUI (variantes de color semánticas, timeout configurable, cierre manual, placement y stacking). Esta historia cubre el componente de presentación base; la orquestación global se aborda por separado para mantener INVEST/"Small".
 
-Entregables de demostración (DoD): `apps/demo` (ToastDemo.tsx + ToastPage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx), Storybook (`Toast.stories.tsx`), tests unitarios (Vitest + axe) y E2E (Playwright).
+Entregables de demostración (DoD): `apps/react-demo` (ToastDemo.tsx + ToastPage.tsx + Route en App.tsx + entrada en SidebarDemo.tsx), Storybook (`Toast.stories.tsx`), tests unitarios (Vitest + axe) y E2E (Playwright).

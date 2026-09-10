@@ -44,8 +44,8 @@ El Avatar muestra la imagen del usuario y, si ésta falla o no existe, usa un fa
 | `Avatar.stories.tsx` | crear | Storybook | Storybook |
 | `Avatar.test.tsx` | crear | Vitest | todos los ACs |
 | `packages/ui/src/index.ts` | modificar | exportar Avatar, AvatarProps | — |
-| `AvatarDemo.tsx` | crear | `apps/demo/src/components/` | demo |
-| `AvatarPage.tsx` | crear | `apps/demo/src/pages/` | demo |
+| `AvatarDemo.tsx` | crear | `apps/react-demo/src/components/` | demo |
+| `AvatarPage.tsx` | crear | `apps/react-demo/src/pages/` | demo |
 | `App.tsx` | modificar | `<Route path="/avatar">` | demo |
 | `SidebarDemo.tsx` | modificar | entrada | demo |
 

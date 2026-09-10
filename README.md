@@ -98,7 +98,7 @@ pnpm test:e2e:sanity       # smoke + variantes y errores de validación
 pnpm test:e2e:regression   # regresión completa
 
 # Una sola feature (perfil single: los demás perfiles fijan paths)
-cd apps/demo
+cd apps/react-demo
 pnpm test:e2e:single test/e2e/features/components/input.feature
 
 # Filtrando por tag (PowerShell: usar comillas)
@@ -128,7 +128,7 @@ Para documentacion de consumo de estilos, alcance CSS y personalizacion de palet
 
 - `packages/ui/README.md`: guia oficial para consumidores de `@tatians-react-ui-lib/ui`.
 - `docs/architecture/css-scope.md`: reglas de alcance CSS (libreria vs demo).
-- `apps/demo/README.md`: ejemplos practicos en la app demo.
+- `apps/react-demo/README.md`: ejemplos practicos en la app demo.
 
 ### packages/ui
 The core UI library with:
@@ -259,7 +259,7 @@ function MyForm() {
 - ✅ Semantic HTML (label association)
 - ✅ Error announcements with role="alert"
 
-### Aplicación Demo (apps/demo)
+### Aplicación Demo (apps/react-demo)
 Vite + React application demonstrating library usage.
 
 ### apps/storybook
@@ -268,7 +268,7 @@ Component playground and documentation with Storybook 7.
 ## 🧪 Estrategia de pruebas
 
 - **Unit Tests**: Vitest + React Testing Library (components/utils)
-- **E2E Tests**: Cucumber BDD + Playwright (demo app interactions, `apps/demo/test/e2e/`)
+- **E2E Tests**: Cucumber BDD + Playwright (demo app interactions, `apps/react-demo/test/e2e/`)
 - **Accessibility**: Built-in a11y addon in Storybook
 
 ## 🎨 Sistema de Diseño (Design System)

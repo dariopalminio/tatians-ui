@@ -30,7 +30,7 @@ pnpm storybook
 
 #### Running Demo App
 ```bash
-cd apps/demo
+cd apps/react-demo
 pnpm dev
 ```
 
