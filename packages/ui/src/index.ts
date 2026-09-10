@@ -213,6 +213,19 @@ export {
 } from "./components/Spinner";
 
 export {
+  ProgressBar,
+  ProgressBarTrack,
+  ProgressBarFill,
+  ProgressBarOutput,
+  type ProgressBarProps,
+  type ProgressBarTrackProps,
+  type ProgressBarFillProps,
+  type ProgressBarOutputProps,
+  type ProgressBarSize,
+  type ProgressBarColor,
+} from "./components/ProgressBar";
+
+export {
   Code,
   type CodeProps,
   type CodeRadius,

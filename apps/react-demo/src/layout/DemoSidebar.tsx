@@ -43,6 +43,7 @@ const sidebarIcons = {
   card: <BoxIcon size={16} aria-hidden="true" />,
   skeleton: <LayersIcon size={16} aria-hidden="true" />,
   spinner: <ZapIcon size={16} aria-hidden="true" />,
+  progressBar: <DividerIcon size={16} aria-hidden="true" />,
   code: <Code2Icon size={16} aria-hidden="true" />,
   link: <GlobeIcon size={16} aria-hidden="true" />,
   select: <EditIcon size={16} aria-hidden="true" />,
@@ -102,6 +103,7 @@ const navItems: MenuItem[] = [
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
       { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
       { key: 'spinner', href: '/spinner', label: 'Spinner', startContent: sidebarIcons.spinner },
+      { key: 'progress-bar', href: '/progress-bar', label: 'ProgressBar', startContent: sidebarIcons.progressBar },
     ],
   },
   {

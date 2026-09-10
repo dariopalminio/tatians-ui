@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ProgressBar Component — BEM + Semantic Tokens
+   ========================================================================== */
+
+/* Component-level tokens
+   ========================================================================== */
+
+:root {
+  /* Fill colors — mapped to the semantic action tokens */
+  --ui-progress-bar-fill-default:   var(--ui-action-default);
+  --ui-progress-bar-fill-primary:   var(--ui-action-primary);
+  --ui-progress-bar-fill-secondary: var(--ui-action-secondary);
+  --ui-progress-bar-fill-warning:   var(--ui-action-warning);
+  --ui-progress-bar-fill-danger:    var(--ui-action-danger);
+  --ui-progress-bar-fill-success:   var(--ui-action-success);
+
+  /* Track background */
+  --ui-progress-bar-track-bg: var(--ui-bg-muted);
+
+  /* Track heights per size variant */
+  --ui-progress-bar-height-sm: 4px;
+  --ui-progress-bar-height-md: 8px;
+  --ui-progress-bar-height-lg: 12px;
+
+  /* Fill animation */
+  --ui-progress-bar-transition-duration: 300ms;
+  --ui-progress-bar-transition-easing: ease;
+}
+
+/* Base
+   The root always renders a size and a color modifier (defaults: md / primary),
+   so the track height and the fill color are set exclusively by the modifier
+   blocks below.
+   ========================================================================== */
+
+.ui-progress-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ui-progress-bar__track {
+  flex: 1 1 auto;
+  min-width: 0;
+  background-color: var(--ui-progress-bar-track-bg);
+  border-radius: var(--ui-radius-full);
+  overflow: hidden;
+}
+
+.ui-progress-bar__fill {
+  width: var(--ui-progress-bar-value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--ui-progress-bar-transition-duration)
+    var(--ui-progress-bar-transition-easing);
+}
+
+.ui-progress-bar__output {
+  flex: 0 0 auto;
+  color: var(--ui-fg-default);
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ui-line-height-tight);
+}
+
+/* Size modifiers
+   ========================================================================== */
+
+.ui-progress-bar--sm .ui-progress-bar__track {
+  height: var(--ui-progress-bar-height-sm);
+}
+
+.ui-progress-bar--md .ui-progress-bar__track {
+  height: var(--ui-progress-bar-height-md);
+}
+
+.ui-progress-bar--lg .ui-progress-bar__track {
+  height: var(--ui-progress-bar-height-lg);
+}
+
+/* Color modifiers
+   ========================================================================== */
+
+.ui-progress-bar--default .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-default);
+}
+
+.ui-progress-bar--primary .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-primary);
+}
+
+.ui-progress-bar--secondary .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-secondary);
+}
+
+.ui-progress-bar--warning .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-warning);
+}
+
+.ui-progress-bar--danger .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-danger);
+}
+
+.ui-progress-bar--success .ui-progress-bar__fill {
+  background-color: var(--ui-progress-bar-fill-success);
+}
+
+/* Reduced motion — jump straight to the new width
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-progress-bar__fill {
+    transition: none;
+  }
+}

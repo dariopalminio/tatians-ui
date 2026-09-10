@@ -12,7 +12,8 @@ related:
 ---
 
 <!-- Referencias -->
-[[null]]
+[[EPIC-001-mvp]]
+[[EPIC-002-fundation]]
 
 # Especificación de Requisitos de Software - Tatians UI
 

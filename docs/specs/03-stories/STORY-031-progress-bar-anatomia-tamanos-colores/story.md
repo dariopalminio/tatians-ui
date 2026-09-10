@@ -4,11 +4,11 @@ type: story
 id: STORY-031
 slug: STORY-031-progress-bar-anatomia-tamanos-colores
 title: "ProgressBar — anatomía compuesta, tamaños y colores"
-status: READY-FOR-IMPLEMENT
+status: COMPLETED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10
-updated: 2026-06-10
+updated: 2026-09-10
 related:
   - STORY-032-progress-bar-indeterminado-escala-valor
 ---

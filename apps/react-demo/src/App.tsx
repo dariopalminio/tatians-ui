@@ -22,6 +22,7 @@ import { AlertPage } from './pages/AlertPage';
 import { CardPage } from './pages/CardPage';
 import { SkeletonPage } from './pages/SkeletonPage';
 import { SpinnerPage } from './pages/SpinnerPage';
+import { ProgressBarPage } from './pages/ProgressBarPage';
 import { CodePage } from './pages/CodePage';
 import { LinkPage } from './pages/LinkPage';
 import { SelectPage } from './pages/SelectPage';
@@ -53,6 +54,7 @@ function App() {
           <Route path="card" element={<CardPage />} />
           <Route path="skeleton" element={<SkeletonPage />} />
           <Route path="spinner" element={<SpinnerPage />} />
+          <Route path="progress-bar" element={<ProgressBarPage />} />
           <Route path="code" element={<CodePage />} />
           <Route path="link" element={<LinkPage />} />
           <Route path="select" element={<SelectPage />} />

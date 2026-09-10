@@ -71,31 +71,31 @@ related:
 
 <!-- Generado automáticamente por story-testcases. Actualizado por story-implement en fase GREEN.
      [x] = test pasó | [ ] = pendiente | [!] = test falló -->
-- [ ] CT-001: Anatomía completa renderiza correctamente
-- [ ] CT-002: Fill ocupa el porcentaje correcto del track
-- [ ] CT-003: Output muestra porcentaje formateado
-- [ ] CT-004: aria-label cuando no hay Label visible
-- [ ] CT-005: aria-labelledby enlaza con Label externo
-- [ ] CT-006: size="sm" aplica clase correcta
-- [ ] CT-007: size="md" aplica clase correcta
-- [ ] CT-008: size="lg" aplica clase correcta
-- [ ] CT-009: color="default" aplica clase correcta
-- [ ] CT-010: color="primary" aplica clase correcta (default)
-- [ ] CT-011: color="secondary" aplica clase correcta
-- [ ] CT-012: color="warning" aplica clase correcta
-- [ ] CT-013: color="danger" aplica clase correcta
-- [ ] CT-014: color="success" aplica clase correcta
-- [ ] CT-015: data-testid por defecto
-- [ ] CT-016: testId personalizado
-- [ ] CT-017: value 0 → fill 0%
-- [ ] CT-018: value 100 → fill 100%
-- [ ] CT-019: Accesibilidad sin violaciones WCAG 2.1 AA
+- [x] CT-001: Anatomía completa renderiza correctamente
+- [x] CT-002: Fill ocupa el porcentaje correcto del track
+- [x] CT-003: Output muestra porcentaje formateado
+- [x] CT-004: aria-label cuando no hay Label visible
+- [x] CT-005: aria-labelledby enlaza con Label externo
+- [x] CT-006: size="sm" aplica clase correcta
+- [x] CT-007: size="md" aplica clase correcta
+- [x] CT-008: size="lg" aplica clase correcta
+- [x] CT-009: color="default" aplica clase correcta
+- [x] CT-010: color="primary" aplica clase correcta (default)
+- [x] CT-011: color="secondary" aplica clase correcta
+- [x] CT-012: color="warning" aplica clase correcta
+- [x] CT-013: color="danger" aplica clase correcta
+- [x] CT-014: color="success" aplica clase correcta
+- [x] CT-015: data-testid por defecto
+- [x] CT-016: testId personalizado
+- [x] CT-017: value 0 → fill 0%
+- [x] CT-018: value 100 → fill 100%
+- [x] CT-019: Accesibilidad sin violaciones WCAG 2.1 AA
 - [ ] IT-001: ProgressBar importado desde paquete UI
 - [ ] IT-002: ProgressBar visible en apps/react-demo con todas las variantes
-- [ ] E2E-001: Anatomía completa con valor en demo
-- [ ] E2E-002: Sin label visible, aria-label en demo
-- [ ] E2E-003: size="sm" visible en demo
-- [ ] E2E-004: size="md" visible en demo
-- [ ] E2E-005: size="lg" visible en demo
-- [ ] E2E-006: color primary en demo
-- [ ] E2E-007: Transición CSS al cambiar value en demo
+- [x] E2E-001: Anatomía completa con valor en demo
+- [x] E2E-002: Sin label visible, aria-label en demo
+- [x] E2E-003: size="sm" visible en demo
+- [x] E2E-004: size="md" visible en demo
+- [x] E2E-005: size="lg" visible en demo
+- [x] E2E-006: color primary en demo
+- [x] E2E-007: Transición CSS al cambiar value en demo

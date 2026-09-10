@@ -81,7 +81,7 @@ Razon: feedback no bloqueante indispensable para acciones exitosas/error en UX m
 - [x] Spinner (FR-039), STORY-030
 Razon: indicador de carga basico para estados asincronos.
 
-- [s] Progress (FR-040)
+- [s] Progress (FR-040), STORY-031 (modo determinado, hecho) — pendiente STORY-032 (indeterminado + escala)
 Razon: feedback de avance en uploads/procesos largos.
 
 ### Data Display Basico
