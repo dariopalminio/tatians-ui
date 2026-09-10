@@ -4,7 +4,7 @@ type: story
 id: STORY-030
 slug: STORY-030-spinner-variantes-tamano-color
 title: "Spinner — variantes de tamaño y color"
-status: VERIFY
+status: COMPLETED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10
