@@ -1,0 +1,118 @@
+/* ===========================================================================
+   NumberInput Component Styles
+   The control reuses the Input classes (.ui-input, variant, size, state), so
+   heights and variants match Input by construction. This file only styles
+   what is specific to the numeric field: layout, the field and the stepper.
+   Semantic tokens only (--ui-*), BEM naming.
+   ========================================================================== */
+
+/* Root
+   Label, control and helper text stacked vertically.
+   ========================================================================== */
+.ui-number-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--ui-font-family, system-ui, -apple-system, sans-serif);
+}
+
+/* Control
+   Field and stepper side by side inside the Input frame.
+   ========================================================================== */
+.ui-number-input__control {
+  gap: calc(var(--ui-space-xs) / 2);
+}
+
+/* Field
+   Tabular figures keep the digits from shifting while stepping.
+   ========================================================================== */
+.ui-number-input__field {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stepper
+   ========================================================================== */
+.ui-number-input__stepper {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ui-space-xs) / 2);
+  flex-shrink: 0;
+}
+
+/* Minimum 24×24px target (WCAG 2.2 — 2.5.8 Target Size, Minimum). */
+.ui-number-input__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-fg-muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.ui-number-input--lg .ui-number-input__button {
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 1rem;
+}
+
+.ui-number-input__button:hover:not(:disabled) {
+  color: var(--ui-fg-default);
+  background: var(--ui-bg-surface-hover);
+}
+
+.ui-number-input__button:active:not(:disabled) {
+  background: var(--ui-bg-muted);
+}
+
+.ui-number-input__button:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 1px;
+}
+
+.ui-number-input__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-number-input__button-icon {
+  width: 1em;
+  height: 1em;
+  pointer-events: none;
+}
+
+/* States
+   ========================================================================== */
+
+/* The disabled control is already dimmed by .ui-input--disabled; avoid dimming
+   its buttons a second time. */
+.ui-number-input--disabled .ui-number-input__button:disabled {
+  opacity: 1;
+}
+
+.ui-number-input--readonly .ui-number-input__field {
+  cursor: default;
+}
+
+/* Reduced Motion Support
+   Selectors are qualified by the root so they also override the transition
+   that .ui-input__field declares in Input.css, whatever the bundle order.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ui-number-input,
+  .ui-number-input .ui-number-input__control,
+  .ui-number-input .ui-number-input__field,
+  .ui-number-input .ui-number-input__button {
+    transition: none;
+    animation: none;
+  }
+}

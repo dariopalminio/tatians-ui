@@ -62,7 +62,9 @@ apps/react-demo/dist-cucumber/
 **/*.auth.json
 
 # Archivos de agentes/skills 
-.cursor
-.claude
-.agents
-.continue
+.cursor/
+.claude/
+.agents/
+.continue/
+.opencode/
+.specify/

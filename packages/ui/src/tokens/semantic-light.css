@@ -50,7 +50,12 @@
   /* Status --------------------------------------------------------------- */
   --ui-status-success:    var(--ui-palette-success-500);
   --ui-status-warning:    var(--ui-palette-warning-500);
-  --ui-status-error:      var(--ui-palette-error-500);
+  /* error-600 (#cc2d2d) en vez de error-500 (#e53e3e): error-500 rinde 4.13:1
+     sobre blanco, por debajo del 4.5:1 que WCAG 2.1 AA exige para texto normal.
+     error-600 rinde 5.28:1. Consumidores afectados: .ui-label--invalid,
+     .ui-select__label--required::after, .ui-select__description,
+     .ui-radio-group__error (STORY-032). */
+  --ui-status-error:      var(--ui-palette-error-600);
   --ui-status-info:       var(--ui-palette-brand-400);
 
   /* Alert colors --------------------------------------------------------- */

@@ -203,15 +203,58 @@ export interface LabelProps {
   isFloating?: boolean;
   
   /**
-   * Shows required field indicator (asterisk).
+   * Shows required field indicator (asterisk) and applies the
+   * `ui-label--required` state class.
    * @default false
    */
   isRequired?: boolean;
-  
+
+  /**
+   * Indicates the associated control is disabled.
+   * Applies the `ui-label--disabled` state class (dimmed text, `not-allowed` cursor).
+   * Purely presentational: the `disabled` attribute still belongs on the control itself.
+   * @default false
+   */
+  isDisabled?: boolean;
+
+  /**
+   * Indicates the associated control holds an invalid value.
+   * Applies the `ui-label--invalid` state class, which paints the text with the
+   * `--ui-status-error` semantic token while keeping it fully legible.
+   * Should be used together with `<Input isInvalid>` and an error `<HelperText>`.
+   * @default false
+   */
+  isInvalid?: boolean;
+
+  /**
+   * Suppresses the asterisk indicator even when `isRequired` is `true`.
+   * The `ui-label--required` state class is still applied, so the semantics stay
+   * available to CSS and to the consumer.
+   *
+   * Use it when the surrounding context already communicates the required state
+   * (for example a `CheckboxGroup` or `RadioGroup` that renders its own indicator),
+   * to avoid showing a duplicated asterisk.
+   * @default false
+   */
+  hideRequiredIndicator?: boolean;
+
   /**
    * Additional CSS classes to apply.
    */
   className?: string;
+
+  /**
+   * ID for testing.
+   * Used for E2E tests with Playwright.
+   *
+   * @default "ui-label"
+   * @example
+   * ```tsx
+   * <Label testId="signup-email-label" htmlFor="email">Email</Label>
+   * // In test: page.locator('[data-testid="signup-email-label"]')
+   * ```
+   */
+  testId?: string;
 }
 
 /**
@@ -301,15 +344,35 @@ export const INPUT_CSS_CLASSES = {
 
 /**
  * BEM class name constants for the Label component.
+ *
+ * Note the deliberate asymmetry between `REQUIRED` and `STATE_REQUIRED`:
+ * - `REQUIRED` is the BEM **element** `ui-label__required` — the `<span>` that
+ *   paints the asterisk indicator.
+ * - `STATE_REQUIRED` is the BEM **modifier** `ui-label--required` — the state
+ *   hook on the root `<label>`.
+ *
+ * They are independent on purpose: `hideRequiredIndicator` removes the element
+ * while keeping the modifier, so the required semantics stay available to CSS
+ * and to consumers even when no asterisk is rendered.
  */
 export const LABEL_CSS_CLASSES = {
+  // Base
   ROOT: "ui-label",
+
+  // Elements (`ui-label__*`)
   REQUIRED: "ui-label__required",
+
+  // Placements
   PLACEMENT_OUTSIDE: "ui-label--outside",
   PLACEMENT_OUTSIDE_TOP: "ui-label--outside-top",
   PLACEMENT_OUTSIDE_LEFT: "ui-label--outside-left",
   PLACEMENT_INSIDE: "ui-label--inside",
   FLOATING: "ui-label--floating",
+
+  // States (modifiers, `ui-label--*`)
+  STATE_REQUIRED: "ui-label--required",
+  STATE_DISABLED: "ui-label--disabled",
+  STATE_INVALID: "ui-label--invalid",
 } as const;
 
 /**

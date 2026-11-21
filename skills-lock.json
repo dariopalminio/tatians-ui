@@ -42,12 +42,6 @@
       "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
       "computedHash": "155eff4b1bc8d867ae6bea9900c485ab1081de0b4873c1900adb66bf62466aed"
     },
-    "ui-generate-design-md": {
-      "source": "dariopalminio/agile-sddf-extension",
-      "sourceType": "github",
-      "skillPath": "skills/ui-generate-design-md/SKILL.md",
-      "computedHash": "0e9bbb9fc6463d6abc71c291f4216ef1b48b17eb213863bdcbff6020ef15981e"
-    },
     "vercel-composition-patterns": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",

@@ -130,6 +130,15 @@ export {
 } from "./components/Input";
 
 export {
+  NumberInput,
+  NUMBER_INPUT_CSS_CLASSES,
+  type NumberInputProps,
+  type NumberInputSize,
+  type NumberInputVariant,
+  type NumberInputFormatOptions,
+} from "./components/NumberInput";
+
+export {
   Checkbox,
   CHECKBOX_CSS_CLASSES,
   type CheckboxProps,

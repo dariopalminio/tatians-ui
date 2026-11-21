@@ -10,6 +10,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **NumberInput component (STORY-035)**: Nuevo componente `NumberInput` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `NumberInputProps`, `NumberInputSize`, `NumberInputVariant` y `NumberInputFormatOptions`, y la constante `NUMBER_INPUT_CSS_CLASSES`. Es un campo numérico con stepper que sigue el patrón ARIA `spinbutton`.
+  - **Valor**: el tipo es `number | null`, donde `null` significa campo vacío. Admite modo controlado (`value` + `onChange`) y no controlado (`defaultValue`). `onChange` solo se emite cuando cambia el valor confirmado, y recibe `null` si el usuario vacía el campo.
+  - **Paso**:
+    - Los botones "+"/"−", Flecha Arriba/Abajo y la rueda del mouse aplican `step` (default `1`). La rueda solo actúa con el campo enfocado y usa un listener nativo no pasivo para no desplazar la página.
+    - PageUp/PageDown aplican `largeStep` solo cuando se configura.
+    - Desde un campo vacío, incrementar fija `min ?? 0` y decrementar fija `max ?? 0`.
+  - **Límites**: `min`/`max` con *clamp*. Los pasos nunca salen del rango, el valor tecleado se ajusta al desenfocar y cada botón del stepper se deshabilita al llegar a su límite.
+  - **Entrada tecleada**: se confirma al desenfocar. El texto no numérico se descarta y se restaura el último valor válido. Se acepta `,` como separador decimal.
+  - **Formato**: `formatOptions` (`minimumFractionDigits`/`maximumFractionDigits`) con locale fija `en-US` y sin separador de miles. Los pasos decimales no muestran errores de coma flotante.
+  - **Props**:
+    - Valor y paso: `value`, `defaultValue`, `onChange`, `min`, `max`, `step`, `largeStep`, `formatOptions`.
+    - Textos: `label`, `description`, `errorMessage`.
+    - Estados: `isDisabled`, `isReadOnly`, `isInvalid`, `isRequired`.
+    - Apariencia: `size?: 'sm' | 'md' | 'lg'` (default `'md'`), `variant?: 'outline' | 'filled' | 'flushed' | 'unstyled'` (default `'outline'`), `hideStepper`.
+    - Botones: `incrementAriaLabel` (default `'Increment'`), `decrementAriaLabel` (default `'Decrement'`).
+    - DOM y testing: `id`, `name`, `placeholder`, `className`, `aria-label`, `aria-labelledby` y `testId` (default `'ui-number-input-{variant}'`).
+    - El `ref` apunta al `<input>`.
+  - **Estilos**: el control reutiliza las clases de `Input` (`ui-input`, `ui-input--{variant}`, `ui-input--{size}`), así que comparte alturas y variantes. La etiqueta y el texto de ayuda se renderizan con `Label` y `HelperText`.
+  - **Clases BEM**:
+    - raíz: `.ui-number-input`, con los modificadores `--{size}`, `--{variant}`, `--disabled`, `--readonly` y `--invalid`;
+    - elementos: `__control`, `__field`, `__stepper`, `__button`, `__button--increment`, `__button--decrement` y `__button-icon`.
+  - **Testing**: `data-testid` derivados `{testId}-input`, `{testId}-increment`, `{testId}-decrement` y `{testId}-label`.
+  - **Accesibilidad**:
+    - `role="spinbutton"` con `aria-valuemin`/`aria-valuemax`/`aria-valuenow`; `aria-valuenow` se omite si el campo está vacío.
+    - `aria-invalid`, `aria-required`, `aria-readonly`, y `aria-describedby` hacia la descripción o el mensaje de error.
+    - Los botones tienen nombre accesible y `aria-controls`, y quedan fuera del orden de Tab (patrón APG).
+    - Las transiciones se desactivan bajo `prefers-reduced-motion: reduce`.
+  - **Demo**: en `apps/react-demo`, ruta `/number-input`.
+  - **Fuera de alcance**: formato de moneda o porcentaje, separadores localizados, auto-incremento por *long-press* e integración con validación de formularios externa.
+
 - **ProgressBar component (STORY-031)**: Nuevo componente `ProgressBar` exportado desde `@tatians-react-ui-lib/ui` con anatomía compuesta por dot notation (`ProgressBar.Track`, `ProgressBar.Fill`, `ProgressBar.Output`), junto con los tipos `ProgressBarProps`, `ProgressBarSize` y `ProgressBarColor`. Cubre el modo determinado (0–100). Props del root: `value: number` (requerido, se clampea a 0–100), `size?: 'sm' | 'md' | 'lg'` (default `'md'`), `color?: 'default' | 'primary' | 'secondary' | 'warning' | 'danger' | 'success'` (default `'primary'`), `aria-label?`, `aria-labelledby?`, `className?`, `testId?` (default `'ui-progress-bar'`) y `children`. Clases BEM: `.ui-progress-bar`, `.ui-progress-bar--{size}`, `.ui-progress-bar--{color}`, `.ui-progress-bar__track`, `.ui-progress-bar__fill`, `.ui-progress-bar__output`. El valor se propaga como custom property inline en el elemento raíz (`--ui-progress-bar-value`), de modo que el `Fill` es stateless y calcula su ancho con `width: var(--ui-progress-bar-value, 0%)`. Accesibilidad: `role="progressbar"` con `aria-valuenow`/`aria-valuemin="0"`/`aria-valuemax="100"`, y `aria-label`/`aria-labelledby` cuando no hay `Label` visible. La animación de relleno es una transición CSS pura (sin runtime JS), desactivada bajo `prefers-reduced-motion: reduce`. El `Output` renderiza `{Math.round(value)}%`. Demostración en `apps/react-demo` en la ruta `/progress-bar`. Modo indeterminado y escala de valor personalizada quedan fuera de alcance (STORY-032).
 
 - **Spinner component (STORY-030)**: Nuevo componente `Spinner` exportado desde `@tatians-react-ui-lib/ui`, junto con los tipos `SpinnerProps`, `SpinnerSize` y `SpinnerColor`. Indicador de carga puramente visual y sin estado: el consumidor decide cuándo mostrarlo y el componente no acepta `children`. Props: `size?: 'sm' | 'md' | 'lg'` (default `'md'`), `color?: 'default' | 'primary' | 'secondary' | 'warning' | 'danger' | 'success'` (default `'default'`, que hereda el color del contexto vía `currentColor`; el resto mapea a tokens semánticos `--ui-action-*`), `ariaLabel?: string` (default `'Cargando'`), `className?: string` y `testId?: string` (default `'ui-spinner'`). Clases BEM: `.ui-spinner`, `.ui-spinner--{size}`, `.ui-spinner--{color}`, `.ui-spinner__svg`, `.ui-spinner__track`, `.ui-spinner__indicator`. Accesibilidad: `role="status"` con `aria-label` configurable y SVG decorativo (`aria-hidden`); la animación se implementa con `@keyframes` en CSS puro (sin runtime JS) y se desactiva bajo `prefers-reduced-motion: reduce`. Valores de prop inválidos caen al default con `console.warn` en desarrollo. Demostración en `apps/demo` en la ruta `/spinner`.
@@ -25,6 +55,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`**/*.auth.json` en `.gitignore` (STORY-040)**: Evita comprometer estados de sesión de Playwright (`storageState`).
 
 ### Changed
+
+- **`Label` — estados `required`, `disabled` e `invalid` (STORY-032)**: El componente `Label` (exportado desde `@tatians-react-ui-lib/ui`, ubicado en `components/Input/`) se extiende con cuatro props nuevas, **todas opcionales y con default `false`/`"ui-label"`, por lo que el cambio es backward-compatible**: `isDisabled?: boolean`, `isInvalid?: boolean`, `hideRequiredIndicator?: boolean` y `testId?: string`. Se añaden las clases BEM de estado en el `<label>` raíz — `ui-label--required`, `ui-label--disabled`, `ui-label--invalid` — combinables entre sí; `isRequired` ya renderizaba el asterisco pero no aplicaba clase al raíz. `hideRequiredIndicator` suprime el asterisco manteniendo la clase `ui-label--required`, pensado para que contenedores de grupo (CheckboxGroup, RadioGroup) eviten el indicador duplicado; la exclusión automática por inspección del DOM queda fuera de alcance. `Label` pasa a renderizar `data-testid` con default `"ui-label"`, alineándose con el resto de la librería (Principio 5 de la constitución). Demostración en `apps/react-demo` en la ruta `/label`.
+
+### Fixed
+
+- **Contraste insuficiente en `--ui-status-error` (STORY-032)**: El token semántico resolvía a `--ui-palette-error-500` (`#e53e3e`) en tema claro, que rinde **4.13:1** sobre blanco — por debajo del 4.5:1 que WCAG 2.1 AA exige para texto normal. Se recalibra a `--ui-palette-error-600` (`#cc2d2d`, **5.28:1**). Corrige de una vez los cuatro consumidores del token: `.ui-label--invalid`, `.ui-select__label--required::after`, `.ui-select__description` y `.ui-radio-group__error`. El tema oscuro no cambia (`error-400`, ya conforme).
+
+- **Asterisco de campo obligatorio invisible en tema oscuro (STORY-032)**: `.ui-label__required` usaba el primitivo `--ui-palette-error-700` con fallback hardcodeado `#a82424`, ciego al tema: sobre fondo oscuro medía **2.30:1**. Pasa a consumir el token semántico `--ui-status-error`, con contraste suficiente en ambos temas. Elimina además una violación de la regla de solo-tokens-semánticos de `constitution.md`.
 
 - **`apps/demo` renombrado a `apps/react-demo`**: El directorio de la app de demostración pasa a llamarse `apps/react-demo`, dejando sitio explícito a futuras apps hermanas para otros frameworks. **El nombre del paquete no cambia** (`demo-tatians-react-ui-lib`), por lo que todo lo que resuelve por nombre —`pnpm --filter`, la dependencia `workspace:*` y los jobs de CI— sigue igual. Toda la configuración interna del paquete (`vite.config.ts`, los tres `tsconfig*.json`, `cucumber.cjs`, `.eslintrc.cjs`) usa rutas relativas y no requirió cambios. Actualizados: los 5 scripts `test:e2e*` de la raíz, `.gitignore`, `.npmignore`, la ruta de artefactos de `ci.yml`, el `e2e_context` de `sddf.config.yaml` y la documentación viva. Los registros históricos (entradas previas de este CHANGELOG y specs de historias ya cerradas) conservan la ruta antigua a propósito. De paso: se elimina el script `test:e2e:visual` del demo (hacía `cd apps/storybook` desde dentro del propio paquete, ruta inexistente; la raíz ya expone `test:visual`) y el artefacto `vite.config.ts.timestamp-*.mjs` commiteado por error.
 

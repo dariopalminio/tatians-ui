@@ -14,6 +14,8 @@ import { ButtonPage } from './pages/ButtonPage';
 import { ButtonGroupPage } from './pages/ButtonGroupPage';
 import { IconsPage } from './pages/IconsPage';
 import { InputPage } from './pages/InputPage';
+import { LabelPage } from './pages/LabelPage';
+import { NumberInputPage } from './pages/NumberInputPage';
 import { CheckboxPage } from './pages/CheckboxPage';
 import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
@@ -46,6 +48,8 @@ function App() {
           <Route path="button-group" element={<ButtonGroupPage />} />
           <Route path="icons" element={<IconsPage />} />
           <Route path="input" element={<InputPage />} />
+          <Route path="label" element={<LabelPage />} />
+          <Route path="number-input" element={<NumberInputPage />} />
           <Route path="checkbox" element={<CheckboxPage />} />
           <Route path="checkbox-group" element={<CheckboxGroupPage />} />
           <Route path="divider" element={<DividerPage />} />

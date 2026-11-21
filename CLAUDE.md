@@ -160,5 +160,4 @@ Implementation branches must match the spec: `feat/{ID}-{name}` or `{ID}-{name}`
 
 ## SDDF Policies
 
-@docs/policies/constitution.md
-@docs/policies/definition-of-done-story.md
+@docs/constitution.md
