@@ -4,7 +4,7 @@ type: story
 id: STORY-035
 slug: STORY-035-number-input-entrada-numerica
 title: "Number Input: entrada numérica validada con stepper para cantidades de producto"
-status: READY-FOR-IMPLEMENT
+status: CANCELED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

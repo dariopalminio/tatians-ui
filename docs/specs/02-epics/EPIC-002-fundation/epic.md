@@ -65,7 +65,7 @@ Razon: control moderno para estados booleanos en settings/preferencias.
 
 ### Formulario y entrada de datos
 
-- [s] Label
+- [s] Label, STORY-032 (estados required/disabled/invalid, hecho) — pendiente la exclusión automática del asterisco por inspección del DOM
 
 - [ ] Textarea (FR-032)
 Razon: requerido para formularios de contenido largo.

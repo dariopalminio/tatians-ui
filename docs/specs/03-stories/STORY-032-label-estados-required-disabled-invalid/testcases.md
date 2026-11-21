@@ -67,27 +67,27 @@ related:
 
 <!-- Generado automáticamente por story-testcases. Actualizado por story-implement en fase GREEN.
      [x] = test pasó | [ ] = pendiente | [!] = test falló -->
-- [ ] CT-001: isRequired aplica clase y muestra asterisco
-- [ ] CT-002: isRequired muestra asterisco legible a lectores de pantalla
-- [ ] CT-003: isInvalid aplica clase correcta
-- [ ] CT-004: isInvalid mantiene texto legible
-- [ ] CT-005: isDisabled aplica clase correcta
-- [ ] CT-006: isRequired=true → clase ui-label--required
-- [ ] CT-007: isDisabled=true → clase ui-label--disabled
-- [ ] CT-008: isInvalid=true → clase ui-label--invalid
-- [ ] CT-009: Combinación isRequired + isInvalid
-- [ ] CT-010: hideRequiredIndicator suprime asterisco
-- [ ] CT-011: Sin props de estado — backward-compat
-- [ ] CT-012: htmlFor pasa al atributo for del label
-- [ ] CT-013: Sin props de estado no agrega clases de estado
-- [ ] CT-014: data-testid por defecto
-- [ ] CT-015: Accesibilidad sin violaciones WCAG 2.1 AA
-- [ ] CT-016: isRequired sin hideRequiredIndicator muestra asterisco
+- [x] CT-001: isRequired aplica clase y muestra asterisco
+- [x] CT-002: isRequired muestra asterisco legible a lectores de pantalla
+- [x] CT-003: isInvalid aplica clase correcta
+- [x] CT-004: isInvalid mantiene texto legible
+- [x] CT-005: isDisabled aplica clase correcta
+- [x] CT-006: isRequired=true → clase ui-label--required
+- [x] CT-007: isDisabled=true → clase ui-label--disabled
+- [x] CT-008: isInvalid=true → clase ui-label--invalid
+- [x] CT-009: Combinación isRequired + isInvalid
+- [x] CT-010: hideRequiredIndicator suprime asterisco
+- [x] CT-011: Sin props de estado — backward-compat
+- [x] CT-012: htmlFor pasa al atributo for del label
+- [x] CT-013: Sin props de estado no agrega clases de estado
+- [x] CT-014: data-testid por defecto
+- [x] CT-015: Accesibilidad sin violaciones WCAG 2.1 AA
+- [x] CT-016: isRequired sin hideRequiredIndicator muestra asterisco
 - [ ] IT-001: Label en contexto Input existente — sin regresión
 - [ ] IT-002: Label con estados visible en apps/react-demo
-- [ ] E2E-001: Label con isRequired en demo muestra asterisco
-- [ ] E2E-002: Label con isInvalid en demo aplica color danger
-- [ ] E2E-003: Label isRequired en demo
-- [ ] E2E-004: Label isDisabled en demo
-- [ ] E2E-005: Label isInvalid en demo
-- [ ] E2E-006: Exclusión del asterisco en demo
+- [x] E2E-001: Label con isRequired en demo muestra asterisco
+- [x] E2E-002: Label con isInvalid en demo aplica color danger
+- [x] E2E-003: Label isRequired en demo
+- [x] E2E-004: Label isDisabled en demo
+- [x] E2E-005: Label isInvalid en demo
+- [x] E2E-006: Exclusión del asterisco en demo

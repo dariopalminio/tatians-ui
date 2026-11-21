@@ -4,11 +4,11 @@ type: story
 id: STORY-032
 slug: STORY-032-label-estados-required-disabled-invalid
 title: "Label — estados required, disabled e invalid"
-status: READY-FOR-IMPLEMENT
+status: IMPLEMENT
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-10
-updated: 2026-06-10
+updated: 2026-09-10
 related: []
 ---
 **FINVEST Score:** F✓ I✓ N✓ V✓ E✓ S✓ T✓
@@ -58,9 +58,13 @@ Ejemplos:
   | isInvalid   | invalid  |
 ```
 
-### Requerimiento: exclusión inteligente del asterisco
+### Requerimiento: exclusión explícita del asterisco
 
-El indicador de asterisco de `isRequired` NO debe mostrarse cuando el `Label` está asociado a un contenedor con `role="group"`, `role="radiogroup"` o `role="checkboxgroup"`, ni cuando el control tiene `data-slot="radio"` o `data-slot="checkbox"`. Esto evita la duplicación del indicador en componentes de grupo que ya manejan el estado required a nivel de contenedor.
+El `Label` DEBE ofrecer una prop `hideRequiredIndicator` que suprima el indicador de asterisco aunque `isRequired` sea `true`, manteniendo la clase `ui-label--required` en el elemento raíz. Los componentes de grupo (`CheckboxGroup`, `RadioGroup`) que ya muestran el indicador a nivel de contenedor la usan para evitar la duplicación.
+
+**Alcance:** la supresión es explícita — la decide el consumidor pasando la prop, no el componente. La **detección automática** del contexto (asterisco oculto al detectar un ancestro con `role="group"`, `role="radiogroup"` o `role="checkboxgroup"`, o un control con `data-slot="radio"` / `data-slot="checkbox"`) queda **fuera de alcance de esta historia** y se traslada a una historia sucesora. La razón está documentada en `design.md` → Decisions: la detección requiere inspección del DOM con `closest()` y estado post-montaje, lo que rompería el carácter stateless del componente, mientras que la prop resuelve el mismo caso de uso sin esa complejidad.
+
+> Consecuencia conocida: un consumidor que no pase `hideRequiredIndicator` dentro de un grupo verá el asterisco duplicado. Documentado en el JSDoc de la prop.
 
 ### Requerimiento: componente en la demo
 
