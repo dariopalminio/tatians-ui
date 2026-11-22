@@ -4,7 +4,7 @@ type: story
 id: STORY-034
 slug: STORY-034-textarea-texto-multilinea
 title: "Textarea — texto multilínea con estados y validación"
-status: READY-FOR-IMPLEMENT
+status: CANCELED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
