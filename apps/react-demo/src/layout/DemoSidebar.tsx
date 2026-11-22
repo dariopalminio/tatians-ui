@@ -37,6 +37,7 @@ const sidebarIcons = {
   input: <EditIcon size={16} aria-hidden="true" />,
   label: <EditIcon size={16} aria-hidden="true" />,
   numberInput: <EditIcon size={16} aria-hidden="true" />,
+  textarea: <MessageSquareIcon size={16} aria-hidden="true" />,
   checkbox: <CheckboxIcon size={16} aria-hidden="true" />,
   checkboxGroup: <CheckboxGroupIcon size={16} aria-hidden="true" />,
   divider: <DividerIcon size={16} aria-hidden="true" />,
@@ -116,6 +117,7 @@ const navItems: MenuItem[] = [
       { key: 'input', href: '/input', label: 'Input', startContent: sidebarIcons.input },
       { key: 'label', href: '/label', label: 'Label', startContent: sidebarIcons.label },
       { key: 'number-input', href: '/number-input', label: 'NumberInput', startContent: sidebarIcons.numberInput },
+      { key: 'textarea', href: '/textarea', label: 'Textarea', startContent: sidebarIcons.textarea },
     ],
   },
   {

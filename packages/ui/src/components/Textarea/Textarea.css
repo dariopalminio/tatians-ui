@@ -1,0 +1,145 @@
+/* ===========================================================================
+   Textarea Component Styles
+   Zero-runtime CSS using BEM naming convention and semantic design tokens.
+   Shares the visual language of Input (border, focus, radius, background)
+   without its fixed height.
+   ========================================================================== */
+
+/* Root
+   Label, control and helper text stacked in a column.
+   ========================================================================== */
+.ui-textarea {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--ui-font-family, system-ui, -apple-system, sans-serif);
+}
+
+/* Control
+   ========================================================================== */
+.ui-textarea__control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-surface-raised);
+  color: var(--ui-fg-default);
+  font: inherit;
+  /* Explicit line height: the auto-resize measures it to convert rows to px. */
+  line-height: var(--ui-line-height-normal);
+  resize: vertical;
+  overflow-y: auto;
+  transition:
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ui-textarea__control::placeholder {
+  color: var(--ui-fg-muted);
+  opacity: 1;
+}
+
+/* With auto-resize the height is owned by the component; a manual resize
+   handle would fight the computed height. */
+.ui-textarea--autosize .ui-textarea__control {
+  resize: none;
+}
+
+/* Sizes (4-point grid, same horizontal padding as Input)
+   Modifier on the root; font size and padding on the control.
+   ========================================================================== */
+.ui-textarea--sm .ui-textarea__control {
+  font-size: var(--ui-font-size-sm);
+  padding: calc(var(--ui-space-xs) * 2) calc(var(--ui-space-xs) * 2);
+}
+
+.ui-textarea--md .ui-textarea__control {
+  font-size: var(--ui-font-size-md);
+  padding: calc(var(--ui-space-xs) * 2) calc(var(--ui-space-xs) * 3);
+}
+
+.ui-textarea--lg .ui-textarea__control {
+  font-size: var(--ui-font-size-lg);
+  padding: calc(var(--ui-space-xs) * 3) calc(var(--ui-space-xs) * 4);
+}
+
+/* Hover
+   ========================================================================== */
+.ui-textarea:not(.ui-textarea--disabled):not(.ui-textarea--readonly):not(.ui-textarea--invalid)
+  .ui-textarea__control:hover {
+  border-color: var(--ui-border-focus);
+}
+
+/* Focus (keyboard and pointer, like Input)
+   The transparent outline keeps a visible ring in forced-colors mode.
+   ========================================================================== */
+.ui-textarea__control:focus,
+.ui-textarea__control:focus-visible {
+  border-color: var(--ui-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-border-focus) 10%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* State: Invalid
+   Not colour-only (WCAG 1.4.1): the inset shadow doubles the border to 2px
+   without shifting the layout, and the error message is shown as text.
+   ========================================================================== */
+.ui-textarea--invalid .ui-textarea__control {
+  border-color: var(--ui-border-danger);
+  box-shadow: inset 0 0 0 1px var(--ui-border-danger);
+}
+
+.ui-textarea--invalid .ui-textarea__control:focus,
+.ui-textarea--invalid .ui-textarea__control:focus-visible {
+  border-color: var(--ui-border-danger);
+  box-shadow:
+    inset 0 0 0 1px var(--ui-border-danger),
+    0 0 0 3px color-mix(in srgb, var(--ui-border-danger) 10%, transparent);
+}
+
+/* State: Disabled
+   ========================================================================== */
+.ui-textarea--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-textarea--disabled .ui-textarea__control {
+  cursor: not-allowed;
+  resize: none;
+}
+
+/* State: Read-only
+   Focusable and selectable, but visibly not editable.
+   ========================================================================== */
+.ui-textarea--readonly .ui-textarea__control {
+  background: var(--ui-bg-muted);
+  cursor: default;
+}
+
+/* High Contrast Mode Support
+   ========================================================================== */
+@media (prefers-contrast: high) {
+  .ui-textarea__control {
+    border-width: 2px;
+  }
+
+  .ui-textarea__control:focus-visible {
+    outline: 3px solid;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced Motion Support
+   The auto-resize never animates the height; this also removes the state
+   transitions (border and focus ring).
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ui-textarea__control {
+    transition: none;
+  }
+}

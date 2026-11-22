@@ -139,6 +139,13 @@ export {
 } from "./components/NumberInput";
 
 export {
+  Textarea,
+  TEXTAREA_CSS_CLASSES,
+  type TextareaProps,
+  type TextareaSize,
+} from "./components/Textarea";
+
+export {
   Checkbox,
   CHECKBOX_CSS_CLASSES,
   type CheckboxProps,
