@@ -4,8 +4,8 @@ id: EPIC-002
 slug: EPIC-002-fundation
 title: "Especificación de Requisitos"
 date: 2026-04-19
-status: IN-PROGRESS
-substatus: DONE
+status: DEVELOP
+substatus: IN-PROGRESS
 parent: PROJ-001-tatians-ui
 branch: epic/fundation
 related:
@@ -65,12 +65,12 @@ Razon: control moderno para estados booleanos en settings/preferencias.
 
 ### Formulario y entrada de datos
 
-- [s] Label, STORY-032 (estados required/disabled/invalid, hecho) — pendiente la exclusión automática del asterisco por inspección del DOM
+- [x] Label, STORY-032 (estados required/disabled/invalid, hecho) — pendiente la exclusión automática del asterisco por inspección del DOM
 
-- [ ] Textarea (FR-032)
+- [x] Textarea (FR-032)
 Razon: requerido para formularios de contenido largo.
 
-- [ ] Number Input (FR-033)
+- [x] Number Input (FR-033)
 Razon: entrada numérica validada, por ejemplo los susados en carritos de compra para incrementar o decrementa un producto.
 
 ### Feedback y Estado
