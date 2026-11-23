@@ -4,7 +4,7 @@ type: story
 id: STORY-033
 slug: STORY-033-tabs-navegacion-secciones
 title: "Tabs — navegación entre secciones con variantes, selección y accesibilidad"
-status: READY-FOR-IMPLEMENT
+status: PLAN
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

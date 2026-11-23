@@ -173,7 +173,7 @@ Entre los 18 hallazgos LOW conviene destacar dos que nadie había registrado ant
 
 ## Siguiente acción
 
-La historia retrocede a `READY-FOR-IMPLEMENT/DONE`. Consulta `fix-directives.md` para las instrucciones de corrección y vuelve a ejecutar `/story-code-review STORY-032` cuando estén aplicadas.
+La historia retrocede a `PLAN/DONE`. Consulta `fix-directives.md` para las instrucciones de corrección y vuelve a ejecutar `/story-code-review STORY-032` cuando estén aplicadas.
 
 Recomendaciones opcionales para el mismo pase, no bloqueantes:
 
@@ -193,7 +193,7 @@ Recomendaciones opcionales para el mismo pase, no bloqueantes:
 | 4 | Los componentes respetan la arquitectura de `design.md` | ✓ | — | `integration-report.md`: decisiones estructurales respetadas, extensión puramente aditiva, cambio de token en la capa correcta. Las seis desviaciones son documentales. |
 | 5 | Sin hallazgo bloqueante de severidad HIGH o MEDIUM | ❌ | MEDIUM | Un hallazgo MEDIUM del Product-Owner-Reviewer. **Consecuencia del hallazgo #1 de `fix-directives.md`**, no un defecto independiente. |
 | 6 | Sin tareas pendientes en `tasks.md` | ✓ | — | No existe `tasks.md` (la planificación usó `testcases.md`). |
-| 7 | Metadatos frontmatter de `story.md` completos y correctos | ✓ | — | Frontmatter completo. Actualizado a `READY-FOR-IMPLEMENT/DONE` por esta revisión. |
+| 7 | Metadatos frontmatter de `story.md` completos y correctos | ✓ | — | Frontmatter completo. Actualizado a `PLAN/DONE` por esta revisión. |
 | 8 | El reporte de revisión de código está creado o actualizado | ✓ | — | Este documento, generado el 2026-09-10. |
 | 9 | Revisión de código aprobada (Review status approved) | ❌ | MEDIUM | `review-status: needs-changes`. **Consecuencia del hallazgo #1**, no un defecto independiente. |
 

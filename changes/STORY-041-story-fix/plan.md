@@ -2,13 +2,13 @@
 
 ## Context
 
-Cuando `/story-code-review` rechaza una historia, genera `fix-directives.md`, intenta añadir una tarea a `tasks.md` y retrocede `story.md` a `READY-FOR-IMPLEMENT/DONE`. **Ese ciclo no se cierra**. Evidencia verificada de primera mano:
+Cuando `/story-code-review` rechaza una historia, genera `fix-directives.md`, intenta añadir una tarea a `tasks.md` y retrocede `story.md` a `PLAN/DONE`. **Ese ciclo no se cierra**. Evidencia verificada de primera mano:
 
 1. **El único consumidor de `fix-directives.md` es `story-implement-tasks`** (sub-flujo en `SKILL.md:421-442`). Ningún otro skill contiene siquiera la cadena.
 2. **La tarea generada no la ve el parser que debería leerla.** `story-code-review:471-475` escribe `- [ ] Implementar fix-directives.md`, sin ID. `story-implement-tasks:276` solo recolecta pendientes con patrón `- [ ] T\d+` o `- [ ] \d+\.\d+` (formato canónico de `story-tasking:99`: `- [ ] T001 Descripción`). Resultado: `N_pendientes = 0` → salta el gate de salida anticipada de `:287` y el sub-flujo **nunca se alcanza**. El ciclo falla en su caso feliz.
 3. **No hay puente de vuelta a `IMPLEMENT/DONE`**, que es lo que el review exige (`:118`). Su mensaje final (`:611`) pide reejecutar el review, lo cual es imposible sin un paso intermedio no documentado.
 4. **Sin `tasks.md` no queda rastro accionable.** `story-code-review:478` omite la tarea «sin error»; `story-implement-tasks:66,127` exige `tasks.md` con fail-fast. Los proyectos planificados con `story-plan --only-testcases` (`story-plan:80`) —**incluido este**— no lo tienen.
-5. **La vía natural es ciega.** `story-implement` acepta `READY-FOR-IMPLEMENT/DONE` pero declara (`:105`) guiarse «exclusivamente por `sddf.config.yaml` y `testcases.md`»: cerraría en `IMPLEMENT/DONE` sin corregir nada y el rechazo se perdería en silencio.
+5. **La vía natural es ciega.** `story-implement` acepta `PLAN/DONE` pero declara (`:105`) guiarse «exclusivamente por `sddf.config.yaml` y `testcases.md`»: cerraría en `IMPLEMENT/DONE` sin corregir nada y el rechazo se perdería en silencio.
 
 Además, el template promete un estado inexistente (`READY-FOR-VERIFY`, `fix-directives-template.md:39`) y la «lista blanca de archivos permitidos» se declara vinculante pero **ningún skill la lee ni la hace cumplir**.
 
@@ -27,7 +27,7 @@ Sigue el frontmatter y la estructura de los skills hermanos (`name`, `descriptio
 | status | substatus | Caso |
 |---|---|---|
 | `CODE-REVIEW` | `NEEDS-CHANGES` | Camino normal tras el Cambio 2 |
-| `READY-FOR-IMPLEMENT` | `DONE` **y** `fix-directives.md` presente | Compatibilidad con historias rechazadas antes de este cambio |
+| `PLAN` | `DONE` **y** `fix-directives.md` presente | Compatibilidad con historias rechazadas antes de este cambio |
 
 Además, `fix-directives.md` debe existir en `$STORY_DIR`; si no, detener con error descriptivo sin modificar nada.
 
@@ -53,7 +53,7 @@ Además, `fix-directives.md` debe existir en `$STORY_DIR`; si no, detener con er
 
 **Archivo:** `.claude/skills/story-code-review/SKILL.md`.
 
-- **Paso 4g.2** (`:484-487`): el rechazo pasa a escribir `status: CODE-REVIEW` / `substatus: NEEDS-CHANGES` en vez de `READY-FOR-IMPLEMENT/DONE`.
+- **Paso 4g.2** (`:484-487`): el rechazo pasa a escribir `status: CODE-REVIEW` / `substatus: NEEDS-CHANGES` en vez de `PLAN/DONE`.
 - **Paso 4g.1** (`:471-478`): **eliminar** por completo el sub-paso que añade la tarea a `tasks.md`. Está roto (no casa con el parser) y queda superseded por `/story-fix`.
 - Actualizar en el mismo archivo, para que no queden promesas desalineadas: la tabla de **Restricciones/Reglas** (fila de finalización con bloqueantes), el diagrama de **Posicionamiento**, la sección **Salida** y los dos mensajes del **Paso 7** y de `4g.2`, que deben nombrar `/story-fix {story_id}` como acción siguiente en lugar de sugerir reejecutar el review.
 
@@ -81,7 +81,7 @@ Además, `fix-directives.md` debe existir en `$STORY_DIR`; si no, detener con er
 
 ## Fuera de alcance (detectado, no se toca)
 
-- **Simetría con los otros gates (H11):** `story-verify:481-482` y `story-acceptance:406-407` también retroceden a `READY-FOR-IMPLEMENT/DONE`, pero sin generar `fix-directives.md`. `/story-fix` queda preparado para servirlos, pero extender esos dos gates es otra historia.
+- **Simetría con los otros gates (H11):** `story-verify:481-482` y `story-acceptance:406-407` también retroceden a `PLAN/DONE`, pero sin generar `fix-directives.md`. `/story-fix` queda preparado para servirlos, pero extender esos dos gates es otra historia.
 - **Estados huérfanos** `CODE-REVIEW/IN-PROGRESS`, `VERIFY/IN-PROGRESS` y `ACCEPTANCE/BLOCKED`: ningún skill los acepta como entrada, así que una ejecución interrumpida deja la historia sin salida.
 - **Discrepancia de nomenclatura** `PLAN/IN-PROGRESS` (`story-plan:62`) vs `PLANNING/IN-PROGRESS` (`story-analyze:62`).
 - Copia del paquete en `node_modules/.pnpm/agile-sddf@2.0.3/` (byte-idéntica): se regenera al instalar, no se edita.

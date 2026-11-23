@@ -4,7 +4,7 @@ type: story
 id: STORY-036
 slug: STORY-036-toast-notificaciones-temporales
 title: "Toast — notificaciones temporales de feedback"
-status: READY-FOR-IMPLEMENT
+status: PLAN
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11

@@ -84,7 +84,7 @@ El frontmatter de `story.md` debe cumplir alguna de estas condiciones:
 | status | substatus | Caso |
 |---|---|---|
 | `CODE-REVIEW` | `NEEDS-CHANGES` | Camino normal desde `/story-code-review` |
-| `READY-FOR-IMPLEMENT` | `DONE` | Compatibilidad con historias rechazadas antes de la introducción de `CODE-REVIEW/NEEDS-CHANGES`; requiere además que `fix-directives.md` exista |
+| `PLAN` | `DONE` | Compatibilidad con historias rechazadas antes de la introducción de `CODE-REVIEW/NEEDS-CHANGES`; requiere además que `fix-directives.md` exista |
 
 Cualquier otro estado detiene la ejecución con error descriptivo **sin modificar ningún archivo**.
 
@@ -166,7 +166,7 @@ Si no se cumple ninguna de las dos combinaciones válidas:
 
    /story-fix requiere uno de los siguientes estados:
    · CODE-REVIEW/NEEDS-CHANGES   → camino normal desde /story-code-review
-   · READY-FOR-IMPLEMENT/DONE    → compatibilidad, con fix-directives.md presente
+   · PLAN/DONE    → compatibilidad, con fix-directives.md presente
 
    Si la historia aún no ha sido revisada, ejecuta /story-code-review {story_id}.
 ```

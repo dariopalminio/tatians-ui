@@ -4,7 +4,7 @@ type: story
 id: STORY-038
 slug: STORY-038-avatar-representacion-usuario
 title: "Avatar — representación visual del usuario con fallback"
-status: READY-FOR-IMPLEMENT
+status: PLAN
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
