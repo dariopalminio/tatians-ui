@@ -6,6 +6,7 @@ coverage/
 storybook-static/
 apps/react-demo/
 apps/storybook/
+/specs/features/
 .pnpm-store/
 .turbo/
 .vscode/

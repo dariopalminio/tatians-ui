@@ -49,8 +49,8 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Structure & naming
 
-- [ ] The layout is `test/e2e/{features,step_definitions,pages,support,utils,reports}` with the Cucumber config file at the root of the package that owns the E2E suite — the repository root in a single-package project, the app package (e.g. `apps/react-demo/`) in a monorepo. `test-data/` is required only once the suite uses fixtures — glob (error)
-- [ ] `step_definitions/` mirrors the **folder** structure of `features/` (`features/layout/` ↔ `step_definitions/layout/`). Within a folder, several features may share one step file when they drive the same surface and define no step of their own; each such feature must carry a header comment pointing at the file that owns its steps — glob (error)
+- [ ] The package that runs the E2E suite keeps the Cucumber config at its root and uses `test/e2e/{step_definitions,pages,support,utils,reports}`. Use the project's shared specification directory for `.feature` files when it defines one. In this repository, `apps/react-demo/cucumber.cjs` reads the root `specs/features/`. `test-data/` is required only once the suite uses fixtures — glob (error)
+- [ ] `step_definitions/` mirrors the **folder** structure of the configured feature directory. In this repository, `specs/features/` and `apps/react-demo/test/e2e/step_definitions/` both use `<domain>/<capability>/`. A feature can reuse steps defined in other files, including those under another capability. When a feature defines no steps of its own, its header comment identifies the files that provide its steps — glob (error)
 - [ ] Feature and step files are kebab-case: `<feature>.feature`, `<feature>.steps.ts` — glob (error)
 - [ ] Page Object file and class names match exactly and are PascalCase with a `Page` suffix: `LoginPage.ts` → `class LoginPage` — glob (warn)
 - [ ] Helper modules follow `<domain>-helpers.ts` / `<entity>-builder.ts` and use named exports — glob (warn)
@@ -76,24 +76,25 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 ## Minimum expected structure
 
+A monorepo with shared living specifications can use the following layout.
+
 ```
-<e2e-package>/                        ← repo root, or apps/<app>/ in a monorepo
-├── cucumber.cjs                      ← profiles, publishQuiet, tag expressions
-│                                       (.js / .mjs per the package's "type")
-├── tsconfig.json
-└── test/
-    └── e2e/
-        ├── features/auth/login.feature
-        ├── step_definitions/auth/login.steps.ts   ← mirrors features/
+<repo>/
+├── specs/features/accounts/sign-in/login.feature
+└── <e2e-package>/                    ← e.g. apps/react-demo/
+    ├── cucumber.cjs                  ← profiles, publishQuiet, tag expressions
+    ├── tsconfig.json
+    └── test/e2e/
+        ├── step_definitions/accounts/sign-in/login.steps.ts   ← mirrors specs/features/
         ├── pages/auth/LoginPage.ts
         ├── support/{world.ts,hooks.ts}
-        ├── utils/config.ts                        ← baseUrl, credentials, timeouts
-        ├── test-data/auth/*.auth.json             ← git-ignored
-        └── reports/                               ← git-ignored
+        ├── utils/config.ts           ← baseUrl, credentials, timeouts
+        ├── test-data/auth/*.auth.json ← git-ignored
+        └── reports/                  ← git-ignored
 ```
 
 ```typescript
-// test/e2e/step_definitions/auth/login.steps.ts
+// test/e2e/step_definitions/accounts/sign-in/login.steps.ts
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';        // never `test` from this package
 import { PlaywrightWorld } from '@support/world';

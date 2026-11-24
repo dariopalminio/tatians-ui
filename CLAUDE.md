@@ -35,7 +35,7 @@ pnpm test:e2e              # from root; also test:e2e:smoke / :sanity / :regress
 cd apps/react-demo && pnpm test:e2e
 
 # Run a specific E2E feature (only the `single` profile leaves `paths` open) or filter by tag
-cd apps/react-demo && pnpm test:e2e:single test/e2e/features/components/button.feature
+cd apps/react-demo && pnpm test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature
 cd apps/react-demo && pnpm test:e2e -- --tags "@input"
 
 # E2E suite quality gates (same as CI)
@@ -111,7 +111,7 @@ Each component needs:
 3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/react-demo/src/App.tsx`
 4. An entry in `apps/react-demo/src/layout/DemoSidebar.tsx`
 
-E2E lives in `apps/react-demo/test/e2e/`: Gherkin in `features/{components,layout}/`, steps in `step_definitions/` (mirrors the features folders), Page Objects in `pages/`, World and hooks in `support/`, `config.ts` and helpers in `utils/`. Profiles are in `apps/react-demo/cucumber.cjs`. The suite expects the demo server at `http://localhost:5173` (override with `BASE_URL`) and does not start it.
+The demo is the browser test environment for `packages/ui`. Match the domain and capability folders under `specs/features/` when adding step definitions under `apps/react-demo/test/e2e/step_definitions/`. Page Objects, World, hooks, and helpers live in `apps/react-demo/test/e2e/`. Profiles are in `apps/react-demo/cucumber.cjs`. Start the demo server at `http://localhost:5173` or set `BASE_URL`.
 
 Steps must delegate to Page Objects — `this.page.*` inside `Given`/`When` is an ESLint error (`bdd-no-page-in-given-when`). See `docs/policies/test-e2e-checklist.md`.
 
@@ -129,11 +129,11 @@ Steps must delegate to Page Objects — `this.page.*` inside `Given`/`When` is a
 
 ## Spec-Driven Development (SDD)
 
-Features are developed using **GitHub Spec Kit**. Read `.specify/memory/constitution.md` first for any implementation task.
+Read `.specify/memory/constitution.md` first for any implementation task. The living specifications for `packages/ui` live in `specs/`, with Markdown for the conceptual contract and `specs/features/<domain>/<capability>/<feature>.feature` for executable scenarios. Use **GitHub Spec Kit** for change planning artifacts under `.specify/specs/{ID}-{name}/`.
 
 ### ⚠️ MANDATORY: Feature Creation Workflow
 
-**ALWAYS execute `create-new-feature.ps1` FIRST** before starting any spec work:
+**ALWAYS execute `create-new-feature.ps1` FIRST** when starting a new GitHub Spec Kit change:
 
 ```powershell
 # Step 1: Create feature with auto-incremented ID

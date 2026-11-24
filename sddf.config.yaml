@@ -36,10 +36,9 @@ verify:
     command: "pnpm run test:e2e:regression"
     required: false
   e2e-single: # Ejecuta un solo archivo de feature con Cucumber, ideal para la etapa de implementación y debugging
-    # OJO: {{test_file_path}} debe ser relativo a apps/react-demo
-    # (test/e2e/features/components/spinner.feature), NO a la raiz del monorepo.
-    # El perfil "single" tiene paths: [] y toma el archivo del argumento CLI;
-    # common.import usa rutas relativas, por lo que el CWD debe ser apps/react-demo.
+    # {{test_file_path}} se resuelve desde apps/react-demo, el CWD de Cucumber.
+    # Ejemplo: ../../specs/features/content-and-feedback/communicate-with-users/spinner.feature
+    # El perfil "single" deja paths vacío y toma el archivo del argumento de CLI.
     command_template: "pnpm --filter demo-tatians-react-ui-lib run test:e2e:single {{test_file_path}}"
     required: true
   performance:
@@ -66,8 +65,8 @@ implement:
   e2e_context:
     framework: cucumber                                    # cucumber | playwright | cypress
     base_path: apps/react-demo/test/e2e                         # Raíz relativa del directorio E2E
-    features_path: apps/react-demo/test/e2e/features/components # Donde van los *.feature files
-    steps_path: apps/react-demo/test/e2e/step_definitions/components  # Step definitions
+    features_path: specs/features                               # Añadir <domain>/<capability>/<feature>.feature
+    steps_path: apps/react-demo/test/e2e/step_definitions         # Usar el mismo <domain>/<capability>/ para los steps
     pages_path: apps/react-demo/test/e2e/pages                  # Page Objects
     support_path: apps/react-demo/test/e2e/support              # Hooks y World
 

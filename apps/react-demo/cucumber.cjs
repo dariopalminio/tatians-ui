@@ -18,12 +18,16 @@ const common = {
   publishQuiet: true,
 };
 
+const suite = {
+  ...common,
+  paths: ['../../specs/features/**/*.feature'],
+};
+
 module.exports = {
 
   // ── Default: run all scenarios except @wip ──────────────────────────────
   default: {
-    ...common,
-    paths: ['test/e2e/features/**/*.feature'],
+    ...suite,
     tags: 'not @wip',
     format: [
       'progress',
@@ -34,8 +38,7 @@ module.exports = {
 
   // ── Smoke: fast sanity check — @smoke tagged scenarios only ─────────────
   smoke: {
-    ...common,
-    paths: ['test/e2e/features/**/*.feature'],
+    ...suite,
     tags: '@smoke and not @wip',
     format: [
       'progress',
@@ -46,8 +49,7 @@ module.exports = {
 
   // ── Sanity: smoke + variants/state — @smoke or @sanity ─────────────────────
   sanity: {
-    ...common,
-    paths: ['test/e2e/features/**/*.feature'],
+    ...suite,
     tags: '(@smoke or @sanity) and not @wip',
     format: [
       'progress',
@@ -58,8 +60,7 @@ module.exports = {
 
   // ── Regression: complete regression — all non-wip scenarios ───────────────────
   regression: {
-    ...common,
-    paths: ['test/e2e/features/**/*.feature'],
+    ...suite,
     tags: 'not @wip',
     format: [
       'progress',
@@ -70,8 +71,7 @@ module.exports = {
 
   // ── CI: all non-wip with JUnit XML for GitHub Actions ───────────────────
   ci: {
-    ...common,
-    paths: ['test/e2e/features/**/*.feature'],
+    ...suite,
     tags: 'not @wip',
     format: [
       'progress',

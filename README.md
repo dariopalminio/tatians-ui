@@ -55,9 +55,11 @@ tatians-ui/
 │       ├── vite.config.ts     # Vite dev config
 │       └── tsup.config.ts     # Production build config
 ├── apps/
-│   ├── demo/                  # Example Vite + React app
-│   │   └── test/e2e/          # E2E tests (Cucumber BDD + Playwright)
+│   ├── react-demo/            # Example Vite + React app and browser fixture
+│   │   └── test/e2e/          # Step definitions, Page Objects and hooks
 │   └── storybook/             # Component documentation
+├── specs/                     # Living specifications for the library
+│   └── features/              # Executable Gherkin scenarios
 ├── package.json               # Root workspace config
 ├── pnpm-workspace.yaml        # pnpm workspace
 ├── turbo.json                 # Turborepo pipeline
@@ -87,6 +89,9 @@ pnpm build
 ```
 
 ### Testing
+
+Las especificaciones vivas se versionan en `specs/`. Markdown describe el contrato conceptual y Gherkin lo hace ejecutable en `specs/features/`. Cucumber ejecuta esos escenarios con las definiciones de pasos de `apps/react-demo`, que muestra los componentes de `packages/ui` en el navegador.
+
 ```bash
 # Unit tests
 pnpm test
@@ -99,7 +104,7 @@ pnpm test:e2e:regression   # regresión completa
 
 # Una sola feature (perfil single: los demás perfiles fijan paths)
 cd apps/react-demo
-pnpm test:e2e:single test/e2e/features/components/input.feature
+pnpm test:e2e:single ../../specs/features/data-entry/enter-values/input.feature
 
 # Filtrando por tag (PowerShell: usar comillas)
 pnpm test:e2e -- --tags "@sidebar-push-open"
@@ -370,7 +375,7 @@ El flujo de trabajo con SDD es el siguiente:
           (historias)            (arquitectura)          (tareas atómicas)          (código)
 ```
 Una vez inicializado, abrirás tu chat de IA (ej. GitHub Copilot Chat en VS Code) y usarás los siguientes comandos en orden.
-⚠️ Nota Importante sobre Rutas: Como discutimos, para evitar que la IA cree archivos en lugares incorrectos (ej. /specs/feat/), asegúrate de tener abierto el archivo relevante en tu editor o ser explícito en el prompt: "Usa la estructura estándar en .specify/specs/" [Contexto de conversación].
+GitHub Spec Kit guarda los artefactos de cada cambio en `.specify/specs/`. Las especificaciones vivas del producto se mantienen en `specs/`.
 
 **Paso 1**: Definir las Reglas (/speckit.constitution)
 Establece los principios no negociables (tu "Definition of Done").

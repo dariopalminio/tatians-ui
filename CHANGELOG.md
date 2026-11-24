@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Especificaciones Gherkin ejecutables**. Los archivos `.feature` viven en `specs/features/` y se agrupan por dominio y capacidad. Las definiciones de pasos reflejan esa estructura en `apps/react-demo/test/e2e/`, donde se ejecutan las pruebas en el navegador.
+
 - **`Label` — estados `required`, `disabled` e `invalid` (STORY-032)**: El componente `Label` (exportado desde `@tatians-react-ui-lib/ui`, ubicado en `components/Input/`) se extiende con cuatro props nuevas, **todas opcionales y con default `false`/`"ui-label"`, por lo que el cambio es backward-compatible**: `isDisabled?: boolean`, `isInvalid?: boolean`, `hideRequiredIndicator?: boolean` y `testId?: string`. Se añaden las clases BEM de estado en el `<label>` raíz — `ui-label--required`, `ui-label--disabled`, `ui-label--invalid` — combinables entre sí; `isRequired` ya renderizaba el asterisco pero no aplicaba clase al raíz. `hideRequiredIndicator` suprime el asterisco manteniendo la clase `ui-label--required`, pensado para que contenedores de grupo (CheckboxGroup, RadioGroup) eviten el indicador duplicado; la exclusión automática por inspección del DOM queda fuera de alcance. `Label` pasa a renderizar `data-testid` con default `"ui-label"`, alineándose con el resto de la librería (Principio 5 de la constitución). Demostración en `apps/react-demo` en la ruta `/label`.
 
 ### Fixed

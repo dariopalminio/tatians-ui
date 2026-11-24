@@ -51,7 +51,7 @@ Para ejecutar una feature concreta hay que usar el perfil `single`: los demás p
 
 ```bash
 cd apps/react-demo
-pnpm test:e2e:single test/e2e/features/components/button.feature
+pnpm test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature
 
 # Filtrar por tag sí funciona en cualquier perfil
 pnpm test:e2e -- --tags "@button and @smoke"
@@ -84,20 +84,20 @@ apps/react-demo/
 
 ## Estructura de directorios (Testing E2E)
 
+Los archivos `.feature` forman parte de las especificaciones vivas de la raíz en `specs/features/<domain>/<capability>/`. `react-demo` sirve los componentes de `packages/ui` y proporciona las definiciones de pasos en las carpetas correspondientes bajo `test/e2e/step_definitions/`. Los escenarios del dominio `demo-experience` también verifican recorridos propios de esta app.
+
 ```text
-apps/react-demo/
-├── cucumber.cjs                 # Perfiles: default, smoke, sanity, regression, ci, single
-└── test/e2e/
-	├── features/
-	│   ├── components/          # Escenarios Gherkin de componentes
-	│   └── layout/              # Escenarios Gherkin del sistema de layout
-	├── step_definitions/        # Espeja la estructura de carpetas de features/
-	│   ├── components/          # ComponentName.steps.ts
-	│   └── layout/
-	├── pages/                   # Patrón Page Object
-	│   └── ComponentNamePage.ts # Locators y acciones de negocio (sin expect)
-	├── support/                 # world.ts (World de cucumber) y hooks.ts
-	└── utils/                   # config.ts (baseUrl, timeouts), navigation.ts, *-helpers.ts
+<repo>/
+├── specs/features/
+│   └── actions-and-dialogs/trigger-actions/button.feature
+└── apps/react-demo/
+    ├── cucumber.cjs             # Perfiles de ejecución
+    └── test/e2e/
+        ├── step_definitions/
+        │   └── actions-and-dialogs/trigger-actions/button.steps.ts
+        ├── pages/               # Page Objects con localizadores y acciones
+        ├── support/             # World de Cucumber y hooks
+        └── utils/               # Configuración y funciones auxiliares
 ```
 
 
