@@ -4,7 +4,7 @@ type: technical-story
 id: STORY-041
 slug: STORY-041-living-spec-with-features
 title: "Living spec with features"
-status: IMPLEMENT
+status: DELIVER
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-11-24
