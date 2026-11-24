@@ -26,9 +26,9 @@ specs/features/
 ### Estructura organizativa de features (Living spec)
 
 specs/features/
-  dominio/
-    capability/
-      feature-name.feature
+  <domain-name>/
+    <capability-name>/
+      <feature-name>.feature
 
 ### Todos los Tests E2E pasan
 
