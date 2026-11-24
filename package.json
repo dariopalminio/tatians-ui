@@ -37,6 +37,7 @@
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
     "@vitejs/plugin-react": "^4.0.0",
+    "agile-sddf": "^6.0.0",
     "eslint": "^8.55.0",
     "eslint-plugin-jsx-a11y": "^6.8.0",
     "eslint-plugin-react": "^7.33.0",
@@ -44,11 +45,8 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rimraf": "^5.0.0",
+    "specagile": "^7.0.0",
     "turbo": "^1.9.6",
     "typescript": "^5.5.0"
-  },
-  "dependencies": {
-    "agile-sddf": "^6.0.0",
-    "specagile": "^4.0.0"
   }
 }

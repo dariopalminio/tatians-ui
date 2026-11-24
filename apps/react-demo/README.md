@@ -1,6 +1,8 @@
 # Demo App
 
 Aplicación React de demostración para visualizar y probar los componentes de `@tatians-react-ui-lib/ui`.
+En una librería de componentes `packages/ui/` , `apps/react-demo` es un entorno de ejecución (fixture o sandbox). Es el "conejillo de indias" que permite ver y probar los componentes en un navegador real.
+
 
 ## Requisitos
 

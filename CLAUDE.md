@@ -56,8 +56,10 @@ cd apps/storybook && pnpm dev  # runs on port 6006
 This is a **Turborepo + pnpm workspaces** monorepo:
 
 ```
+specs/               — Specify spec files
 packages/ui/        — Core component library (published as @tatians-react-ui-lib/ui)
 apps/react-demo/          — Vite + React app consuming the library (port 5173)
+apps/react-demo/test/       — E2E tests for the demo app
 apps/storybook/     — Storybook 7 documentation (port 6006)
 ```
 
@@ -147,16 +149,6 @@ This script automatically:
 - ✅ Initializes `spec.md` from template
 
 **DO NOT manually create directories or guess feature IDs** - this causes ID conflicts.
-
-### Directory Structure
-
-Spec files live in `.specify/specs/{ID}-{name}/` (e.g., `.specify/specs/016-sidebar-modes/`).
-
-Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/`.
-
-**Never create spec files at the project root or in `specs/feat/`.**
-
-Implementation branches must match the spec: `feat/{ID}-{name}` or `{ID}-{name}`.
 
 ## SDDF Policies
 
