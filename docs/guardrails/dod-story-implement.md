@@ -31,6 +31,8 @@ updated: 2026-09-25
 
 ## 🧪 Criterios de Tests
 
+- [ ] Los archivos .feature de pruebas E2E se guardan en `specs/features/`
+- [ ] Los archivos .feature se organizan como `specs/features/<domain>/<capability>/<feature-name>.feature`
 - [ ] Existe al menos un test por escenario principal de `story.md`
 - [ ] Todos los tests existentes pasan (sin tests saltados sin justificación)
 - [ ] La cobertura de tests no disminuye respecto al baseline del proyecto

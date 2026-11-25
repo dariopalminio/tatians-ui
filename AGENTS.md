@@ -53,6 +53,7 @@ cd apps/storybook && pnpm dev  # runs on port 6006
 This is a **Turborepo + pnpm workspaces** monorepo:
 
 ```
+specs/features/ — Executable living specifications as E2E tests (Cucumber)
 packages/ui/        — Core component library (published as @tatians-react-ui-lib/ui)
 apps/react-demo/          — Vite + React app consuming the library (port 5173)
 apps/storybook/     — Storybook 7 documentation (port 6006)
@@ -110,6 +111,9 @@ The demo is the browser test environment for `packages/ui`. Match the domain and
 
 ## Key conventions (from the Constitution)
 
+- **E2E**: Los archivos .feature de pruebas E2E se ubican en `specs/features/`
+- **Living-spec**: Los archivos .feature se organizan como `specs/features/<domain>/<capability>/<feature-name>.feature`
+- **BDD**: Se implementa con TDD y BDD (Behabiour-Driven Development), escribiendo primero las pruebas Unitarias y E2E y luego el código.
 - **No CSS-in-JS** in `packages/ui`. Plain CSS + CSS Variables only.
 - **No external runtime dependencies** in `packages/ui` (only exception: `focus-trap-react`).
 - **TypeScript strict mode** — no `any`, explicit props types with `interface`/`type`, JSDoc on public APIs.
@@ -122,9 +126,9 @@ The demo is the browser test environment for `packages/ui`. Match the domain and
 
 ## Spec-Driven Development (SDD)
 
-Read `.specify/memory/constitution.md` first for any implementation task. The living specifications for `packages/ui` live in `specs/`, with Markdown for the conceptual contract and `specs/features/<domain>/<capability>/<feature>.feature` for executable scenarios. Use **GitHub Spec Kit** for change planning artifacts.
+Read `.specify/memory/constitution.md` first for any implementation task. The living specifications for `packages/ui` live in `specs/`, with Markdown for the conceptual contract and `specs/features/<domain>/<capability>/<feature>.feature` for executable scenarios.
 
-### ⚠️ MANDATORY: Feature Creation Workflow
+### ⚠️ MANDATORY for GitHub Spec Kit: Feature Creation Workflow 
 
 **ALWAYS execute `create-new-feature.ps1` FIRST** when starting a new GitHub Spec Kit change:
 
