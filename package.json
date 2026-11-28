@@ -9,6 +9,7 @@
     "name": "Dario Palminio"
   },
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
@@ -45,7 +46,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rimraf": "^5.0.0",
-    "specagile": "^7.0.0",
+    "specagile": "^7.1.0",
     "turbo": "^1.9.6",
     "typescript": "^5.5.0"
   }

@@ -56,7 +56,7 @@ tatians-ui/
 │       └── tsup.config.ts     # Production build config
 ├── apps/
 │   ├── react-demo/            # Example Vite + React app and browser fixture
-│   │   └── test/e2e/          # Step definitions, Page Objects and hooks
+│   │   └── tests/e2e/         # Step definitions, Page Objects and hooks
 │   └── storybook/             # Component documentation
 ├── specs/                     # Living specifications for the library
 │   └── features/              # Executable Gherkin scenarios
@@ -273,7 +273,7 @@ Component playground and documentation with Storybook 7.
 ## 🧪 Estrategia de pruebas
 
 - **Unit Tests**: Vitest + React Testing Library (components/utils)
-- **E2E Tests**: Cucumber BDD + Playwright (demo app interactions, `apps/react-demo/test/e2e/`)
+- **E2E Tests**: Cucumber BDD + Playwright (demo app interactions, `apps/react-demo/tests/e2e/`)
 - **Accessibility**: Built-in a11y addon in Storybook
 
 ## 🎨 Sistema de Diseño (Design System)

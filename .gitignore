@@ -44,9 +44,9 @@ temp_constitution.txt
 *.tmp
 
 # Playwright - archivos generados
-apps/react-demo/test/e2e/test-results/
-apps/react-demo/test/e2e/playwright-report/
-apps/react-demo/test/e2e/*-report.html
+apps/react-demo/tests/e2e/test-results/
+apps/react-demo/tests/e2e/playwright-report/
+apps/react-demo/tests/e2e/*-report.html
 apps/react-demo/test-results/
 apps/react-demo/playwright-report/
 **/reports/
@@ -55,7 +55,7 @@ apps/react-demo/playwright-report/
 **/cucumber-report/
 
 # Cucumber - reportes generados
-apps/react-demo/test/e2e/reports/
+apps/react-demo/tests/e2e/reports/
 apps/react-demo/dist-cucumber/
 
 # E2E - estados de sesión almacenados (storageState de Playwright)

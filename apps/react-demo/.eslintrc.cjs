@@ -33,7 +33,7 @@ module.exports = {
       // NOTA: `bdd-prefer-page-object-in-then` (warn en el guardrail) no puede convivir
       // aquí: no-restricted-syntax admite una única severidad por fichero, y estos
       // selectores necesitan 'error'. La variante Then queda como revisión semántica.
-      files: ['test/e2e/step_definitions/**/*.ts'],
+      files: ['tests/e2e/step_definitions/**/*.ts'],
       rules: {
         'no-restricted-syntax': [
           'error',
@@ -80,7 +80,7 @@ module.exports = {
           {
             selector: 'Literal[value=/^https?:\\/\\//]',
             message:
-              'bdd-no-hardcoded-url: la URL base viene de test/e2e/utils/config.ts, no literal en el step.',
+              'bdd-no-hardcoded-url: la URL base viene de tests/e2e/utils/config.ts, no literal en el step.',
           },
         ],
         'no-restricted-imports': [
@@ -100,7 +100,7 @@ module.exports = {
     },
     {
       // Los Page Objects ejecutan acciones o devuelven valores; nunca assertan.
-      files: ['test/e2e/pages/**/*.ts'],
+      files: ['tests/e2e/pages/**/*.ts'],
       rules: {
         'no-restricted-syntax': [
           'error',
@@ -114,7 +114,7 @@ module.exports = {
     },
     {
       // BeforeAll/AfterAll no reciben instancia de World: no hay page ahí.
-      files: ['test/e2e/support/**/*.ts'],
+      files: ['tests/e2e/support/**/*.ts'],
       rules: {
         'no-restricted-syntax': [
           'error',
@@ -133,7 +133,7 @@ module.exports = {
     'dist/',
     'dist-cucumber/',
     'node_modules/',
-    'test/e2e/reports/',
-    'test/e2e/test-results/',
+    'tests/e2e/reports/',
+    'tests/e2e/test-results/',
   ],
 };

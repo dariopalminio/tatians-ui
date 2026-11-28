@@ -49,8 +49,8 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Structure & naming
 
-- [ ] The package that runs the E2E suite keeps the Cucumber config at its root and uses `test/e2e/{step_definitions,pages,support,utils,reports}`. Use the project's shared specification directory for `.feature` files when it defines one. In this repository, `apps/react-demo/cucumber.cjs` reads the root `specs/features/`. `test-data/` is required only once the suite uses fixtures — glob (error)
-- [ ] `step_definitions/` mirrors the **folder** structure of the configured feature directory. In this repository, `specs/features/` and `apps/react-demo/test/e2e/step_definitions/` both use `<domain>/<capability>/`. A feature can reuse steps defined in other files, including those under another capability. When a feature defines no steps of its own, its header comment identifies the files that provide its steps — glob (error)
+- [ ] The package that runs the E2E suite keeps the Cucumber config at its root and uses `tests/e2e/{step_definitions,pages,support,utils,reports}`. Use the project's shared specification directory for `.feature` files when it defines one. In this repository, `apps/react-demo/cucumber.cjs` reads the root `specs/features/`. `test-data/` is required only once the suite uses fixtures — glob (error)
+- [ ] `step_definitions/` mirrors the **folder** structure of the configured feature directory. In this repository, `specs/features/` and `apps/react-demo/tests/e2e/step_definitions/` both use `<domain>/<capability>/`. A feature can reuse steps defined in other files, including those under another capability. When a feature defines no steps of its own, its header comment identifies the files that provide its steps — glob (error)
 - [ ] Feature and step files are kebab-case: `<feature>.feature`, `<feature>.steps.ts` — glob (error)
 - [ ] Page Object file and class names match exactly and are PascalCase with a `Page` suffix: `LoginPage.ts` → `class LoginPage` — glob (warn)
 - [ ] Helper modules follow `<domain>-helpers.ts` / `<entity>-builder.ts` and use named exports — glob (warn)
@@ -84,7 +84,7 @@ A monorepo with shared living specifications can use the following layout.
 └── <e2e-package>/                    ← e.g. apps/react-demo/
     ├── cucumber.cjs                  ← profiles, publishQuiet, tag expressions
     ├── tsconfig.json
-    └── test/e2e/
+    └── tests/e2e/
         ├── step_definitions/accounts/sign-in/login.steps.ts   ← mirrors specs/features/
         ├── pages/auth/LoginPage.ts
         ├── support/{world.ts,hooks.ts}
@@ -94,7 +94,7 @@ A monorepo with shared living specifications can use the following layout.
 ```
 
 ```typescript
-// test/e2e/step_definitions/accounts/sign-in/login.steps.ts
+// tests/e2e/step_definitions/accounts/sign-in/login.steps.ts
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';        // never `test` from this package
 import { PlaywrightWorld } from '@support/world';
@@ -117,7 +117,7 @@ Then('the user should be redirected to the dashboard', async function (this: Pla
 ```
 
 ```typescript
-// test/e2e/support/hooks.ts — teardown must never leak a browser process
+// tests/e2e/support/hooks.ts — teardown must never leak a browser process
 After(async function (this: PlaywrightWorld, scenario) {
   try {
     if (scenario.result?.status === Status.FAILED) {
@@ -149,7 +149,7 @@ pnpm test:e2e:sanity
 pnpm test:e2e:regression
 ```
 
-Each package owning an E2E suite must expose a `lint` script running ESLint over `test/e2e`, so the
+Each package owning an E2E suite must expose a `lint` script running ESLint over `tests/e2e`, so the
 `bdd-*` rules run in CI. A monorepo task runner silently skips packages that define no `lint`, which
 makes a green lint job meaningless.
 

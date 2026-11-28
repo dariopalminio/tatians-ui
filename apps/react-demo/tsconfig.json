@@ -17,5 +17,5 @@
     "esm": true,
     "experimentalSpecifierResolution": "node"
   },
-  "include": ["src", "test/e2e"]
+  "include": ["src", "tests/e2e"]
 }

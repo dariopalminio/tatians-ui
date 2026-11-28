@@ -90,4 +90,4 @@ jobs:
         if: failure()
         with:
           name: cucumber-report
-          path: apps/react-demo/test/e2e/reports/
+          path: apps/react-demo/tests/e2e/reports/

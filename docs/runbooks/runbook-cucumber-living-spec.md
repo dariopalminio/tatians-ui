@@ -26,12 +26,12 @@ specs/features/
         └── <feature-name>.feature
 ```
 
-1. Coloca cada feature en el dominio y la capacidad del comportamiento que describe. Usa la misma ruta para sus pasos dentro del entorno de pruebas. Por ejemplo, `specs/features/actions-and-dialogs/trigger-actions/button.feature` corresponde a `apps/react-demo/test/e2e/step_definitions/actions-and-dialogs/trigger-actions/button.steps.ts`.
+1. Coloca cada feature en el dominio y la capacidad del comportamiento que describe. Usa la misma ruta para sus pasos dentro del entorno de pruebas. Por ejemplo, `specs/features/actions-and-dialogs/trigger-actions/button.feature` corresponde a `apps/react-demo/tests/e2e/step_definitions/actions-and-dialogs/trigger-actions/button.steps.ts`.
 2. Configura Cucumber en el paquete ejecutor. Desde `apps/react-demo`, `paths` apunta a las specs de la raíz e `import` carga los hooks y pasos locales. El perfil `single` deja `paths` vacío para recibir el archivo por CLI. Los scripts del paquete fijan `TS_NODE_PROJECT=tsconfig.cucumber.json`. [Configuración de Cucumber](../../apps/react-demo/cucumber.cjs)
 
    ```js
    const common = {
-     import: ['test/e2e/support/hooks.ts', 'test/e2e/step_definitions/**/*.ts'],
+     import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],
      loader: ['ts-node/esm'],
    };
 

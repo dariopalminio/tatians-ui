@@ -107,7 +107,7 @@ Each component needs:
 3. A `<Route path="/{name}" element={<ComponentNamePage />} />` in `apps/react-demo/src/App.tsx`
 4. An entry in `apps/react-demo/src/layout/DemoSidebar.tsx`
 
-The demo is the browser test environment for `packages/ui`. Match the domain and capability folders under `specs/features/` when adding step definitions under `apps/react-demo/test/e2e/step_definitions/`. Page Objects, World, hooks, and helpers live in `apps/react-demo/test/e2e/`. Profiles are in `apps/react-demo/cucumber.cjs`. Start the demo server at `http://localhost:5173` or set `BASE_URL`.
+The demo is the browser test environment for `packages/ui`. Match the domain and capability folders under `specs/features/` when adding step definitions under `apps/react-demo/tests/e2e/step_definitions/`. Page Objects, World, hooks, and helpers live in `apps/react-demo/tests/e2e/`. Profiles are in `apps/react-demo/cucumber.cjs`. Start the demo server at `http://localhost:5173` or set `BASE_URL`.
 
 ## Key conventions (from the Constitution)
 

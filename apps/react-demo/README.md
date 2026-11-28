@@ -84,7 +84,7 @@ apps/react-demo/
 
 ## Estructura de directorios (Testing E2E)
 
-Los archivos `.feature` forman parte de las especificaciones vivas de la raíz en `specs/features/<domain>/<capability>/`. `react-demo` sirve los componentes de `packages/ui` y proporciona las definiciones de pasos en las carpetas correspondientes bajo `test/e2e/step_definitions/`. Los escenarios del dominio `demo-experience` también verifican recorridos propios de esta app.
+Los archivos `.feature` forman parte de las especificaciones vivas de la raíz en `specs/features/<domain>/<capability>/`. `react-demo` sirve los componentes de `packages/ui` y proporciona las definiciones de pasos en las carpetas correspondientes bajo `tests/e2e/step_definitions/`. Los escenarios del dominio `demo-experience` también verifican recorridos propios de esta app.
 
 ```text
 <repo>/
@@ -92,7 +92,7 @@ Los archivos `.feature` forman parte de las especificaciones vivas de la raíz e
 │   └── actions-and-dialogs/trigger-actions/button.feature
 └── apps/react-demo/
     ├── cucumber.cjs             # Perfiles de ejecución
-    └── test/e2e/
+    └── tests/e2e/
         ├── step_definitions/
         │   └── actions-and-dialogs/trigger-actions/button.steps.ts
         ├── pages/               # Page Objects con localizadores y acciones
