@@ -38,6 +38,9 @@ cd apps/react-demo && pnpm test:e2e
 cd apps/react-demo && pnpm test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature
 cd apps/react-demo && pnpm test:e2e -- --tags "@input"
 
+# Run only the .feature files changed vs a base ref (E2E_BASE_REF, default origin/main)
+pnpm test:e2e:changed
+
 # E2E suite quality gates (same as CI)
 cd apps/react-demo && pnpm lint:e2e && pnpm typecheck:e2e
 

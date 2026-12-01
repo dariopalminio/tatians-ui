@@ -55,8 +55,14 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    env:
+      # Base del diff de test:e2e:changed: la rama destino del PR (vacío en push).
+      E2E_BASE_REF: origin/${{ github.base_ref }}
     steps:
       - uses: actions/checkout@v3
+        with:
+          # Historial completo: test:e2e:changed necesita el merge-base con la rama base
+          fetch-depth: 0
       - uses: pnpm/action-setup@v2
         with:
           version: 8
@@ -77,10 +83,22 @@ jobs:
       - name: Wait for demo server
         run: timeout 60 sh -c 'until curl -sf http://localhost:5173 >/dev/null; do sleep 1; done'
 
-      # cucumber lanza su propio Chromium, pero no sirve la app (utils/config.ts -> :5173)
-      - name: E2E smoke
+      # Selectiva por git diff: toda .feature añadida/modificada/renombrada en el PR,
+      # con todos sus escenarios (incluidos @regression), salvo @wip.
+      - name: Detect changed features
         if: github.event_name == 'pull_request'
-        run: pnpm test:e2e:smoke
+        run: node apps/react-demo/scripts/changed-features.cjs
+
+      # cucumber lanza su propio Chromium, pero no sirve la app (utils/config.ts -> :5173)
+      - name: E2E changed
+        id: e2e-changed
+        if: github.event_name == 'pull_request'
+        run: pnpm test:e2e:changed
+
+      # Sanity (incluye smoke) corre aunque falle changed, para ver ambos resultados
+      - name: E2E sanity
+        if: github.event_name == 'pull_request' && (success() || steps.e2e-changed.outcome == 'failure')
+        run: pnpm test:e2e:sanity
 
       - name: E2E regression
         if: github.event_name == 'push'

@@ -134,9 +134,9 @@ After(async function (this: PlaywrightWorld, scenario) {
 ## How to run the validation
 
 Run these from the package that owns the E2E suite, or from the repository root when it re-exports
-the scripts (in this repo the root forwards `test:e2e`, `test:e2e:smoke`, `test:e2e:sanity` and
-`test:e2e:regression`). The suite needs the app served at the base URL from `utils/config.ts`;
-cucumber does not start it.
+the scripts (in this repo the root forwards `test:e2e`, `test:e2e:smoke`, `test:e2e:sanity`,
+`test:e2e:regression` and `test:e2e:changed`). The suite needs the app served at the base URL from
+`utils/config.ts`; cucumber does not start it.
 
 ```bash
 # e2e
@@ -147,7 +147,13 @@ pnpm test:e2e:smoke
 pnpm test:e2e:sanity
 # regression testing
 pnpm test:e2e:regression
+# selective: .feature files changed vs E2E_BASE_REF (default origin/main), all non-wip scenarios
+pnpm test:e2e:changed
 ```
+
+On a pull request, CI runs `test:e2e:changed` together with `test:e2e:sanity`. The
+[Cucumber living-spec runbook](../runbooks/runbook-cucumber-living-spec.md) explains how the
+changed set is detected.
 
 Each package owning an E2E suite must expose a `lint` script running ESLint over `tests/e2e`, so the
 `bdd-*` rules run in CI. A monorepo task runner silently skips packages that define no `lint`, which

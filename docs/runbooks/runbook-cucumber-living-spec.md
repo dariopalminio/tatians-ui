@@ -4,7 +4,7 @@ slug: runbook-cucumber-monorepo
 title: "Configurar Cucumber en un monorepo"
 parent: runbooks-index
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-30
 ---
 
 # Configurar Cucumber en un monorepo para features como Living spec
@@ -46,6 +46,22 @@ specs/features/
 
 3. Inicia el demo desde la raíz con `pnpm --dir apps/react-demo dev --port 5173 --strictPort`. Cucumber usa `http://localhost:5173` por defecto. Configura `BASE_URL` si sirves el demo en otra dirección.
 
+### Ejecución selectiva por diff (`test:e2e:changed`)
+
+Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para que el PR los valide.
+
+```bash
+pnpm test:e2e:changed                               # contra origin/main
+E2E_BASE_REF=origin/epic/mvp pnpm test:e2e:changed  # contra otra base
+node apps/react-demo/scripts/changed-features.cjs   # solo lista lo detectado
+```
+
+- **Qué detecta.** Las `.feature` añadidas, modificadas o renombradas (`--diff-filter=AMR`) desde el merge-base entre la base y `HEAD`, que es el commit donde la rama se separó de la base. En local también entran los cambios sin commitear y las features nuevas sin trackear. En CI equivale a `git diff <base>...HEAD`. [Script de detección](../../apps/react-demo/scripts/changed-features.cjs)
+- **Base.** `E2E_BASE_REF`, por defecto `origin/main`. En CI es la rama destino del PR (`origin/${{ github.base_ref }}`) y el checkout usa `fetch-depth: 0`. Si la ref no existe, falla con un mensaje que indica qué `git fetch` ejecutar.
+- **Sin cambios.** Ejecuta 0 escenarios y termina con exit 0.
+- **Límite.** Un cambio solo en steps o Page Objects no toca ninguna `.feature` y no se detecta. Lo cubren `test:e2e:sanity`, que en el PR corre junto a `test:e2e:changed`, y `test:e2e:regression` en el push.
+- **Runner.** Todas las features de `specs/features/` se ejecutan con el runner de `apps/react-demo`. Si aparece otro paquete ejecutor, su perfil `changed` debe filtrar la lista por prefijo de ruta.
+
 ## Verificación
 
 Ejecuta desde la raíz en otra terminal.
@@ -53,6 +69,7 @@ Ejecuta desde la raíz en otra terminal.
 ```bash
 pnpm test:e2e:smoke --fail-fast --format summary
 pnpm --dir apps/react-demo test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature --dry-run
+pnpm --dir apps/react-demo test:e2e:changed --dry-run
 ```
 
-El smoke debe pasar en el navegador. El `--dry-run` debe descubrir solo los escenarios de `button.feature` y resolver sus pasos.
+El smoke debe pasar en el navegador. El `--dry-run` de `single` debe descubrir solo los escenarios de `button.feature` y resolver sus pasos. El de `changed` debe listar las features cambiadas respecto a la base y descubrir solo sus escenarios.

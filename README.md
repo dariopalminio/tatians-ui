@@ -101,6 +101,7 @@ pnpm test:e2e              # todos los escenarios excepto @wip
 pnpm test:e2e:smoke        # camino feliz crítico
 pnpm test:e2e:sanity       # smoke + variantes y errores de validación
 pnpm test:e2e:regression   # regresión completa
+pnpm test:e2e:changed      # features cambiadas vs E2E_BASE_REF (default origin/main)
 
 # Una sola feature (perfil single: los demás perfiles fijan paths)
 cd apps/react-demo
