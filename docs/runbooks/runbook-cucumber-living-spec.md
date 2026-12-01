@@ -48,7 +48,7 @@ specs/features/
 
 ### Ejecución selectiva por diff (`test:e2e:changed`)
 
-Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para que el PR los valide.
+Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para que el PR los valide. La explicación completa, con el uso desde la terminal, por agentes y en CI, está en la [guía de `test:e2e:changed`](../guides/guide-test-e2e-changed.md).
 
 ```bash
 pnpm test:e2e:changed                               # contra la rama base inferida
