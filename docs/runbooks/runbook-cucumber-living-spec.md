@@ -51,13 +51,18 @@ specs/features/
 Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para que el PR los valide.
 
 ```bash
-pnpm test:e2e:changed                               # contra origin/main
+pnpm test:e2e:changed                               # contra la rama base inferida
 E2E_BASE_REF=origin/epic/mvp pnpm test:e2e:changed  # contra otra base
 node apps/react-demo/scripts/changed-features.cjs   # solo lista lo detectado
 ```
 
 - **Qué detecta.** Las `.feature` añadidas, modificadas o renombradas (`--diff-filter=AMR`) desde el merge-base entre la base y `HEAD`, que es el commit donde la rama se separó de la base. En local también entran los cambios sin commitear y las features nuevas sin trackear. En CI equivale a `git diff <base>...HEAD`. [Script de detección](../../apps/react-demo/scripts/changed-features.cjs)
-- **Base.** `E2E_BASE_REF`, por defecto `origin/main`. En CI es la rama destino del PR (`origin/${{ github.base_ref }}`) y el checkout usa `fetch-depth: 0`. Si la ref no existe, falla con un mensaje que indica qué `git fetch` ejecutar.
+- **Base.** Se resuelve en este orden:
+  1. `E2E_BASE_REF`, si está definida. En CI es la rama destino del PR (`origin/${{ github.base_ref }}`) y el checkout usa `fetch-depth: 0`.
+  2. Auto. Git no guarda de qué rama salió otra, así que el script la infiere por la jerarquía de nombres: nivel 0 `main`/`develop`, nivel 1 `epic/*`, nivel 2 `feat/*`, `fix/*`, `chore/*`, `doc/*` y el resto. Entre las ramas locales y de `origin` de nivel inferior a la actual, elige la de merge-base más cercano a `HEAD`. Por ejemplo, `feat/x` creada desde `epic/fundation` usa `epic/fundation`, y `epic/fundation` usa `main`. Nunca elige una rama hermana ni una creada después a partir de la actual. Las ramas remotas son las que conoce tu repo local, así que conviene `git fetch`.
+  3. `origin/main`, si no se puede inferir (HEAD detached o sin candidatos).
+
+  La primera línea de la salida indica qué base usó y por qué. Si la ref no existe, falla con un mensaje que indica qué `git fetch` ejecutar.
 - **Sin cambios.** Ejecuta 0 escenarios y termina con exit 0.
 - **Límite.** Un cambio solo en steps o Page Objects no toca ninguna `.feature` y no se detecta. Lo cubren `test:e2e:sanity`, que en el PR corre junto a `test:e2e:changed`, y `test:e2e:regression` en el push.
 - **Runner.** Todas las features de `specs/features/` se ejecutan con el runner de `apps/react-demo`. Si aparece otro paquete ejecutor, su perfil `changed` debe filtrar la lista por prefijo de ruta.

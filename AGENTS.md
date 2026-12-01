@@ -38,7 +38,7 @@ cd apps/react-demo && pnpm test:e2e
 cd apps/react-demo && pnpm test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature
 cd apps/react-demo && pnpm test:e2e -- --tags "@input"
 
-# Run only the .feature files changed vs a base ref (E2E_BASE_REF, default origin/main)
+# Run only the .feature files changed vs a base ref (base auto-detected from the branch hierarchy; override with E2E_BASE_REF)
 pnpm test:e2e:changed
 
 # Lint

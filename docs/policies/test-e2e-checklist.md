@@ -147,7 +147,7 @@ pnpm test:e2e:smoke
 pnpm test:e2e:sanity
 # regression testing
 pnpm test:e2e:regression
-# selective: .feature files changed vs E2E_BASE_REF (default origin/main), all non-wip scenarios
+# selective: .feature files changed vs the base branch (auto-detected, or E2E_BASE_REF), all non-wip scenarios
 pnpm test:e2e:changed
 ```
 

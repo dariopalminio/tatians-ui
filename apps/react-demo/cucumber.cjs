@@ -8,7 +8,7 @@
 //   npx cucumber-js --config cucumber.cjs --profile sanity (sanity: smoke + variants/state)
 //   npx cucumber-js --config cucumber.cjs --profile regression (regression: all non-wip scenarios)
 //   npx cucumber-js --config cucumber.cjs --profile ci     (CI: all + JUnit XML)
-//   npx cucumber-js --config cucumber.cjs --profile changed (features changed vs E2E_BASE_REF, default origin/main)
+//   npx cucumber-js --config cucumber.cjs --profile changed (features changed vs the base branch: auto-detected or E2E_BASE_REF)
 
 // TS_NODE_PROJECT must be set in the environment before running cucumber-js
 // so that ts-node/esm picks up tsconfig.cucumber.json instead of tsconfig.json.
