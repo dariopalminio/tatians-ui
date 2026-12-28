@@ -1,4 +1,22 @@
+presets:
+  - path: ../tools
+    use: [bdd-cucumber]
+
 schema: spec-driven
+skillsScope: project
+
+context: |
+  Organiza las especificaciones de cambios en <dominio>/<subdominio>/<funcionalidad>/spec.md.
+  Ejemplo de .feature: specs/features/data-entry/enter-values/textarea.feature.
+  La suite E2E propietaria es apps/react-demo: pasos en tests/e2e/step_definitions/<dominio>/<capacidad>/ y Page Objects en tests/e2e/pages/.
+  Para ejecutar un único .feature: `pnpm test:e2e:single ../../specs/features/<dominio>/<capacidad>/<feature>.feature` (ruta relativa a apps/react-demo; añade --dry-run para descubrir). La ejecución real necesita el demo en http://localhost:5173.
+  El alcance técnico, las etiquetas y las convenciones se rigen por docs/guardrails/test-e2e-checklist.md; la ubicación de los .feature, por docs/guides/guide-organize-living-spec.md.
+
+specStructure:
+  structure: hierarchical
+  maxDepth: 3  # Tu estructura domain/subdominio/feature tiene 3 niveles
+  allowMixed: false
+  validatePaths: true
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -30,3 +48,4 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+

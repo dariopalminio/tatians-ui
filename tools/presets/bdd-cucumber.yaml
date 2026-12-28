@@ -1,0 +1,75 @@
+# Preset de specagile: extiende sa-tasks y sa-implement para mantener los .feature de Cucumber como spec viva.
+# Enlazar:            specagile preset add bdd-cucumber ./tools
+# Change ya creado:   en su .specagile.yaml, sustituir `schema: ...` por `preset: bdd-cucumber`
+schema: spec-driven
+
+context: |
+  Especificación viva con BDD:
+  - Todo comportamiento de negocio accesible desde una interfaz de usuario MUST tener escenarios E2E en Gherkin derivados de la specification, que conserva la autoridad normativa. Los `.feature` son ejemplos ejecutables y documentación viva.
+  - Los `.feature` MUST vivir en specs/features/<dominio>/<capacidad>/<feature>.feature, en kebab-case.
+  - La cobertura MUST incluir flujos exitosos, alternativos, errores y casos límite pertinentes, sin correspondencia uno a uno con la specification y ampliando los `.feature` existentes antes de crear otros.
+  - Las E2E MUST NOT sustituir pruebas unitarias, de componentes, integración o contratos.
+  - Las discrepancias entre specification y escenarios MUST resolverse con quien tenga autoridad sobre el requisito; MUST NOT cambiarse la specification en silencio.
+
+rules:
+  tasks:
+    - Por cada `.feature` que el change cree o modifique, incluye una tarea con su ruta completa en specs/features/, que abarque también sus pasos, Page Objects y ejemplos de prueba. Se verifica con el descubrimiento sin pasos indefinidos y el RED.
+    - Pon esa tarea en el mismo grupo que el comportamiento y antes de implementarlo. La tarea que complete el comportamiento se verifica con ese `.feature` en GREEN.
+    - Si el change no afecta a comportamiento accesible desde una interfaz de usuario, no añadas estas tareas.
+
+operations:
+  apply:
+    guidance:
+      - Cuando una tarea complete el comportamiento de un escenario, ejecuta en real su `.feature` antes de marcarla como hecha.
+      - No debilites, borres ni excluyas un escenario para que pase. Si el comportamiento especificado debe cambiar, propón actualizar primero la specification y después el `.feature`.
+
+lifecycle:
+  actions:
+    bdd-cucumber-prepare-features:
+      title: Preparar los .feature del change
+      description: Crea o actualiza los escenarios Cucumber derivados de los delta specs y demuestra RED antes de implementar.
+      instructions: |
+        Lleva los delta specs del change (`contextFiles.specs`) a la spec viva antes de implementar.
+
+        Omite esta acción, diciendo por qué, si el change no crea, modifica ni retira comportamiento accesible desde una interfaz de usuario.
+
+        1. Inspecciona. Lee los guardrails E2E del proyecto y localiza la suite propietaria: su configuración de Cucumber, sus pasos, sus Page Objects y su comando para ejecutar un único `.feature`. Busca en specs/features/ la cobertura existente.
+        2. Escribe los `.feature`. Aplica cada delta:
+           - ADDED: amplía el `.feature` de ese comportamiento; crea uno solo si no existe.
+           - MODIFIED: actualiza los escenarios que describen el comportamiento anterior.
+           - REMOVED: retira sus escenarios y los pasos que queden sin uso.
+           - RENAMED: actualiza los nombres y conserva los escenarios.
+           Usa lenguaje de negocio, un comportamiento por escenario y las etiquetas del guardrail. Indica en un comentario del `.feature` el requisito del que deriva cada grupo de escenarios.
+        3. Automatiza los pasos. Reutiliza las definiciones y los Page Objects existentes, y crea solo los que falten en la suite propietaria. Prepara también los datos, páginas o ejemplos de prueba que cada escenario necesite para llegar a su aserción. No implementes todavía el comportamiento.
+        4. Descubre. Ejecuta cada `.feature` por separado con `--dry-run`, sin añadir etiquetas de selección ni sufijos de línea. Debe descubrir al menos un escenario automatizable y ningún paso indefinido ni ambiguo, sea cual sea el código de salida.
+        5. Demuestra RED. Ejecuta en real cada `.feature` por separado. Los escenarios nuevos o modificados deben fallar en su aserción porque falta el comportamiento. Un fallo de pasos, configuración, datos, ejemplos de prueba o infraestructura no cuenta como RED: corrígelo y repite. Si el error no muestra la causa, como un timeout genérico, compruébala en la captura o en el estado de la página antes de aceptar el RED. Si un escenario ya pasa, comprueba que verifica lo que dice y decláralo como cobertura existente.
+
+        Si reanudas el change, conserva los `.feature` ya preparados, completa solo lo que falte y no exijas RED al comportamiento ya implementado.
+        Si tasks.md incluye tareas para estos `.feature` o sus ejemplos de prueba, adelanta aquí ese trabajo sin duplicarlo y marca cada tarea en su turno.
+        Si la specification es ambigua o contradice un escenario existente, pregunta antes de escribirlo.
+        Si no puedes ejecutar la suite, informa del bloqueo y pregunta si se continúa sin RED.
+
+        Termina con una tabla: requisito, `.feature`, escenarios descubiertos y resultado RED.
+
+    bdd-cucumber-verify-features:
+      title: Verificar los .feature del change
+      description: Ejecuta los escenarios del change en GREEN y comprueba que la spec viva coincide con lo implementado.
+      instructions: |
+        Comprueba que la spec viva refleja lo implementado.
+
+        Omite esta acción, diciendo por qué, si el change no afecta a comportamiento accesible desde una interfaz de usuario.
+
+        1. Contrasta los delta specs con specs/features/. Si falta cobertura o queda algún escenario de un requisito retirado, corrígelo e indica que esos escenarios no tuvieron RED previo.
+        2. Ejecuta en real, por separado, cada `.feature` creado o modificado, con el mismo filtro que en la preparación.
+        3. Si falla por un defecto de la implementación, corrígelo dentro del alcance del change y repite. Si exige cambiar la specification o ampliar el alcance, para y pregunta.
+        4. Ejecuta el lint y el typecheck de la suite E2E, si existen.
+
+        Termina con una tabla: `.feature`, escenarios descubiertos, ejecutados, aprobados, fallidos y excluidos. Los excluidos, pendientes o no ejecutados no cuentan como aprobados. Sin evidencia GREEN, informa del bloqueo y no presentes el change como verificado.
+
+  triggers:
+    - on: change.apply.before
+      action: bdd-cucumber-prepare-features
+      mode: auto
+    - on: change.apply.completed
+      action: bdd-cucumber-verify-features
+      mode: auto

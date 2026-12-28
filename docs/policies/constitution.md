@@ -179,6 +179,22 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 
 ---
 
+## 🧪 Test First y especificaciones vivas ejecutables
+
+Todo comportamiento de negocio nuevo o modificado accesible desde una interfaz de usuario MUST contar con cobertura E2E mediante escenarios ejecutables expresados en Gherkin, derivados de los escenarios y criterios de aceptación de la specification correspondiente.
+
+Los escenarios MUST definirse antes de implementar el comportamiento que verifican y MUST mantenerse actualizados como parte del mismo incremento. La automatización MUST demostrar, cuando sea técnicamente aplicable, que el comportamiento esperado no se satisface antes de su implementación (RED) y que se satisface después de ella (GREEN).
+
+Los escenarios MUST describir comportamientos observables en lenguaje del dominio, mantenerse independientes de los detalles de implementación y constituir documentación viva del comportamiento del producto.
+
+La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad, nivel de ejecución y tipo de escenario, conforme a los guardrails aplicables.
+
+MUST mantenerse trazabilidad entre los requisitos funcionales, criterios de aceptación y escenarios ejecutables. Los escenarios existentes MUST reutilizarse o actualizarse cuando representen el mismo comportamiento, evitando duplicaciones.
+
+Una implementación MUST NOT considerarse completa mientras falten los escenarios automatizados aplicables o existan fallos de comportamiento sin resolver. Los escenarios pendientes, manuales o no ejecutados MUST NOT presentarse como evidencia de verificación exitosa.
+
+Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de componentes, integración, contratos u otras verificaciones pertinentes.
+
 ## 📎 Notas adicionales
 
 <!-- Cualquier regla técnica que no encaja en las secciones anteriores. -->
