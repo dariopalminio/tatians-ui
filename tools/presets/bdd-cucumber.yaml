@@ -1,4 +1,4 @@
-# Preset de specagile: extiende sa-tasks y sa-implement para mantener los .feature de Cucumber como spec viva.
+# Preset de specagile: extiende sa-specify, sa-tasks y sa-implement para mantener los .feature de Cucumber como spec viva.
 # Enlazar:            specagile preset add bdd-cucumber ./tools
 # Change ya creado:   en su .specagile.yaml, sustituir `schema: ...` por `preset: bdd-cucumber`
 schema: spec-driven
@@ -12,6 +12,12 @@ context: |
   - Las discrepancias entre specification y escenarios MUST resolverse con quien tenga autoridad sobre el requisito; MUST NOT cambiarse la specification en silencio.
 
 rules:
+  proposal:
+    - En Capabilities, nombra cada capacidad nueva con la ruta <dominio>/<capacidad>/<feature>, en kebab-case. Es la misma ruta que la de su `.feature` principal dentro de specs/features/, sin la extensión.
+    - Si ese `.feature` ya existe, toma su ruta. Si no existe o el comportamiento no lo necesita, reutiliza un dominio y una capacidad de specs/features/ antes de crear otros.
+    - Una capacidad que ya tiene specification conserva su ruta exacta, aunque no siga esta jerarquía. No la muevas ni la dupliques en una ruta nueva.
+  specs:
+    - Escribe el delta de cada capacidad nueva en specs/<dominio>/<capacidad>/<feature>/spec.md dentro del change, con la ruta exacta que fija el proposal. El archivo MUST llamarse spec.md.
   tasks:
     - Por cada `.feature` que el change cree o modifique, incluye una tarea con su ruta completa en specs/features/, que abarque también sus pasos, Page Objects y ejemplos de prueba. Se verifica con el descubrimiento sin pasos indefinidos y el RED.
     - Pon esa tarea en el mismo grupo que el comportamiento y antes de implementarlo. La tarea que complete el comportamiento se verifica con ese `.feature` en GREEN.
