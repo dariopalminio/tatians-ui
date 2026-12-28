@@ -22,6 +22,7 @@ import { CheckboxGroupPage } from './pages/CheckboxGroupPage';
 import { DividerPage } from './pages/DividerPage';
 import { ModalPage } from './pages/ModalPage';
 import { AlertPage } from './pages/AlertPage';
+import { ToastPage } from './pages/ToastPage';
 import { CardPage } from './pages/CardPage';
 import { SkeletonPage } from './pages/SkeletonPage';
 import { SpinnerPage } from './pages/SpinnerPage';
@@ -57,6 +58,7 @@ function App() {
           <Route path="divider" element={<DividerPage />} />
           <Route path="modal" element={<ModalPage />} />
           <Route path="alert" element={<AlertPage />} />
+          <Route path="toast" element={<ToastPage />} />
           <Route path="card" element={<CardPage />} />
           <Route path="skeleton" element={<SkeletonPage />} />
           <Route path="spinner" element={<SpinnerPage />} />

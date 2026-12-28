@@ -2,8 +2,8 @@
  * DemoPage - Page Object for elements that are page-agnostic across the demo app.
  *
  * Hosts the locators behind the generic Gherkin steps that several features share
- * (headings by level, elements addressed by testId, free text, keyboard input),
- * so those steps never need to touch `this.page` directly.
+ * (headings by level, elements addressed by testId, free text, keyboard input,
+ * user preferences), so those steps never need to touch `this.page` directly.
  */
 
 import { type Locator, type Page } from "@playwright/test";
@@ -42,6 +42,11 @@ export class DemoPage {
 
   async pressKey(key: string) {
     await this.page.keyboard.press(key);
+  }
+
+  /** Emulates the `prefers-reduced-motion: reduce` user preference. */
+  async preferReducedMotion() {
+    await this.page.emulateMedia({ reducedMotion: "reduce" });
   }
 
   /** Tag name of the element rendered for a testId — used to assert polymorphic `as` props */

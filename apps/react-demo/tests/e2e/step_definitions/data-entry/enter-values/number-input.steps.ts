@@ -1,6 +1,7 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { PlaywrightWorld } from '../../../support/world';
+import { DemoPage } from '../../../pages/DemoPage';
 import { NumberInputPage } from '../../../pages/NumberInputPage';
 
 // ── Reused generic steps for this feature ───────────────────────────────────
@@ -17,8 +18,9 @@ Given('I navigate to the NumberInput demo page', async function (this: NumberInp
   await this.numberInputPage.goto();
 });
 
-Given('the user prefers reduced motion', async function (this: NumberInputWorld) {
-  await this.numberInputPage.preferReducedMotion();
+// Page-agnostic: also used by toast.feature.
+Given('the user prefers reduced motion', async function (this: PlaywrightWorld) {
+  await new DemoPage(this.page).preferReducedMotion();
 });
 
 // ── Actions ─────────────────────────────────────────────────────────────────

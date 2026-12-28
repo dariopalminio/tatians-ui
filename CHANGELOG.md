@@ -10,6 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Toast component (STORY-036)**: Nuevo componente `Toast` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `ToastProps` y `ToastVariant`. Es un mensaje temporal que informa del resultado de una acción sin interrumpir. `Alert` no cambia.
+  - **Visibilidad**: la controla el consumidor con `isVisible` (default `true`). El Toast llama a `onClose` al vencer su tiempo o al pulsar el botón de cerrar, y nunca se oculta por sí mismo.
+  - **Cierre automático**: `timeout` en milisegundos (default `5000`). Con `0`, un valor negativo o no finito, el Toast es persistente. La cuenta se pausa mientras el puntero está encima o el foco está dentro, y continúa con el tiempo restante.
+  - **Props**:
+    - Contenido: `title`, `description` e `icon`, que sustituye al ícono de la variante.
+    - Apariencia: `variant?: 'success' | 'error' | 'warning' | 'info' | 'default'` (default `'default'`) y `className`.
+    - Testing: `testId` (default `'ui-toast-{variant}'`). Conviene pasar uno propio cuando haya varios Toasts en pantalla.
+  - **Clases BEM**:
+    - raíz: `.ui-toast`, con los modificadores `--{variant}` y `--exiting` (durante la animación de salida);
+    - elementos: `__icon`, `__message`, `__text`, `__title`, `__description` y `__close`.
+  - **Estilos**: reutiliza los tokens de color de `Alert`, sin tokens nuevos. El componente no fija posición ni `z-index`.
+  - **Testing**: `data-testid` derivados `{testId}-close` y `{testId}-close-icon`.
+  - **Accesibilidad**:
+    - `error` se anuncia con `role="alert"` y `aria-live="assertive"`; el resto, con `role="status"` y `aria-live="polite"`. El anuncio incluye el título y la descripción, no el botón de cerrar.
+    - No toma el foco al aparecer. El botón de cerrar es nativo, con `aria-label="Close"`.
+    - Las animaciones de entrada y salida se desactivan bajo `prefers-reduced-motion: reduce`.
+  - **Demo**: en `apps/react-demo`, ruta `/toast`.
+  - **Fuera de alcance**: provider, cola y API imperativa (`toast.success(...)`, `useToast`), posicionamiento y apilado configurables, botón de acción o deshacer, y barra de progreso.
+
 - **NumberInput component (STORY-035)**: Nuevo componente `NumberInput` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `NumberInputProps`, `NumberInputSize`, `NumberInputVariant` y `NumberInputFormatOptions`, y la constante `NUMBER_INPUT_CSS_CLASSES`. Es un campo numérico con stepper que sigue el patrón ARIA `spinbutton`.
   - **Valor**: el tipo es `number | null`, donde `null` significa campo vacío. Admite modo controlado (`value` + `onChange`) y no controlado (`defaultValue`). `onChange` solo se emite cuando cambia el valor confirmado, y recibe `null` si el usuario vacía el campo.
   - **Paso**:
@@ -56,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **El paquete conserva `"use client"`**: `dist/index.js` y `dist/index.cjs` empiezan con la directiva, que antes se perdía al empaquetar. Todos los exports de `@tatians-react-ui-lib/ui` pasan a ser referencias de cliente al importarlos desde un Server Component. No rompe usos existentes, porque hasta ahora esa importación fallaba. `themeScript` sigue sin poder leerse como texto desde un Server Component: necesitaría una entrada propia del paquete.
+
 - **Especificaciones Gherkin ejecutables**. Los archivos `.feature` viven en `specs/features/` y se agrupan por dominio y capacidad. Las definiciones de pasos reflejan esa estructura en `apps/react-demo/test/e2e/`, donde se ejecutan las pruebas en el navegador.
 
 - **`apps/react-demo/test/` renombrado a `apps/react-demo/tests/`**: La implementación E2E (step definitions, Page Objects, World, hooks y utilidades) sigue junto a la demo, ahora en `apps/react-demo/tests/e2e/`; los escenarios siguen en `specs/features/`. El movimiento se hizo con `git mv`, conservando el historial. Las importaciones relativas y los alias `@pages/*`, `@utils/*` y `@support/*` mantienen la misma profundidad, por lo que ningún archivo de prueba cambia. Actualizados: `cucumber.cjs` (`import` y rutas de reportes), los scripts `lint`/`lint:e2e` del demo, `.eslintrc.cjs` (overrides e `ignorePatterns`), `tsconfig.json`, `tsconfig.cucumber.json`, `.gitignore`, la ruta de artefactos de `ci.yml`, el `e2e_context` de `sddf.config.yaml`, el guardrail `docs/policies/test-e2e-checklist.md`, el runbook de living spec y la documentación viva. Los registros históricos conservan la ruta antigua a propósito.
@@ -63,6 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`Label` — estados `required`, `disabled` e `invalid` (STORY-032)**: El componente `Label` (exportado desde `@tatians-react-ui-lib/ui`, ubicado en `components/Input/`) se extiende con cuatro props nuevas, **todas opcionales y con default `false`/`"ui-label"`, por lo que el cambio es backward-compatible**: `isDisabled?: boolean`, `isInvalid?: boolean`, `hideRequiredIndicator?: boolean` y `testId?: string`. Se añaden las clases BEM de estado en el `<label>` raíz — `ui-label--required`, `ui-label--disabled`, `ui-label--invalid` — combinables entre sí; `isRequired` ya renderizaba el asterisco pero no aplicaba clase al raíz. `hideRequiredIndicator` suprime el asterisco manteniendo la clase `ui-label--required`, pensado para que contenedores de grupo (CheckboxGroup, RadioGroup) eviten el indicador duplicado; la exclusión automática por inspección del DOM queda fuera de alcance. `Label` pasa a renderizar `data-testid` con default `"ui-label"`, alineándose con el resto de la librería (Principio 5 de la constitución). Demostración en `apps/react-demo` en la ruta `/label`.
 
 ### Fixed
+
+- **Build de `packages/ui` con el error `TS2688`**: la generación de tipos cargaba todos los `@types/*` instalados, incluido `@types/minimatch`, que está vacío. `tsup.config.ts` carga ahora solo los de `node`.
 
 - **Contraste insuficiente en `--ui-status-error` (STORY-032)**: El token semántico resolvía a `--ui-palette-error-500` (`#e53e3e`) en tema claro, que rinde **4.13:1** sobre blanco — por debajo del 4.5:1 que WCAG 2.1 AA exige para texto normal. Se recalibra a `--ui-palette-error-600` (`#cc2d2d`, **5.28:1**). Corrige de una vez los cuatro consumidores del token: `.ui-label--invalid`, `.ui-select__label--required::after`, `.ui-select__description` y `.ui-radio-group__error`. El tema oscuro no cambia (`error-400`, ya conforme).
 

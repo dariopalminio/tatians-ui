@@ -43,6 +43,7 @@ const sidebarIcons = {
   divider: <DividerIcon size={16} aria-hidden="true" />,
   modal: <ModalIcon size={16} aria-hidden="true" />,
   alert: <AlertIcon size={16} aria-hidden="true" />,
+  toast: <MessageSquareIcon size={16} aria-hidden="true" />,
   card: <BoxIcon size={16} aria-hidden="true" />,
   skeleton: <LayersIcon size={16} aria-hidden="true" />,
   spinner: <ZapIcon size={16} aria-hidden="true" />,
@@ -104,6 +105,7 @@ const navItems: MenuItem[] = [
     children: [
       { key: 'tooltip', href: '/tooltip', label: 'Tooltip', startContent: sidebarIcons.tooltip },
       { key: 'alert', href: '/alert', label: 'Alert', startContent: sidebarIcons.alert },
+      { key: 'toast', href: '/toast', label: 'Toast', startContent: sidebarIcons.toast },
       { key: 'skeleton', href: '/skeleton', label: 'Skeleton', startContent: sidebarIcons.skeleton },
       { key: 'spinner', href: '/spinner', label: 'Spinner', startContent: sidebarIcons.spinner },
       { key: 'progress-bar', href: '/progress-bar', label: 'ProgressBar', startContent: sidebarIcons.progressBar },

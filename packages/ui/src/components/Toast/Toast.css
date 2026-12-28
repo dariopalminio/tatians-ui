@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Toast Component
+   BEM: ui-toast, ui-toast--{variant}, ui-toast__{element}
+   Semantic tokens only. The Toast sets no position: the consumer places it.
+   ========================================================================== */
+
+/* --- Base ---------------------------------------------------------------- */
+
+.ui-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-sm);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border: 1px solid var(--_toast-border);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--_toast-bg);
+  /* Not the color of the variant: warning and success miss 4.5:1 as text. */
+  color: var(--ui-fg-default);
+  box-shadow: var(--ui-shadow-md);
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-sm);
+  line-height: var(--ui-line-height-normal);
+  animation: ui-toast-in 200ms ease-out;
+}
+
+/* useToastPresence waits for `ui-toast-out` by name before removing the Toast.
+   `forwards` keeps it transparent until then. */
+.ui-toast--exiting {
+  animation: ui-toast-out 150ms ease-in forwards;
+  pointer-events: none;
+}
+
+/* --- Variants (shared with the Alert color tokens) ----------------------- */
+
+.ui-toast--default {
+  --_toast-bg:     var(--ui-alert-default-flat-bg);
+  --_toast-border: var(--ui-alert-default-border);
+  --_toast-icon:   var(--ui-alert-default-fg);
+}
+
+.ui-toast--success {
+  --_toast-bg:     var(--ui-alert-success-flat-bg);
+  --_toast-border: var(--ui-alert-success-border);
+  --_toast-icon:   var(--ui-alert-success-fg);
+}
+
+.ui-toast--error {
+  --_toast-bg:     var(--ui-alert-danger-flat-bg);
+  --_toast-border: var(--ui-alert-danger-border);
+  --_toast-icon:   var(--ui-alert-danger-fg);
+}
+
+.ui-toast--warning {
+  --_toast-bg:     var(--ui-alert-warning-flat-bg);
+  --_toast-border: var(--ui-alert-warning-border);
+  --_toast-icon:   var(--ui-alert-warning-fg);
+}
+
+.ui-toast--info {
+  --_toast-bg:     var(--ui-alert-primary-flat-bg);
+  --_toast-border: var(--ui-alert-primary-border);
+  --_toast-icon:   var(--ui-alert-primary-fg);
+}
+
+/* --- Elements ------------------------------------------------------------ */
+
+.ui-toast__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--_toast-icon);
+}
+
+.ui-toast__message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-toast__title {
+  font-weight: var(--ui-font-weight-bold);
+}
+
+.ui-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: var(--ui-space-xs);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-toast__close:hover {
+  background-color: var(--ui-bg-surface-hover);
+}
+
+.ui-toast__close:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 1px;
+}
+
+/* --- Motion -------------------------------------------------------------- */
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ui-space-sm));
+  }
+}
+
+@keyframes ui-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--ui-space-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast,
+  .ui-toast--exiting {
+    animation: none;
+  }
+}

@@ -196,6 +196,12 @@ export {
 } from "./components/Alert";
 
 export {
+  Toast,
+  type ToastProps,
+  type ToastVariant,
+} from "./components/Toast";
+
+export {
   Menu,
   type MenuProps,
   type MenuItem,

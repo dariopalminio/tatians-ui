@@ -96,11 +96,6 @@ export class NumberInputPage {
     await this.page.mouse.wheel(0, -100);
   }
 
-  /** Emulates the `prefers-reduced-motion: reduce` user preference. */
-  async preferReducedMotion() {
-    await this.page.emulateMedia({ reducedMotion: "reduce" });
-  }
-
   // ── Readings ──────────────────────────────────────────────────────────────
 
   private async heightOf(locator: Locator): Promise<number> {
