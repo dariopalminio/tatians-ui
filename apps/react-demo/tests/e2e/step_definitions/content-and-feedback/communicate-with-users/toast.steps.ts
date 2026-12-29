@@ -30,6 +30,10 @@ When('I save the changes', async function (this: ToastWorld) {
   await this.toastPage.saveChanges();
 });
 
+When('I export the two reports', async function (this: ToastWorld) {
+  await this.toastPage.exportReports();
+});
+
 When('{float} second(s) pass(es)', async function (this: ToastWorld, seconds: number) {
   await this.toastPage.passTime(seconds);
 });
@@ -98,12 +102,22 @@ Then('every toast variant should be visible', async function (this: ToastWorld) 
   }
 });
 
+Then('the toast {string} should show {string}', async function (this: ToastWorld, testId: string, text: string) {
+  await expect(this.toastPage.toast(testId).getByText(text, { exact: true })).toBeVisible(ASSERTION_TIMEOUT);
+});
+
 // ── Appearance ──────────────────────────────────────────────────────────────
 
 Then('every toast variant should have its own color', async function (this: ToastWorld) {
   const colors = await this.toastPage.galleryColors();
   expect(new Set(colors.map(({ background }) => background)).size).toBe(colors.length);
   expect(new Set(colors.map(({ icon }) => icon)).size).toBe(colors.length);
+});
+
+Then('every toast variant should have its own decorative icon', async function (this: ToastWorld) {
+  const icons = await this.toastPage.galleryIcons();
+  expect(new Set(icons.map(({ shape }) => shape)).size).toBe(icons.length);
+  expect(icons.every(({ isDecorative }) => isDecorative)).toBe(true);
 });
 
 Then('every toast variant should have changed its colors', async function (this: ToastWorld) {

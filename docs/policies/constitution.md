@@ -4,12 +4,15 @@ type: constitution
 slug: constitution
 title: "Constitución del Proyecto"
 created: 2026-06-02
-updated: 2026-06-02
+updated: 2026-12-28
+version: 1.2.0
 ---
 
 # Constitución del Proyecto
 
 > Este documento establece los principios técnicos inamovibles del proyecto. Es la fuente de verdad para todos los agentes IA y miembros del equipo. Todo lo que aquí se define debe respetarse en el diseño e implementación de cualquier historia.
+>
+> Resume la constitución completa, [.specify/memory/constitution.md](../../.specify/memory/constitution.md), con los mismos principios y la misma numeración, y añade el stack técnico y las convenciones de trabajo. Si hubiera una diferencia, prevalece la completa.
 
 ---
 
@@ -33,7 +36,7 @@ Este documento sirve como fuente de la verdad (**single source of truth (SSOT)**
 - **Actualiza este documento** cuando cambien las reglas
 - **Consúltalo** durante las revisiones de código
 
-## #Descripción general del proyecto
+### Descripción general del proyecto
 
 #### Visión
 
@@ -63,7 +66,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **focus-trap-react:** 12.0.0 — Gestión accesible de foco (única excepción a Zero External Dependencies)
 - **tsup:** 8.0.0 — Build/bundler (ESM + CJS + types + CSS)
 - **Vitest:** 4.0.18 — Unit testing y coverage
-- **Playwright:** 1.40.0 — E2E testing
+- **Playwright:** 1.60.0 + **@cucumber/cucumber** 12.9.0 — E2E testing de la spec viva (`apps/react-demo`)
 - **Storybook:** 7.6.21 — Documentación interactiva de componentes
 - **Prettier:** 3.1.0 — Formateador de código
 - **ESLint:** 8.55.0 — Linter (con @typescript-eslint ^6.13.0, jsx-a11y ^6.8.0)
@@ -76,7 +79,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Base de datos:** N/A — la librería no maneja datos ni estado propio
 - **Cloud / Hosting:** N/A — la librería no se despliega en la nube
 - **Contenedores:** N/A — la librería no utiliza contenedores
-- **CI/CD:** GitHub Actions — 3 jobs en paralelo (lint, test, build) sobre ubuntu-latest + Node.js 18
+- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) sobre ubuntu-latest + Node.js 18
 
 ---
 
@@ -115,9 +118,9 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 ### Control de versiones
 
 - **Branch principal:** `main`
-- **Estrategia de branching:** Conventional Branch — `main` → `release/X` → `feat/NNN-name`; prefijos: `feat/`, `fix/`, `hotfix/`, `chore/`, `release/`
+- **Estrategia de branching:** Conventional Branch — `main` → `epic/name` → `feat/name`; prefijos: `epic/`, `feat/`, `fix/` (o `bugfix/`), `hotfix/`, `chore/`, `release/`
 - **Formato de commits:** Conventional Commits — `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`, `ci:`, `build:`, `perf:`, `style:`; `BREAKING CHANGE:` para cambios de API
-- **Pull requests:** CI verde requerido (lint + test + build); [TBD] política de aprobaciones mínimas
+- **Pull requests:** CI verde requerido (lint + test + build + e2e); [TBD] política de aprobaciones mínimas
 
 ---
 
@@ -145,8 +148,8 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 ### Proceso de desarrollo
 
 - **Metodología:** SDD (Spec-Driven Development) con workflow story → design → tasks → implement; specs en `.specify/specs/{ID}-{name}/`
-- **Testing:** TDD — red-green-refactor; cobertura mínima 60% por componente en packages/ui; unit tests con Vitest, E2E con Playwright; accessibility testing con axe-core obligatorio
-- **Code review:** CI verde obligatorio (lint + test + build); revisión de cumplimiento de principios de constitución
+- **Testing:** TDD — red-green-refactor; cobertura mínima 60% por componente en packages/ui; unit tests con Vitest, E2E con Cucumber + Playwright; accessibility testing con axe-core obligatorio
+- **Code review:** CI verde obligatorio (lint + test + build + e2e); revisión de cumplimiento de principios de constitución
 
 ### Patrones de arquitectura
 
@@ -168,18 +171,27 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 
 ## ✅ Principios Técnicos Inamovibles
 
-<!-- Lista los principios que NO pueden violarse bajo ninguna circunstancia. -->
+Los principios que NO pueden violarse bajo ninguna circunstancia. Cada uno resume el del mismo número en la constitución completa.
 
-1. **TypeScript Strict Mode:** `strict: true` obligatorio en todos los archivos TypeScript. Tipos explícitos para parámetros, sin `any`, exports de Props para cada componente público. Razón: previene bugs en compilación y habilita refactorización segura.
-2. **Zero External Dependencies:** El paquete `packages/ui` no puede tener dependencias de runtime externas. Excepción única documentada: `focus-trap-react`. Razón: bundle size mínimo, compatibilidad garantizada, sin riesgo de breaking changes upstream.
-3. **Accessibility-First (WCAG 2.1 AA):** Todos los componentes deben cumplir WCAG 2.1 AA — navegación por teclado, gestión de foco, ARIA correcto, soporte para `prefers-reduced-motion`. Razón: la accesibilidad no es opcional.
-4. **CSS plano + Zero-Runtime Styling:** Prohibido CSS-in-JS en `packages/ui`. Solo CSS Variables prefijadas `--ui-*` en dos niveles (primitivos: `--ui-palette-*` y semánticos: `--ui-{category}-{purpose}`). Razón: minimiza bundle, maximiza performance, compatibilidad Next.js App Router.
-5. **Testing IDs como API pública:** Todo componente interactivo debe renderizar `data-testid` y aceptar prop `testId`. Patrón librería: `ui-{component}-{variant}`; patrón consumidor: `{scope}-{element}-{action}`. Razón: contrato estable para QA y E2E testing.
-6. **Next.js Compatibility:** Directiva `"use client"` en todos los componentes interactivos. Dual export ESM + CJS. React 18.2.0+ como peer dependency. Razón: maximiza alcance, Next.js es el framework dominante.
+- **I. Código limpio y robusto:** Alta cohesión y bajo acoplamiento; DRY, KISS y YAGNI; nombres descriptivos, funciones cortas y cláusulas de guarda.
+- **II. Estándares de código:** PascalCase para componentes, camelCase para el resto, BEM para las clases. Componentes como funciones, no `React.FC`, con un directorio por componente.
+- **III. Accessibility-First (WCAG 2.1 AA):** Todos los componentes deben cumplir WCAG 2.1 AA — navegación por teclado, gestión de foco, ARIA correcto, soporte para `prefers-reduced-motion`. Razón: la accesibilidad no es opcional.
+- **IV. TypeScript Strict Mode:** `strict: true` obligatorio en todos los archivos TypeScript. Tipos explícitos para parámetros, sin `any`, exports de Props para cada componente público. Razón: previene bugs en compilación y habilita refactorización segura.
+- **V. Test obligatorio:** Tests antes que la implementación (red-green-refactor), cobertura mínima del 60% por componente y tests de accesibilidad.
+- **VI. Testing IDs como API pública:** Todo componente interactivo debe renderizar `data-testid` y aceptar prop `testId`. Patrón librería: `ui-{component}-{variant}`; patrón consumidor: `{scope}-{element}-{action}`. Razón: contrato estable para QA y E2E testing.
+- **VII. CSS plano + Zero-Runtime Styling:** Prohibido CSS-in-JS en `packages/ui`; solo CSS plano, CSS Variables y BEM. Entry point único: `dist/styles.css`. Razón: minimiza bundle, maximiza performance, compatibilidad Next.js App Router.
+- **VIII. Compatibilidad con Next.js:** Directiva `"use client"` en todos los componentes interactivos. Dual export ESM + CJS. React 18.2.0+ como peer dependency. Razón: maximiza alcance, Next.js es el framework dominante.
+- **IX. Design Token Architecture (dos niveles):** Primitivos (`--ui-palette-{color}-{scale}`) — nunca usar directamente en componentes. Semánticos (`--ui-{category}-{purpose}`) — únicos permitidos en componentes.
+- **X. Idioma:** Specs e historias en español; código, commits y props en inglés. En los `.feature`, el nombre y el texto normativo de cada `Rule:` van en español, y los escenarios y los pasos en inglés. La librería NO implementa i18n — textos visibles los provee el consumidor como props.
+- **XI. Zero External Dependencies:** El paquete `packages/ui` no puede tener dependencias de runtime externas. Excepción única documentada: `focus-trap-react`. Razón: bundle size mínimo, compatibilidad garantizada, sin riesgo de breaking changes upstream.
+- **XII. Versionado y releases:** Semver estricto: MAJOR → cambios incompatibles de API; MINOR → componentes/props nuevos (backward-compatible); PATCH → bug fixes, docs, refactoring sin cambio de API. Conventional Commits y Conventional Branch.
+- **XIII. Librería bimodal AI-friendly:** Namespace superficial, anotaciones de tipo completas, comentarios `// AI:` estratégicos, estructura de archivos predecible y consistente en todos los componentes. CLI de componentes copiables: `npx tatians-ui add {componente}` genera boilerplate que el usuario puede editar (estilo shadcn/ui, archivos físicos sin motor de templates).
+- **XIV. Test First y especificaciones vivas ejecutables:** El `.feature` es la única fuente de verdad de cada capacidad con interfaz de usuario. Se reproduce completo en la sección siguiente.
+- **XV. Theming y Dark Mode:** `<ThemeProvider>` + `useTheme()` + `themeScript` anti-FOUC. Tema controlado por `data-theme="light|dark"` en `<html>`. Prioridad: localStorage → `prefers-color-scheme` → `light`.
 
 ---
 
-## 🧪 Test First y especificaciones vivas ejecutables
+## 🧪 XIV. Test First y especificaciones vivas ejecutables
 
 Todo comportamiento de negocio nuevo o modificado accesible desde una interfaz de usuario MUST contar con cobertura E2E mediante escenarios ejecutables expresados en Gherkin, derivados de los escenarios y criterios de aceptación de la specification correspondiente.
 
@@ -187,29 +199,24 @@ Los escenarios MUST definirse antes de implementar el comportamiento que verific
 
 Los escenarios MUST describir comportamientos observables en lenguaje del dominio, mantenerse independientes de los detalles de implementación y constituir documentación viva del comportamiento del producto.
 
-La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad, nivel de ejecución y tipo de escenario, conforme a los guardrails aplicables.
+La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad y tipo de escenario, conforme a los guardrails aplicables. Los escenarios E2E y `@manual` MUST indicar además su nivel de ejecución (`@smoke`, `@sanity` o `@regression`). Los `@unit` y `@build` MUST NOT llevarlo, porque sus tests se ejecutan siempre.
 
 MUST mantenerse trazabilidad entre los requisitos funcionales, criterios de aceptación y escenarios ejecutables. Los escenarios existentes MUST reutilizarse o actualizarse cuando representen el mismo comportamiento, evitando duplicaciones.
 
 Una implementación MUST NOT considerarse completa mientras falten los escenarios automatizados aplicables o existan fallos de comportamiento sin resolver. Los escenarios pendientes, manuales o no ejecutados MUST NOT presentarse como evidencia de verificación exitosa.
 
+El `.feature` MUST ser la única fuente de verdad de cada capacidad con interfaz de usuario. MUST contener todos sus requisitos, uno por `Rule:` con su texto normativo, y todos sus escenarios. Un escenario que no se verifica en el navegador MUST indicar su nivel con `@unit`, `@build` o `@manual`, y los dos primeros MUST tener un test con su mismo nombre. Los requisitos MUST NOT duplicarse en otro documento permanente. El `spec.md` de un cambio es una propuesta temporal.
+
 Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de componentes, integración, contratos u otras verificaciones pertinentes.
 
-## 📎 Notas adicionales
-
-<!-- Cualquier regla técnica que no encaja en las secciones anteriores. -->
-
-- **Design Token Architecture (dos niveles):** Primitivos (`--ui-palette-{color}-{scale}`) — nunca usar directamente en componentes. Semánticos (`--ui-{category}-{purpose}`) — únicos permitidos en componentes. Entry point único: `dist/styles.css`.
-- **Theming API:** `<ThemeProvider>` + `useTheme()` + `themeScript` anti-FOUC. Tema controlado por `data-theme="light|dark"` en `<html>`. Prioridad: localStorage → `prefers-color-scheme` → `light`.
-- **CLI de componentes copiables:** `npx tatians-ui add {componente}` — genera boilerplate que el usuario puede editar (estilo shadcn/ui, archivos físicos sin motor de templates).
-- **Librería bimodal AI-friendly:** Namespace superficial, anotaciones de tipo completas, comentarios `// AI:` estratégicos, estructura de archivos predecible y consistente en todos los componentes.
-- **Idioma:** Specs e historias en español; código, commits y props en inglés. La librería NO implementa i18n — textos visibles los provee el consumidor como props.
-- **Versionamiento Semver estricto:** MAJOR → cambios incompatibles de API; MINOR → componentes/props nuevos (backward-compatible); PATCH → bug fixes, docs, refactoring sin cambio de API.
+---
 
 ## Guardrails y reglas a seguir
 
-- [Checklist de Seguridad de Código](docs/policies/code-security-checklist.md)
-- [Definition of Done para Story](docs/policies/definition-of-done-story.md)
-- [Test React Testing Library Checklist para pruebas unitarias de componentes de la librería](docs/policies/test-react-testing-library-checklist.md)
-- [Test Playwright Cucumber Checklist para pruebas e2e de apps/react-demo](docs/policies/test-e2e-checklist.md)
+- [Checklist de Seguridad de Código](code-security-checklist.md)
+- [Definition of Done para Story](definition-of-done-story.md)
+- [Checklist de pruebas unitarias de componentes de la librería](../guardrails/test-unit-components-checklist.md)
+- [Checklist de pruebas E2E con Playwright y Cucumber para apps/react-demo](../guardrails/test-e2e-checklist.md)
+- [Checklist de la spec viva con Cucumber](../guardrails/test-living-spec-cucumber-checklist.md)
 
+**Version**: 1.2.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-28

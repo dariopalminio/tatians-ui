@@ -147,7 +147,8 @@ describe("useToastTimer", () => {
       expect(onClose).toHaveBeenCalledTimes(2);
     });
 
-    it("starts over with the new value when timeout changes", () => {
+    // @unit scenario of toast.feature: keep the name in sync (`pnpm lint:spec`).
+    it("Changing the time limit restarts the countdown", () => {
       const { onClose, update } = setup({ timeout: 3000 });
       advance(2000);
       update({ timeout: 5000 });

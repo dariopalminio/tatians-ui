@@ -39,7 +39,7 @@ propio Chromium pero **no sirven la app**: hace falta el demo corriendo en `http
 
 ```bash
 cd apps/react-demo
-pnpm test:e2e              # todos los escenarios excepto @wip
+pnpm test:e2e              # todos los escenarios E2E, excepto @wip
 pnpm test:e2e:smoke        # camino feliz crítico
 pnpm test:e2e:sanity       # smoke + variantes y errores de validación
 pnpm test:e2e:regression   # regresión completa

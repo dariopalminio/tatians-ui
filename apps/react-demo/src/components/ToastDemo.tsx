@@ -123,36 +123,65 @@ function PersistentToasts({ toasts, testId }: PersistentToastsProps) {
   );
 }
 
-// ─── Self-closing Toast ─────────────────────────────────────────────────────
+// ─── Self-closing Toasts ────────────────────────────────────────────────────
 
-/** Shows how many times `onClose` was called so the E2E suite can assert it. */
-function SelfClosingToast() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [closeRequests, setCloseRequests] = useState(0);
+const SAVED_TOASTS: TimedToast[] = [
+  {
+    title: 'Cambios guardados',
+    description: 'Tu perfil está actualizado.',
+    testId: 'toast-saved',
+  },
+];
+
+const EXPORT_TOASTS: TimedToast[] = [
+  { title: 'Informe de ventas exportado', testId: 'toast-export-1' },
+  { title: 'Informe de gastos exportado', testId: 'toast-export-2' },
+];
+
+type TimedToast = ToastProps & { testId: string };
+
+interface SelfClosingToastsProps {
+  action: string;
+  actionTestId: string;
+  toasts: TimedToast[];
+}
+
+/**
+ * Button that shows its Toasts for 3 seconds. Also shows how many times each one
+ * has called `onClose`, so the E2E suite can assert it.
+ */
+function SelfClosingToasts({ action, actionTestId, toasts }: SelfClosingToastsProps) {
+  const [visible, setVisible] = useState<string[]>([]);
+  const [closeRequests, setCloseRequests] = useState<Record<string, number>>({});
+
+  const handleClose = (testId: string) => {
+    setVisible((previous) => previous.filter((id) => id !== testId));
+    setCloseRequests((previous) => ({ ...previous, [testId]: (previous[testId] ?? 0) + 1 }));
+  };
 
   return (
     <>
-      <Button onClick={() => setIsVisible(true)} testId="toast-save">
-        Guardar cambios
+      <Button onClick={() => setVisible(toasts.map(({ testId }) => testId))} testId={actionTestId}>
+        {action}
       </Button>
       <div style={stackStyle}>
-        <Toast
-          variant="success"
-          title="Cambios guardados"
-          description="Tu perfil está actualizado."
-          timeout={3000}
-          isVisible={isVisible}
-          onClose={() => {
-            setIsVisible(false);
-            setCloseRequests((count) => count + 1);
-          }}
-          testId="toast-saved"
-        />
+        {toasts.map((toast) => (
+          <Toast
+            key={toast.testId}
+            variant="success"
+            timeout={3000}
+            {...toast}
+            isVisible={visible.includes(toast.testId)}
+            onClose={() => handleClose(toast.testId)}
+          />
+        ))}
       </div>
-      <p style={descriptionStyle}>
-        Llamadas a <code>onClose</code>:{' '}
-        <strong data-testid="toast-saved-close-requests">{closeRequests}</strong>
-      </p>
+      {toasts.map(({ title, testId }) => (
+        <p key={testId} style={descriptionStyle}>
+          Llamadas a <code>onClose</code> de «{title}»:{' '}
+          <strong data-testid={`${testId}-close-requests`}>{closeRequests[testId] ?? 0}</strong>
+        </p>
+      ))}
     </>
   );
 }
@@ -237,16 +266,25 @@ export function ToastDemo() {
           </>
         }
       >
-        <SelfClosingToast />
+        <SelfClosingToasts
+          action="Guardar cambios"
+          actionTestId="toast-save"
+          toasts={SAVED_TOASTS}
+        />
       </DemoSection>
 
       <Divider />
 
       <DemoSection
         title="Varios Toasts"
-        description="Cada Toast gestiona su propio cierre sin afectar a los demás."
+        description="Cada Toast gestiona su cuenta, su pausa y su cierre sin afectar a los demás."
       >
         <PersistentToasts toasts={STACKED_TOASTS} testId="toast-stack" />
+        <SelfClosingToasts
+          action="Exportar informes"
+          actionTestId="toast-export"
+          toasts={EXPORT_TOASTS}
+        />
       </DemoSection>
 
       <Divider />

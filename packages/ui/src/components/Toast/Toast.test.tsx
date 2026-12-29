@@ -5,6 +5,9 @@ import { axe } from "../../../vitest.setup";
 import { Toast } from "./Toast";
 import type { ToastProps, ToastVariant } from "./types";
 
+// Tests whose title is a full sentence ("A toast…") verify the @unit scenario of toast.feature
+// with that name: keep both in sync (`pnpm lint:spec`).
+
 const VARIANTS: ToastVariant[] = ["success", "error", "warning", "info", "default"];
 const POLITE_VARIANTS = VARIANTS.filter((variant) => variant !== "error");
 
@@ -63,7 +66,7 @@ describe("Toast", () => {
       expect(screen.getByTestId("toast")).toHaveClass("ui-toast", `ui-toast--${variant}`);
     });
 
-    it("is 'default' when omitted", () => {
+    it("A toast without a variant is shown as default", () => {
       render(<Toast title="Hi" testId="toast" />);
       expect(screen.getByTestId("toast")).toHaveClass("ui-toast--default");
     });
@@ -143,10 +146,12 @@ describe("Toast", () => {
       expect(screen.getByText("Tu perfil está actualizado")).toBeInTheDocument();
     });
 
-    it.each([undefined, ""])("leaves no title element for title=%j", (title) => {
-      render(<Toast title={title} description="Copiado al portapapeles" />);
-      expect(screen.getByText("Copiado al portapapeles")).toBeInTheDocument();
-      expect(titleOf()).toBeNull();
+    describe("A toast without a title leaves no empty title", () => {
+      it.each([undefined, ""])("title=%j", (title) => {
+        render(<Toast title={title} description="Copiado al portapapeles" />);
+        expect(screen.getByText("Copiado al portapapeles")).toBeInTheDocument();
+        expect(titleOf()).toBeNull();
+      });
     });
 
     it.each([undefined, ""])("leaves no description element for description=%j", (description) => {
@@ -248,7 +253,7 @@ describe("Toast", () => {
       expect(screen.getByTestId("ui-toast-default")).toBeInTheDocument();
     });
 
-    it("renders nothing when it starts as false", () => {
+    it("A toast that starts hidden is not on the page", () => {
       const { container } = render(<Toast title="Hi" isVisible={false} />);
       expect(container).toBeEmptyDOMElement();
     });
@@ -276,7 +281,7 @@ describe("Toast", () => {
   // ─── Close button ────────────────────────────────────────────────────────
 
   describe("close button", () => {
-    it("is a native button named 'Close' that does not submit forms", () => {
+    it("The close button is a native button named Close", () => {
       render(<Toast title="Hi" />);
       const button = screen.getByRole("button", { name: "Close" });
       expect(button.tagName).toBe("BUTTON");
@@ -292,7 +297,7 @@ describe("Toast", () => {
       expect(screen.queryByTestId("toast")).toBeNull();
     });
 
-    it("keeps the Toast visible when the consumer ignores onClose", () => {
+    it("A toast stays open when its consumer ignores the close request", () => {
       const onClose = vi.fn();
       render(<Toast title="Hi" onClose={onClose} testId="toast" />);
       fireEvent.click(closeButtonOf("toast"));
@@ -323,7 +328,7 @@ describe("Toast", () => {
   // ─── Exit animation ──────────────────────────────────────────────────────
 
   describe("exit animation", () => {
-    it("keeps the Toast in the DOM until the exit animation finishes", async () => {
+    it("A hidden toast leaves the page when its exit animation ends", async () => {
       const exit = createAnimation("ui-toast-out");
       mockAnimations([exit]);
       render(<ControlledToast title="Hi" testId="toast" />);
@@ -420,16 +425,18 @@ describe("Toast", () => {
       expect(screen.queryByTestId("toast")).toBeNull();
     });
 
-    it.each(VARIANTS)("closes '%s' after 5000 ms by default", (variant) => {
-      const onClose = vi.fn();
-      render(<Toast variant={variant} title="Hi" onClose={onClose} />);
-      advance(4999);
-      expect(onClose).not.toHaveBeenCalled();
-      advance(1);
-      expect(onClose).toHaveBeenCalledTimes(1);
+    describe("A toast without a time limit of its own closes after 5 seconds", () => {
+      it.each(VARIANTS)("variant='%s'", (variant) => {
+        const onClose = vi.fn();
+        render(<Toast variant={variant} title="Hi" onClose={onClose} />);
+        advance(4999);
+        expect(onClose).not.toHaveBeenCalled();
+        advance(1);
+        expect(onClose).toHaveBeenCalledTimes(1);
+      });
     });
 
-    it("keeps a persistent Toast visible after one minute", () => {
+    it("A persistent toast never asks to close by itself", () => {
       const onClose = vi.fn();
       render(<ControlledToast variant="error" title="Hi" timeout={0} onClose={onClose} testId="toast" />);
       advance(60_000);
@@ -437,7 +444,7 @@ describe("Toast", () => {
       expect(screen.getByTestId("toast")).toBeInTheDocument();
     });
 
-    it("does not call onClose again after a manual close", () => {
+    it("A toast closed by the user does not ask to close again", () => {
       const onClose = vi.fn();
       render(<ControlledToast title="Hi" timeout={3000} onClose={onClose} testId="toast" />);
       advance(1000);
@@ -446,7 +453,7 @@ describe("Toast", () => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
 
-    it("does not restart the countdown when the content changes", () => {
+    it("Updating the message does not restart the countdown", () => {
       const onClose = vi.fn();
       const { rerender } = render(<Toast description="1 of 2" timeout={3000} onClose={onClose} />);
       advance(2000);
@@ -500,7 +507,7 @@ describe("Toast", () => {
       expect(onClose).not.toHaveBeenCalled();
     });
 
-    it("resumes only when neither the pointer nor the focus remain", () => {
+    it("The countdown stays paused while the pointer or the focus remains", () => {
       const onClose = vi.fn();
       render(<Toast title="Hi" timeout={3000} onClose={onClose} testId="toast" />);
       fireEvent.pointerEnter(screen.getByTestId("toast"));
@@ -568,12 +575,14 @@ describe("Toast", () => {
       expect(screen.getByTestId("toast")).toHaveClass("ui-toast", "ui-toast--default", "my-toast");
     });
 
-    it.each(VARIANTS)("uses 'ui-toast-%s' by default", (variant) => {
-      render(<Toast variant={variant} title="Hi" />);
-      expect(screen.getByTestId(`ui-toast-${variant}`)).toHaveClass("ui-toast");
+    describe("A toast is identified by its variant by default", () => {
+      it.each(VARIANTS)("variant='%s'", (variant) => {
+        render(<Toast variant={variant} title="Hi" />);
+        expect(screen.getByTestId(`ui-toast-${variant}`)).toHaveClass("ui-toast");
+      });
     });
 
-    it("uses testId for the root and derives the ones of its parts", () => {
+    it("A toast uses the identifier given by its consumer", () => {
       render(<Toast title="Hi" testId="profile-toast-saved" />);
       const root = screen.getByTestId("profile-toast-saved");
       expect(root).toHaveClass("ui-toast");

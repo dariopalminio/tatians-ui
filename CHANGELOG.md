@@ -75,6 +75,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **El `.feature` es la única fuente de verdad de la spec viva**: contiene todos los requisitos de su capacidad, uno por `Rule:` con su texto normativo, y todos sus escenarios. Los que no se comprueban en el navegador llevan `@unit`, `@build` o `@manual`, y Cucumber los excluye. `toast.feature` es la primera con este formato; las demás siguen siendo válidas.
+  - `pnpm lint:spec` (`tools/check-living-spec.mjs`), incluido en `pnpm lint`, comprueba que cada `@unit` y `@build` tiene un test con su nombre y que ningún `spec.md` duplica un `.feature`.
+  - `pnpm --filter "@tatians-react-ui-lib/ui" test:build` comprueba el paquete compilado: `import`, `require`, tipos y la directiva `"use client"`. Se ejecuta en CI.
+  - El preset `bdd-cucumber` pasa todos los escenarios de un cambio al `.feature` y lo comprueba antes de archivar. El guardrail de spec viva incorpora LSPEC-37 a LSPEC-42.
+
 - **El paquete conserva `"use client"`**: `dist/index.js` y `dist/index.cjs` empiezan con la directiva, que antes se perdía al empaquetar. Todos los exports de `@tatians-react-ui-lib/ui` pasan a ser referencias de cliente al importarlos desde un Server Component. No rompe usos existentes, porque hasta ahora esa importación fallaba. `themeScript` sigue sin poder leerse como texto desde un Server Component: necesitaría una entrada propia del paquete.
 
 - **Especificaciones Gherkin ejecutables**. Los archivos `.feature` viven en `specs/features/` y se agrupan por dominio y capacidad. Las definiciones de pasos reflejan esa estructura en `apps/react-demo/test/e2e/`, donde se ejecutan las pruebas en el navegador.

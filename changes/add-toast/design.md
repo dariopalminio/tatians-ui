@@ -36,9 +36,14 @@ Toast ── useToastPresence(isVisible) ──► null
                                      └─► ToastSurface ── useToastTimer(...)
 ```
 
-**Por qué:** al retirar del DOM un elemento que tiene el puntero encima, el navegador no emite `pointerleave` (comprobado en Chromium). Es justo lo que ocurre al cerrar con el ratón. Si el estado de pausa viviera en `Toast`, la siguiente aparición empezaría en pausa y no se cerraría nunca. Al desmontar la superficie, ese estado desaparece con ella.
+**Por qué:** la cuenta, la pausa y el anuncio pertenecen a una sola aparición. Al desmontar la superficie, su estado desaparece con ella, sin tener que reiniciarlo ni depender de que el navegador avise de que el puntero salió.
 
-**Alternativa descartada:** un solo componente que reinicia el estado al volver a mostrarse. Falla si el Toast reaparece durante la animación de salida: el puntero sigue encima, no llega un nuevo `pointerenter` y se perdería una pausa legítima.
+Ese aviso no está garantizado. Medido en Chromium 148:
+
+- Al retirar de golpe un elemento con el puntero encima, no se emite `pointerleave`. Un estado de pausa guardado en `Toast` podría dejar la siguiente aparición en pausa para siempre.
+- Al cerrar este Toast, sí se emite antes de retirarlo, también con movimiento reducido. Por eso el problema no se reproduce hoy en el navegador: la separación lo previene si cambia la forma de retirar el Toast o si otro navegador se comporta distinto. Lo cubre un test unitario, que simula la falta del evento.
+
+**Alternativa descartada:** un solo componente que reinicia el estado al volver a mostrarse. Obliga a reiniciar a mano cada dato, y uno olvidado pasaría a la siguiente aparición. Además, si el Toast reaparece durante la salida con el puntero encima, recuperar la pausa dependería de que llegue otro `pointerenter`. En Chromium 148 llega, pero el diseño no necesita contar con ello.
 
 Archivos en `packages/ui/src/components/Toast/`: `Toast.tsx`, `ToastIcon.tsx` (interno), `useToastPresence.ts`, `useToastTimer.ts`, `types.ts`, `Toast.css`, `index.ts`, stories y tests.
 
@@ -191,10 +196,10 @@ Se añade `banner: { js: '"use client";' }` a `packages/ui/tsup.config.ts`. En u
 
 **E2E.** El feature es `specs/features/content-and-feedback/communicate-with-users/toast.feature`, con `toast.steps.ts` en la carpeta equivalente de `step_definitions/` y `pages/ToastPage.ts`.
 
-- **Etiquetas:** `@toast @content-and-feedback @communicate-with-users` en el Feature y un único nivel de ejecución por escenario. El cierre automático de `success` es `@smoke`.
+- **Etiquetas:** `@toast @content-and-feedback @communicate-with-users` en el Feature y un único nivel de ejecución por escenario E2E o `@manual`. El cierre automático de `success` es `@smoke`.
 - **Tiempo:** los escenarios con espera usan el reloj de Playwright (`page.clock`), instalado antes de navegar y detenido antes de mostrar el Toast. Evita esperas reales de 3 a 10 segundos y resultados inestables cerca del vencimiento. Es su primer uso en esta suite.
 - **Contraste:** la mayoría de las auditorías de la suite desactivan la regla `color-contrast`. Aquí se mantiene activa, con el análisis limitado a los Toasts de la galería, en ambos temas y con las animaciones terminadas; una opacidad intermedia daría falsos fallos.
-- **Prueba manual:** no se añade como escenario `@manual`, porque los perfiles de Cucumber no excluyen esa etiqueta y lo ejecutarían. El resultado se registra en el cambio. Una combinación sin probar se declara pendiente, no aprobada.
+- **Prueba manual:** es el escenario `@manual` de `toast.feature`, que los perfiles de Cucumber excluyen. El resultado se registra en el cambio. Una combinación sin probar se declara pendiente, no aprobada.
 
 **Demo.** Los Toasts se colocan en el flujo de la página, sin contenedor fijo, para que no tapen otros controles. `/toast` ofrece:
 

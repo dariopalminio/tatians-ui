@@ -1,5 +1,7 @@
 # Tatians UI - Library Constitution
 
+> Esta es la constitución completa y la que prevalece. [docs/policies/constitution.md](../../docs/policies/constitution.md) resume los mismos principios, con la misma numeración, y añade el stack técnico y las convenciones de trabajo.
+
 ## 📜 Purpose
 
 Este documento sirve como fuente de la verdad (**single source of truth (SSOT)**) tanto para **agentes de IA** como para **desarrolladores humanos** que trabajan en este proyecto.
@@ -153,77 +155,6 @@ Requisitos:
 ### IX. Design Token Architecture
 El sistema visual de la librería se basa en una arquitectura de Design Tokens en dos niveles implementada con CSS Variables nativas.
 
-### X. Idioma: Español para nosotros, inglés para el mundo
-- Specs en español (para el equipo), Historias de Usuario en español y gherkin en español (siempre que se pueda).
-- Código y props en inglés (siguiendo estándares de código y comunidad)
-- Documentación técnica en inglés
-- La librería NO debe implementar i18n. Los textos visibles (UI Strings) deben ser provistos por el consumidor como props.
-
-### XI. Zero External Dependencies (ZED)
-La librería DEBE mantenerse libre de dependencias externas en runtime para garantizar:
-- Bundle size mínimo
-- Control total sobre el código
-- Compatibilidad garantizada
-- Facilidad de mantenimiento
-- Zero riesgo de breaking changes upstream
-- No se usarán librerías UI externas (como Material UI, Ant Design, etc.) ni librerías de utilidades (como lodash) en el código de los componentes. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
-- Excepciones a ZED: se permiten excepciones muy ountuales como  `focus-trap-react` que es implementación de trap focus accesible probada en todos los navegadores y donde la complejidad de keyboard events supera el beneficio de implementación propia (tamaño ~2.5KB).
-
-### XII. Versionamiento de código y gestión de releases (coding versioning and release management)
-- Semver aplicado estrictamente: MAJOR, MINOR, PATCH
-- Los branches y commits deben seguir la convención "Conventional Commits" (https://www.conventionalcommits.org/en/v1.0.0/). El commit contiene los siguientes elementos estructurales para comunicar la intención a los consumidores de tu librería:
-   - fix: un commit de tipo fix corrige un bug en tu código base (esto se correlaciona con PATCH en Versionado Semántico).
-   - feat: un commit de tipo feat introduce una nueva funcionalidad a la código base (esto se correlaciona con MINOR en Versionado Semántico).
-   - BREAKING CHANGE: un commit que tiene un pie de página BREAKING CHANGE:, o añade un ! después del tipo/ámbito, introduce un cambio disruptivo en la API (correlacionándose con MAJOR en Versionado Semántico). Un BREAKING CHANGE puede ser parte de commits de cualquier tipo.
-   - Se permiten otros tipos además de fix: y feat:. Por ejemplo, @commitlint/config-conventional (basado en la convención de Angular) recomienda build:, chore:, ci:, docs:, style:, refactor:, perf:, test:, entre otros.
-   - Se pueden proporcionar otros pies de página además de BREAKING CHANGE: <descripción> que siguen una convención similar al formato git trailer.
-   - La especificación de Conventional Commits no exige tipos adicionales, y estos no tienen un efecto implícito en el Versionado Semántico (a menos que incluyan un BREAKING CHANGE). Se puede proporcionar un scope (ámbito) al tipo de un commit para aportar información contextual adicional, y se escribe entre paréntesis, ej., feat(parser): add ability to parse arrays.
-- Las ramas de github siguen el estándar "Conventional Branch" (https://conventional-branch.github.io/). Se soportan os siguientes prefijos:
-main:
-    - master es la rama principal de desarrollo.
-    - Si se usa rama de desarrollo se llamará 'develop'
-    - feat: para nuevas features (e.g., feature/100-add-login-page, feat/101-add-login-page)
-    - bugfix/ (or fix/): For bug fixes (e.g., bugfix/fix-header-bug, fix/header-bug)
-    - hotfix/: For urgent fixes (e.g., hotfix/security-patch)
-    - release/: For branches preparing a release (e.g., release/v1.2.0)
-    - chore/: For non-code tasks like dependency, docs updates (e.g., chore/update-dependencies)
-
-### XIII. Librería bimodal AI-friendly (AI-friendly bimodal library)
-
-Esta librería, además de ser manejada y consumida como una librería tradicional por desarrolladores humanos, estará diseñada para ser consumida y extendida por agentes de IA. Esto significa que los componentes y la arquitectura DEBEN ser fácilmente entendibles y manipulables tanto por humanos como por IA. Para ser "AI-friendly", la librería seguirá estos principios adicionales:
-- **Utilizar un espacio de nombres superficial (Shallow Namespace):** Los componentes y archivos DEBEN tener nombres claros y predecibles, evitando anidamientos profundos o convenciones de nombres complejas que puedan confundir a los agentes de IA. La funcionalidad de la librería DEBE ser accesible directamente desde el import raíz (por ejemplo, from my_library import feature) en lugar de estar enterrada en submódulos anidados.
-- **Proporcionar anotaciones de tipo completas:** El código de la librería DEBE incluir anotaciones de tipo completas y explícitas, lo que facilita a los agentes de IA entender las interfaces, tipos de datos y contratos de función. Todas las funciones y métodos públicos deben incluir "type hints" detallados. Estas anotaciones actúan como documentación integrada que ayuda a los modelos de IA a comprender las entradas y salidas esperadas, lo que disminuye los errores en el código que la IA genera al interactuar con la librería.
-- **Escribir excelente documentación en línea:** El código DEBE incluir comentarios claros y concisos que expliquen la funcionalidad, el propósito y los casos de uso de cada componente y función. Además, se deben proporcionar ejemplos de uso en los comentarios para ilustrar cómo se espera que se utilicen las funciones.
-- **Crear documentación clara y sin ambigüedades:** La documentación de la librería DEBE ser clara, concisa y sin ambigüedades, utilizando un lenguaje sencillo y directo. Se DEBE evitar el uso de jerga técnica innecesaria y explicar claramente los términos específicos del dominio. La documentación DEBE incluir ejemplos de código que demuestren cómo usar cada función o componente, así como casos de uso comunes.
-- **Sistema de copiado vía CLI:** Los componentes tendrán la posibilidad de ser copiados (componentes copiables) a través de la CLI de la librería (npx tatians-ui add {componente}) para generar un boilerplate con la estructura de archivos y código base, que luego el usuario puede editar.
-- **Comentarios estratégicos para IA:** Se DEBE incluir, cuando sea necesario, comentarios específicos dentro del código (por ejemplo, marcados con AI:) para indicar a los asistentes dónde realizar cambios, cómo modificar la API o qué archivos editar para cambiar estilos.
-- **Arquitectura manipulable:** La estructura de archivos y la organización del código DEBEN ser predecibles y consistentes, siguiendo patrones estándar que los agentes de IA puedan aprender y anticipar. Esto incluye la ubicación de los componentes, estilos, tests y documentación dentro de la estructura del proyecto.
-
-Nos inspiramos en librerías semejantes como HeroUI (librería UI) y Assistant UI (librería especializada en chat) que también ofrecen componentes copiables a través de CLI, lo que facilita la personalización y extensión de la librería por parte de los usuarios.
-
-### XIV. Test First y especificaciones vivas ejecutables
-
-Todo comportamiento de negocio nuevo o modificado accesible desde una interfaz de usuario MUST contar con cobertura E2E mediante escenarios ejecutables expresados en Gherkin, derivados de los escenarios y criterios de aceptación de la specification correspondiente.
-
-Los escenarios MUST definirse antes de implementar el comportamiento que verifican y MUST mantenerse actualizados como parte del mismo incremento. La automatización MUST demostrar, cuando sea técnicamente aplicable, que el comportamiento esperado no se satisface antes de su implementación (RED) y que se satisface después de ella (GREEN).
-
-Los escenarios MUST describir comportamientos observables en lenguaje del dominio, mantenerse independientes de los detalles de implementación y constituir documentación viva del comportamiento del producto.
-
-La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad, nivel de ejecución y tipo de escenario, conforme a los guardrails aplicables.
-
-MUST mantenerse trazabilidad entre los requisitos funcionales, criterios de aceptación y escenarios ejecutables. Los escenarios existentes MUST reutilizarse o actualizarse cuando representen el mismo comportamiento, evitando duplicaciones.
-
-Una implementación MUST NOT considerarse completa mientras falten los escenarios automatizados aplicables o existan fallos de comportamiento sin resolver. Los escenarios pendientes, manuales o no ejecutados MUST NOT presentarse como evidencia de verificación exitosa.
-
-Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de componentes, integración, contratos u otras verificaciones pertinentes.
-
-#### Diseñado para IA
-
-* **Código explícito:** La IA puede leer y modificar directamente
-* **Comentarios estratégicos:** Marcas "// AI: modifica aquí para cambiar X"
-* **Estructura predecible:** Mismo patrón en todos los componentes
-
-# → Se copia a: components/ui/sidebar-floating/
 #### Niveles obligatorios
 1. **Primitivo (Palette Tokens):** Valores base que definen escalas de color crudas.
    - Nomenclatura: `--ui-palette-{color}-{scale}` (ej. `--ui-palette-brand-500`)
@@ -247,7 +178,80 @@ Los tokens se organizan en archivos modulares bajo `packages/ui/src/tokens/` y s
 
 **Rationale**: Desacopla definición visual del consumo. Permite cambiar paletas completas sin tocar componentes. Habilita theming (light/dark) reasignando tokens semánticos.
 
-### X. Theming y Dark Mode
+### X. Idioma: Español para nosotros, inglés para el mundo
+- Specs e Historias de Usuario en español (para el equipo).
+- En los `.feature`, el nombre y el texto normativo de cada `Rule:` van en español. Los escenarios y los pasos van en inglés, para reutilizar los pasos existentes.
+- Código y props en inglés (siguiendo estándares de código y comunidad)
+- Documentación técnica en inglés
+- La librería NO debe implementar i18n. Los textos visibles (UI Strings) deben ser provistos por el consumidor como props.
+
+### XI. Zero External Dependencies (ZED)
+La librería DEBE mantenerse libre de dependencias externas en runtime para garantizar:
+- Bundle size mínimo
+- Control total sobre el código
+- Compatibilidad garantizada
+- Facilidad de mantenimiento
+- Zero riesgo de breaking changes upstream
+- No se usarán librerías UI externas (como Material UI, Ant Design, etc.) ni librerías de utilidades (como lodash) en el código de los componentes. Las aplicaciones consumidoras (`apps/*`) no están sujetas a esta restricción.
+- Excepciones a ZED: se permiten excepciones muy ountuales como  `focus-trap-react` que es implementación de trap focus accesible probada en todos los navegadores y donde la complejidad de keyboard events supera el beneficio de implementación propia (tamaño ~2.5KB).
+
+### XII. Versionamiento de código y gestión de releases (coding versioning and release management)
+- Semver aplicado estrictamente: MAJOR, MINOR, PATCH
+- Los branches y commits deben seguir la convención "Conventional Commits" (https://www.conventionalcommits.org/en/v1.0.0/). El commit contiene los siguientes elementos estructurales para comunicar la intención a los consumidores de tu librería:
+   - fix: un commit de tipo fix corrige un bug en tu código base (esto se correlaciona con PATCH en Versionado Semántico).
+   - feat: un commit de tipo feat introduce una nueva funcionalidad a la código base (esto se correlaciona con MINOR en Versionado Semántico).
+   - BREAKING CHANGE: un commit que tiene un pie de página BREAKING CHANGE:, o añade un ! después del tipo/ámbito, introduce un cambio disruptivo en la API (correlacionándose con MAJOR en Versionado Semántico). Un BREAKING CHANGE puede ser parte de commits de cualquier tipo.
+   - Se permiten otros tipos además de fix: y feat:. Por ejemplo, @commitlint/config-conventional (basado en la convención de Angular) recomienda build:, chore:, ci:, docs:, style:, refactor:, perf:, test:, entre otros.
+   - Se pueden proporcionar otros pies de página además de BREAKING CHANGE: <descripción> que siguen una convención similar al formato git trailer.
+   - La especificación de Conventional Commits no exige tipos adicionales, y estos no tienen un efecto implícito en el Versionado Semántico (a menos que incluyan un BREAKING CHANGE). Se puede proporcionar un scope (ámbito) al tipo de un commit para aportar información contextual adicional, y se escribe entre paréntesis, ej., feat(parser): add ability to parse arrays.
+- Las ramas de github siguen el estándar "Conventional Branch" (https://conventional-branch.github.io/). Se soportan los siguientes prefijos:
+    - `main` es la rama principal.
+    - Si se usa rama de desarrollo se llamará 'develop'
+    - epic/: rama de integración de una épica; las ramas feat/ salen de ella y vuelven a ella (e.g., epic/fundation)
+    - feat: para nuevas features (e.g., feature/100-add-login-page, feat/101-add-login-page)
+    - bugfix/ (or fix/): For bug fixes (e.g., bugfix/fix-header-bug, fix/header-bug)
+    - hotfix/: For urgent fixes (e.g., hotfix/security-patch)
+    - release/: For branches preparing a release (e.g., release/v1.2.0)
+    - chore/: For non-code tasks like dependency, docs updates (e.g., chore/update-dependencies)
+
+### XIII. Librería bimodal AI-friendly (AI-friendly bimodal library)
+
+Esta librería, además de ser manejada y consumida como una librería tradicional por desarrolladores humanos, estará diseñada para ser consumida y extendida por agentes de IA. Esto significa que los componentes y la arquitectura DEBEN ser fácilmente entendibles y manipulables tanto por humanos como por IA. Para ser "AI-friendly", la librería seguirá estos principios adicionales:
+- **Utilizar un espacio de nombres superficial (Shallow Namespace):** Los componentes y archivos DEBEN tener nombres claros y predecibles, evitando anidamientos profundos o convenciones de nombres complejas que puedan confundir a los agentes de IA. La funcionalidad de la librería DEBE ser accesible directamente desde el import raíz (por ejemplo, from my_library import feature) en lugar de estar enterrada en submódulos anidados.
+- **Proporcionar anotaciones de tipo completas:** El código de la librería DEBE incluir anotaciones de tipo completas y explícitas, lo que facilita a los agentes de IA entender las interfaces, tipos de datos y contratos de función. Todas las funciones y métodos públicos deben incluir "type hints" detallados. Estas anotaciones actúan como documentación integrada que ayuda a los modelos de IA a comprender las entradas y salidas esperadas, lo que disminuye los errores en el código que la IA genera al interactuar con la librería.
+- **Escribir excelente documentación en línea:** El código DEBE incluir comentarios claros y concisos que expliquen la funcionalidad, el propósito y los casos de uso de cada componente y función. Además, se deben proporcionar ejemplos de uso en los comentarios para ilustrar cómo se espera que se utilicen las funciones.
+- **Crear documentación clara y sin ambigüedades:** La documentación de la librería DEBE ser clara, concisa y sin ambigüedades, utilizando un lenguaje sencillo y directo. Se DEBE evitar el uso de jerga técnica innecesaria y explicar claramente los términos específicos del dominio. La documentación DEBE incluir ejemplos de código que demuestren cómo usar cada función o componente, así como casos de uso comunes.
+- **Sistema de copiado vía CLI:** Los componentes tendrán la posibilidad de ser copiados (componentes copiables) a través de la CLI de la librería (npx tatians-ui add {componente}) para generar un boilerplate con la estructura de archivos y código base, que luego el usuario puede editar.
+- **Comentarios estratégicos para IA:** Se DEBE incluir, cuando sea necesario, comentarios específicos dentro del código (por ejemplo, marcados con AI:) para indicar a los asistentes dónde realizar cambios, cómo modificar la API o qué archivos editar para cambiar estilos.
+- **Arquitectura manipulable:** La estructura de archivos y la organización del código DEBEN ser predecibles y consistentes, siguiendo patrones estándar que los agentes de IA puedan aprender y anticipar. Esto incluye la ubicación de los componentes, estilos, tests y documentación dentro de la estructura del proyecto.
+
+Nos inspiramos en librerías semejantes como HeroUI (librería UI) y Assistant UI (librería especializada en chat) que también ofrecen componentes copiables a través de CLI, lo que facilita la personalización y extensión de la librería por parte de los usuarios.
+
+#### Diseñado para IA
+
+* **Código explícito:** La IA puede leer y modificar directamente
+* **Comentarios estratégicos:** Marcas "// AI: modifica aquí para cambiar X"
+* **Estructura predecible:** Mismo patrón en todos los componentes
+
+### XIV. Test First y especificaciones vivas ejecutables
+
+Todo comportamiento de negocio nuevo o modificado accesible desde una interfaz de usuario MUST contar con cobertura E2E mediante escenarios ejecutables expresados en Gherkin, derivados de los escenarios y criterios de aceptación de la specification correspondiente.
+
+Los escenarios MUST definirse antes de implementar el comportamiento que verifican y MUST mantenerse actualizados como parte del mismo incremento. La automatización MUST demostrar, cuando sea técnicamente aplicable, que el comportamiento esperado no se satisface antes de su implementación (RED) y que se satisface después de ella (GREEN).
+
+Los escenarios MUST describir comportamientos observables en lenguaje del dominio, mantenerse independientes de los detalles de implementación y constituir documentación viva del comportamiento del producto.
+
+La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad y tipo de escenario, conforme a los guardrails aplicables. Los escenarios E2E y `@manual` MUST indicar además su nivel de ejecución (`@smoke`, `@sanity` o `@regression`). Los `@unit` y `@build` MUST NOT llevarlo, porque sus tests se ejecutan siempre.
+
+MUST mantenerse trazabilidad entre los requisitos funcionales, criterios de aceptación y escenarios ejecutables. Los escenarios existentes MUST reutilizarse o actualizarse cuando representen el mismo comportamiento, evitando duplicaciones.
+
+Una implementación MUST NOT considerarse completa mientras falten los escenarios automatizados aplicables o existan fallos de comportamiento sin resolver. Los escenarios pendientes, manuales o no ejecutados MUST NOT presentarse como evidencia de verificación exitosa.
+
+El `.feature` MUST ser la única fuente de verdad de cada capacidad con interfaz de usuario. MUST contener todos sus requisitos, uno por `Rule:` con su texto normativo, y todos sus escenarios. Un escenario que no se verifica en el navegador MUST indicar su nivel con `@unit`, `@build` o `@manual`, y los dos primeros MUST tener un test con su mismo nombre. Los requisitos MUST NOT duplicarse en otro documento permanente. El `spec.md` de un cambio es una propuesta temporal.
+
+Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de componentes, integración, contratos u otras verificaciones pertinentes.
+
+### XV. Theming y Dark Mode
 La librería soporta modo claro y oscuro de forma nativa.
 
 #### Mecanismo
@@ -403,7 +407,7 @@ Todos los PRs DEBEN pasar:
     pnpm dev      # Inicia demo + storybook en modo watch
     pnpm build    # Compila todo (cachea con Turborepo)
     pnpm test     # Ejecuta Vitest en packages/ui
-    pnpm lint     # ESLint + Prettier check
+    pnpm lint     # Spec viva (lint:spec) + ESLint de la suite E2E
     pnpm clean    # Reset de builds
 
 ### Documentation Requirements
@@ -423,6 +427,7 @@ Cambios a esta Constitución requieren:
    - MINOR: Principio(s) nuevo(s) o expansión significativa
    - PATCH: Clarificaciones, correcciones
 4. Documentación de fecha de enmienda
+5. Trasladar el cambio a `docs/policies/constitution.md`, con la misma versión
 
 ### Compliance Validation (Definition of Done)
 Todo PR que agregue componentes nuevos debe verificar:
@@ -448,4 +453,4 @@ Todo PR que agregue componentes nuevos debe verificar:
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 
-**Version**: 1.1.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-12
+**Version**: 1.2.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-28

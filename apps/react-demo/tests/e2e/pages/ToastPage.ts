@@ -2,13 +2,13 @@
  * ToastPage - E2E Page Object for the Toast demo page (/toast).
  *
  * Every Toast of the demo is addressed by its root testId. The gallery uses the
- * default one, `ui-toast-{variant}`. The self-closing example also renders
- * `{testId}-close-requests`, the number of times it has called `onClose`.
+ * default one, `ui-toast-{variant}`. The self-closing examples also render
+ * `{testId}-close-requests`, the number of times each Toast has called `onClose`.
  *
  * Time is simulated with the Playwright clock. `goto()` installs it before
- * navigating, so the page loads normally, and `saveChanges()` stops it before
- * showing the Toast: from then on time only advances with `passTime()`. CSS
- * animations are not affected and always run in real time.
+ * navigating, so the page loads normally, and the first action that shows a
+ * self-closing Toast stops it before: from then on time only advances with
+ * `passTime()`. CSS animations are not affected and always run in real time.
  */
 
 import { type Locator, type Page } from "@playwright/test";
@@ -19,6 +19,12 @@ const CLOCK_START = new Date("2026-01-01T10:00:00Z");
 const CLOCK_STOP = new Date("2026-01-01T11:00:00Z");
 
 const GALLERY_VARIANTS = ["success", "error", "warning", "info", "default"] as const;
+
+/** Default icon of a variant, as rendered. */
+export interface ToastIconShape {
+  shape: string;
+  isDecorative: boolean;
+}
 
 /** Colors of a Toast that depend on the theme. */
 export interface ToastColors {
@@ -34,16 +40,20 @@ export class ToastPage {
   readonly page: Page;
   readonly heading: Locator;
   readonly saveButton: Locator;
+  readonly exportButton: Locator;
   readonly noteField: Locator;
 
   /** Scope of the accessibility audit: the five variants. */
   readonly gallerySelector = '[data-testid="toast-gallery"]';
   readonly galleryVariants = GALLERY_VARIANTS;
 
+  private isClockStopped = false;
+
   constructor(page: Page) {
     this.page = page;
     this.heading = page.getByRole("heading", { name: "Toast", level: 1 });
     this.saveButton = page.getByRole("button", { name: "Guardar cambios" });
+    this.exportButton = page.getByRole("button", { name: "Exportar informes" });
     this.noteField = page.getByLabel("Nota", { exact: true });
   }
 
@@ -93,11 +103,24 @@ export class ToastPage {
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  /** Shows the self-closing Toast with the time stopped. Call it once per scenario. */
+  /** Shows a self-closing Toast. */
   async saveChanges() {
+    await this.stopClock();
+    await this.saveButton.click();
+  }
+
+  /** Shows two self-closing Toasts at the same time. */
+  async exportReports() {
+    await this.stopClock();
+    await this.exportButton.click();
+  }
+
+  /** Stops the time the first time it is called and starts recording animations. */
+  private async stopClock() {
+    if (this.isClockStopped) return;
+    this.isClockStopped = true;
     await this.recordAnimations();
     await this.page.clock.pauseAt(CLOCK_STOP);
-    await this.saveButton.click();
   }
 
   async passTime(seconds: number) {
@@ -177,7 +200,7 @@ export class ToastPage {
 
   // ── Readings ──────────────────────────────────────────────────────────────
 
-  /** Number of animations played by the Toast since the changes were saved. */
+  /** Number of animations played by the Toast since the time was stopped. */
   async playedAnimations(testId: string): Promise<number> {
     return this.page.evaluate(
       (id) =>
@@ -185,6 +208,18 @@ export class ToastPage {
           (played) => played === id
         ).length,
       testId
+    );
+  }
+
+  /** Default icons of the five variants, in the order of `galleryVariants`. */
+  async galleryIcons(): Promise<ToastIconShape[]> {
+    return Promise.all(
+      this.galleryVariants.map((variant) =>
+        this.defaultIcon(`ui-toast-${variant}`).evaluate((node) => ({
+          shape: node.innerHTML,
+          isDecorative: node.getAttribute("aria-hidden") === "true",
+        }))
+      )
     );
   }
 

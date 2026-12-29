@@ -25,7 +25,7 @@ Las features viven versionadas en el repositorio, así que git ya sabe qué crit
 1. Busca las `.feature` de `specs/features/` **añadidas, modificadas o renombradas** (`git diff --diff-filter=AMR`). Las borradas no se ejecutan.
 2. Compara desde el **merge-base** entre la rama base y `HEAD`. El merge-base es el commit donde tu rama se separó de la base, así que solo entra lo que cambió tu rama y no lo que otros añadieron a la base después.
 3. Compara contra los archivos tal como están en disco. En local también entran los cambios sin commitear y las features nuevas sin trackear. En CI no hay nada sin commitear, así que el resultado es el mismo que `git diff <base>...HEAD`.
-4. De esas features ejecuta todos los escenarios **excepto los `@wip`**.
+4. De esas features ejecuta todos los escenarios E2E. Quedan fuera los `@wip` y los que se verifican en otro nivel: `@unit`, `@build` y `@manual`.
 
 Si no hay features cambiadas, ejecuta 0 escenarios y termina con exit 0.
 

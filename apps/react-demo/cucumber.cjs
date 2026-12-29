@@ -3,10 +3,10 @@
 // Using --import with ts-node/esm loader (ESM-native TypeScript support).
 //
 // Usage:
-//   npx cucumber-js --config cucumber.cjs                  (default profile — all non-wip)
+//   npx cucumber-js --config cucumber.cjs                  (default profile — every E2E scenario)
 //   npx cucumber-js --config cucumber.cjs --profile smoke  (smoke: happy path only)
 //   npx cucumber-js --config cucumber.cjs --profile sanity (sanity: smoke + variants/state)
-//   npx cucumber-js --config cucumber.cjs --profile regression (regression: all non-wip scenarios)
+//   npx cucumber-js --config cucumber.cjs --profile regression (regression: every E2E scenario)
 //   npx cucumber-js --config cucumber.cjs --profile ci     (CI: all + JUnit XML)
 //   npx cucumber-js --config cucumber.cjs --profile changed (features changed vs the base branch: auto-detected or E2E_BASE_REF)
 
@@ -14,6 +14,10 @@
 // so that ts-node/esm picks up tsconfig.cucumber.json instead of tsconfig.json.
 // The npm scripts set this via cross-env.
 const { getChangedFeatures, toRunnerPaths, describe } = require('./scripts/changed-features.cjs');
+
+// Scenarios that Cucumber does not run: work in progress and the ones verified at another
+// level (LSPEC-12, docs/guardrails/test-living-spec-cucumber-checklist.md).
+const E2E_ONLY = 'not @wip and not @manual and not @unit and not @build';
 
 const common = {
   import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],
@@ -28,10 +32,10 @@ const suite = {
 
 module.exports = {
 
-  // ── Default: run all scenarios except @wip ──────────────────────────────
+  // ── Default: every E2E scenario ─────────────────────────────────────────
   default: {
     ...suite,
-    tags: 'not @wip',
+    tags: E2E_ONLY,
     format: [
       'progress',
       'html:tests/e2e/reports/cucumber-report.html',
@@ -42,7 +46,7 @@ module.exports = {
   // ── Smoke: fast sanity check — @smoke tagged scenarios only ─────────────
   smoke: {
     ...suite,
-    tags: '@smoke and not @wip',
+    tags: `@smoke and ${E2E_ONLY}`,
     format: [
       'progress',
       'html:tests/e2e/reports/smoke-report.html',
@@ -53,7 +57,7 @@ module.exports = {
   // ── Sanity: smoke + variants/state — @smoke or @sanity ─────────────────────
   sanity: {
     ...suite,
-    tags: '(@smoke or @sanity) and not @wip',
+    tags: `(@smoke or @sanity) and ${E2E_ONLY}`,
     format: [
       'progress',
       'html:tests/e2e/reports/sanity-report.html',
@@ -61,10 +65,10 @@ module.exports = {
     ],
   },
 
-  // ── Regression: complete regression — all non-wip scenarios ───────────────────
+  // ── Regression: every run level ──────────────────────────────────────────────
   regression: {
     ...suite,
-    tags: 'not @wip',
+    tags: `(@smoke or @sanity or @regression) and ${E2E_ONLY}`,
     format: [
       'progress',
       'html:tests/e2e/reports/regression-report.html',
@@ -72,10 +76,10 @@ module.exports = {
     ],
   },
 
-  // ── CI: all non-wip with JUnit XML for GitHub Actions ───────────────────
+  // ── CI: every E2E scenario with JUnit XML for GitHub Actions ────────────
   ci: {
     ...suite,
-    tags: 'not @wip',
+    tags: E2E_ONLY,
     format: [
       'progress',
       'html:tests/e2e/reports/cucumber-report.html',
@@ -88,13 +92,13 @@ module.exports = {
     ...common,
     paths: [],                         // vacío para no interferir
     // sin paths fijos, se usará el argumento de CLI
-    tags: 'not @wip',
+    tags: E2E_ONLY,
     format: ['progress'],             // opcional, puedes personalizar
   },
 
   // ── Changed: selective run of the .feature files changed vs a base ref ────
   // Getter: Cucumber only reads the requested profile, so git runs only with
-  // --profile changed. Runs every non-wip scenario of each changed feature,
+  // --profile changed. Runs every E2E scenario of each changed feature,
   // whatever its run-level tag. With no changed features, `paths` stays empty
   // and Cucumber falls back to ./features/ (absent here): 0 scenarios, exit 0.
   get changed() {
@@ -103,7 +107,7 @@ module.exports = {
     return {
       ...common,
       paths: toRunnerPaths(result.files, result.root),
-      tags: 'not @wip',
+      tags: E2E_ONLY,
       format: [
         'progress',
         'html:tests/e2e/reports/changed-report.html',

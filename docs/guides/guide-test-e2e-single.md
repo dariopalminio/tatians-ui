@@ -4,7 +4,7 @@ slug: guide-test-e2e-single
 title: "Ejecutar una feature concreta con test:e2e:single"
 parent: guides-index
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-28
 ---
 
 # Ejecutar una feature concreta con `test:e2e:single`
@@ -29,7 +29,7 @@ El perfil `single` de [cucumber.cjs](../../apps/react-demo/cucumber.cjs) carga l
 single: {
   ...common,          // hooks + step_definitions + loader ts-node/esm
   paths: [],          // las rutas llegan por la terminal
-  tags: 'not @wip',
+  tags: E2E_ONLY,     // 'not @wip and not @manual and not @unit and not @build'
   format: ['progress'],
 },
 ```
@@ -40,7 +40,7 @@ Tres consecuencias:
 
 - **Sin ruta no ejecuta nada.** Si `paths` queda vacío, Cucumber busca en `./features/`, que no existe en `apps/react-demo`. Resultado: 0 escenarios y exit 0, sin aviso.
 - **Las rutas son relativas a `apps/react-demo`, también desde la raíz**, porque el script raíz hace `cd apps/react-demo` antes de ejecutar. Por eso siempre empiezan por `../../specs/features/…`. En Windows también valen las barras invertidas (`..\..\specs\…`).
-- **`@wip` siempre queda fuera.** Cucumber combina con `and` el `--tags` de la terminal y el del perfil, así que un `--tags` de la terminal se suma a `not @wip` y no lo anula. Para ejecutar un escenario `@wip` hay que quitarle la etiqueta.
+- **`@wip`, `@unit`, `@build` y `@manual` siempre quedan fuera.** Cucumber combina con `and` el `--tags` de la terminal y el del perfil, así que un `--tags` de la terminal se suma a esas exclusiones y no las anula. Para ejecutar un escenario `@wip` hay que quitarle la etiqueta. Los otros tres [se verifican en otro nivel](guide-organize-living-spec.md#quién-verifica-cada-escenario).
 
 ## Uso desde la terminal
 

@@ -90,14 +90,14 @@ pnpm build
 
 ### Testing
 
-Las especificaciones vivas se versionan en `specs/`. Markdown describe el contrato conceptual y Gherkin lo hace ejecutable en `specs/features/`. Cucumber ejecuta esos escenarios con las definiciones de pasos de `apps/react-demo`, que muestra los componentes de `packages/ui` en el navegador.
+Las especificaciones vivas se versionan en `specs/`. Los `.feature` de `specs/features/` son la única fuente de verdad: contienen los requisitos y todos sus escenarios ([guía](docs/guides/guide-organize-living-spec.md)). Cucumber ejecuta los escenarios E2E con las definiciones de pasos de `apps/react-demo`, que muestra los componentes de `packages/ui` en el navegador.
 
 ```bash
 # Unit tests
 pnpm test
 
 # E2E (Cucumber BDD + Playwright) — requiere el demo servido en :5173 (pnpm dev)
-pnpm test:e2e              # todos los escenarios excepto @wip
+pnpm test:e2e              # todos los escenarios E2E, excepto @wip
 pnpm test:e2e:smoke        # camino feliz crítico
 pnpm test:e2e:sanity       # smoke + variantes y errores de validación
 pnpm test:e2e:regression   # regresión completa

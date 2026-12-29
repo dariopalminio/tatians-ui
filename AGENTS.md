@@ -129,7 +129,7 @@ The demo is the browser test environment for `packages/ui`. Match the domain and
 
 ## Spec-Driven Development (SDD)
 
-Read `.specify/memory/constitution.md` first for any implementation task. The living specifications for `packages/ui` live in `specs/`, with Markdown for the conceptual contract and `specs/features/<domain>/<capability>/<feature>.feature` for executable scenarios.
+Read `.specify/memory/constitution.md` first for any implementation task. The living specification of `packages/ui` is `specs/features/<domain>/<capability>/<feature>.feature`, the single source of truth: one `Rule:` per requirement, with its normative text and all its scenarios. Scenarios tagged `@unit` or `@build` are verified by a test titled exactly like them, and `@manual` ones by a person; Cucumber runs the rest. A `spec.md` under `changes/` is only the temporary proposal of a change: archive it without syncing. See `docs/guides/guide-organize-living-spec.md`. .
 
 ### ⚠️ MANDATORY for GitHub Spec Kit: Feature Creation Workflow 
 

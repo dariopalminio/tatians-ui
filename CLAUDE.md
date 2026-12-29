@@ -44,8 +44,14 @@ pnpm test:e2e:changed
 # E2E suite quality gates (same as CI)
 cd apps/react-demo && pnpm lint:e2e && pnpm typecheck:e2e
 
-# Lint
+# Lint (includes lint:spec)
 pnpm lint
+
+# Living spec check: requirements, levels and the tests of @unit/@build scenarios
+pnpm lint:spec
+
+# Tests of the built package (@build scenarios) — run pnpm build first
+pnpm --filter "@tatians-react-ui-lib/ui" test:build
 
 # Format
 pnpm format
@@ -132,7 +138,7 @@ Steps must delegate to Page Objects — `this.page.*` inside `Given`/`When` is a
 
 ## Spec-Driven Development (SDD)
 
-Read `.specify/memory/constitution.md` first for any implementation task. The living specifications for `packages/ui` live in `specs/`, with Markdown for the conceptual contract and `specs/features/<domain>/<capability>/<feature>.feature` for executable scenarios. Use **GitHub Spec Kit** for change planning artifacts under `.specify/specs/{ID}-{name}/`.
+Read `.specify/memory/constitution.md` first for any implementation task. The living specification of `packages/ui` is `specs/features/<domain>/<capability>/<feature>.feature`, the single source of truth: one `Rule:` per requirement, with its normative text and all its scenarios. Scenarios tagged `@unit` or `@build` are verified by a test titled exactly like them, and `@manual` ones by a person; Cucumber runs the rest. A `spec.md` under `changes/` is only the temporary proposal of a change: archive it without syncing. See `docs/guides/guide-organize-living-spec.md`. Use **GitHub Spec Kit** for change planning artifacts under `.specify/specs/{ID}-{name}/`.
 
 ### ⚠️ MANDATORY: Feature Creation Workflow
 

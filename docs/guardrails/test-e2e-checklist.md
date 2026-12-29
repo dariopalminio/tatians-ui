@@ -53,7 +53,7 @@ greppable in the ESLint output. The full config is in *How to run the validation
 
 #### Feature files & tags
 
-- [ ] **E2E-PW-22** Every scenario carries at least one domain tag (`@auth`, `@checkout`, …) and one run-level tag (`@smoke`, `@sanity`, `@regression`) — grep (error)
+- [ ] **E2E-PW-22** Every scenario carries at least one domain tag (`@auth`, `@checkout`, …) and one run-level tag (`@smoke`, `@sanity`, `@regression`), except `@unit` and `@build` scenarios, which carry no run-level tag (LSPEC-05) — grep (error)
 - [ ] **E2E-PW-23** Every `.feature` file contains at least one `@smoke` scenario — grep (error)
 - [ ] **E2E-PW-24** No `Background` block exceeds 3 steps — grep (warn)
 
