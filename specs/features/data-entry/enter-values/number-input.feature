@@ -1,3 +1,9 @@
+# INCOMPLETE SPEC: the requirements of this component are not migrated to Rule: blocks yet.
+# This file only has its E2E scenarios. The 28 requirements and their 52 scenarios are in
+#   changes/archive/2026-11-20-add-number-input/specs/number-input/spec.md
+# Read them before changing this component, check that they still match the code, and migrate
+# the ones you touch (docs/guides/guide-organize-living-spec.md). Remove this note when done.
+#
 # Shared step reuse:
 # - "the element {string} should have attribute {string} with value {string}" is the
 #   generic element step owned by link.steps.ts.
