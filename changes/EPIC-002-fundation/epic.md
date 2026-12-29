@@ -75,7 +75,7 @@ Razon: entrada numérica validada, por ejemplo los susados en carritos de compra
 
 ### Feedback y Estado
 
-- [ ] Toast (FR-038)
+- [x] Toast (FR-038)
 Razon: feedback no bloqueante indispensable para acciones exitosas/error en UX moderna.
 
 - [x] Spinner (FR-039), STORY-030
