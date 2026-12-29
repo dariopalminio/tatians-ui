@@ -26,6 +26,10 @@ rules:
     - Si la capacidad ya tiene `.feature`, lee de él la versión vigente, no de un spec.md principal, que no existe. MODIFIED copia la `Rule:` completa, con el nombre exacto de la regla y de los escenarios que se conservan.
     - Si el requisito existe en un `.feature` sin `Rule:`, usa ADDED e incluye los escenarios actuales con su nombre exacto. Al implementar se moverán a la regla nueva.
     - En esas capacidades, el aviso INFO "Archive would refuse this delta ... target spec does not exist" de `specagile validate` es esperado y no invalida el change. La CLI tampoco detecta los escenarios que se pierden en un MODIFIED, así que compáralo tú con el `.feature`.
+  design:
+    - En la verificación, indica el nivel de cada escenario del delta (E2E, `@unit`, `@build` o `@manual`). Justifica cada uno que no sea E2E. Los que el usuario puede ver son E2E.
+    - Indica qué páginas o ejemplos de prueba necesitan los escenarios E2E y no existen todavía.
+    - Si el change no afecta a comportamiento accesible desde una interfaz de usuario, no apliques estas reglas.
   tasks:
     - Por cada `.feature` que el change cree o modifique, incluye una tarea con su ruta completa en specs/features/, que abarque todas sus reglas y escenarios, y también sus pasos, Page Objects y ejemplos de prueba. Se verifica con el descubrimiento sin pasos indefinidos y el RED.
     - Pon esa tarea en el mismo grupo que el comportamiento y antes de implementarlo. La tarea que complete el comportamiento se verifica con ese `.feature` en GREEN.
@@ -59,7 +63,7 @@ lifecycle:
            - REMOVED: retira la regla, sus escenarios, los tests con su nombre y los pasos que queden sin uso.
            - RENAMED: actualiza los nombres y conserva los escenarios.
            Usa lenguaje de negocio, un comportamiento por escenario y las etiquetas del guardrail.
-        3. Asigna el nivel de cada escenario. Es E2E, sin etiqueta de nivel, si el usuario puede ver el comportamiento. Usa `@unit`, `@build` o `@manual` solo en los demás. Varios escenarios del delta pueden reunirse en uno si comprueba lo mismo que todos ellos.
+        3. Etiqueta cada escenario con el nivel que fija el design. Si el design no lo indica, asígnalo tú: es E2E, sin etiqueta de nivel, si el usuario puede ver el comportamiento; usa `@unit`, `@build` o `@manual` solo en los demás. Si el nivel del design contradice ese criterio, pregunta antes de cambiarlo. Varios escenarios del delta pueden reunirse en uno si comprueba lo mismo que todos ellos.
         4. Automatiza los pasos de los E2E. Reutiliza las definiciones y los Page Objects existentes, y crea solo los que falten en la suite propietaria. Prepara también los datos, páginas o ejemplos de prueba que cada escenario necesite para llegar a su aserción. No implementes todavía el comportamiento.
         5. Descubre. Ejecuta cada `.feature` por separado con `--dry-run`, sin añadir etiquetas de selección ni sufijos de línea. Debe descubrir al menos un escenario E2E y ningún paso indefinido ni ambiguo, sea cual sea el código de salida. Los escenarios `@unit`, `@build` y `@manual` no deben aparecer.
         6. Demuestra RED. Ejecuta en real cada `.feature` por separado. Los escenarios E2E nuevos o modificados deben fallar en su aserción porque falta el comportamiento. Un fallo de pasos, configuración, datos, ejemplos de prueba o infraestructura no cuenta como RED: corrígelo y repite. Si el error no muestra la causa, como un timeout genérico, compruébala en la captura o en el estado de la página antes de aceptar el RED. Si un escenario ya pasa, comprueba que verifica lo que dice y decláralo como cobertura existente. El RED de los `@unit` y `@build` llega en la tarea que implementa su comportamiento.

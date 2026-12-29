@@ -107,7 +107,8 @@ Falla si hay un `spec.md` duplicado, una regla sin texto normativo o sin escenar
 ## Qué pasa en un cambio
 
 1. **Especificar.** El delta va en `changes/<cambio>/specs/<ruta>/spec.md`. Es una propuesta temporal. Si la capacidad ya existe, parte de lo que dice su `.feature`.
-2. **Implementar.** Antes de escribir código, todos los requisitos y escenarios del delta pasan al `.feature`, cada uno con su nivel.
-3. **Archivar.** Se comprueba que no falta ninguno. Después elige **"Archive without syncing"**, o `specagile archive <cambio> --skip-specs` en la CLI. Sincronizar crearía un `spec.md` duplicado.
+2. **Diseñar.** El `design.md` fija el nivel de cada escenario y justifica los que no son E2E. Es el momento de revisarlo, antes de que haya código.
+3. **Implementar.** Antes de escribir código, todos los requisitos y escenarios del delta pasan al `.feature`, cada uno con su nivel.
+4. **Archivar.** Se comprueba que no falta ninguno. Después elige **"Archive without syncing"**, o `specagile archive <cambio> --skip-specs` en la CLI. Sincronizar crearía un `spec.md` duplicado.
 
 El asistente de archivado propone sincronizar como opción recomendada. No la elijas en estas capacidades: la comprobación previa se detendría.
