@@ -8,6 +8,7 @@ context: |
   Especificación viva con BDD. El `.feature` es la única fuente de verdad de una capacidad con interfaz de usuario:
   - Los `.feature` MUST vivir en specs/features/<dominio>/<capacidad>/<feature>.feature, en kebab-case, y MUST contener todos los requisitos y escenarios de su capacidad.
   - Cada requisito es una `Rule:` con el nombre del requisito y, como descripción, su texto normativo con MUST. Debajo van todos sus escenarios.
+  - La correspondencia entre los escenarios de ADDED y MODIFIED del `spec.md` y los de la `Rule:` correspondiente MUST ser 1:1. Cada escenario del delta tiene un escenario propio con el mismo nombre, comportamiento y nivel de verificación. Los nombres deben ser únicos dentro de cada requisito.
   - Cada escenario se verifica en un solo nivel. Sin etiqueta de nivel es E2E y lo ejecuta Cucumber. Con `@unit` o `@build` lo verifica un test unitario o de componente, o un test del paquete compilado, titulado exactamente como el escenario. Con `@manual` lo verifica una persona. Cucumber MUST excluir los tres.
   - Las etiquetas de ejecución, como `@smoke` o `@regression`, son para los escenarios E2E y `@manual`. Los `@unit` y `@build` MUST NOT llevarlas, porque sus tests se ejecutan siempre.
   - El comportamiento que el usuario ve MUST tener escenarios E2E, con flujos exitosos, alternativos, errores y casos límite pertinentes. `@unit` y `@build` son para lo que el navegador no es el sitio adecuado para comprobar: valores por defecto, contratos de API, detalles de tiempo o empaquetado.
@@ -22,6 +23,7 @@ rules:
     - Si ese `.feature` ya existe, toma su ruta. Si no existe o el comportamiento no lo necesita, reutiliza un dominio y una capacidad de specs/features/ antes de crear otros.
     - Una capacidad que ya tiene specification conserva su ruta exacta, aunque no siga esta jerarquía. No la muevas ni la dupliques en una ruta nueva.
   specs:
+    - Si dos escenarios comprueban lo mismo, resuelve la duplicación en el delta antes de implementar. Conserva los casos que difieran en condiciones o resultados esperados.
     - Escribe el delta de cada capacidad nueva en specs/<dominio>/<capacidad>/<feature>/spec.md dentro del change, con la ruta exacta que fija el proposal. El archivo MUST llamarse spec.md.
     - Si la capacidad ya tiene `.feature`, lee de él la versión vigente, no de un spec.md principal, que no existe. MODIFIED copia la `Rule:` completa, con el nombre exacto de la regla y de los escenarios que se conservan.
     - Si el requisito existe en un `.feature` sin `Rule:`, usa ADDED e incluye los escenarios actuales con su nombre exacto. Al implementar se moverán a la regla nueva.
@@ -63,7 +65,8 @@ lifecycle:
            - REMOVED: retira la regla, sus escenarios, los tests con su nombre y los pasos que queden sin uso.
            - RENAMED: actualiza los nombres y conserva los escenarios.
            Usa lenguaje de negocio, un comportamiento por escenario y las etiquetas del guardrail.
-        3. Etiqueta cada escenario con el nivel que fija el design. Si el design no lo indica, asígnalo tú: es E2E, sin etiqueta de nivel, si el usuario puede ver el comportamiento; usa `@unit`, `@build` o `@manual` solo en los demás. Si el nivel del design contradice ese criterio, pregunta antes de cambiarlo. Varios escenarios del delta pueden reunirse en uno si comprueba lo mismo que todos ellos.
+           Mantén la correspondencia 1:1 en ADDED y MODIFIED. Reutiliza o actualiza cada escenario existente que corresponda y crea los que falten. Conserva los nombres del delta. No agrupes varios escenarios en uno, ni siquiera como filas de un mismo `Scenario Outline`.
+        3. Etiqueta cada escenario con el nivel que fija el design. Si el design no lo indica, asígnalo tú: es E2E, sin etiqueta de nivel, si el usuario puede ver el comportamiento; usa `@unit`, `@build` o `@manual` solo en los demás. Si el nivel del design contradice ese criterio, pregunta antes de cambiarlo.
         4. Automatiza los pasos de los E2E. Reutiliza las definiciones y los Page Objects existentes, y crea solo los que falten en la suite propietaria. Prepara también los datos, páginas o ejemplos de prueba que cada escenario necesite para llegar a su aserción. No implementes todavía el comportamiento.
         5. Descubre. Ejecuta cada `.feature` por separado con `--dry-run`, sin añadir etiquetas de selección ni sufijos de línea. Debe descubrir al menos un escenario E2E y ningún paso indefinido ni ambiguo, sea cual sea el código de salida. Los escenarios `@unit`, `@build` y `@manual` no deben aparecer.
         6. Demuestra RED. Ejecuta en real cada `.feature` por separado. Los escenarios E2E nuevos o modificados deben fallar en su aserción porque falta el comportamiento. Un fallo de pasos, configuración, datos, ejemplos de prueba o infraestructura no cuenta como RED: corrígelo y repite. Si el error no muestra la causa, como un timeout genérico, compruébala en la captura o en el estado de la página antes de aceptar el RED. Si un escenario ya pasa, comprueba que verifica lo que dice y decláralo como cobertura existente. El RED de los `@unit` y `@build` llega en la tarea que implementa su comportamiento.
@@ -73,7 +76,7 @@ lifecycle:
         Si la specification es ambigua o contradice un escenario existente, pregunta antes de escribirlo.
         Si no puedes ejecutar la suite, informa del bloqueo y pregunta si se continúa sin RED.
 
-        Termina con una tabla de todos los escenarios del delta: requisito, escenario del delta, escenario del `.feature`, nivel y resultado RED. Una fila sin escenario en el `.feature` significa que esta acción no ha terminado.
+        Termina con una tabla con una fila por escenario de ADDED y MODIFIED: requisito, escenario del delta, escenario del `.feature`, nivel y resultado RED. Si falta una correspondencia o se repite un escenario del `.feature`, esta acción no ha terminado.
 
     bdd-cucumber-verify-features:
       title: Verificar los .feature del change
@@ -83,7 +86,7 @@ lifecycle:
 
         Omite esta acción, diciendo por qué, si el change no afecta a comportamiento accesible desde una interfaz de usuario.
 
-        1. Contrasta uno a uno los requisitos y escenarios de los delta specs con specs/features/. Cada requisito tiene su `Rule:` con el mismo texto normativo, y cada escenario está en ella con su nivel. Si falta algo o queda algún escenario de un requisito retirado, corrígelo e indica qué escenarios no tuvieron RED previo.
+        1. Para cada requisito ADDED o MODIFIED, comprueba que su `Rule:` conserva el texto normativo y que la correspondencia de escenarios es 1:1 en ambos sentidos. Compara nombres, condiciones, resultados esperados y niveles de verificación. Si hay omisiones, agrupaciones, duplicados o escenarios de requisitos retirados, corrígelos según el delta e indica qué escenarios no tuvieron RED previo.
         2. Ejecuta en real, por separado, cada `.feature` creado o modificado, con el mismo filtro que en la preparación.
         3. Ejecuta los tests de sus escenarios `@unit` y `@build`.
         4. Si algo falla por un defecto de la implementación, corrígelo dentro del alcance del change y repite. Si exige cambiar la specification o ampliar el alcance, para y pregunta.
@@ -100,7 +103,7 @@ lifecycle:
         Omite esta acción, diciendo por qué, si ninguna capacidad del change tiene interfaz de usuario.
 
         1. Para cada delta spec de una capacidad con interfaz de usuario, abre su `.feature` y contrasta:
-           - ADDED y MODIFIED: existe una `Rule:` con el nombre del requisito y su texto normativo, y cada escenario del delta está en ella, con el mismo nombre o reunido en otro que comprueba lo mismo.
+           - ADDED y MODIFIED: existe una `Rule:` con el nombre del requisito y su texto normativo. Comprueba la correspondencia 1:1 en ambos sentidos por nombre, condiciones, resultados esperados y nivel de verificación. Cualquier escenario ausente, adicional, duplicado o agrupado bloquea el archivo.
            - REMOVED: no queda la regla ni sus escenarios.
            - RENAMED: solo existe el nombre nuevo.
         2. Ejecuta la comprobación automática de la spec viva del proyecto, si existe.
