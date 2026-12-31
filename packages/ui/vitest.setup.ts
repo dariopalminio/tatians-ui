@@ -13,9 +13,8 @@ expect.extend(axeMatchers);
 // environment does not override globals that already exist, so those Node
 // globals shadow happy-dom's storage and `localStorage.clear()` throws.
 // Installing fresh in-memory happy-dom `Storage` instances works on every Node
-// version (CI runs Node 18, where a `--no-experimental-webstorage` flag would be
-// rejected) and never reads Node's getter, which would print an
-// ExperimentalWarning.
+// version without extra flags and never reads Node's getter, which would print
+// an ExperimentalWarning.
 if (typeof Storage === 'function') {
   for (const key of ['localStorage', 'sessionStorage'] as const) {
     Object.defineProperty(globalThis, key, {

@@ -3,8 +3,8 @@
 ## Local Development Setup
 
 ### Prerequisites
-- Node.js 18+ or higher
-- pnpm 8+
+- Node.js 24 LTS, the version CI uses (minimum: 22.20)
+- pnpm 10
 
 ### Getting Started
 

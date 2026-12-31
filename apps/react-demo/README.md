@@ -6,8 +6,8 @@ En una librería de componentes `packages/ui/` , `apps/react-demo` es un entorno
 
 ## Requisitos
 
-- Node.js 18+
-- pnpm 9+
+- Node.js 24 LTS, la versión del CI (mínimo: 22.20)
+- pnpm 10
 
 ## Comandos
 

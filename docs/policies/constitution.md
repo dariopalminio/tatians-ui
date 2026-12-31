@@ -5,7 +5,7 @@ slug: constitution
 title: "Constitución del Proyecto"
 created: 2026-06-02
 updated: 2026-12-31
-version: 1.2.1
+version: 1.2.2
 ---
 
 # Constitución del Proyecto
@@ -58,7 +58,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 ### Lenguaje principal
 
 - **Lenguaje:** TypeScript 5.5.0 — target ES2020, strict mode, jsx react-jsx
-- **Runtime / Entorno:** Node.js 18 LTS + pnpm 10.29.3 + Turborepo 1.9.6 (monorepo)
+- **Runtime / Entorno:** Node.js 24 LTS + pnpm 10.29.3 + Turborepo 1.9.6 (monorepo)
 
 ### Frameworks y librerías core
 
@@ -79,7 +79,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Base de datos:** N/A — la librería no maneja datos ni estado propio
 - **Cloud / Hosting:** N/A — la librería no se despliega en la nube
 - **Contenedores:** N/A — la librería no utiliza contenedores
-- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) sobre ubuntu-latest + Node.js 18
+- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) sobre ubuntu-latest (e2e: ubuntu-24.04, por Playwright 1.60.0) + Node.js 24
 
 ---
 
