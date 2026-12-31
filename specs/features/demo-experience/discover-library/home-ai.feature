@@ -1,4 +1,4 @@
-@home-ai
+@demo-experience @discover-library @home-ai
 Feature: Home AI Section
   As a visitor on the demo site
   I want the AI section to render static mock blocks without making real AI API calls

@@ -1,4 +1,4 @@
-@menu
+@layout-and-navigation @navigate-between-views @menu
 Feature: Menu Component
   As a developer using the UI library
   I want to verify the Menu component renders in the sidebar and supports expand/collapse

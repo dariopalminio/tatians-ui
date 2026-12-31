@@ -1,4 +1,4 @@
-@alert
+@content-and-feedback @communicate-with-users @alert
 Feature: Alert Component
   As a developer using the UI library
   I want to verify the Alert component renders correctly on the demo page

@@ -1,4 +1,4 @@
-@theme
+@design-system @explore-visual-resources @theme
 Feature: Theme Component
   As a developer using the UI library
   I want to verify the Theme demo page renders and copy buttons work correctly

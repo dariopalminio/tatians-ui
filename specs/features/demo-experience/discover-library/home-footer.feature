@@ -1,4 +1,4 @@
-@home-footer
+@demo-experience @discover-library @home-footer
 Feature: Home Footer Section
   As a visitor on the demo site
   I want the footer to render with all main groups, logo, and links

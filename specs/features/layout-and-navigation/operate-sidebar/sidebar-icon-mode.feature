@@ -1,4 +1,4 @@
-@sidebar-icon-mode
+@layout-and-navigation @operate-sidebar @sidebar-icon-mode
 Feature: Sidebar Icon Mode
   As a developer using the UI library
   I want to verify the sidebar behaves correctly in icon mode

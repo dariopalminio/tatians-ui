@@ -1,5 +1,6 @@
 presets:
-  - path: ../tools
+  - repo: https://github.com/dariopalminio/specagile
+    sha: 51652301abab4c632cbd7f7655c631ad2b5075d4
     use: [bdd-cucumber]
 
 schema: spec-driven

@@ -1,4 +1,4 @@
-@sidebar-push-open
+@layout-and-navigation @operate-sidebar @sidebar-push-open
 Feature: Sidebar Push Mode - Opening
   As a developer using the UI library
   I want to verify the sidebar opens correctly in push mode

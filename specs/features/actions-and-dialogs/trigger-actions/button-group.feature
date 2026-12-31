@@ -1,4 +1,4 @@
-@button-group
+@actions-and-dialogs @trigger-actions @button-group
 Feature: ButtonGroup Component
   As a developer using the UI library
   I want to verify the ButtonGroup component renders correctly on the demo page

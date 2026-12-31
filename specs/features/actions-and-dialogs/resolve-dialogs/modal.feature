@@ -1,4 +1,4 @@
-@modal
+@actions-and-dialogs @resolve-dialogs @modal
 Feature: Modal Component
   As a developer using the UI library
   I want to verify the Modal component opens, closes and behaves correctly

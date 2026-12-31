@@ -1,4 +1,4 @@
-@topbar-sticky-solid
+@layout-and-navigation @keep-topbar-visible @topbar-sticky-solid
 Feature: Topbar Sticky Transparent-to-Solid
   As a developer using the UI library
   I want to verify the topbar transitions correctly between transparent and solid states on scroll

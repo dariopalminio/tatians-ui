@@ -8,7 +8,7 @@
 # The toast steps live in toast.steps.ts, backed by ToastPage.
 # Time is simulated: no scenario waits for the real seconds it mentions.
 
-@toast @content-and-feedback @communicate-with-users
+@content-and-feedback @communicate-with-users @toast
 Feature: Toast Component
   As a user who has just completed an action
   I want a temporary message with its result that does not interrupt me

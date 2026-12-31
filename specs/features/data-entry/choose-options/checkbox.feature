@@ -1,4 +1,4 @@
-@checkbox
+@data-entry @choose-options @checkbox
 Feature: Checkbox Component
   As a developer using the UI library
   I want to verify the Checkbox component renders and interacts correctly

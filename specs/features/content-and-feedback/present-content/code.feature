@@ -1,4 +1,4 @@
-@code
+@content-and-feedback @present-content @code
 Feature: Code Component
   As a developer using the UI library
   I want to verify the Code component renders inline code correctly from the library

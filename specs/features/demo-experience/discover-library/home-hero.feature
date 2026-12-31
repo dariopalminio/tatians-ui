@@ -1,4 +1,4 @@
-@home-hero
+@demo-experience @discover-library @home-hero
 Feature: Home Hero Section
   As a visitor on the demo site
   I want the hero section to render with a heading and CTA buttons that navigate correctly

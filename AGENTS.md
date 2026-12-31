@@ -114,7 +114,7 @@ The demo is the browser test environment for `packages/ui`. Match the domain and
 
 ## Key conventions (from the Constitution)
 
-- **E2E**: Los archivos .feature de pruebas E2E se ubican en `specs/features/`
+- **E2E**: Los archivos .feature de pruebas E2E se ubican en `specs/features/`. Antes de modificar specs/features/, consulta docs/guardrails/bdd-cucumber-checklist.md
 - **Living-spec**: Los archivos .feature se organizan como `specs/features/<domain>/<capability>/<feature-name>.feature`
 - **BDD**: Se implementa con TDD y BDD (Behabiour-Driven Development), escribiendo primero las pruebas Unitarias y E2E y luego el código.
 - **No CSS-in-JS** in `packages/ui`. Plain CSS + CSS Variables only.

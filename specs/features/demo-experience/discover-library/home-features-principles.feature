@@ -1,4 +1,4 @@
-@home-features-principles
+@demo-experience @discover-library @home-features-principles
 Feature: Home Features and Principles Sections
   As a visitor on the demo site
   I want the features and principles sections to render with their headings and content

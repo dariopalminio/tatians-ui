@@ -4,7 +4,7 @@
 # The steps that reach the required indicator (.ui-label__required) and the computed
 # colour of a label live in label.steps.ts, backed by LabelPage.
 
-@label
+@data-entry @enter-values @label
 Feature: Label Component
   As a developer using the UI library
   I want to verify the Label component communicates the required, disabled and invalid

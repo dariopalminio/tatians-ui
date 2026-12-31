@@ -1,4 +1,4 @@
-@icon-buttons
+@actions-and-dialogs @trigger-actions @icon-buttons
 Feature: Icon Button Components Integration
   As a developer using the UI library
   I want to verify icon-only buttons, button groups, and MenuBarIcon work together

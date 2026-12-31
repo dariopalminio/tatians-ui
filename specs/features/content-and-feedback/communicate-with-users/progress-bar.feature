@@ -4,7 +4,7 @@
 # compound sub-parts (Track, Fill, Output) and the interactive control live in
 # progress-bar.steps.ts, backed by ProgressBarPage.
 
-@progress-bar
+@content-and-feedback @communicate-with-users @progress-bar
 Feature: ProgressBar Component
   As a developer using the UI library
   I want to verify the ProgressBar component reports determinate progress with its

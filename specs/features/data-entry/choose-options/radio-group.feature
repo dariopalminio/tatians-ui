@@ -1,4 +1,4 @@
-@radio-group
+@data-entry @choose-options @radio-group
 Feature: RadioGroup Component
   As a developer using the UI library
   I want to verify the RadioGroup component renders and interacts correctly

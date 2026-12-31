@@ -13,7 +13,7 @@
 #   ("I navigate to the Home page" by card.steps.ts).
 # The quantity steps live in number-input.steps.ts, backed by NumberInputPage.
 
-@number-input
+@data-entry @enter-values @number-input
 Feature: NumberInput Component
   As a shopper adjusting the quantity of a product in the cart
   I want a numeric field with increase and decrease buttons that respects the stock limits

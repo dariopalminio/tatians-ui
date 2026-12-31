@@ -1,4 +1,4 @@
-@link
+@layout-and-navigation @navigate-between-views @link
 Feature: Link Component
   As a developer using the UI library
   I want to verify the Link component renders correctly with all variants and states

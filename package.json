@@ -26,7 +26,8 @@
     "test:e2e:changed": "cd apps/react-demo && pnpm run test:e2e:changed",
     "test:visual": "cd apps/storybook && pnpm run test:visual",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
-    "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml"
+    "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml",
+    "check:living-spec": "node tools/check-living-spec.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.40.0",
@@ -48,7 +49,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "rimraf": "^5.0.0",
-    "specagile": "^9.0.0",
+    "specagile": "^9.1.0",
     "turbo": "^1.9.6",
     "typescript": "^5.5.0"
   }

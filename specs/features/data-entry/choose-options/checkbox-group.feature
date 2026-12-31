@@ -1,4 +1,4 @@
-@checkbox-group
+@data-entry @choose-options @checkbox-group
 Feature: CheckboxGroup Component
   As a developer using the UI library
   I want to verify the CheckboxGroup component renders and interacts correctly

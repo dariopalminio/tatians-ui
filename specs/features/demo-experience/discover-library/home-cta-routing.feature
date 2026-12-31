@@ -1,4 +1,4 @@
-@home-cta-routing
+@demo-experience @discover-library @home-cta-routing
 Feature: Home CTA Routing
   As a visitor on the demo site
   I want the CTA buttons to navigate correctly to internal and external resources

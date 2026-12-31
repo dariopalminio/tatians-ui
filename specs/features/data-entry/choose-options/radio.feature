@@ -1,4 +1,4 @@
-@radio
+@data-entry @choose-options @radio
 Feature: Radio Component
   As a developer using the UI library
   I want to verify the Radio component renders and interacts correctly

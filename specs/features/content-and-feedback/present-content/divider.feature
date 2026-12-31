@@ -1,4 +1,4 @@
-@divider
+@content-and-feedback @present-content @divider
 Feature: Divider Component
   As a developer using the UI library
   I want to verify the Divider component renders correctly on the demo page

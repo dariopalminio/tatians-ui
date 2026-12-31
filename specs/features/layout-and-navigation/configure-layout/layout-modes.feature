@@ -1,4 +1,4 @@
-@layout-modes
+@layout-and-navigation @configure-layout @layout-modes
 Feature: Layout Modes
   As a developer using the UI library
   I want to verify the Layout component supports multiple sidebar modes

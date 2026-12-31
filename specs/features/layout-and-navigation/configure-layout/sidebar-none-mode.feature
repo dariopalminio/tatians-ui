@@ -1,6 +1,6 @@
 # Steps: layout-and-navigation/configure-layout/layout-modes.steps.ts (librería de steps compartida del dominio layout).
 # Esta feature no define ningún step propio.
-@sidebar-none-mode
+@layout-and-navigation @configure-layout @sidebar-none-mode
 Feature: Sidebar None Mode
   As a developer using the UI library
   I want to verify the sidebar is removed when mode is none

@@ -1,7 +1,7 @@
 # Steps: layout-and-navigation/configure-layout/layout-modes.steps.ts (librería de steps compartida del dominio layout).
 # Esta feature no define ningún step propio; `I press the Escape key` vive en
 # data-entry/choose-options/select.steps.ts por ser un step de teclado page-agnostic.
-@sidebar-interactions
+@layout-and-navigation @operate-sidebar @sidebar-interactions
 Feature: Sidebar Interactions
   As a developer using the UI library
   I want to verify the sidebar can be controlled via keyboard interactions

@@ -14,7 +14,7 @@
 # The textarea steps live in textarea.steps.ts, backed by TextareaPage.
 # Multi-line texts are written with a literal "\n" between lines.
 
-@textarea
+@data-entry @enter-values @textarea
 Feature: Textarea Component
   As a user filling in a form with long text
   I want a multi-line field with a label, help and inline validation

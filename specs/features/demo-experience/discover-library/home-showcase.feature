@@ -1,4 +1,4 @@
-@home-showcase
+@demo-experience @discover-library @home-showcase
 Feature: Home Showcase Section
   As a visitor on the demo site
   I want the components showcase section to display representative UI components

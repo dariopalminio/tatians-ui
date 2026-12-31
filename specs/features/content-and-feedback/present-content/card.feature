@@ -1,4 +1,4 @@
-@card
+@content-and-feedback @present-content @card
 Feature: Card Component
   As a developer using the UI library
   I want to verify the Card component and its slots render correctly from the library

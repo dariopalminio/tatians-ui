@@ -1,4 +1,4 @@
-@sidebar-overlay-mode
+@layout-and-navigation @operate-sidebar @sidebar-overlay-mode
 Feature: Sidebar Overlay Mode
   As a developer using the UI library
   I want to verify the sidebar behaves correctly in overlay mode

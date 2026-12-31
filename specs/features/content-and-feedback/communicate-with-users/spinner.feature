@@ -3,7 +3,7 @@
 # owned by link.steps.ts ("the element {string} should be visible", "... should
 # have the CSS class {string}", "... should have attribute {string} with value {string}").
 
-@spinner
+@content-and-feedback @communicate-with-users @spinner
 Feature: Spinner Component
   As a developer using the UI library
   I want to verify the Spinner component shows a loading indicator with size and color variants

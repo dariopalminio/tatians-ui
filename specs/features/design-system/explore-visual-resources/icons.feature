@@ -1,4 +1,4 @@
-@icons
+@design-system @explore-visual-resources @icons
 Feature: Icons Component
   As a developer using the UI library
   I want to verify the Icons demo page renders icon variants correctly

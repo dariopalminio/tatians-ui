@@ -1,4 +1,4 @@
-@skeleton
+@content-and-feedback @communicate-with-users @skeleton
 Feature: Skeleton Component
   As a developer using the UI library
   I want to verify the Skeleton component shows loading state and reveals content correctly

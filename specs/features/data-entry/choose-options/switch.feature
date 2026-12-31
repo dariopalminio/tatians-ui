@@ -1,4 +1,4 @@
-@switch
+@data-entry @choose-options @switch
 Feature: Switch Component
   As a developer using the UI library
   I want to verify the Switch component renders and interacts correctly

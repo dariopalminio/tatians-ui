@@ -1,4 +1,4 @@
-@tooltip
+@content-and-feedback @communicate-with-users @tooltip
 Feature: Tooltip Component
   As a developer using the UI library
   I want to verify the Tooltip component shows and hides correctly on hover

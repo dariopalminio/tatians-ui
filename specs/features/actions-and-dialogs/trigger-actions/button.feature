@@ -1,4 +1,4 @@
-@button
+@actions-and-dialogs @trigger-actions @button
 Feature: Button Component
   As a developer using the UI library
   I want to verify the Button component renders correctly on the demo page

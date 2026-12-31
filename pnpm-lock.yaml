@@ -66,8 +66,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.10
       specagile:
-        specifier: ^9.0.0
-        version: 9.0.0(@types/node@26.5.1)
+        specifier: ^9.1.0
+        version: 9.1.0(@types/node@26.5.1)
       turbo:
         specifier: ^1.9.6
         version: 1.13.4
@@ -5599,8 +5599,8 @@ packages:
   spdx-license-ids@3.0.23:
     resolution: {integrity: sha512-CWLcCCH7VLu13TgOH+r8p1O/Znwhqv/dbb6lqWy67G+pT1kHmeD/+V36AVb/vq8QMIQwVShJ6Ssl5FPh0fuSdw==}
 
-  specagile@9.0.0:
-    resolution: {integrity: sha512-cnKhmDar+KxWYIZKUaEeQuhgbpBAYlrjolKo6LNc8KxsoRbYtundtwQQuCGJ/M2mGXvukREtMYFph9lN+f59IA==}
+  specagile@9.1.0:
+    resolution: {integrity: sha512-CpiSpnwl7ziC4VJ+x2Gs2EUdf3khYT5BSD3CwbBWi21U6SjsgiYvfzbuLJp9CUGvzwQBgBNQwa75dQILImh1Yg==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -12552,7 +12552,7 @@ snapshots:
 
   spdx-license-ids@3.0.23: {}
 
-  specagile@9.0.0(@types/node@26.5.1):
+  specagile@9.1.0(@types/node@26.5.1):
     dependencies:
       '@inquirer/core': 12.1.2(@types/node@26.5.1)
       '@inquirer/prompts': 8.8.2(@types/node@26.5.1)

@@ -1,4 +1,4 @@
-@home-hero-a11y
+@demo-experience @discover-library @home-hero-a11y
 Feature: Home Hero Accessibility
   As a developer using the UI library
   I want the home page to expose correct semantic landmarks and keyboard navigation
