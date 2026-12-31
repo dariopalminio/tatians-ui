@@ -4,8 +4,8 @@ type: constitution
 slug: constitution
 title: "Constitución del Proyecto"
 created: 2026-06-02
-updated: 2026-12-28
-version: 1.2.0
+updated: 2026-12-31
+version: 1.2.1
 ---
 
 # Constitución del Proyecto
@@ -199,13 +199,13 @@ Los escenarios MUST definirse antes de implementar el comportamiento que verific
 
 Los escenarios MUST describir comportamientos observables en lenguaje del dominio, mantenerse independientes de los detalles de implementación y constituir documentación viva del comportamiento del producto.
 
-La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad y tipo de escenario, conforme a los guardrails aplicables. Los escenarios E2E y `@manual` MUST indicar además su nivel de ejecución (`@smoke`, `@sanity` o `@regression`). Los `@unit` y `@build` MUST NOT llevarlo, porque sus tests se ejecutan siempre.
+La cobertura MUST contemplar los flujos exitosos, alternativos, errores y casos límite pertinentes al alcance. Cada escenario MUST clasificarse por dominio, capacidad y tipo de escenario, conforme a los guardrails aplicables. Los escenarios E2E y `@manual` MUST indicar además su nivel de ejecución (`@smoke`, `@sanity` o `@regression`). Los escenarios `@api`, `@unit` y `@build` MUST NOT llevarlo, porque sus pruebas se ejecutan independientemente de esos filtros.
 
 MUST mantenerse trazabilidad entre los requisitos funcionales, criterios de aceptación y escenarios ejecutables. Los escenarios existentes MUST reutilizarse o actualizarse cuando representen el mismo comportamiento, evitando duplicaciones.
 
 Una implementación MUST NOT considerarse completa mientras falten los escenarios automatizados aplicables o existan fallos de comportamiento sin resolver. Los escenarios pendientes, manuales o no ejecutados MUST NOT presentarse como evidencia de verificación exitosa.
 
-El `.feature` MUST ser la única fuente de verdad de cada capacidad con interfaz de usuario. MUST contener todos sus requisitos, uno por `Rule:` con su texto normativo, y todos sus escenarios. Un escenario que no se verifica en el navegador MUST indicar su nivel con `@unit`, `@build` o `@manual`, y los dos primeros MUST tener un test con su mismo nombre. Los requisitos MUST NOT duplicarse en otro documento permanente. El `spec.md` de un cambio es una propuesta temporal.
+El `.feature` MUST ser la única fuente de verdad de cada capacidad con interfaz de usuario. MUST contener todos sus requisitos, uno por `Rule:` con su texto normativo, y todos sus escenarios. Un escenario que no se verifica en el navegador MUST indicar su nivel con `@api`, `@unit`, `@build` o `@manual`. Cada escenario automatizado de integración, unidad o build MUST tener un test con su mismo nombre. Los requisitos MUST NOT duplicarse en otro documento permanente. El `spec.md` de un cambio es una propuesta temporal.
 
 Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de componentes, integración, contratos u otras verificaciones pertinentes.
 
@@ -217,6 +217,7 @@ Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de component
 - [Definition of Done para Story](definition-of-done-story.md)
 - [Checklist de pruebas unitarias de componentes de la librería](../guardrails/test-unit-components-checklist.md)
 - [Checklist de pruebas E2E con Playwright y Cucumber para apps/react-demo](../guardrails/test-e2e-checklist.md)
-- [Checklist de la spec viva con Cucumber](../guardrails/test-living-spec-cucumber-checklist.md)
+- [Reglas de la especificación viva y verificación de escenarios](../guardrails/bdd-cucumber-checklist.md)
+- [Guía de Cucumber.js para el monorepo](../guardrails/test-living-spec-cucumber-checklist.md)
 
-**Version**: 1.2.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-28
+**Version**: 1.2.1 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-31

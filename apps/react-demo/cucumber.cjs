@@ -16,8 +16,8 @@
 const { getChangedFeatures, toRunnerPaths, describe } = require('./scripts/changed-features.cjs');
 
 // Scenarios that Cucumber does not run: work in progress and the ones verified at another
-// level (LSPEC-12, docs/guardrails/test-living-spec-cucumber-checklist.md).
-const E2E_ONLY = 'not @wip and not @manual and not @unit and not @build';
+// level (LSPEC-12, docs/guardrails/bdd-cucumber-checklist.md).
+const E2E_ONLY = 'not @wip and not @manual and not @api and not @unit and not @build';
 
 const common = {
   import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],

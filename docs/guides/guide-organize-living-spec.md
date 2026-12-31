@@ -51,7 +51,7 @@ specs/features/
         └── pagar-pedido.feature
 ```
 
-**Una capacidad, un solo formato.** Si tiene interfaz de usuario, se especifica en su `.feature` y no existe `specs/<ruta>/spec.md`. Si no la tiene, como una herramienta de línea de comandos, se especifica en `specs/<ruta>/spec.md`.
+Cada capacidad tiene una única especificación permanente en `specs/features/`. Consulta [LSPEC-37](../guardrails/bdd-cucumber-checklist.md#requirements-and-permanent-specifications) para migrar especificaciones anteriores.
 
 ## Cómo se escribe
 
@@ -81,13 +81,14 @@ El nombre y el texto de la regla van en español. Los escenarios y los pasos van
 | Etiqueta | Lo verifica | Cuándo usarla |
 |---|---|---|
 | ninguna | Cucumber, en el navegador | Siempre que el usuario pueda ver el comportamiento |
-| `@unit` | Un test unitario o de componente | Valores por defecto, contratos de API, detalles de tiempo |
+| `@api` | Un test de integración que llama directamente a la API | Respuestas y efectos observables de una petición |
+| `@unit` | Un test unitario o de componente | Valores por defecto, props, detalles de tiempo |
 | `@build` | Un test del paquete compilado | Exportaciones, formatos, directivas |
 | `@manual` | Una persona | Lo que no se puede automatizar, como oír un lector de pantalla |
 
 - Va en la línea del escenario. Cucumber excluye las tres.
-- `@smoke`, `@sanity` y `@regression` indican cuándo se ejecuta un escenario. Los llevan los E2E y los `@manual`, donde señalan en qué ronda de pruebas tocan. Los `@unit` y `@build` no los llevan, porque sus tests se ejecutan siempre.
-- Un escenario `@unit` o `@build` necesita un test **titulado exactamente igual**, en `it` o en `describe`. Ese nombre no se repite en otra feature.
+- `@smoke`, `@sanity` y `@regression` indican cuándo se ejecuta un escenario. Los llevan los E2E y los `@manual`, donde señalan en qué ronda de pruebas tocan. Las pruebas `@api`, `@unit` y `@build` se ejecutan independientemente de estos filtros y omiten esas etiquetas.
+- Cada escenario `@api`, `@unit` o `@build` necesita un test activo **titulado exactamente igual**. El título debe ser único entre los tres niveles.
 - `@unit` no sirve para evitar automatizar algo visible ni para que un escenario deje de fallar.
 
 Los tests `@unit` viven junto a su componente. Los `@build` viven en `packages/ui/tests/package/` y se ejecutan, tras `pnpm build`, con `pnpm --filter "@tatians-react-ui-lib/ui" test:build`.
@@ -102,13 +103,13 @@ Las features anteriores a este formato siguen siendo válidas. Cuando un cambio 
 pnpm lint:spec
 ```
 
-Falla si hay un `spec.md` duplicado, una regla sin texto normativo o sin escenarios, un escenario con dos niveles, o un `@unit` o `@build` sin su test o con `@smoke`, `@sanity` o `@regression`. `pnpm lint` la incluye, así que también se ejecuta en CI. Los fallos citan la regla del [guardrail](../guardrails/test-living-spec-cucumber-checklist.md).
+`pnpm lint` incluye esta comprobación estática en CI. Verifica rutas, etiquetas, estructura de las reglas y unicidad de títulos para `@api`, `@unit` y `@build`. Cada fallo cita el identificador del [checklist BDD](../guardrails/bdd-cucumber-checklist.md). Para confirmar que el test correspondiente se ejecutó y conocer su resultado, consulta el informe de su suite.
 
 ## Qué pasa en un cambio
 
 1. **Especificar.** El delta va en `changes/<cambio>/specs/<ruta>/spec.md`. Es una propuesta temporal. Si la capacidad ya existe, parte de lo que dice su `.feature`.
 2. **Diseñar.** El `design.md` fija el nivel de cada escenario y justifica los que no son E2E. Es el momento de revisarlo, antes de que haya código.
 3. **Implementar.** Antes de escribir código, todos los requisitos y escenarios del delta pasan al `.feature`, cada uno con su nivel.
-4. **Archivar.** Se comprueba que no falta ninguno. Después elige **"Archive without syncing"**, o `specagile archive <cambio> --skip-specs` en la CLI. Sincronizar crearía un `spec.md` duplicado.
+4. **Archivar.** Sigue el [procedimiento de revisión y archivo](../guardrails/bdd-cucumber-checklist.md#how-to-run-the-validation) para comprobar la cobertura y registrar la evidencia del cambio.
 
 El asistente de archivado propone sincronizar como opción recomendada. No la elijas en estas capacidades: la comprobación previa se detendría.

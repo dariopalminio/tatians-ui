@@ -10,7 +10,7 @@ context: |
   Ejemplo de .feature: specs/features/data-entry/enter-values/textarea.feature.
   La suite E2E propietaria es apps/react-demo: pasos en tests/e2e/step_definitions/<dominio>/<capacidad>/ y Page Objects en tests/e2e/pages/.
   Para ejecutar un único .feature: `pnpm test:e2e:single ../../specs/features/<dominio>/<capacidad>/<feature>.feature` (ruta relativa a apps/react-demo; añade --dry-run para descubrir). La ejecución real necesita el demo en http://localhost:5173.
-  El alcance técnico, las etiquetas y las convenciones se rigen por docs/guardrails/test-e2e-checklist.md y docs/guardrails/test-living-spec-cucumber-checklist.md; la ubicación y el formato de los .feature, por docs/guides/guide-organize-living-spec.md.
+  Las reglas LSPEC y las etiquetas se rigen por docs/guardrails/bdd-cucumber-checklist.md y la configuración local de Cucumber.js se describe en docs/guardrails/test-living-spec-cucumber-checklist.md; la ubicación y el formato de los .feature, por docs/guides/guide-organize-living-spec.md.
   En los .feature, el nombre y el texto normativo de cada `Rule:` van en español, copiados del delta. Los escenarios y los pasos van en inglés.
   Los tests de los escenarios @unit viven junto a su componente en packages/ui/src y se ejecutan con `pnpm test`. Los de @build viven en packages/ui/tests/package y se ejecutan, tras `pnpm build`, con `pnpm --filter "@tatians-react-ui-lib/ui" test:build`.
   La comprobación automática de la spec viva es `pnpm lint:spec`.
