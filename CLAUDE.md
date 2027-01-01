@@ -44,6 +44,9 @@ cd apps/react-demo && pnpm test:e2e -- --tags "@input"
 # Full E2E regression in parallel (serial by default). Every PR runs it: docs/guides/guide-testing-strategy.md
 E2E_WORKERS=4 pnpm test:e2e:regression   # PowerShell: $env:E2E_WORKERS = '4'
 
+# Full regression in another browser (any E2E command accepts E2E_BROWSER)
+pnpm test:e2e:firefox      # also test:e2e:webkit; in GitHub Actions: gh workflow run cross-browser.yml --ref <branch>
+
 # Run only the .feature files changed vs a base ref (base auto-detected from the branch hierarchy; override with E2E_BASE_REF)
 pnpm test:e2e:changed
 

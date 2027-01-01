@@ -1,0 +1,48 @@
+name: Cross-browser E2E
+
+# Regresión E2E en Firefox y WebKit, a demanda:
+#   gh workflow run cross-browser.yml --ref <rama>
+# Complementa la de Chromium, que corre en cada PR (ci.yml). No bloquea el merge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: ${{ matrix.browser }}
+    # Misma versión fija que el job e2e de ci.yml, por Playwright 1.60.0
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    env:
+      E2E_WORKERS: 2
+    steps:
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install
+      - run: pnpm --filter demo-tatians-react-ui-lib exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm build
+
+      - name: Serve demo on :5173
+        run: pnpm --filter demo-tatians-react-ui-lib preview --port 5173 --strictPort &
+
+      - name: Wait for demo server
+        run: timeout 60 sh -c 'until curl -sf http://localhost:5173 >/dev/null; do sleep 1; done'
+
+      - name: E2E regression
+        run: pnpm test:e2e:${{ matrix.browser }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cucumber-report-${{ matrix.browser }}
+          path: apps/react-demo/tests/e2e/reports/
