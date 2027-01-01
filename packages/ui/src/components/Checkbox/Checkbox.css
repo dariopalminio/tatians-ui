@@ -221,7 +221,6 @@
 
 /* Line Through */
 .ui-checkbox--line-through.ui-checkbox--checked .ui-checkbox__label {
-  text-decoration: line-through;
   opacity: 0.8; /* Slight fade for completed items */
 }
 
