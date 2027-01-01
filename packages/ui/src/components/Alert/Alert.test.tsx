@@ -285,13 +285,11 @@ describe("Alert", () => {
   // --- Invalid props (fallback to defaults) ---
 
   it("falls back to default color for invalid color prop", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Alert color={"invalid" as any} testId="ui-alert" />);
     expect(screen.getByTestId("ui-alert")).toHaveClass("ui-alert--color-default");
   });
 
   it("falls back to flat variant for invalid variant prop", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Alert variant={"invalid" as any} testId="ui-alert" />);
     expect(screen.getByTestId("ui-alert")).toHaveClass("ui-alert--variant-flat");
   });

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { BaseIconProps, iconProps } from "./DemoIconBase";
 
 export interface CheckCircle2IconProps extends BaseIconProps {}

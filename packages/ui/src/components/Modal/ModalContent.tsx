@@ -33,6 +33,7 @@ export function ModalContent({ children, className }: ModalContentProps) {
     .join(" ");
 
   return (
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- only stops the click from reaching the wrapper, it is not an action
     <div
       role="dialog"
       aria-modal="true"

@@ -176,6 +176,7 @@ export function RadioGroup({
   return (
     <RadioGroupContext.Provider value={contextValue}>
       {label ? (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- arrow keys bubble up from the radios, which hold the focus
         <fieldset
           ref={groupRef as React.RefObject<HTMLFieldSetElement>}
           className={rootClasses}
@@ -191,6 +192,7 @@ export function RadioGroup({
           {content}
         </fieldset>
       ) : (
+        // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- arrow keys bubble up from the radios, which hold the focus
         <div
           ref={groupRef as React.RefObject<HTMLDivElement>}
           role="radiogroup"

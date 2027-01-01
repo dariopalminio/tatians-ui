@@ -50,7 +50,7 @@ export interface PaletteIconProps extends React.SVGAttributes<SVGSVGElement> {
  * Theme icon rendered as a palette-style SVG.
  */
 export function PaletteIcon({
-  filled = false,
+  filled: _filled = false,
   size = 24,
   color,
   className = "",

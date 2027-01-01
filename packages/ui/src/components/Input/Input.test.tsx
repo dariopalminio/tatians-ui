@@ -180,7 +180,7 @@ describe('Input', () => {
 
   describe('Touch Targets', () => {
     it('should have minimum 44x44px touch target for password toggle (T119)', () => {
-      const { container } = render(<Input type="password" placeholder="Password" />);
+      render(<Input type="password" placeholder="Password" />);
       
       const toggleButton = screen.getByRole('button', { name: /show password/i });
       const styles = window.getComputedStyle(toggleButton);
