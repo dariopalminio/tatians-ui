@@ -1,0 +1,344 @@
+{
+  "change": "add-badge",
+  "reviewed": true,
+  "files": {
+    "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md": "83a3e831415d406b461d26c692fbcaf7fad04014c70a5a6b11567f6192e70a79",
+    "specs/features/content-and-feedback/communicate-with-users/badge.feature": "d23f9b861a3abb1bf878c9a93f408a859b3cce2a238a5efe3c4a2dc440eeb712"
+  },
+  "mappings": [
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Indicador superpuesto al hijo",
+      "scenarios": [
+        {
+          "name": "A counter sits on the top right corner of its icon by default",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "The indicator shows its color on the requested corner",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 4 of 4 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Contenido del indicador",
+      "scenarios": [
+        {
+          "name": "A badge shows a short text as it is",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A badge shows a count of zero",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A badge with nothing to show leaves only its child",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Tope de conteo",
+      "scenarios": [
+        {
+          "name": "A count above the limit is shown with a plus sign",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A count equal to the limit is shown in full",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        },
+        {
+          "name": "A badge without a limit of its own counts up to 99",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        },
+        {
+          "name": "The count limit does not change a badge text",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Modo punto",
+      "scenarios": [
+        {
+          "name": "A dot badge shows no number",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A dot badge ignores its content",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Colores semánticos",
+      "scenarios": [
+        {
+          "name": "Each badge color is different from the others",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A badge without a color is shown as default",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Variantes visuales",
+      "scenarios": [
+        {
+          "name": "Each badge variant has its own look",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A badge without a variant is shown as solid",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Forma del indicador",
+      "scenarios": [
+        {
+          "name": "Each badge shape has its own corners",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A badge without a shape is shown as a circle",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        },
+        {
+          "name": "A dot badge stays round with a rectangle shape",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Indicador oculto",
+      "scenarios": [
+        {
+          "name": "Hiding the indicator keeps the child as it was",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A hidden indicator is not exposed to assistive technologies",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Badge independiente",
+      "scenarios": [
+        {
+          "name": "A badge without a child stands on its own",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Descripción accesible del contador",
+      "scenarios": [
+        {
+          "name": "A screen reader gets the description instead of the number",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A counter without a description is read as it is shown",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Descripción accesible del punto",
+      "scenarios": [
+        {
+          "name": "A screen reader gets the status of a dot",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "A dot without a description is decorative",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Indicador sin interacción propia",
+      "scenarios": [
+        {
+          "name": "Clicking on the indicator activates the button under it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        },
+        {
+          "name": "The badge adds no stop to the keyboard navigation",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Estilo basado en tokens semánticos",
+      "scenarios": [
+        {
+          "name": "The badges take the colors of the dark theme when the theme changes",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 1 of 1 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Auditoría de accesibilidad sin violaciones",
+      "scenarios": [
+        {
+          "name": "The badges have no accessibility violations in either theme",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber regression profile on the built demo (Chromium), 2027-01-01: 2 of 2 runs passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Identificadores de testing",
+      "scenarios": [
+        {
+          "name": "A badge has a default identifier",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        },
+        {
+          "name": "A badge uses the identifier given by its consumer",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/src/components/Badge/Badge.test.tsx, 2027-01-01: 1 of 1 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Valores restringidos por tipos",
+      "scenarios": [
+        {
+          "name": "An invalid badge option does not compile",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/tests/package/package-exports.build.ts, 2027-01-01: 5 of 5 tests passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-badge/specs/content-and-feedback/communicate-with-users/badge/spec.md",
+      "file": "specs/features/content-and-feedback/communicate-with-users/badge.feature",
+      "rule": "Compatibilidad de consumo",
+      "scenarios": [
+        {
+          "name": "The published package offers the badge as a client component",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest, packages/ui/tests/package/package-exports.build.ts, 2027-01-01: 6 of 6 tests passed"
+        }
+      ]
+    }
+  ]
+}

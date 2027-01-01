@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Badge component (STORY-037)**: Nuevo componente `Badge` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `BadgeProps`, `BadgeColor`, `BadgeVariant`, `BadgePlacement` y `BadgeShape`. Superpone a su hijo (un ícono, un avatar o un botón) un indicador con un conteo, un texto corto o un punto de estado. Sin hijo, el indicador se muestra solo.
+  - **Props**:
+    - Contenido: `children`, `content` (número o texto; el `0` se muestra), `maxCount` (default `99`; por encima se muestra `99+`) e `isDot` (default `false`), que prevalece sobre `content`. Sin `content` ni `isDot` no hay indicador.
+    - Apariencia: `color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'` (default `'default'`), `variant?: 'solid' | 'flat' | 'faded'` (default `'solid'`), `placement?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'` (default `'top-right'`), `shape?: 'circle' | 'rectangle'` (default `'circle'`; es la forma del indicador y no afecta al punto) y `className`.
+    - Visibilidad: `isInvisible` (default `false`) retira el indicador sin desmontar al hijo.
+    - Accesibilidad y testing: `ariaLabel` y `testId` (default `'ui-badge'`).
+  - **Clases BEM**:
+    - raíz: `.ui-badge`;
+    - elementos: `__indicator`, con los modificadores `--{color}`, `--{variant}`, `--{shape}`, `--dot` y `--{placement}`, y `__description`.
+  - **Tokens nuevos**: `--ui-badge-{color}-{solid-bg|solid-fg|flat-bg|faded-bg|fg}` en los temas claro y oscuro, y la escala primitiva `--ui-palette-teal-*`. Todas las combinaciones de `color` y `variant` cumplen 4.5:1. Los tokens de `Alert` y `--ui-action-secondary` no cambian.
+  - **Testing**: `data-testid` derivado `{testId}-indicator`.
+  - **Accesibilidad**:
+    - `ariaLabel` describe el indicador ("5 notificaciones") y sustituye al texto visible para los lectores de pantalla. Un punto sin `ariaLabel` es decorativo.
+    - En botones y enlaces, conviene poner el Badge **dentro** y el nombre en el ícono: así el conteo forma parte del nombre del botón. Un `aria-label` en el botón lo silenciaría.
+    - El indicador no recibe el foco ni los clics.
+  - **Demo**: en `apps/react-demo`, ruta `/badge`.
+  - **Fuera de alcance**: animaciones, `showOutline`, tamaños del indicador, badges interactivos o arrastrables y anuncio en vivo de los cambios del contador.
+
 - **Toast component (STORY-036)**: Nuevo componente `Toast` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `ToastProps` y `ToastVariant`. Es un mensaje temporal que informa del resultado de una acción sin interrumpir. `Alert` no cambia.
   - **Visibilidad**: la controla el consumidor con `isVisible` (default `true`). El Toast llama a `onClose` al vencer su tiempo o al pulsar el botón de cerrar, y nunca se oculta por sí mismo.
   - **Cierre automático**: `timeout` en milisegundos (default `5000`). Con `0`, un valor negativo o no finito, el Toast es persistente. La cuenta se pausa mientras el puntero está encima o el foco está dentro, y continúa con el tiempo restante.
