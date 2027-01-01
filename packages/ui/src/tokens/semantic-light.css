@@ -100,4 +100,41 @@
   --ui-alert-danger-faded-bg:    var(--ui-palette-error-50);
   --ui-alert-danger-fg:          var(--ui-palette-error-700);
   --ui-alert-danger-border:      var(--ui-palette-error-300);
+
+  /* Badge colors --------------------------------------------------------- */
+  --ui-badge-default-solid-bg:    var(--ui-palette-neutral-500);
+  --ui-badge-default-solid-fg:    #ffffff;
+  --ui-badge-default-flat-bg:     var(--ui-palette-neutral-100);
+  --ui-badge-default-faded-bg:    var(--ui-palette-neutral-50);
+  --ui-badge-default-fg:          var(--ui-palette-neutral-700);
+
+  --ui-badge-primary-solid-bg:    var(--ui-palette-brand-500);
+  --ui-badge-primary-solid-fg:    #ffffff;
+  --ui-badge-primary-flat-bg:     var(--ui-palette-brand-100);
+  --ui-badge-primary-faded-bg:    var(--ui-palette-brand-50);
+  --ui-badge-primary-fg:          var(--ui-palette-brand-700);
+
+  --ui-badge-secondary-solid-bg:  var(--ui-palette-teal-500);
+  --ui-badge-secondary-solid-fg:  var(--ui-palette-neutral-900);
+  --ui-badge-secondary-flat-bg:   var(--ui-palette-teal-100);
+  --ui-badge-secondary-faded-bg:  var(--ui-palette-teal-50);
+  --ui-badge-secondary-fg:        var(--ui-palette-teal-800);
+
+  --ui-badge-success-solid-bg:    var(--ui-palette-success-700);
+  --ui-badge-success-solid-fg:    #ffffff;
+  --ui-badge-success-flat-bg:     var(--ui-palette-success-100);
+  --ui-badge-success-faded-bg:    var(--ui-palette-success-50);
+  --ui-badge-success-fg:          var(--ui-palette-success-800);
+
+  --ui-badge-warning-solid-bg:    var(--ui-palette-warning-500);
+  --ui-badge-warning-solid-fg:    var(--ui-palette-neutral-900);
+  --ui-badge-warning-flat-bg:     var(--ui-palette-warning-100);
+  --ui-badge-warning-faded-bg:    var(--ui-palette-warning-50);
+  --ui-badge-warning-fg:          var(--ui-palette-warning-800);
+
+  --ui-badge-danger-solid-bg:     var(--ui-palette-error-600);
+  --ui-badge-danger-solid-fg:     #ffffff;
+  --ui-badge-danger-flat-bg:      var(--ui-palette-error-100);
+  --ui-badge-danger-faded-bg:     var(--ui-palette-error-50);
+  --ui-badge-danger-fg:           var(--ui-palette-error-700);
 }

@@ -95,6 +95,43 @@
   --ui-alert-danger-faded-bg:    var(--ui-palette-error-950);
   --ui-alert-danger-fg:          var(--ui-palette-error-300);
   --ui-alert-danger-border:      var(--ui-palette-error-700);
+
+  /* Badge colors --------------------------------------------------------- */
+  --ui-badge-default-solid-bg:    var(--ui-palette-neutral-400);
+  --ui-badge-default-solid-fg:    var(--ui-palette-neutral-950);
+  --ui-badge-default-flat-bg:     var(--ui-palette-neutral-700);
+  --ui-badge-default-faded-bg:    var(--ui-palette-neutral-800);
+  --ui-badge-default-fg:          var(--ui-palette-neutral-200);
+
+  --ui-badge-primary-solid-bg:    var(--ui-palette-brand-400);
+  --ui-badge-primary-solid-fg:    var(--ui-palette-neutral-950);
+  --ui-badge-primary-flat-bg:     var(--ui-palette-brand-900);
+  --ui-badge-primary-faded-bg:    var(--ui-palette-brand-950);
+  --ui-badge-primary-fg:          var(--ui-palette-brand-300);
+
+  --ui-badge-secondary-solid-bg:  var(--ui-palette-teal-400);
+  --ui-badge-secondary-solid-fg:  var(--ui-palette-neutral-950);
+  --ui-badge-secondary-flat-bg:   var(--ui-palette-teal-900);
+  --ui-badge-secondary-faded-bg:  var(--ui-palette-teal-950);
+  --ui-badge-secondary-fg:        var(--ui-palette-teal-300);
+
+  --ui-badge-success-solid-bg:    var(--ui-palette-success-400);
+  --ui-badge-success-solid-fg:    var(--ui-palette-neutral-950);
+  --ui-badge-success-flat-bg:     var(--ui-palette-success-900);
+  --ui-badge-success-faded-bg:    var(--ui-palette-success-950);
+  --ui-badge-success-fg:          var(--ui-palette-success-300);
+
+  --ui-badge-warning-solid-bg:    var(--ui-palette-warning-400);
+  --ui-badge-warning-solid-fg:    var(--ui-palette-neutral-950);
+  --ui-badge-warning-flat-bg:     var(--ui-palette-warning-900);
+  --ui-badge-warning-faded-bg:    var(--ui-palette-warning-950);
+  --ui-badge-warning-fg:          var(--ui-palette-warning-300);
+
+  --ui-badge-danger-solid-bg:     var(--ui-palette-error-400);
+  --ui-badge-danger-solid-fg:     var(--ui-palette-neutral-950);
+  --ui-badge-danger-flat-bg:      var(--ui-palette-error-900);
+  --ui-badge-danger-faded-bg:     var(--ui-palette-error-950);
+  --ui-badge-danger-fg:           var(--ui-palette-error-300);
 }
 
 /* Fallback: auto-detect OS preference when JavaScript is disabled.
@@ -185,5 +222,42 @@
     --ui-alert-danger-faded-bg:    var(--ui-palette-error-950);
     --ui-alert-danger-fg:          var(--ui-palette-error-300);
     --ui-alert-danger-border:      var(--ui-palette-error-700);
+
+    /* Badge colors */
+    --ui-badge-default-solid-bg:    var(--ui-palette-neutral-400);
+    --ui-badge-default-solid-fg:    var(--ui-palette-neutral-950);
+    --ui-badge-default-flat-bg:     var(--ui-palette-neutral-700);
+    --ui-badge-default-faded-bg:    var(--ui-palette-neutral-800);
+    --ui-badge-default-fg:          var(--ui-palette-neutral-200);
+
+    --ui-badge-primary-solid-bg:    var(--ui-palette-brand-400);
+    --ui-badge-primary-solid-fg:    var(--ui-palette-neutral-950);
+    --ui-badge-primary-flat-bg:     var(--ui-palette-brand-900);
+    --ui-badge-primary-faded-bg:    var(--ui-palette-brand-950);
+    --ui-badge-primary-fg:          var(--ui-palette-brand-300);
+
+    --ui-badge-secondary-solid-bg:  var(--ui-palette-teal-400);
+    --ui-badge-secondary-solid-fg:  var(--ui-palette-neutral-950);
+    --ui-badge-secondary-flat-bg:   var(--ui-palette-teal-900);
+    --ui-badge-secondary-faded-bg:  var(--ui-palette-teal-950);
+    --ui-badge-secondary-fg:        var(--ui-palette-teal-300);
+
+    --ui-badge-success-solid-bg:    var(--ui-palette-success-400);
+    --ui-badge-success-solid-fg:    var(--ui-palette-neutral-950);
+    --ui-badge-success-flat-bg:     var(--ui-palette-success-900);
+    --ui-badge-success-faded-bg:    var(--ui-palette-success-950);
+    --ui-badge-success-fg:          var(--ui-palette-success-300);
+
+    --ui-badge-warning-solid-bg:    var(--ui-palette-warning-400);
+    --ui-badge-warning-solid-fg:    var(--ui-palette-neutral-950);
+    --ui-badge-warning-flat-bg:     var(--ui-palette-warning-900);
+    --ui-badge-warning-faded-bg:    var(--ui-palette-warning-950);
+    --ui-badge-warning-fg:          var(--ui-palette-warning-300);
+
+    --ui-badge-danger-solid-bg:     var(--ui-palette-error-400);
+    --ui-badge-danger-solid-fg:     var(--ui-palette-neutral-950);
+    --ui-badge-danger-flat-bg:      var(--ui-palette-error-900);
+    --ui-badge-danger-faded-bg:     var(--ui-palette-error-950);
+    --ui-badge-danger-fg:           var(--ui-palette-error-300);
   }
 }

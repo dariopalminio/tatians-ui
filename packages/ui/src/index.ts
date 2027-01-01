@@ -202,6 +202,15 @@ export {
 } from "./components/Toast";
 
 export {
+  Badge,
+  type BadgeProps,
+  type BadgeColor,
+  type BadgeVariant,
+  type BadgePlacement,
+  type BadgeShape,
+} from "./components/Badge";
+
+export {
   Menu,
   type MenuProps,
   type MenuItem,

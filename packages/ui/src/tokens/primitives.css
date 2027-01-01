@@ -31,6 +31,16 @@
   --ui-palette-neutral-900: #1f1d31;
   --ui-palette-neutral-950: #131220;
 
+  /* Teal (anchored to #2BCBD4 at 500, the color of the secondary action) */
+  --ui-palette-teal-50:   #effcfd;
+  --ui-palette-teal-100:  #d3f6f8;
+  --ui-palette-teal-300:  #7fe3e9;
+  --ui-palette-teal-400:  #55d8e0;
+  --ui-palette-teal-500:  #2bcbd4;
+  --ui-palette-teal-800:  #0f5a60;
+  --ui-palette-teal-900:  #0c464b;
+  --ui-palette-teal-950:  #062b2e;
+
   /* Error — Red */
   --ui-palette-error-50:  #fef5f5;
   --ui-palette-error-100: #fde8e8;

@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Badge Component
+   BEM: ui-badge, ui-badge__indicator, ui-badge__indicator--{modifier},
+        ui-badge__description
+   Semantic tokens only.
+   ========================================================================== */
+
+/* --- Root ---------------------------------------------------------------- */
+
+.ui-badge {
+  position: relative;
+  /* Keeps the z-index of the indicator inside the Badge. */
+  isolation: isolate;
+  display: inline-flex;
+  /* A flex or grid parent must not stretch the root: its corners are the child's. */
+  width: fit-content;
+  height: fit-content;
+  vertical-align: middle;
+}
+
+/* --- Indicator ----------------------------------------------------------- */
+
+.ui-badge__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: calc(var(--ui-space-md) + var(--ui-space-xs));
+  height: calc(var(--ui-space-md) + var(--ui-space-xs));
+  padding: 0 var(--ui-space-xs);
+  border: 1px solid var(--_badge-border);
+  background-color: var(--_badge-bg);
+  color: var(--_badge-text);
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-xs);
+  font-weight: var(--ui-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  /* Clicks reach the part of the child under the indicator. */
+  pointer-events: none;
+}
+
+/* --- Color palette (sets component-scoped custom props) ------------------ */
+
+.ui-badge__indicator--default {
+  --_badge-solid-bg: var(--ui-badge-default-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-default-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-default-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-default-faded-bg);
+  --_badge-fg:       var(--ui-badge-default-fg);
+}
+
+.ui-badge__indicator--primary {
+  --_badge-solid-bg: var(--ui-badge-primary-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-primary-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-primary-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-primary-faded-bg);
+  --_badge-fg:       var(--ui-badge-primary-fg);
+}
+
+.ui-badge__indicator--secondary {
+  --_badge-solid-bg: var(--ui-badge-secondary-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-secondary-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-secondary-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-secondary-faded-bg);
+  --_badge-fg:       var(--ui-badge-secondary-fg);
+}
+
+.ui-badge__indicator--success {
+  --_badge-solid-bg: var(--ui-badge-success-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-success-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-success-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-success-faded-bg);
+  --_badge-fg:       var(--ui-badge-success-fg);
+}
+
+.ui-badge__indicator--warning {
+  --_badge-solid-bg: var(--ui-badge-warning-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-warning-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-warning-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-warning-faded-bg);
+  --_badge-fg:       var(--ui-badge-warning-fg);
+}
+
+.ui-badge__indicator--danger {
+  --_badge-solid-bg: var(--ui-badge-danger-solid-bg);
+  --_badge-solid-fg: var(--ui-badge-danger-solid-fg);
+  --_badge-flat-bg:  var(--ui-badge-danger-flat-bg);
+  --_badge-faded-bg: var(--ui-badge-danger-faded-bg);
+  --_badge-fg:       var(--ui-badge-danger-fg);
+}
+
+/* --- Visual variants ----------------------------------------------------- */
+
+.ui-badge__indicator--solid {
+  --_badge-bg:     var(--_badge-solid-bg);
+  --_badge-text:   var(--_badge-solid-fg);
+  --_badge-border: transparent;
+}
+
+.ui-badge__indicator--flat {
+  --_badge-bg:     var(--_badge-flat-bg);
+  --_badge-text:   var(--_badge-fg);
+  --_badge-border: transparent;
+}
+
+.ui-badge__indicator--faded {
+  --_badge-bg:     var(--_badge-faded-bg);
+  --_badge-text:   var(--_badge-fg);
+  --_badge-border: var(--_badge-fg);
+}
+
+/* --- Shape --------------------------------------------------------------- */
+
+.ui-badge__indicator--circle    { border-radius: var(--ui-radius-full); }
+.ui-badge__indicator--rectangle { border-radius: var(--ui-radius-sm); }
+
+/* --- Dot ----------------------------------------------------------------- */
+
+/* Without text, the border is what makes it stand out from the page (3:1): some
+   solid fills do not reach it in the light theme. */
+.ui-badge__indicator--dot {
+  min-width: 0;
+  width: calc(var(--ui-space-sm) + var(--ui-space-xs));
+  height: calc(var(--ui-space-sm) + var(--ui-space-xs));
+  padding: 0;
+  border-color: var(--_badge-fg);
+  border-radius: var(--ui-radius-full);
+}
+
+/* The flat background is too soft for something this small. */
+.ui-badge__indicator--dot.ui-badge__indicator--flat {
+  background-color: var(--_badge-fg);
+}
+
+/* --- Placement ----------------------------------------------------------- */
+
+/* Anchored near the corner and growing outwards, so that a long text covers no
+   more of the child than a single digit. */
+.ui-badge__indicator--top-right,
+.ui-badge__indicator--top-left,
+.ui-badge__indicator--bottom-right,
+.ui-badge__indicator--bottom-left {
+  position: absolute;
+  z-index: 1;
+}
+
+.ui-badge__indicator--top-right,
+.ui-badge__indicator--bottom-right {
+  left: calc(100% - var(--ui-space-sm));
+}
+
+.ui-badge__indicator--top-left,
+.ui-badge__indicator--bottom-left {
+  right: calc(100% - var(--ui-space-sm));
+}
+
+.ui-badge__indicator--top-right,
+.ui-badge__indicator--top-left {
+  bottom: calc(100% - var(--ui-space-sm));
+}
+
+.ui-badge__indicator--bottom-right,
+.ui-badge__indicator--bottom-left {
+  top: calc(100% - var(--ui-space-sm));
+}
+
+/* --- Accessible description ---------------------------------------------- */
+
+/* Hidden from view, available to assistive technology. */
+.ui-badge__description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
