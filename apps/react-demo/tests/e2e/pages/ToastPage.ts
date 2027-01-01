@@ -123,8 +123,37 @@ export class ToastPage {
     await this.page.clock.pauseAt(CLOCK_STOP);
   }
 
+  /**
+   * Advances the simulated time. React must have handled the previous action by then,
+   * or the countdown would pause or resume late, and the result must be on the page
+   * when the next step checks it.
+   */
   async passTime(seconds: number) {
+    await this.waitForReact();
     await this.page.clock.runFor(Math.round(seconds * 1000));
+    await this.waitForReact();
+  }
+
+  /**
+   * Waits until React finishes the renders and effects in progress. React leaves those of
+   * a pointer event for a later task, which it queues with a MessageChannel. This queues
+   * its own messages behind: one for the render, one for its effects and one more because
+   * the browser may not keep the order between two channels.
+   */
+  private async waitForReact() {
+    await this.page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          let pendingMessages = 3;
+          const { port1, port2 } = new MessageChannel();
+          port1.onmessage = () => {
+            pendingMessages -= 1;
+            if (pendingMessages > 0) port2.postMessage(null);
+            else resolve();
+          };
+          port2.postMessage(null);
+        })
+    );
   }
 
   async close(testId: string) {
