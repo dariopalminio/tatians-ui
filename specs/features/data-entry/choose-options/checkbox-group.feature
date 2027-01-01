@@ -63,3 +63,13 @@ Feature: CheckboxGroup Component
   @regression @a11y
   Scenario: CheckboxGroup page has no accessibility violations
     Then the checkbox group cities section should have no accessibility violations
+
+  @regression @a11y
+  Scenario Outline: The error message of a checkbox group is readable in the <theme> theme
+    Given I use the <theme> theme
+    Then the error message of the validation group should be readable
+
+    Examples:
+      | theme |
+      | light |
+      | dark  |

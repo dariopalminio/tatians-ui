@@ -12,7 +12,7 @@
 }
 
 .ui-label__required {
-  color: var(--ui-palette-error-700, #a82424);
+  color: var(--ui-status-error);
   margin-left: 4px;
 }
 

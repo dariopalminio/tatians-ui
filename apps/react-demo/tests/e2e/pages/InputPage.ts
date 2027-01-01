@@ -3,6 +3,10 @@ import { gotoWithRetry } from "../utils/navigation";
 
 export class InputPage {
   readonly page: Page;
+
+  /** Error message of the invalid input, as a selector for the contrast audit. */
+  readonly errorMessageSelector = "#email-error";
+
   readonly outlineInput: Locator;
   readonly filledInput: Locator;
   readonly flushedInput: Locator;

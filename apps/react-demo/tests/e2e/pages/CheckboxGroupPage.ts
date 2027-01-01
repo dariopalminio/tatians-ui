@@ -20,6 +20,10 @@ export class CheckboxGroupPage {
   readonly disabledGroup: Locator;
   readonly validationGroup: Locator;
 
+  /** Error message of the validation group, as a selector for the contrast audit. */
+  readonly errorMessageSelector =
+    '[data-testid="checkbox-group-demo-validation"] .ui-checkbox-group__description';
+
   constructor(page: Page) {
     this.page = page;
 

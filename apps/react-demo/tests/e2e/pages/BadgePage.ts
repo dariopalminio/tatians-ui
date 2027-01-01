@@ -125,19 +125,12 @@ export class BadgePage {
   }
 
   /**
-   * Leaves the gallery ready to measure its contrast. axe skips the text that is
-   * scrolled out of view, and the demo fades its colors when the theme changes.
+   * Leaves the gallery ready to measure its contrast: axe skips the text that is
+   * scrolled out of view.
    */
   async prepareGalleryAudit() {
     await this.page.locator(this.gallerySelector).scrollIntoViewIfNeeded();
-    await this.page.evaluate(() =>
-      Promise.all(
-        document
-          .getAnimations()
-          .filter((animation) => animation instanceof CSSTransition)
-          .map((animation) => animation.finished)
-      ).then(() => undefined)
-    );
+    await new DemoPage(this.page).waitForColorTransitions();
   }
 
   // ── Readings ──────────────────────────────────────────────────────────────

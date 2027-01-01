@@ -162,3 +162,13 @@ Feature: Input Component
   @regression @a11y
   Scenario: Input demo section has no accessibility violations
     Then the input demo section should have no accessibility violations
+
+  @regression @a11y
+  Scenario Outline: The error message of an input is readable in the <theme> theme
+    Given I use the <theme> theme
+    Then the error message of the invalid input should be readable
+
+    Examples:
+      | theme |
+      | light |
+      | dark  |

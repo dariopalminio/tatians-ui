@@ -3,6 +3,10 @@ import { expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../../support/world';
 import { CheckboxGroupPage } from '../../../pages/CheckboxGroupPage';
+import { DemoPage, MIN_TEXT_CONTRAST } from '../../../pages/DemoPage';
+
+// ── Reused generic steps for this feature ───────────────────────────────────
+// "I use the {word} theme" → toast.steps.ts
 
 type CheckboxGroupWorld = PlaywrightWorld & { checkboxGroupPage: CheckboxGroupPage };
 
@@ -71,6 +75,11 @@ Then('the validation checkbox group should be visible', async function (this: Ch
 
 Then('the error message {string} should be visible', async function (this: CheckboxGroupWorld, message: string) {
   await expect(this.checkboxGroupPage.getValidationMessage(message)).toBeVisible();
+});
+
+Then('the error message of the validation group should be readable', async function (this: CheckboxGroupWorld) {
+  const contrast = await new DemoPage(this.page).textContrast(this.checkboxGroupPage.errorMessageSelector);
+  expect(contrast).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
 });
 
 Then('the checkbox group cities section should have no accessibility violations', async function (this: CheckboxGroupWorld) {

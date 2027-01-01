@@ -50,7 +50,9 @@
   /* Status --------------------------------------------------------------- */
   --ui-status-success:    var(--ui-palette-success-400);
   --ui-status-warning:    var(--ui-palette-warning-400);
-  --ui-status-error:      var(--ui-palette-error-400);
+  /* error-300 and not error-400, which gives 4.10:1 on --ui-bg-surface-raised, the
+     background of Card and Modal. WCAG 2.1 AA requires 4.5:1 for normal text. */
+  --ui-status-error:      var(--ui-palette-error-300);
   --ui-status-info:       var(--ui-palette-brand-300);
 
   /* Alert colors --------------------------------------------------------- */
@@ -177,7 +179,7 @@
 
     --ui-status-success:    var(--ui-palette-success-400);
     --ui-status-warning:    var(--ui-palette-warning-400);
-    --ui-status-error:      var(--ui-palette-error-400);
+    --ui-status-error:      var(--ui-palette-error-300);
     --ui-status-info:       var(--ui-palette-brand-300);
 
     /* Alert colors */

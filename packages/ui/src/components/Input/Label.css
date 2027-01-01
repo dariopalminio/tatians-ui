@@ -26,7 +26,7 @@
 
    El cambio además corrige el tema oscuro: al ser --ui-palette-error-700 un
    primitivo ciego al tema, el asterisco se quedaba en #a82424 sobre fondo
-   oscuro (2.30:1). Ahora resuelve a error-400 (#f06565), con contraste
+   oscuro (2.30:1). Ahora resuelve a error-300 (#f79a9a), con contraste
    suficiente en ambos temas.
    ========================================================================== */
 .ui-label__required {

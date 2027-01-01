@@ -117,6 +117,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Contraste insuficiente en los mensajes de error**: el texto de error no llegaba al 4.5:1 que WCAG 2.1 AA exige para texto normal.
+  - `HelperText`, que también usan `NumberInput` y `Textarea`, rendía 2.30:1 en tema oscuro porque usaba el primitivo `--ui-palette-error-700`. `CheckboxGroup` rendía 3.92:1 en claro y 3.98:1 en oscuro. Los dos usan ahora `--ui-status-error`, igual que las plantillas `input` y `checkbox-group` de la CLI.
+  - `--ui-status-error` pasa de `error-400` a `error-300` en tema oscuro: de 4.10:1 a 6.10:1 dentro de `Card` y `Modal`, y de 5.28:1 a 7.86:1 sobre el fondo de la página. También aclara el rojo de `Label`, `Select`, `RadioGroup` y `Code` en ese tema.
+
 - **Build de `packages/ui` con el error `TS2688`**: la generación de tipos cargaba todos los `@types/*` instalados, incluido `@types/minimatch`, que está vacío. `tsup.config.ts` carga ahora solo los de `node`.
 
 - **Contraste insuficiente en `--ui-status-error` (STORY-032)**: El token semántico resolvía a `--ui-palette-error-500` (`#e53e3e`) en tema claro, que rinde **4.13:1** sobre blanco — por debajo del 4.5:1 que WCAG 2.1 AA exige para texto normal. Se recalibra a `--ui-palette-error-600` (`#cc2d2d`, **5.28:1**). Corrige de una vez los cuatro consumidores del token: `.ui-label--invalid`, `.ui-select__label--required::after`, `.ui-select__description` y `.ui-radio-group__error`. El tema oscuro no cambia (`error-400`, ya conforme).
