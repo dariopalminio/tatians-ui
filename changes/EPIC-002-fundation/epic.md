@@ -86,7 +86,7 @@ Razon: feedback de avance en uploads/procesos largos.
 
 ### Data Display Basico
 
-- [ ] Badge (FR-044)
+- [x] Badge (FR-044)
 Razon: etiquetas y contadores ampliamente usados en listas, tablas y menues.
 
 - [ ] Avatar (FR-043)

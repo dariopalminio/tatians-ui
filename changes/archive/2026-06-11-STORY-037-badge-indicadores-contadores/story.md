@@ -4,7 +4,7 @@ type: story
 id: STORY-037
 slug: STORY-037-badge-indicadores-contadores
 title: "Badge — indicadores y contadores superpuestos"
-status: PLAN
+status: CANCELED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
