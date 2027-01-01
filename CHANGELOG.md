@@ -99,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `packages/ui` tiene ESLint, con reglas de React, hooks y accesibilidad. `pnpm lint` lo incluye.
   - El job `ci-ok` resume el resultado del CI en un solo check.
   - La regresión E2E se puede ejecutar en Firefox y WebKit con `pnpm test:e2e:firefox`, `pnpm test:e2e:webkit` o el workflow manual `cross-browser.yml`.
+  - Las pruebas visuales de Storybook cubren 34 historias en tema claro y oscuro, y se ejecutan en las PR que cambian tokens, temas o layout. Usan el navegador de la imagen Docker de Playwright, con una tolerancia que detecta un cambio de un paso en un color. Sustituyen a las 16 capturas de Windows, que admitían un 5 % de diferencia.
 
 - **El `.feature` es la única fuente de verdad de la spec viva**: contiene todos los requisitos de su capacidad, uno por `Rule:` con su texto normativo, y todos sus escenarios. Los que no se comprueban en el navegador llevan `@unit`, `@build` o `@manual`, y Cucumber los excluye. `toast.feature` es la primera con este formato; las demás siguen siendo válidas.
   - `pnpm lint:spec` (`tools/check-living-spec.mjs`), incluido en `pnpm lint`, comprueba que cada `@unit` y `@build` tiene un test con su nombre y que ningún `spec.md` duplica un `.feature`.

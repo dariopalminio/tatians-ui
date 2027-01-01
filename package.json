@@ -28,7 +28,8 @@
     "test:e2e:webkit": "cd apps/react-demo && pnpm run test:e2e:webkit",
     "test:e2e:single": "cd apps/react-demo && pnpm run test:e2e:single",
     "test:e2e:changed": "cd apps/react-demo && pnpm run test:e2e:changed",
-    "test:visual": "cd apps/storybook && pnpm run test:visual",
+    "test:visual": "pnpm --filter @tatians-react-ui-lib/ui build && pnpm --filter tatians-react-ui-lib-storybook test:visual",
+    "test:visual:update": "pnpm --filter @tatians-react-ui-lib/ui build && pnpm --filter tatians-react-ui-lib-storybook test:visual:update",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
     "clean": "turbo clean && rimraf node_modules pnpm-lock.yaml",
     "check:living-spec": "node tools/check-living-spec.mjs"

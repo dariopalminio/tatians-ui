@@ -79,7 +79,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Base de datos:** N/A — la librería no maneja datos ni estado propio
 - **Cloud / Hosting:** N/A — la librería no se despliega en la nube
 - **Contenedores:** N/A — la librería no utiliza contenedores
-- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) y `ci-ok`, que resume su resultado, sobre ubuntu-latest (e2e: ubuntu-24.04, por Playwright 1.60.0) + Node.js 24
+- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e), pruebas visuales si cambian tokens, temas o layout, y `ci-ok`, que resume su resultado, sobre ubuntu-latest (e2e: ubuntu-24.04, por Playwright 1.60.0) + Node.js 24
 
 ---
 

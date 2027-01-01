@@ -169,35 +169,38 @@ function ModeLayout({ mode }: { mode: SidebarMode }) {
 
   return (
     <AppLayout hasSider={hasSidebar} sidebarMode={mode}>
-      {hasSidebar && (
-        <Sidebar collapsible>
-          <div style={{ padding: "1rem" }}>
-            <h3 style={{ marginBottom: "0.5rem" }}>Mode: {mode}</h3>
-            <p style={{ marginTop: 0, color: "var(--ui-fg-muted)" }}>
-              {mode === "push" && "Sidebar empuja el contenido cuando está abierto."}
-              {mode === "overlay" && "Sidebar overlay con backdrop y cierre por fuera."}
-              {mode === "icon" && "Sidebar compacto (íconos), expande al hover/focus."}
-            </p>
-            <SidebarNav />
-          </div>
-        </Sidebar>
-      )}
+      <Topbar>
+        <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Sidebar mode: {mode}</h1>
+      </Topbar>
 
-      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-        <Topbar>
-          <h1 style={{ margin: 0, fontSize: "1.25rem" }}>Sidebar mode: {mode}</h1>
-        </Topbar>
-        <Content padding="lg">
-          <h2>{mode === "none" ? "No sidebar" : `Modo ${mode}`}</h2>
-          <p style={{ maxWidth: "60ch" }}>
-            {mode === "none"
-              ? "El contenido usa todo el ancho; no se renderiza sidebar."
-              : "Interactúa con la sidebar: abre/cierra, hover/focus en icon, o revisa el comportamiento overlay."}
-          </p>
-        </Content>
-        <Footer>
-          <span>© 2026 Example App</span>
-        </Footer>
+      <div className="ui-app-layout__body">
+        {hasSidebar && (
+          <Sidebar>
+            <div style={{ padding: "1rem" }}>
+              <h3 style={{ marginBottom: "0.5rem" }}>Mode: {mode}</h3>
+              <p style={{ marginTop: 0, color: "var(--ui-fg-muted)" }}>
+                {mode === "push" && "Sidebar empuja el contenido cuando está abierto."}
+                {mode === "overlay" && "Sidebar overlay con backdrop y cierre por fuera."}
+                {mode === "icon" && "Sidebar compacto (íconos), expande al hover/focus."}
+              </p>
+              <SidebarNav />
+            </div>
+          </Sidebar>
+        )}
+
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <Content padding="lg">
+            <h2>{mode === "none" ? "No sidebar" : `Modo ${mode}`}</h2>
+            <p style={{ maxWidth: "60ch" }}>
+              {mode === "none"
+                ? "El contenido usa todo el ancho; no se renderiza sidebar."
+                : "Interactúa con la sidebar: abre/cierra, hover/focus en icon, o revisa el comportamiento overlay."}
+            </p>
+          </Content>
+          <Footer>
+            <span>© 2026 Example App</span>
+          </Footer>
+        </div>
       </div>
     </AppLayout>
   );

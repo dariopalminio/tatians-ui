@@ -113,6 +113,9 @@ pnpm test:e2e:single ../../specs/features/data-entry/enter-values/input.feature
 
 # Filtrando por tag (PowerShell: usar comillas)
 pnpm test:e2e -- --tags "@sidebar-push-open"
+
+# Pruebas visuales de Storybook (requieren Docker en marcha)
+pnpm test:visual
 ```
 ### Storybook
 ```bash

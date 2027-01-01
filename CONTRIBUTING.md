@@ -52,6 +52,12 @@ pnpm test:e2e:smoke
 pnpm test:e2e:regression
 ```
 
+**Visual Tests** (they need Docker running):
+```bash
+pnpm test:visual
+pnpm test:visual:update  # accept the current look as the new reference
+```
+
 ### Code Quality
 
 **Linting:**
@@ -71,6 +77,7 @@ pnpm format
 3. Add unit tests
 4. Export from `packages/ui/src/index.ts`
 5. Update Storybook if adding docs
+6. Add one story to `apps/storybook/e2e/stories.ts` and run `pnpm test:visual:update`
 
 ### Component Structure
 ```
