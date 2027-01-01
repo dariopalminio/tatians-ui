@@ -166,14 +166,6 @@ export class ToastPage {
     await this.page.keyboard.type(text);
   }
 
-  async useTheme(theme: string) {
-    const toggle = this.page.getByRole("switch", { name: `Switch to ${theme} theme` });
-    if (await toggle.isVisible()) await toggle.click();
-    await this.page
-      .locator(`html[data-theme="${theme}"]`)
-      .waitFor({ state: "attached", timeout: 2000 });
-  }
-
   /** Notes every animation that starts from now on, by the testId of its element. */
   private async recordAnimations() {
     await this.page.evaluate(() => {

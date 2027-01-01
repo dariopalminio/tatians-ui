@@ -2,6 +2,7 @@ import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../../support/world';
+import { DemoPage } from '../../../pages/DemoPage';
 import { ToastPage, type ToastColors } from '../../../pages/ToastPage';
 
 // ── Reused generic steps for this feature ───────────────────────────────────
@@ -21,7 +22,7 @@ Given('I navigate to the Toast demo page', async function (this: ToastWorld) {
 });
 
 Given('I use the {word} theme', async function (this: ToastWorld, theme: string) {
-  await this.toastPage.useTheme(theme);
+  await new DemoPage(this.page).useTheme(theme);
 });
 
 // ── Actions ─────────────────────────────────────────────────────────────────
@@ -72,7 +73,7 @@ When('I keep typing {string}', async function (this: ToastWorld, text: string) {
 
 When('I switch from the light theme to the dark theme', async function (this: ToastWorld) {
   this.colorsBefore = await this.toastPage.galleryColors();
-  await this.toastPage.useTheme('dark');
+  await new DemoPage(this.page).useTheme('dark');
 });
 
 // ── Visibility ──────────────────────────────────────────────────────────────

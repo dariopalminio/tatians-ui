@@ -49,6 +49,15 @@ export class DemoPage {
     await this.page.emulateMedia({ reducedMotion: "reduce" });
   }
 
+  /** Switches the demo to the given theme, unless it is already the active one. */
+  async useTheme(theme: string) {
+    const toggle = this.page.getByRole("switch", { name: `Switch to ${theme} theme` });
+    if (await toggle.isVisible()) await toggle.click();
+    await this.page
+      .locator(`html[data-theme="${theme}"]`)
+      .waitFor({ state: "attached", timeout: 2000 });
+  }
+
   /** Tag name of the element rendered for a testId — used to assert polymorphic `as` props */
   async tagNameOf(testId: string): Promise<string> {
     return this.element(testId).evaluate((node) => node.tagName.toLowerCase());
