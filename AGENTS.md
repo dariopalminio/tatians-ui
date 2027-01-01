@@ -53,6 +53,9 @@ pnpm test:e2e:changed
 # Lint
 pnpm lint
 
+# Visual regression of the Storybook stories listed in apps/storybook/e2e/stories.ts (needs Docker running)
+pnpm test:visual           # test:visual:update accepts the current look as the new reference
+
 # Format
 pnpm format
 

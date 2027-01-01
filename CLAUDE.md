@@ -62,6 +62,9 @@ pnpm lint:spec
 # Tests of the built package (@build scenarios) — run pnpm build first
 pnpm --filter "@tatians-react-ui-lib/ui" test:build
 
+# Visual regression of the Storybook stories listed in apps/storybook/e2e/stories.ts (needs Docker running)
+pnpm test:visual           # test:visual:update accepts the current look as the new reference
+
 # Format
 pnpm format
 

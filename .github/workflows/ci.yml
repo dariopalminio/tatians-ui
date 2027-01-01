@@ -94,13 +94,57 @@ jobs:
           name: cucumber-report
           path: apps/react-demo/tests/e2e/reports/
 
-  # Único check obligatorio para fusionar: resume el resultado de todos los jobs.
-  ci-ok:
-    if: always()
-    needs: [lint, test, build, e2e]
+  # Las pruebas visuales solo corren si el PR toca lo que puede cambiar muchos componentes
+  # a la vez: tokens, temas, layout o el propio Storybook.
+  visual-scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          # El merge commit del PR y su primer padre, que es la rama destino
+          fetch-depth: 2
+      - id: diff
+        run: |
+          git diff --name-only HEAD^1 HEAD -- \
+            packages/ui/src/tokens packages/ui/src/styles.css packages/ui/src/layout \
+            packages/ui/src/components/ThemeProvider packages/ui/src/components/ThemeToggle \
+            apps/storybook | tee changed.txt
+          if [ -s changed.txt ]; then changed=true; else changed=false; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+  visual:
+    needs: visual-scope
+    if: needs.visual-scope.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Require every job to succeed
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install
+      # El navegador corre en la imagen de Playwright, igual que en local
+      - run: pnpm test:visual
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-report
+          path: apps/storybook/playwright-report/
+
+  # Único check obligatorio para fusionar: resume el resultado de todos los jobs.
+  # Un job omitido (visual) no cuenta como fallo.
+  ci-ok:
+    if: always()
+    needs: [lint, test, build, e2e, visual-scope, visual]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require that no job failed
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
         run: |
           echo '${{ toJSON(needs) }}'

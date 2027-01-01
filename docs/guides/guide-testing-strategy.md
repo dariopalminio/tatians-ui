@@ -15,8 +15,8 @@ Qué controles se ejecutan en cada momento y por qué. Esta tabla es la referenc
 |---|---|---|
 | Commit | ESLint sobre los archivos preparados. Si hay alguna `.feature`, también `lint:spec`. | [pre-commit](../../.githooks/pre-commit) |
 | Push de cualquier rama | Tests unitarios relacionados con los cambios de la rama. | [pre-push](../../.githooks/pre-push) |
-| PR hacia `main` o `epic/*` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. | [ci.yml](../../.github/workflows/ci.yml) |
-| Merge o push directo a `main` o `epic/*` | Lo mismo que en la PR. | [ci.yml](../../.github/workflows/ci.yml) |
+| PR hacia `main` o `epic/*` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. Si cambian tokens, temas, layout o Storybook, también las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
+| Merge o push directo a `main` o `epic/*` | Lo mismo que en la PR, salvo las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
 | Comando manual | Regresión E2E completa en Firefox y WebKit. | [cross-browser.yml](../../.github/workflows/cross-browser.yml) |
 
 Las ramas `epic/*` integran el trabajo de una épica antes de llegar a `main`, así que tienen los mismos controles. De ese modo, un fallo aparece en la PR que lo introduce y no al fusionar la épica entera.
@@ -51,6 +51,27 @@ Los escenarios se reparten en varios procesos con `E2E_WORKERS`. Cada uno abre s
 $env:E2E_WORKERS = '4'; pnpm test:e2e:regression
 ```
 
+## Pruebas visuales
+
+Comparan capturas de Storybook con las de referencia, en los temas claro y oscuro. La lista de historias está en [stories.ts](../../apps/storybook/e2e/stories.ts): una por componente, la que mejor muestra sus variantes, más las de layout.
+
+```bash
+pnpm test:visual          # compara
+pnpm test:visual:update   # acepta el aspecto actual como nueva referencia
+```
+
+Necesitas Docker en marcha. El navegador se ejecuta en la imagen oficial de Playwright, en local y en CI, porque las fuentes cambian de un sistema operativo a otro. Así hay un solo juego de capturas y la tolerancia puede ser estricta: un paso en la escala de un color ya hace fallar la prueba. La primera vez se descarga la imagen.
+
+Cuando una prueba visual falla en una PR:
+
+1. Descarga el artefacto `visual-report` y abre `index.html`. Muestra la referencia, el resultado y la diferencia.
+2. Si el cambio no era intencionado, corrige el código.
+3. Si lo era, ejecuta `pnpm test:visual:update`, revisa las capturas modificadas y commitéalas.
+
+Al crear un componente, añade su historia a la lista y genera sus capturas.
+
+Hoy la PR solo las ejecuta si cambian los archivos que afectan a muchos componentes a la vez. Las rutas están en el job `visual-scope` de [ci.yml](../../.github/workflows/ci.yml). Cuando lleven unas cinco PR sin falsos positivos, amplíalas a todo `packages/ui/src`.
+
 ## Firefox y WebKit
 
 La PR prueba solo Chromium. Ejecuta la regresión en los otros dos navegadores cuando un cambio dependa del foco, el teclado, el scroll o CSS reciente, y antes de publicar una versión. No bloquea el merge.
@@ -79,3 +100,4 @@ El job `ci-ok` depende de todos los demás y falla si alguno falla o se cancela.
 
 - Con una PR de una épica hacia `main` abierta, cada push a la épica lanza el CI dos veces: una por el push y otra por la PR.
 - `apps/react-demo/src` y `apps/storybook` no tienen ESLint.
+- Un cambio en el CSS de un solo componente no lanza las pruebas visuales. Ejecútalas en local.
