@@ -1,10 +1,11 @@
 name: CI
 
+# main y las ramas de integración de cada épica
 on:
   push:
-    branches: [main, develop]
+    branches: [main, 'epic/**']
   pull_request:
-    branches: [main, develop]
+    branches: [main, 'epic/**']
 
 permissions:
   contents: read
