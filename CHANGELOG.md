@@ -94,7 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Estrategia de testing y CI** ([guía](docs/guides/guide-testing-strategy.md)):
-  - Cada PR ejecuta la regresión E2E completa, en dos procesos (`E2E_WORKERS`). Antes solo corría las `.feature` modificadas y `sanity`, así que un cambio de código podía romper un `@regression` sin que se viera hasta el merge.
+  - Cada PR ejecuta la regresión E2E completa, en cuatro procesos (`E2E_WORKERS`). Antes solo corría las `.feature` modificadas y `sanity`, así que un cambio de código podía romper un `@regression` sin que se viera hasta el merge.
   - Dos hooks de Git, que `pnpm install` activa: `pre-commit` pasa ESLint a los archivos preparados y `pre-push` ejecuta los tests unitarios relacionados con los cambios (`pnpm test:related`).
   - `packages/ui` tiene ESLint, con reglas de React, hooks y accesibilidad. `pnpm lint` lo incluye.
   - El job `ci-ok` resume el resultado del CI en un solo check.

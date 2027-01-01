@@ -58,8 +58,8 @@ jobs:
     # ubuntu-latest al subir a una versión de Playwright que sí la admita.
     runs-on: ubuntu-24.04
     env:
-      # Un proceso por CPU: los runners de repositorios privados tienen 2
-      E2E_WORKERS: 2
+      # Un proceso por CPU: los runners de repositorios públicos tienen 4
+      E2E_WORKERS: 4
     steps:
       - uses: actions/checkout@v3
       - uses: pnpm/action-setup@v4
