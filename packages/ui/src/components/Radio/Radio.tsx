@@ -165,6 +165,7 @@ export function Radio({
   ) as Record<string, string>;
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the handlers only track hover and pressed styles
     <label
       className={rootClasses}
       data-testid={testId}
@@ -175,6 +176,7 @@ export function Radio({
       {...definedDataAttrs}
     >
       {/* Hidden native input — handles form submission + ARIA */}
+      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- aria-invalid is part of the documented contract of isInvalid */}
       <input
         type="radio"
         className={["ui-radio__hidden-input", classNames?.hiddenInput]

@@ -64,7 +64,18 @@ export interface SidebarProps {
  *
  * Open/close is controlled via Topbar toggle or useLayoutContext().toggleSidebar().
  */
-export function Sidebar({
+export function Sidebar(props: SidebarProps) {
+    const { hasSider, sidebarMode } = useLayoutContext();
+
+    if (!hasSider || sidebarMode === 'none') {
+        return null;
+    }
+
+    return <SidebarPanel {...props} />;
+}
+
+/** Sidebar content. Separate from Sidebar so its hooks never run conditionally. */
+function SidebarPanel({
     children,
     width,
     collapsedWidth,
@@ -78,7 +89,6 @@ export function Sidebar({
     const {
         breakpoint,
         siderCollapsed: contextCollapsed,
-        hasSider,
         sidebarMode,
         sidebarOpen,
         isVisuallyOpen: contextIsVisuallyOpen,
@@ -90,10 +100,6 @@ export function Sidebar({
     } = useLayoutContext();
 
     const defaultTestId = `ui-sidebar-${sidebarMode}`;
-
-    if (!hasSider || sidebarMode === 'none') {
-        return null;
-    }
 
     const isMiniMode = sidebarMode === 'icon';
     const isMobile = breakpoint === 'mobile';
@@ -251,10 +257,10 @@ export function Sidebar({
                 {!isMiniMode && !contextIsVisuallyOpen && isDesktop && enableActualFloating && (
                     <div
                         className="ui-sidebar__floating-detector"
-                        onMouseEnter={(e) => {
+                        onMouseEnter={() => {
                             handleMouseEnter();
                         }}
-                        onMouseLeave={(e) => {
+                        onMouseLeave={() => {
                             handleMouseLeave();
                         }}
                         aria-hidden="true"
@@ -282,6 +288,7 @@ export function Sidebar({
                         fallbackFocus: () => sidebarRef.current as HTMLElement,
                     }}
                 >
+                {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- delegated handlers: Escape, hover expansion and clicks on its links */}
                 <aside
                     ref={sidebarRef}
                     tabIndex={-1}
@@ -316,6 +323,7 @@ export function Sidebar({
                 </aside>
                 </FocusTrap>
                 ) : (
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- delegated handlers: Escape, hover expansion and clicks on its links
                 <aside
                     className={sidebarClasses}
                     style={customStyles}
@@ -372,6 +380,7 @@ export function Sidebar({
                     fallbackFocus: () => sidebarRef.current as HTMLElement,
                 }}
             >
+                {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- delegated handlers: Escape, hover expansion and clicks on its links */}
                 <aside
                     ref={sidebarRef}
                     tabIndex={-1}

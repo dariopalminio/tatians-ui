@@ -407,7 +407,7 @@ Todos los PRs DEBEN pasar:
     pnpm dev      # Inicia demo + storybook en modo watch
     pnpm build    # Compila todo (cachea con Turborepo)
     pnpm test     # Ejecuta Vitest en packages/ui
-    pnpm lint     # Spec viva (lint:spec) + ESLint de la suite E2E
+    pnpm lint     # Spec viva (lint:spec) + ESLint de packages/ui y de la suite E2E
     pnpm clean    # Reset de builds
 
 ### Documentation Requirements
@@ -453,4 +453,4 @@ Todo PR que agregue componentes nuevos debe verificar:
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 
-**Version**: 1.2.1 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-31
+**Version**: 1.2.2 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01

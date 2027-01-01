@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
 import { Modal } from "./Modal";
 import { ModalContent } from "./ModalContent";
 import { ModalHeader } from "./ModalHeader";

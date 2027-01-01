@@ -41,18 +41,13 @@ describe("useBreakpoint Hook", () => {
 
   it("detects mobile breakpoint correctly", () => {
     const mobileQuery = "(max-width: 767px)";
-    let mediaQueryListener: ((e: MediaQueryListEvent) => void) | null = null;
 
     window.matchMedia = vi.fn().mockImplementation((query: string) => {
       const matches = query === mobileQuery;
       return {
         matches,
         media: query,
-        addEventListener: vi.fn((event: string, listener: (e: MediaQueryListEvent) => void) => {
-          if (event === "change") {
-            mediaQueryListener = listener;
-          }
-        }),
+        addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),
       };
@@ -104,7 +99,7 @@ describe("useBreakpoint Hook", () => {
   // ---------------------------------------------------------------------------
 
   it("updates breakpoint when window is resized", () => {
-    let listeners: { [key: string]: ((e: MediaQueryListEvent) => void)[] } = {};
+    const listeners: { [key: string]: ((e: MediaQueryListEvent) => void)[] } = {};
 
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: false,

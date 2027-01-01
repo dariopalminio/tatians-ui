@@ -123,6 +123,7 @@ export function CheckboxGroup({
 
   return (
     <CheckboxGroupContext.Provider value={contextValue}>
+      {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- aria-required is part of the documented contract of isRequired */}
       <div
         role="group"
         aria-labelledby={label ? labelId : undefined}

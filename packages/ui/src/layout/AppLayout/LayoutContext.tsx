@@ -13,7 +13,7 @@
  */
 
 import { createContext } from 'react';
-import type { Breakpoint, LayoutContextValue } from './types';
+import type { LayoutContextValue } from './types';
 
 export type { Breakpoint, LayoutContextValue } from './types';
 

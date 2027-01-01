@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -54,13 +57,10 @@ jobs:
     # ubuntu-latest al subir a una versión de Playwright que sí la admita.
     runs-on: ubuntu-24.04
     env:
-      # Base del diff de test:e2e:changed: la rama destino del PR (vacío en push).
-      E2E_BASE_REF: origin/${{ github.base_ref }}
+      # Un proceso por CPU: los runners de repositorios privados tienen 2
+      E2E_WORKERS: 2
     steps:
       - uses: actions/checkout@v3
-        with:
-          # Historial completo: test:e2e:changed necesita el merge-base con la rama base
-          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v3
         with:
@@ -81,26 +81,10 @@ jobs:
       - name: Wait for demo server
         run: timeout 60 sh -c 'until curl -sf http://localhost:5173 >/dev/null; do sleep 1; done'
 
-      # Selectiva por git diff: toda .feature añadida/modificada/renombrada en el PR,
-      # con todos sus escenarios (incluidos @regression), salvo los que no son E2E
-      # (@unit, @build, @manual) y los @wip.
-      - name: Detect changed features
-        if: github.event_name == 'pull_request'
-        run: node apps/react-demo/scripts/changed-features.cjs
-
-      # cucumber lanza su propio Chromium, pero no sirve la app (utils/config.ts -> :5173)
-      - name: E2E changed
-        id: e2e-changed
-        if: github.event_name == 'pull_request'
-        run: pnpm test:e2e:changed
-
-      # Sanity (incluye smoke) corre aunque falle changed, para ver ambos resultados
-      - name: E2E sanity
-        if: github.event_name == 'pull_request' && (success() || steps.e2e-changed.outcome == 'failure')
-        run: pnpm test:e2e:sanity
-
+      # Todos los escenarios, también en el PR: un cambio de código puede romper un
+      # @regression aunque nadie edite su .feature.
+      # Cucumber lanza su propio Chromium, pero no sirve la app (utils/config.ts -> :5173)
       - name: E2E regression
-        if: github.event_name == 'push'
         run: pnpm test:e2e:regression
 
       - uses: actions/upload-artifact@v4
@@ -108,3 +92,15 @@ jobs:
         with:
           name: cucumber-report
           path: apps/react-demo/tests/e2e/reports/
+
+  # Único check obligatorio para fusionar: resume el resultado de todos los jobs.
+  ci-ok:
+    if: always()
+    needs: [lint, test, build, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to succeed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo '${{ toJSON(needs) }}'
+          exit 1

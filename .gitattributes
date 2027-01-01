@@ -1,0 +1,2 @@
+# El shell que ejecuta los hooks no acepta CRLF
+.githooks/* text eol=lf

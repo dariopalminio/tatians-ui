@@ -2,7 +2,7 @@
 
 import React from "react";
 import "./ButtonGroup.css";
-import { Button } from "../Button/Button";
+import { Button, type ButtonProps } from "../Button/Button";
 
 /**
  * Props for the ButtonGroup component.
@@ -73,8 +73,9 @@ export function ButtonGroup({
     // We use type comparison with the imported Button component
     if (child.type === Button) {
       // Clone the Button and inject isDisabled (OR logic: child.props.isDisabled || isDisabled)
-      return React.cloneElement(child as React.ReactElement<any>, {
-        isDisabled: (child.props as any).isDisabled || isDisabled,
+      const button = child as React.ReactElement<ButtonProps>;
+      return React.cloneElement(button, {
+        isDisabled: button.props.isDisabled || isDisabled,
       });
     }
 

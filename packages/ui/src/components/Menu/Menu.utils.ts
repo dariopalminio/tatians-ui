@@ -43,7 +43,7 @@ export function toNormalizedItems(
     if (seen.has(item.key)) {
       if (process.env.NODE_ENV === "development") {
         // Warn once per duplicate occurrence to keep diagnostics actionable.
-        console.warn(`Menu: duplicate key \"${item.key}\" detected. Ignoring later occurrence.`);
+        console.warn(`Menu: duplicate key "${item.key}" detected. Ignoring later occurrence.`);
       }
       continue;
     }

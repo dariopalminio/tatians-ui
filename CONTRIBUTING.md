@@ -36,15 +36,20 @@ pnpm dev
 
 ### Testing
 
+`pnpm install` enables the Git hooks: ESLint checks the staged files on each commit, and the
+related unit tests run before each push. Pull requests run every check, including the full E2E
+regression. See the [testing strategy](docs/guides/guide-testing-strategy.md).
+
 **Unit Tests:**
 ```bash
 pnpm test
+pnpm test:related  # only the tests related to the changes of the branch
 ```
 
-**E2E Tests:**
+**E2E Tests** (they need the demo at `http://localhost:5173`, for example with `pnpm dev`):
 ```bash
-pnpm exec playwright test
-pnpm exec playwright test --ui  # Interactive mode
+pnpm test:e2e:smoke
+pnpm test:e2e:regression
 ```
 
 ### Code Quality

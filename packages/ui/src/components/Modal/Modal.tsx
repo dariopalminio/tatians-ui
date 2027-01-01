@@ -117,6 +117,7 @@ export function Modal({
           fallbackFocus: () => wrapperRef.current ?? document.body,
         }}
       >
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- clicking outside is a pointer shortcut; Escape closes the modal from the keyboard */}
         <div
           ref={wrapperRef}
           className={wrapperClass}

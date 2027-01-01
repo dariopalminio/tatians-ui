@@ -42,6 +42,9 @@ Usa `pnpm test:e2e` para la suite completa o `pnpm test:e2e:changed` para los
 archivos modificados respecto de la referencia base. Puedes definir `E2E_BASE_REF`
 para elegir esa referencia.
 
+Define `E2E_WORKERS` para repartir los escenarios entre varios procesos. La
+[estrategia de testing](../guides/guide-testing-strategy.md) indica qué ejecuta el CI.
+
 ## Selección por archivo y escenario
 
 El perfil `single` resuelve la ruta desde `apps/react-demo/`. Estos ejemplos

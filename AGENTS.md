@@ -21,6 +21,9 @@ pnpm build
 # Run unit tests (Vitest, packages/ui)
 pnpm test
 
+# Unit tests related to the changes of the branch (the pre-push hook runs them too)
+pnpm test:related
+
 # Run a single unit test file
 cd packages/ui && pnpm vitest run src/components/Button/Button.test.tsx
 
@@ -37,6 +40,9 @@ cd apps/react-demo && pnpm test:e2e
 # Run a specific E2E feature (only the `single` profile leaves `paths` open) or filter by tag
 cd apps/react-demo && pnpm test:e2e:single ../../specs/features/actions-and-dialogs/trigger-actions/button.feature
 cd apps/react-demo && pnpm test:e2e -- --tags "@input"
+
+# Full E2E regression in parallel (serial by default). Every PR runs it: docs/guides/guide-testing-strategy.md
+E2E_WORKERS=4 pnpm test:e2e:regression   # PowerShell: $env:E2E_WORKERS = '4'
 
 # Run only the .feature files changed vs a base ref (base auto-detected from the branch hierarchy; override with E2E_BASE_REF)
 pnpm test:e2e:changed

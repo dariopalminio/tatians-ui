@@ -199,7 +199,6 @@ describe("Content Component", () => {
       </AppLayout>
     );
     const main = screen.getByRole("main");
-    const styles = window.getComputedStyle(main);
     // flex: 1 is computed as flex-grow: 1
     expect(main).toHaveClass("ui-content");
   });

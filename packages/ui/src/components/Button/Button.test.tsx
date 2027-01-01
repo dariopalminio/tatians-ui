@@ -75,13 +75,11 @@ describe("Button Component", () => {
   });
 
   it("falls back to solid for invalid appearance", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Button appearance={"ghost" as any}>Test</Button>);
     expect(screen.getByRole("button")).toHaveClass("ui-button--appearance-solid");
   });
 
   it("falls back to primary for invalid color", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Button color={"invalid" as any}>Test</Button>);
     expect(screen.getByRole("button")).toHaveClass("ui-button--primary");
   });
@@ -106,7 +104,6 @@ describe("Button Component", () => {
   });
 
   it("falls back to md for invalid size", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Button size={"xl" as any}>Test</Button>);
     expect(screen.getByRole("button")).toHaveClass("ui-button--md");
   });
@@ -141,7 +138,6 @@ describe("Button Component", () => {
   });
 
   it("falls back to md for invalid radius", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render(<Button radius={"huge" as any}>Test</Button>);
     expect(screen.getByRole("button")).toHaveClass("ui-button--radius-md");
   });

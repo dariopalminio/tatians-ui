@@ -4,7 +4,7 @@ slug: runbook-cucumber-monorepo
 title: "Configurar Cucumber en un monorepo"
 parent: runbooks-index
 created: 2026-11-24
-updated: 2026-12-28
+updated: 2027-01-01
 ---
 
 # Configurar Cucumber en un monorepo para features como Living spec
@@ -51,7 +51,7 @@ specs/features/
 
 ### Ejecución selectiva por diff (`test:e2e:changed`)
 
-Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios E2E de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para que el PR los valide. La explicación completa, con el uso desde la terminal, por agentes y en CI, está en la [guía de `test:e2e:changed`](../guides/guide-test-e2e-changed.md).
+Las features viven versionadas en `specs/features/`, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. El perfil `changed` ejecuta todos los escenarios E2E de esas features, incluidos los `@sanity` y `@regression` y excluidos los `@wip`. Así nadie, ni persona ni agente de IA, tiene que recordar etiquetar los escenarios nuevos para validarlos en local. La explicación completa está en la [guía de `test:e2e:changed`](../guides/guide-test-e2e-changed.md). El CI no usa este perfil: ejecuta la regresión completa ([estrategia de testing](../guides/guide-testing-strategy.md)).
 
 ```bash
 pnpm test:e2e:changed                               # contra la rama base inferida
@@ -59,15 +59,15 @@ E2E_BASE_REF=origin/epic/mvp pnpm test:e2e:changed  # contra otra base
 node apps/react-demo/scripts/changed-features.cjs   # solo lista lo detectado
 ```
 
-- **Qué detecta.** Las `.feature` añadidas, modificadas o renombradas (`--diff-filter=AMR`) desde el merge-base entre la base y `HEAD`, que es el commit donde la rama se separó de la base. En local también entran los cambios sin commitear y las features nuevas sin trackear. En CI equivale a `git diff <base>...HEAD`. [Script de detección](../../apps/react-demo/scripts/changed-features.cjs)
+- **Qué detecta.** Las `.feature` añadidas, modificadas o renombradas (`--diff-filter=AMR`) desde el merge-base entre la base y `HEAD`, que es el commit donde la rama se separó de la base. También entran los cambios sin commitear y las features nuevas sin trackear. [Script de detección](../../apps/react-demo/scripts/changed-features.cjs)
 - **Base.** Se resuelve en este orden:
-  1. `E2E_BASE_REF`, si está definida. En CI es la rama destino del PR (`origin/${{ github.base_ref }}`) y el checkout usa `fetch-depth: 0`.
+  1. `E2E_BASE_REF`, si está definida.
   2. Auto. Git no guarda de qué rama salió otra, así que el script la infiere por la jerarquía de nombres: nivel 0 `main`/`develop`, nivel 1 `epic/*`, nivel 2 `feat/*`, `fix/*`, `chore/*`, `doc/*` y el resto. Entre las ramas locales y de `origin` de nivel inferior a la actual, elige la de merge-base más cercano a `HEAD`. Por ejemplo, `feat/x` creada desde `epic/fundation` usa `epic/fundation`, y `epic/fundation` usa `main`. Nunca elige una rama hermana ni una creada después a partir de la actual. Las ramas remotas son las que conoce tu repo local, así que conviene `git fetch`.
   3. `origin/main`, si no se puede inferir (HEAD detached o sin candidatos).
 
   La primera línea de la salida indica qué base usó y por qué. Si la ref no existe, falla con un mensaje que indica qué `git fetch` ejecutar.
 - **Sin cambios.** Ejecuta 0 escenarios y termina con exit 0.
-- **Límite.** Un cambio solo en steps o Page Objects no toca ninguna `.feature` y no se detecta. Lo cubren `test:e2e:sanity`, que en el PR corre junto a `test:e2e:changed`, y `test:e2e:regression` en el push.
+- **Límite.** Un cambio en componentes, steps o Page Objects que no toca ninguna `.feature` no se detecta. Lo cubre la PR con `test:e2e:regression`.
 - **Runner.** Todas las features de `specs/features/` se ejecutan con el runner de `apps/react-demo`. Si aparece otro paquete ejecutor, su perfil `changed` debe filtrar la lista por prefijo de ruta.
 
 ## Verificación

@@ -263,7 +263,6 @@ describe("Sidebar Component", () => {
     );
 
     const sidebar = screen.getByRole("complementary");
-    const styles = window.getComputedStyle(sidebar);
     
     // Sidebar should have overflow properties for scrolling
     expect(sidebar).toBeInTheDocument();
@@ -524,7 +523,7 @@ describe("Sidebar Component", () => {
         </AppLayout>
       );
 
-      const sidebar = screen.getByRole("complementary");
+      expect(screen.getByRole("complementary")).toBeInTheDocument();
       const detector = document.querySelector(".ui-sidebar__floating-detector");
 
       // Detector should not exist when floating mode is disabled
@@ -938,7 +937,7 @@ describe("Sidebar Component", () => {
         </AppLayout>
       );
 
-      let backdrop = screen.queryByTestId("ui-sidebar-backdrop");
+      const backdrop = screen.queryByTestId("ui-sidebar-backdrop");
       expect(backdrop).toBeInTheDocument();
 
       // Close via Topbar toggle button

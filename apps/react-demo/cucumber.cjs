@@ -23,6 +23,9 @@ const common = {
   import: ['tests/e2e/support/hooks.ts', 'tests/e2e/step_definitions/**/*.ts'],
   loader: ['ts-node/esm'],
   publishQuiet: true,
+  // Scenarios share no state (each one launches its own browser), so they can run in
+  // parallel. Serial by default; CI sets E2E_WORKERS.
+  parallel: Number(process.env.E2E_WORKERS) || 0,
 };
 
 const suite = {

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { BaseIconProps, iconProps } from "./DemoIconBase";
 
 export interface BoxIconProps extends BaseIconProps {}

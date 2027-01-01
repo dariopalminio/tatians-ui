@@ -92,9 +92,12 @@ pnpm build
 
 Las especificaciones vivas se versionan en `specs/`. Los `.feature` de `specs/features/` son la única fuente de verdad: contienen los requisitos y todos sus escenarios ([guía](docs/guides/guide-organize-living-spec.md)). Cucumber ejecuta los escenarios E2E con las definiciones de pasos de `apps/react-demo`, que muestra los componentes de `packages/ui` en el navegador.
 
+La [estrategia de testing](docs/guides/guide-testing-strategy.md) explica qué se ejecuta en cada commit, push y PR.
+
 ```bash
 # Unit tests
 pnpm test
+pnpm test:related          # solo los relacionados con los cambios de la rama
 
 # E2E (Cucumber BDD + Playwright) — requiere el demo servido en :5173 (pnpm dev)
 pnpm test:e2e              # todos los escenarios E2E, excepto @wip

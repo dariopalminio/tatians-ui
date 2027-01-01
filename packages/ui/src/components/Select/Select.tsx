@@ -207,7 +207,6 @@ export function Select({
   // ── Parse children ────────────────────────────────────────────────────────
   const { flatOptions, sections, allOptions, allKeys } = useMemo(
     () => parseChildren(children),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [children]
   );
 
@@ -545,6 +544,7 @@ export function Select({
       .join(" ");
 
     return (
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- optionAriaProps sets role="option"
       <li
         key={option.key}
         id={`${baseId}-option-${option.key}`}
@@ -625,6 +625,7 @@ export function Select({
       {/* Listbox dropdown */}
       {isOpen && (
         <div className="ui-select__listbox-wrapper">
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- listboxAriaProps sets role="listbox" */}
           <ul
             ref={listboxRef}
             id={listboxId}

@@ -555,7 +555,6 @@ export const RichContentSidebar: Story = {
  */
 export const FloatingModeDefault: Story = {
   render: () => {
-    const [collapsed, setCollapsed] = useState(true);
     
     return (
       <AppLayout hasSider>
@@ -635,7 +634,6 @@ export const FloatingModeDefault: Story = {
  */
 export const FloatingModeCustomDelays: Story = {
   render: () => {
-    const [collapsed, setCollapsed] = useState(true);
     
     return (
       <AppLayout hasSider>
@@ -715,7 +713,6 @@ export const FloatingModeCustomDelays: Story = {
  */
 export const FloatingModeDisabled: Story = {
   render: () => {
-    const [collapsed, setCollapsed] = useState(true);
     
     return (
       <AppLayout hasSider>
@@ -792,7 +789,6 @@ export const FloatingModeDisabled: Story = {
  */
 export const FloatingModeMobileBreakpoint: Story = {
   render: () => {
-    const [collapsed, setCollapsed] = useState(true);
     
     return (
       <AppLayout hasSider>
