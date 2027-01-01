@@ -28,7 +28,7 @@ const REMOTE = 'origin';
 // como base otra de nivel estrictamente inferior: así nunca se elige una rama hermana ni una
 // rama creada después a partir de la actual.
 const BRANCH_LEVELS = [
-  { level: 0, pattern: /^(main|master|develop|development)$/ },
+  { level: 0, pattern: /^(main|master)$/ },
   { level: 1, pattern: /^epic\// },
 ];
 // feat/, fix/, hotfix/, chore/, doc/ y cualquier otro nombre.

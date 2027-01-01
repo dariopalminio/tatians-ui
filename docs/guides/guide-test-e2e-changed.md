@@ -43,7 +43,7 @@ La **detección automática** se basa en la jerarquía de nombres de rama:
 
 | Nivel | Ramas |
 |---|---|
-| 0 | `main`, `master`, `develop`, `development` |
+| 0 | `main`, `master` |
 | 1 | `epic/*` |
 | 2 | `feat/*`, `fix/*`, `hotfix/*`, `chore/*`, `doc/*` y cualquier otro nombre |
 

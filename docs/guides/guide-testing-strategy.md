@@ -15,9 +15,11 @@ Qué controles se ejecutan en cada momento y por qué. Esta tabla es la referenc
 |---|---|---|
 | Commit | ESLint sobre los archivos preparados. Si hay alguna `.feature`, también `lint:spec`. | [pre-commit](../../.githooks/pre-commit) |
 | Push de cualquier rama | Tests unitarios relacionados con los cambios de la rama. | [pre-push](../../.githooks/pre-push) |
-| PR hacia `develop` o `main` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. Si cambian tokens, temas, layout o Storybook, también las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
-| Merge a `develop` o `main` | Lo mismo que en la PR, salvo las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
+| PR hacia `main` o `epic/*` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. Si cambian tokens, temas, layout o Storybook, también las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
+| Merge o push directo a `main` o `epic/*` | Lo mismo que en la PR, salvo las pruebas visuales. | [ci.yml](../../.github/workflows/ci.yml) |
 | Comando manual | Regresión E2E completa en Firefox y WebKit. | [cross-browser.yml](../../.github/workflows/cross-browser.yml) |
+
+Las ramas `epic/*` integran el trabajo de una épica antes de llegar a `main`, así que tienen los mismos controles. De ese modo, un fallo aparece en la PR que lo introduce y no al fusionar la épica entera.
 
 ## Controles locales
 
@@ -96,6 +98,6 @@ El job `ci-ok` depende de todos los demás y falla si alguno falla o se cancela.
 
 ## Límites
 
-- Las PR hacia `epic/*` no lanzan el CI.
+- Con una PR de una épica hacia `main` abierta, cada push a la épica lanza el CI dos veces: una por el push y otra por la PR.
 - `apps/react-demo/src` y `apps/storybook` no tienen ESLint.
 - Un cambio en el CSS de un solo componente no lanza las pruebas visuales. Ejecútalas en local.

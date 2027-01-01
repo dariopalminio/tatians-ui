@@ -94,10 +94,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Estrategia de testing y CI** ([guía](docs/guides/guide-testing-strategy.md)):
-  - Cada PR ejecuta la regresión E2E completa, en dos procesos (`E2E_WORKERS`). Antes solo corría las `.feature` modificadas y `sanity`, así que un cambio de código podía romper un `@regression` sin que se viera hasta el merge.
+  - Cada PR ejecuta la regresión E2E completa, en cuatro procesos (`E2E_WORKERS`). Antes solo corría las `.feature` modificadas y `sanity`, así que un cambio de código podía romper un `@regression` sin que se viera hasta el merge.
   - Dos hooks de Git, que `pnpm install` activa: `pre-commit` pasa ESLint a los archivos preparados y `pre-push` ejecuta los tests unitarios relacionados con los cambios (`pnpm test:related`).
   - `packages/ui` tiene ESLint, con reglas de React, hooks y accesibilidad. `pnpm lint` lo incluye.
   - El job `ci-ok` resume el resultado del CI en un solo check.
+  - El CI también se ejecuta en las PR y los push a las ramas `epic/*`. Deja de contemplar `develop`, que no se usa.
   - La regresión E2E se puede ejecutar en Firefox y WebKit con `pnpm test:e2e:firefox`, `pnpm test:e2e:webkit` o el workflow manual `cross-browser.yml`.
   - Las pruebas visuales de Storybook cubren 34 historias en tema claro y oscuro, y se ejecutan en las PR que cambian tokens, temas o layout. Usan el navegador de la imagen Docker de Playwright, con una tolerancia que detecta un cambio de un paso en un color. Sustituyen a las 16 capturas de Windows, que admitían un 5 % de diferencia.
 
