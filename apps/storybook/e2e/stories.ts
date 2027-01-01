@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 export interface VisualCase {
   /** Storybook id: `<title>--<story>` in kebab-case. */
@@ -19,15 +19,7 @@ export const VISUAL_CASES: VisualCase[] = [
   { id: "components-button--all-color-variants" },
   { id: "components-buttongroup--mixed-colors" },
   { id: "components-card--with-all-slots" },
-  {
-    id: "components-checkbox--colors",
-    // The color only shows when the checkbox is selected
-    prepare: async (page) => {
-      for (const label of await page.locator("#storybook-root label").all()) await label.click();
-      await expect(page.getByRole("checkbox", { checked: false })).toHaveCount(0);
-      await page.mouse.move(0, 0);
-    },
-  },
+  { id: "components-checkbox--colors" },
   { id: "components-checkboxgroup--invalid" },
   { id: "components-code--in-paragraph" },
   { id: "components-divider--default" },
@@ -55,13 +47,7 @@ export const VISUAL_CASES: VisualCase[] = [
     },
     viewport: true,
   },
-  {
-    id: "components-skeleton--shapes",
-    // The story sizes it with Tailwind classes, which Storybook does not load
-    prepare: async (page) => {
-      await page.addStyleTag({ content: ".ui-skeleton { height: 1.5rem }" });
-    },
-  },
+  { id: "components-skeleton--shapes" },
   { id: "components-spinner--colors" },
   { id: "components-switch--with-group" },
   { id: "components-textarea--invalid" },
@@ -83,5 +69,7 @@ export const VISUAL_CASES: VisualCase[] = [
   { id: "layout-applayout--icon-mode", viewport: true },
   { id: "layout-applayout--none-mode", viewport: true },
   { id: "layout-footer--multi-column", viewport: true },
+  { id: "layout-overview--complete-layout", viewport: true },
+  { id: "layout-sidebar--default", viewport: true },
   { id: "layout-topbar--gradient-background", viewport: true },
 ];

@@ -7,6 +7,9 @@ import { Footer } from "../Footer/Footer";
 const meta = {
   title: "Layout/Content",
   component: Content,
+  args: {
+    children: null,
+  },
   parameters: {
     layout: "fullscreen",
     docs: {
@@ -199,8 +202,8 @@ export const PaddingScaleComparison: Story = {
                 <div style={{ padding: "0.5rem", background: "rgba(0,0,0,0.05)", fontWeight: "bold", fontSize: "0.875rem" }}>
                   padding={value} ({label})
                 </div>
-                <div style={{ padding: `var(--ui-spacing-${label})`, background: "rgba(0, 100, 255, 0.1)" }}>
-                  <div style={{ background: "white", padding: "0.5rem", fontSize: "0.75rem" }}>
+                <div style={{ padding: `var(--ui-space-${label})`, background: "rgba(0, 100, 255, 0.1)" }}>
+                  <div style={{ background: "var(--ui-bg-surface-raised)", padding: "0.5rem", fontSize: "0.75rem" }}>
                     Content with {label} padding
                   </div>
                 </div>
@@ -318,7 +321,7 @@ export const RichContent: Story = {
             <section style={{ marginTop: "2rem" }}>
               <h2>Typography</h2>
               <p>The Content component provides a semantic wrapper for your main content using the <code>&lt;main&gt;</code> HTML element.</p>
-              <blockquote style={{ borderLeft: "4px solid var(--ui-border-base)", paddingLeft: "1rem", marginLeft: 0, fontStyle: "italic", color: "var(--ui-fg-muted)" }}>
+              <blockquote style={{ borderLeft: "4px solid var(--ui-border-default)", paddingLeft: "1rem", marginLeft: 0, fontStyle: "italic", color: "var(--ui-fg-muted)" }}>
                 This is a blockquote showing how semantic HTML elements work well within the content area.
               </blockquote>
             </section>
@@ -352,9 +355,9 @@ export const RichContent: Story = {
                     key={title}
                     style={{
                       padding: "1.5rem",
-                      background: "var(--ui-bg-secondary)",
+                      background: "var(--ui-bg-muted)",
                       borderRadius: "8px",
-                      border: "1px solid var(--ui-border-base)",
+                      border: "1px solid var(--ui-border-default)",
                     }}
                   >
                     <h4>{title}</h4>

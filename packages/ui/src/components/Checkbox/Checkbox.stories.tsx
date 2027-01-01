@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "./Checkbox";
+import type { CheckboxProps } from "./types";
 import { useState } from "react";
 
 const meta: Meta<typeof Checkbox> = {
@@ -31,8 +32,9 @@ const meta: Meta<typeof Checkbox> = {
 export default meta;
 type Story = StoryObj<typeof Checkbox>;
 
-const CheckboxWithState = (args: any) => {
-  const [isSelected, setIsSelected] = useState(false);
+/** Checkbox that keeps its own state. `isSelected` is the initial one. */
+const CheckboxWithState = ({ isSelected: isInitiallySelected = false, ...args }: CheckboxProps) => {
+  const [isSelected, setIsSelected] = useState(isInitiallySelected);
   return (
     <Checkbox
       {...args}
