@@ -206,7 +206,6 @@ La librería DEBE mantenerse libre de dependencias externas en runtime para gara
    - La especificación de Conventional Commits no exige tipos adicionales, y estos no tienen un efecto implícito en el Versionado Semántico (a menos que incluyan un BREAKING CHANGE). Se puede proporcionar un scope (ámbito) al tipo de un commit para aportar información contextual adicional, y se escribe entre paréntesis, ej., feat(parser): add ability to parse arrays.
 - Las ramas de github siguen el estándar "Conventional Branch" (https://conventional-branch.github.io/). Se soportan los siguientes prefijos:
     - `main` es la rama principal.
-    - Si se usa rama de desarrollo se llamará 'develop'
     - epic/: rama de integración de una épica; las ramas feat/ salen de ella y vuelven a ella (e.g., epic/fundation)
     - feat: para nuevas features (e.g., feature/100-add-login-page, feat/101-add-login-page)
     - bugfix/ (or fix/): For bug fixes (e.g., bugfix/fix-header-bug, fix/header-bug)
@@ -453,4 +452,4 @@ Todo PR que agregue componentes nuevos debe verificar:
 
 Esta Constitución supersede cualquier otra guía de desarrollo. En caso de conflicto, los Principios aplican.
 
-**Version**: 1.2.2 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01
+**Version**: 1.2.3 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01
