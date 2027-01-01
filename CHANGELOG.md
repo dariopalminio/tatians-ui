@@ -93,6 +93,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Estrategia de testing y CI** ([guía](docs/guides/guide-testing-strategy.md)):
+  - Cada PR ejecuta la regresión E2E completa, en dos procesos (`E2E_WORKERS`). Antes solo corría las `.feature` modificadas y `sanity`, así que un cambio de código podía romper un `@regression` sin que se viera hasta el merge.
+  - Dos hooks de Git, que `pnpm install` activa: `pre-commit` pasa ESLint a los archivos preparados y `pre-push` ejecuta los tests unitarios relacionados con los cambios (`pnpm test:related`).
+  - `packages/ui` tiene ESLint, con reglas de React, hooks y accesibilidad. `pnpm lint` lo incluye.
+  - El job `ci-ok` resume el resultado del CI en un solo check.
+
 - **El `.feature` es la única fuente de verdad de la spec viva**: contiene todos los requisitos de su capacidad, uno por `Rule:` con su texto normativo, y todos sus escenarios. Los que no se comprueban en el navegador llevan `@unit`, `@build` o `@manual`, y Cucumber los excluye. `toast.feature` es la primera con este formato; las demás siguen siendo válidas.
   - `pnpm lint:spec` (`tools/check-living-spec.mjs`), incluido en `pnpm lint`, comprueba que cada `@unit` y `@build` tiene un test con su nombre y que ningún `spec.md` duplica un `.feature`.
   - `pnpm --filter "@tatians-react-ui-lib/ui" test:build` comprueba el paquete compilado: `import`, `require`, tipos y la directiva `"use client"`. Se ejecuta en CI.

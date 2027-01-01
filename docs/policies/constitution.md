@@ -69,7 +69,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Playwright:** 1.60.0 + **@cucumber/cucumber** 12.9.0 — E2E testing de la spec viva (`apps/react-demo`)
 - **Storybook:** 7.6.21 — Documentación interactiva de componentes
 - **Prettier:** 3.1.0 — Formateador de código
-- **ESLint:** 8.55.0 — Linter (con @typescript-eslint ^6.13.0, jsx-a11y ^6.8.0)
+- **ESLint:** 8.57.1 — Linter (con @typescript-eslint ^8.60.1, react, react-hooks y jsx-a11y)
 - **Vite + @vitejs/plugin-react:** 4.0.0 — Dev server para apps/react-demo y apps/storybook
 - **axe-core / vitest-axe:** 4.11.1 / 0.1.0 — Accessibility testing en unit tests
 - **@testing-library/react:** 14.0.0 — Utilidades de testing de componentes
@@ -79,7 +79,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 - **Base de datos:** N/A — la librería no maneja datos ni estado propio
 - **Cloud / Hosting:** N/A — la librería no se despliega en la nube
 - **Contenedores:** N/A — la librería no utiliza contenedores
-- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) sobre ubuntu-latest (e2e: ubuntu-24.04, por Playwright 1.60.0) + Node.js 24
+- **CI/CD:** GitHub Actions — 4 jobs en paralelo (lint, test, build, e2e) y `ci-ok`, que resume su resultado, sobre ubuntu-latest (e2e: ubuntu-24.04, por Playwright 1.60.0) + Node.js 24
 
 ---
 
@@ -90,7 +90,7 @@ Esta librería es como HeroUI, más simple pero completa. Se inspira en producto
 ### Estilo y formato
 
 - **Formateador:** Prettier 3.1.0 — aplica sobre `**/*.{ts,tsx,json,md,css}` vía `pnpm format`
-- **Linter:** ESLint 8.55.0 con @typescript-eslint + eslint-plugin-react + eslint-plugin-jsx-a11y
+- **Linter:** ESLint 8.57.1 en `packages/ui` y en la suite E2E. El hook `pre-commit` lo ejecuta sobre los archivos preparados
 - **Convención de nombres:** PascalCase para componentes React y sus archivos (.tsx, .css, .test.tsx, .stories.tsx); camelCase para variables, funciones, props y hooks; BEM simplificado con prefijo `ui-` para clases CSS (ej. `ui-button`, `ui-button--primary`)
 - **Longitud máxima de línea:** [TBD]
 
@@ -220,4 +220,4 @@ Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de component
 - [Reglas de la especificación viva y verificación de escenarios](../guardrails/bdd-cucumber-checklist.md)
 - [Guía de Cucumber.js para el monorepo](../guardrails/test-living-spec-cucumber-checklist.md)
 
-**Version**: 1.2.1 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-12-31
+**Version**: 1.2.2 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01

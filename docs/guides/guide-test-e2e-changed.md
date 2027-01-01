@@ -4,27 +4,27 @@ slug: guide-test-e2e-changed
 title: "Ejecución selectiva de features con test:e2e:changed"
 parent: guides-index
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2027-01-01
 ---
 
 # Ejecución selectiva de features con `test:e2e:changed`
 
-`pnpm test:e2e:changed` ejecuta solo las features de `specs/features/` que cambiaron en tu rama, con todos sus escenarios. Esta guía explica cómo decide qué ejecutar y cómo se usa desde la terminal, por un agente de IA y en CI.
+`pnpm test:e2e:changed` ejecuta solo las features de `specs/features/` que cambiaron en tu rama, con todos sus escenarios. Esta guía explica cómo decide qué ejecutar y cómo se usa desde la terminal y por un agente de IA. El CI no lo usa: cada PR ejecuta la regresión completa ([estrategia de testing](guide-testing-strategy.md)).
 
 ## Por qué existe
 
 Las features viven versionadas en el repositorio, así que git ya sabe qué criterios de aceptación se crearon o modificaron en una rama. Usar el diff como fuente de verdad tiene dos ventajas:
 
-- **Nadie tiene que acordarse de etiquetar.** Ni una persona ni un agente tienen que marcar a mano los escenarios nuevos para que el PR los valide.
-- **El nivel del escenario no lo deja fuera.** Smoke y sanity filtran por tag, así que un escenario `@regression` nuevo o modificado no correría en el PR. `changed` ejecuta todos los escenarios de cada feature tocada, sea cual sea su tag de nivel.
+- **Nadie tiene que acordarse de etiquetar.** Ni una persona ni un agente tienen que marcar a mano los escenarios nuevos para validarlos.
+- **El nivel del escenario no lo deja fuera.** Smoke y sanity filtran por tag, así que dejan fuera un escenario `@regression` nuevo o modificado. `changed` ejecuta todos los escenarios de cada feature tocada, sea cual sea su tag de nivel.
 
-`changed` no reemplaza a los demás niveles: en un PR corre junto a `test:e2e:sanity`.
+`changed` no reemplaza a los demás niveles. Sirve para validar en local lo que estás editando, sin esperar a la suite entera.
 
 ## Qué selecciona
 
 1. Busca las `.feature` de `specs/features/` **añadidas, modificadas o renombradas** (`git diff --diff-filter=AMR`). Las borradas no se ejecutan.
 2. Compara desde el **merge-base** entre la rama base y `HEAD`. El merge-base es el commit donde tu rama se separó de la base, así que solo entra lo que cambió tu rama y no lo que otros añadieron a la base después.
-3. Compara contra los archivos tal como están en disco. En local también entran los cambios sin commitear y las features nuevas sin trackear. En CI no hay nada sin commitear, así que el resultado es el mismo que `git diff <base>...HEAD`.
+3. Compara contra los archivos tal como están en disco. También entran los cambios sin commitear y las features nuevas sin trackear.
 4. De esas features ejecuta todos los escenarios E2E. Quedan fuera los `@wip` y los que se verifican en otro nivel: `@unit`, `@build` y `@manual`.
 
 Si no hay features cambiadas, ejecuta 0 escenarios y termina con exit 0.
@@ -35,7 +35,7 @@ Git no guarda de qué rama salió otra. El script resuelve la base en este orden
 
 | Orden | Fuente | Cuándo se usa |
 |---|---|---|
-| 1 | `E2E_BASE_REF` | Si la variable está definida. CI la define siempre en los PR. |
+| 1 | `E2E_BASE_REF` | Si la variable está definida. |
 | 2 | Detección automática | Si estás en una rama con nombre. Es el caso normal en local. |
 | 3 | `origin/main` | Si no se puede inferir: HEAD detached o ninguna rama candidata. |
 
@@ -71,7 +71,7 @@ Si dos candidatas empatan, el diff es idéntico porque comparten merge-base; sol
 | Script de detección | [changed-features.cjs](../../apps/react-demo/scripts/changed-features.cjs) | Resuelve la base, calcula el diff y, ejecutado como CLI, imprime la lista |
 | Perfil de Cucumber | `changed` en [cucumber.cjs](../../apps/react-demo/cucumber.cjs) | Pasa las rutas detectadas a Cucumber. Solo llama a git cuando pides este perfil |
 | Scripts npm | `test:e2e:changed` en [apps/react-demo/package.json](../../apps/react-demo/package.json) y en el `package.json` raíz | `cucumber-js --config cucumber.cjs --profile changed` |
-| CI | job `e2e` en [ci.yml](../../.github/workflows/ci.yml) | Lo ejecuta en cada PR junto a sanity |
+| Hook `pre-push` | [tools/pre-push.mjs](../../tools/pre-push.mjs) | Reutiliza la detección de la rama base para elegir los tests unitarios |
 
 Todas las features se ejecutan con el runner de `apps/react-demo`, que aporta los steps, los Page Objects y los hooks.
 
@@ -134,7 +134,7 @@ Las instrucciones para agentes en `CLAUDE.md` y `AGENTS.md` incluyen el comando.
 
 **Cuándo ejecutarlo**
 - Después de crear o modificar una `.feature` y sus steps, para validar esa feature completa con todos sus niveles.
-- Antes de abrir un PR, para ejecutar en local lo mismo que correrá CI.
+- Antes de abrir un PR, para detectar pronto los fallos de las features que tocaste. La PR ejecuta además el resto de la suite.
 
 **Cómo ejecutarlo**
 1. Sin el demo levantado, empieza por `pnpm test:e2e:changed --dry-run`. Si aparece algún paso `undefined`, falta su step definition. Si salen 0 escenarios con la feature ya guardada, revisa la base.
@@ -152,31 +152,17 @@ Las instrucciones para agentes en `CLAUDE.md` y `AGENTS.md` incluyen el comando.
 
 **Relación con los skills SDDF.** `story-verify` arma sus pruebas desde la sección `verify` de `sddf.config.yaml` (`e2e-smoke`, `e2e-sanity`, `e2e-regression`, `e2e-single`…). `changed` no figura ahí, así que esos skills no lo ejecutan solos: el agente lo lanza como comando aparte.
 
-## Uso en CI
-
-Se ejecuta en el job `e2e` de [ci.yml](../../.github/workflows/ci.yml), solo en eventos `pull_request`:
-
-1. `actions/checkout` con `fetch-depth: 0`. Sin el historial completo no se puede calcular el merge-base.
-2. Instalación, build, demo servido con `preview` en `:5173` y espera a que responda.
-3. **Detect changed features**: `node apps/react-demo/scripts/changed-features.cjs` deja la lista en el log y falla pronto si la base no existe.
-4. **E2E changed**: `pnpm test:e2e:changed`.
-5. **E2E sanity**: `pnpm test:e2e:sanity`, que incluye smoke. Corre aunque falle el paso anterior para ver ambos resultados, pero no si falló algo antes, como el build o el servidor.
-6. Si algo falla, `upload-artifact` sube `apps/react-demo/tests/e2e/reports/`, incluido el reporte de `changed`.
-
-El job define `E2E_BASE_REF: origin/${{ github.base_ref }}`, es decir, la rama destino del PR. En CI no se usa la detección automática: el destino del PR es la base real, y el checkout del PR es un merge commit sin rama con nombre.
-
-En `push` no corre `changed`, sino `test:e2e:regression` completo.
-
 ## Límites
 
-- **Steps o Page Objects sin `.feature` tocada.** Si un PR solo cambia steps o Page Objects, no se detecta nada. Lo cubren sanity en el PR y regression en el push.
+- **Steps o Page Objects sin `.feature` tocada.** Si solo cambian steps o Page Objects, no se detecta nada. Usa `test:e2e:single` con la feature afectada. La PR los cubre con la regresión completa.
 - **Features borradas.** No se ejecutan, porque ya no existen.
 - **Convención de nombres.** La detección automática depende de ella. Una rama con nombre fuera de la convención se trata como nivel 2 y, en general, sigue funcionando.
-- **PR hacia `epic/*`.** Hoy no disparan CI, porque `on.pull_request.branches` solo incluye `main` y `develop`. Para cubrirlos hay que añadir `epic/**` a los triggers.
+- **Código de los componentes.** Un cambio en `packages/ui` que no toca ninguna `.feature` tampoco se detecta. Lo cubre la PR.
 - **Otros runners.** Si aparece otro paquete que ejecute features, su perfil `changed` tiene que filtrar la lista por prefijo de ruta.
 
 ## Referencias
 
+- [Estrategia de testing y CI](guide-testing-strategy.md): qué se ejecuta en cada evento.
 - [Runbook de Cucumber en el monorepo](../runbooks/runbook-cucumber-living-spec.md): configuración y verificación de los perfiles.
 - [Checklist E2E](../policies/test-e2e-checklist.md): reglas de la suite y comandos de validación.
 - [Organizar las especificaciones vivas](guide-organize-living-spec.md): dónde va cada `.feature`.

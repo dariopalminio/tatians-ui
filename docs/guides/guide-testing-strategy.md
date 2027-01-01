@@ -1,0 +1,58 @@
+---
+type: guide
+slug: guide-testing-strategy
+title: "Estrategia de testing y CI"
+parent: guides-index
+created: 2027-01-01
+updated: 2027-01-01
+---
+
+# Estrategia de testing y CI
+
+Qué controles se ejecutan en cada momento y por qué. Esta tabla es la referencia: los demás documentos la enlazan.
+
+| Evento | Qué se ejecuta | Dónde se define |
+|---|---|---|
+| Commit | ESLint sobre los archivos preparados. Si hay alguna `.feature`, también `lint:spec`. | [pre-commit](../../.githooks/pre-commit) |
+| Push de cualquier rama | Tests unitarios relacionados con los cambios de la rama. | [pre-push](../../.githooks/pre-push) |
+| PR hacia `develop` o `main` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. | [ci.yml](../../.github/workflows/ci.yml) |
+| Merge a `develop` o `main` | Lo mismo que en la PR. | [ci.yml](../../.github/workflows/ci.yml) |
+
+## Controles locales
+
+`pnpm install` activa los hooks: el script `prepare` apunta `core.hooksPath` a `.githooks/`.
+
+- **`pre-commit`** usa lint-staged. Cada paquete declara en su `.lintstagedrc.json` qué archivos revisa, y [lint-staged.config.mjs](../../lint-staged.config.mjs) cubre las `.feature`. El hook avisa de los errores, pero no modifica archivos.
+- **`pre-push`** ejecuta [tools/pre-push.mjs](../../tools/pre-push.mjs). Busca la rama base igual que [`test:e2e:changed`](guide-test-e2e-changed.md#cómo-elige-la-rama-base) y pide a Vitest los tests que dependen de lo que cambió. Un cambio en `Button` también ejecuta los tests de `ButtonGroup`, porque lo importa.
+
+Para lanzar los mismos controles a mano:
+
+```bash
+pnpm lint
+pnpm test:related
+```
+
+Para saltarse un hook en un caso puntual, añade `--no-verify` a `git commit` o `git push`. El CI repite los controles.
+
+Cada hook es una sola línea con `exec node`. Es a propósito: en algunas instalaciones de Git para Windows el shell no puede crear procesos hijos (`cygheap base mismatch`), y `exec` lo evita. Si amplías un hook, pon la lógica en el script de Node.
+
+## Por qué la PR ejecuta toda la regresión
+
+Un cambio en un componente puede romper un escenario `@regression` sin que nadie edite su `.feature`. Antes, ese fallo aparecía después del merge.
+
+Se descartó ejecutar solo los escenarios de los componentes afectados. La regresión completa tardaba 226 s, y lo que corría en la PR, 153 s: la selección ahorraría como mucho 73 s a cambio de mantener un mapa entre componentes, demo y features. Además, `Button`, los iconos, `Menu`, el layout y los tokens aparecen en todas las páginas de la demo, así que un cambio en ellos pediría la suite entera de todos modos.
+
+Los escenarios se reparten en varios procesos con `E2E_WORKERS`. Cada uno abre su propio navegador y no comparte estado con los demás. En local se ejecutan en serie salvo que definas la variable:
+
+```powershell
+$env:E2E_WORKERS = '4'; pnpm test:e2e:regression
+```
+
+## Check obligatorio
+
+El job `ci-ok` depende de todos los demás y falla si alguno falla o se cancela. Es el único que hay que exigir para fusionar, así que añadir o renombrar jobs no obliga a cambiar la protección de la rama. Si añades un job al CI, inclúyelo en su lista `needs`.
+
+## Límites
+
+- Las PR hacia `epic/*` no lanzan el CI.
+- `apps/react-demo/src` y `apps/storybook` no tienen ESLint.

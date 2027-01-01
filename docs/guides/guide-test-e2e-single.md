@@ -136,10 +136,10 @@ Si un skill no ejecuta `single` por su cuenta, el agente lo lanza como comando a
 
 ## Uso en CI
 
-`single` no se usa en CI. En CI, un PR corre `test:e2e:changed` y `test:e2e:sanity`, y un push corre `test:e2e:regression` (ver [ci.yml](../../.github/workflows/ci.yml)). `single` es una herramienta de desarrollo local y de agentes. Si un escenario falla en CI, se reproduce en local con `single` y la línea del escenario.
+`single` no se usa en CI, que ejecuta siempre la regresión completa ([estrategia de testing](guide-testing-strategy.md)). `single` es una herramienta de desarrollo local y de agentes. Si un escenario falla en CI, se reproduce en local con `single` y la línea del escenario.
 
 ## Referencias
 
-- [Ejecución selectiva con `test:e2e:changed`](guide-test-e2e-changed.md): qué corre en un PR.
+- [Ejecución selectiva con `test:e2e:changed`](guide-test-e2e-changed.md): las features que tocó tu rama.
 - [Runbook de Cucumber en el monorepo](../runbooks/runbook-cucumber-living-spec.md): configuración y verificación de los perfiles.
 - [Organizar las especificaciones vivas](guide-organize-living-spec.md): dónde va cada `.feature`, y por tanto qué ruta pasar.
