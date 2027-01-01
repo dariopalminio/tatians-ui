@@ -1,5 +1,5 @@
 import { Before, After, BeforeAll, AfterAll, Status } from '@cucumber/cucumber';
-import { chromium } from '@playwright/test';
+import { chromium, firefox, webkit } from '@playwright/test';
 import { PlaywrightWorld } from './world';
 
 // ❌ Incorrecto para ESM
@@ -7,15 +7,20 @@ import { PlaywrightWorld } from './world';
 // ✅ Correcto para ESM (usa extensión .js, aunque el archivo sea .ts)
 import { config } from '../utils/config.js';
 
+const browserTypes = { chromium, firefox, webkit };
+
+// The first launch of Firefox can take longer than the 5 s that Cucumber allows by default.
+const LAUNCH_TIMEOUT = 30000;
 
 // ── Global setup (runs once before ALL scenarios) ──────────────────────────
 BeforeAll(async function () {
   // WARNING: `this` is NOT a World instance here — no page/browser access
+  console.log(`[e2e] Navegador: ${config.browser}`); // once per worker
 });
 
 // ── Per-scenario setup (runs before EACH scenario) ─────────────────────────
-Before(async function (this: PlaywrightWorld) {
-  this.browser = await chromium.launch({
+Before({ timeout: LAUNCH_TIMEOUT }, async function (this: PlaywrightWorld) {
+  this.browser = await browserTypes[config.browser].launch({
     headless: config.headless,
     slowMo: config.slowMo,
   });
@@ -30,13 +35,12 @@ Before(async function (this: PlaywrightWorld) {
 // ── Per-scenario teardown (runs after EACH scenario) ───────────────────────
 After(async function (this: PlaywrightWorld, scenario) {
   try {
-    if (scenario.result?.status === Status.FAILED) {
+    if (scenario.result?.status === Status.FAILED && this.page) {
       const screenshot = await this.page.screenshot({ fullPage: true });
       this.attach(screenshot, 'image/png');
     }
   } finally {
-    await this.page?.close();
-    await this.context?.close();
+    // Closes the page and the context too. Closing them first makes WebKit hang at times.
     await this.browser?.close();
   }
 });

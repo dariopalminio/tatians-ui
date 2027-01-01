@@ -11,6 +11,8 @@
     "test:e2e:smoke": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile smoke",
     "test:e2e:sanity": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile sanity",
     "test:e2e:regression": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile regression",
+    "test:e2e:firefox": "cross-env E2E_BROWSER=firefox pnpm run test:e2e:regression",
+    "test:e2e:webkit": "cross-env E2E_BROWSER=webkit pnpm run test:e2e:regression",
     "test:e2e:headed": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false cucumber-js --config cucumber.cjs",
     "test:e2e:debug": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json HEADLESS=false SLOWMO=500 cucumber-js --config cucumber.cjs",
     "test:e2e:single": "cross-env TS_NODE_PROJECT=tsconfig.cucumber.json cucumber-js --config cucumber.cjs --profile single",

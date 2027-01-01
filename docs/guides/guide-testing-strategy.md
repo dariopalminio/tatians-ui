@@ -15,8 +15,11 @@ Qué controles se ejecutan en cada momento y por qué. Esta tabla es la referenc
 |---|---|---|
 | Commit | ESLint sobre los archivos preparados. Si hay alguna `.feature`, también `lint:spec`. | [pre-commit](../../.githooks/pre-commit) |
 | Push de cualquier rama | Tests unitarios relacionados con los cambios de la rama. | [pre-push](../../.githooks/pre-push) |
-| PR hacia `develop` o `main` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. | [ci.yml](../../.github/workflows/ci.yml) |
-| Merge a `develop` o `main` | Lo mismo que en la PR. | [ci.yml](../../.github/workflows/ci.yml) |
+| PR hacia `main` o `epic/*` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. | [ci.yml](../../.github/workflows/ci.yml) |
+| Merge o push directo a `main` o `epic/*` | Lo mismo que en la PR. | [ci.yml](../../.github/workflows/ci.yml) |
+| Comando manual | Regresión E2E completa en Firefox y WebKit. | [cross-browser.yml](../../.github/workflows/cross-browser.yml) |
+
+Las ramas `epic/*` integran el trabajo de una épica antes de llegar a `main`, así que tienen los mismos controles. De ese modo, un fallo aparece en la PR que lo introduce y no al fusionar la épica entera.
 
 ## Controles locales
 
@@ -48,11 +51,31 @@ Los escenarios se reparten en varios procesos con `E2E_WORKERS`. Cada uno abre s
 $env:E2E_WORKERS = '4'; pnpm test:e2e:regression
 ```
 
+## Firefox y WebKit
+
+La PR prueba solo Chromium. Ejecuta la regresión en los otros dos navegadores cuando un cambio dependa del foco, el teclado, el scroll o CSS reciente, y antes de publicar una versión. No bloquea el merge.
+
+En GitHub Actions, los dos a la vez. El workflow tiene que estar ya en `main` para poder lanzarlo:
+
+```bash
+gh workflow run cross-browser.yml --ref <rama>
+```
+
+En local, con la demo servida en `:5173`:
+
+```bash
+pnpm --dir apps/react-demo exec playwright install firefox webkit   # solo la primera vez
+pnpm test:e2e:firefox
+pnpm test:e2e:webkit
+```
+
+Cualquier otro comando E2E acepta la variable `E2E_BROWSER` (`chromium`, `firefox` o `webkit`). Sirve, por ejemplo, para repetir con `test:e2e:single` un escenario que falló. Firefox tarda varias veces más que los otros dos, porque cada escenario abre un navegador nuevo.
+
 ## Check obligatorio
 
 El job `ci-ok` depende de todos los demás y falla si alguno falla o se cancela. Es el único que hay que exigir para fusionar, así que añadir o renombrar jobs no obliga a cambiar la protección de la rama. Si añades un job al CI, inclúyelo en su lista `needs`.
 
 ## Límites
 
-- Las PR hacia `epic/*` no lanzan el CI.
+- Con una PR de una épica hacia `main` abierta, cada push a la épica lanza el CI dos veces: una por el push y otra por la PR.
 - `apps/react-demo/src` y `apps/storybook` no tienen ESLint.

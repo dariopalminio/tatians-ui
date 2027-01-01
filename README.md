@@ -104,6 +104,7 @@ pnpm test:e2e              # todos los escenarios E2E, excepto @wip
 pnpm test:e2e:smoke        # camino feliz crítico
 pnpm test:e2e:sanity       # smoke + variantes y errores de validación
 pnpm test:e2e:regression   # regresión completa
+pnpm test:e2e:firefox      # regresión completa en Firefox (también test:e2e:webkit)
 pnpm test:e2e:changed      # features cambiadas vs la rama base (auto o E2E_BASE_REF)
 
 # Una sola feature (perfil single: los demás perfiles fijan paths)
