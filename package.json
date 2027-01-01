@@ -24,6 +24,8 @@
     "test:e2e:smoke": "cd apps/react-demo && pnpm run test:e2e:smoke",
     "test:e2e:sanity": "cd apps/react-demo && pnpm run test:e2e:sanity",
     "test:e2e:regression": "cd apps/react-demo && pnpm run test:e2e:regression",
+    "test:e2e:firefox": "cd apps/react-demo && pnpm run test:e2e:firefox",
+    "test:e2e:webkit": "cd apps/react-demo && pnpm run test:e2e:webkit",
     "test:e2e:single": "cd apps/react-demo && pnpm run test:e2e:single",
     "test:e2e:changed": "cd apps/react-demo && pnpm run test:e2e:changed",
     "test:visual": "cd apps/storybook && pnpm run test:visual",

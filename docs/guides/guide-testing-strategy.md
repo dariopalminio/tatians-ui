@@ -17,6 +17,7 @@ Qué controles se ejecutan en cada momento y por qué. Esta tabla es la referenc
 | Push de cualquier rama | Tests unitarios relacionados con los cambios de la rama. | [pre-push](../../.githooks/pre-push) |
 | PR hacia `develop` o `main` | Lint, tipos de los E2E, tests unitarios, build, tests `@build` y regresión E2E completa en Chromium. | [ci.yml](../../.github/workflows/ci.yml) |
 | Merge a `develop` o `main` | Lo mismo que en la PR. | [ci.yml](../../.github/workflows/ci.yml) |
+| Comando manual | Regresión E2E completa en Firefox y WebKit. | [cross-browser.yml](../../.github/workflows/cross-browser.yml) |
 
 ## Controles locales
 
@@ -47,6 +48,26 @@ Los escenarios se reparten en varios procesos con `E2E_WORKERS`. Cada uno abre s
 ```powershell
 $env:E2E_WORKERS = '4'; pnpm test:e2e:regression
 ```
+
+## Firefox y WebKit
+
+La PR prueba solo Chromium. Ejecuta la regresión en los otros dos navegadores cuando un cambio dependa del foco, el teclado, el scroll o CSS reciente, y antes de publicar una versión. No bloquea el merge.
+
+En GitHub Actions, los dos a la vez. El workflow tiene que estar ya en `main` para poder lanzarlo:
+
+```bash
+gh workflow run cross-browser.yml --ref <rama>
+```
+
+En local, con la demo servida en `:5173`:
+
+```bash
+pnpm --dir apps/react-demo exec playwright install firefox webkit   # solo la primera vez
+pnpm test:e2e:firefox
+pnpm test:e2e:webkit
+```
+
+Cualquier otro comando E2E acepta la variable `E2E_BROWSER` (`chromium`, `firefox` o `webkit`). Sirve, por ejemplo, para repetir con `test:e2e:single` un escenario que falló. Firefox tarda varias veces más que los otros dos, porque cada escenario abre un navegador nuevo.
 
 ## Check obligatorio
 
