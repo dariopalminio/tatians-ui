@@ -94,14 +94,23 @@ interface ListDropdownProps {
   items: ExampleItem[];
   placement?: DropdownPlacement;
   isTriggerDisabled?: boolean;
+  /** Stretches its children to the full width, as a flex column does by default. */
+  isStretching?: boolean;
 }
 
 /** A Dropdown with plain items, followed by its action log. */
-function ListDropdown({ testId, trigger, items, placement, isTriggerDisabled }: ListDropdownProps) {
+function ListDropdown({
+  testId,
+  trigger,
+  items,
+  placement,
+  isTriggerDisabled,
+  isStretching,
+}: ListDropdownProps) {
   const { actions, run } = useActionLog();
 
   return (
-    <div style={exampleStyle}>
+    <div style={{ ...exampleStyle, alignItems: isStretching ? 'stretch' : 'flex-start' }}>
       <Dropdown testId={testId} placement={placement}>
         <Dropdown.Trigger>
           <Button size="sm" isDisabled={isTriggerDisabled}>
@@ -410,6 +419,7 @@ export function DropdownDemo() {
         }
       >
         <div style={placementsStyle}>
+          {/* Stretching, so the E2E suite checks that the panel follows its trigger, not its container */}
           {PLACEMENTS.map((placement) => (
             <ListDropdown
               key={placement}
@@ -417,6 +427,7 @@ export function DropdownDemo() {
               trigger={placement}
               placement={placement}
               items={PLACEMENT_ITEMS}
+              isStretching
             />
           ))}
         </div>

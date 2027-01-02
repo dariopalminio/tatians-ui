@@ -7,6 +7,9 @@
 .ui-dropdown {
   position: relative;
   display: inline-flex;
+  /* A flex or grid parent must not stretch the root: the panel is placed against it. */
+  width: fit-content;
+  height: fit-content;
 }
 
 /* ── Panel ─────────────────────────────────────── */
