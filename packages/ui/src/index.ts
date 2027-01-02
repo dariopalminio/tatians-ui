@@ -230,6 +230,21 @@ export {
 } from "./components/Menu";
 
 export {
+  Tabs,
+  TabList,
+  Tab,
+  TabPanel,
+  type TabsProps,
+  type TabListProps,
+  type TabProps,
+  type TabPanelProps,
+  type TabsVariant,
+  type TabsSize,
+  type TabsColor,
+  type TabsOrientation,
+} from "./components/Tabs";
+
+export {
   Card,
   CardHeader,
   CardBody,

@@ -10,6 +10,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Tabs component (STORY-033)**: Nuevos componentes `Tabs`, `TabList`, `Tab` y `TabPanel` exportados desde `@tatians-react-ui-lib/ui`, con los tipos `TabsProps`, `TabListProps`, `TabProps`, `TabPanelProps`, `TabsVariant`, `TabsSize`, `TabsColor` y `TabsOrientation`. Reparten un contenido en secciones y muestran una a la vez, sin salir de la página. `Menu` y `Link` no cambian.
+  - **Partes y props**:
+    - `Tabs`:
+      - Selección: `selectedKey` (controlada), `defaultSelectedKey` (no controlada) y `onSelectionChange`, que recibe la clave elegida por el usuario. Sin ninguna clave, empieza en la primera pestaña disponible. Con una clave que no tiene ninguna pestaña, no hay selección ni panel visible.
+      - Apariencia: `variant?: 'underlined' | 'solid' | 'bordered' | 'light'` (default `'underlined'`), `size?: 'sm' | 'md' | 'lg'` (default `'md'`), `color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'` (default `'primary'`), `orientation?: 'horizontal' | 'vertical'` (default `'horizontal'`) y `className`.
+      - Testing: `testId` (default `'ui-tabs'`).
+    - `TabList`: `aria-label` o `aria-labelledby`, que dan nombre a la lista, y `className`.
+    - `Tab`: `tabKey`, `isDisabled` (default `false`), `className` y `testId`. La etiqueta es su contenido.
+    - `TabPanel`: `tabKey`, `className` y `testId`. Cada pestaña y su panel comparten la misma `tabKey`.
+  - **Clases BEM**:
+    - raíz: `.ui-tabs`, con el modificador `--{orientation}`;
+    - elementos: `__list`, con los modificadores `--{variant}` y `--{orientation}`; `__tab`, con `--{variant}`, `--{size}`, `--{color}`, `--{orientation}`, `--selected` y `--disabled`; y `__panel`, con `--{orientation}`.
+  - **Tokens nuevos**: `--ui-tabs-{color}-{solid-bg|solid-fg|fg}` en los temas claro y oscuro. Todas las combinaciones de `color` y `variant` cumplen 4.5:1 en el texto y 3:1 en la línea, el borde y el anillo de foco. Los tokens de `Badge` y `--ui-action-*` no cambian.
+  - **Testing**: `data-testid` derivados `{testId}-list`, `{testId}-tab` y `{testId}-panel`. Los dos últimos se sustituyen con el `testId` de la pestaña o del panel.
+  - **Teclado**: las flechas Izquierda y Derecha en horizontal, o Arriba y Abajo en vertical, seleccionan la pestaña anterior o siguiente y dan la vuelta en los extremos. Inicio y Fin van a la primera y a la última. Las pestañas deshabilitadas se saltan. Con Ctrl, Alt, Mayús o Meta, las teclas conservan su efecto en el navegador.
+  - **Foco**:
+    - La lista es una sola parada de Tab: la pestaña seleccionada o, si está deshabilitada o no hay ninguna, la primera disponible. Recibir el foco no selecciona.
+    - Desde la lista, Tab pasa al primer elemento enfocable del panel o, si no hay ninguno, al propio panel.
+  - **Accesibilidad**: patrón de pestañas de la WAI-ARIA (`role="tablist"`, `role="tab"` y `role="tabpanel"`, vinculados entre sí). Los paneles ocultos siguen montados y conservan su estado, pero no se exponen a los lectores de pantalla. La pestaña seleccionada se distingue también con los colores forzados de Windows. La transición de color se desactiva bajo `prefers-reduced-motion: reduce`.
+  - **Demo**: en `apps/react-demo`, ruta `/tabs`.
+  - **Limitaciones conocidas**:
+    - En un HTML generado en el servidor sin `defaultSelectedKey` ni `selectedKey`, no hay pestaña seleccionada ni panel visible hasta que React se hidrata.
+    - El uso desde un Server Component no se ha probado en un proyecto real.
+    - Todos los paneles se montan al inicio y siguen activos mientras están ocultos: un vídeo sigue sonando.
+    - Una `tabKey` repetida o sin pareja deja una pestaña mal vinculada, sin aviso.
+    - Un clic en una zona vacía de un panel con controles le da el foco, sin mostrar el anillo.
+    - En un navegador que no admite la opción `focusVisible` de `focus()`, el anillo puede no verse al usar las flechas después de un clic.
+  - **Fuera de alcance**: pestañas a partir de una colección de datos, scroll de la lista (las pestañas que no caben pasan a otra línea), montaje diferido de los paneles, pestañas cerrables, íconos o badges dentro de la pestaña, indicador deslizante animado, activación manual e inversión de las flechas en idiomas de derecha a izquierda.
+
 - **Dropdown component (STORY-039)**: Nuevo componente `Dropdown` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `DropdownProps`, `DropdownTriggerProps`, `DropdownMenuProps`, `DropdownItemProps`, `DropdownPlacement` y `DropdownItemColor`. Es un menú de acciones que un botón abre y cierra, para las acciones de una navbar, una tabla o un listado. Gestiona su propia apertura. `Menu` y `Select` no cambian.
   - **Partes y props**:
     - `Dropdown`: `placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'` (default `'bottom-start'`), `className` y `testId` (default `'ui-dropdown'`).

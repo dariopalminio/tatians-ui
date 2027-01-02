@@ -30,6 +30,10 @@ type PackageExports = {
     Menu: FunctionComponent<PropsWithChildren>;
     Item: FunctionComponent<PropsWithChildren>;
   };
+  Tabs: FunctionComponent<PropsWithChildren<{ defaultSelectedKey: string }>>;
+  TabList: FunctionComponent<PropsWithChildren>;
+  Tab: FunctionComponent<PropsWithChildren<{ tabKey: string }>>;
+  TabPanel: FunctionComponent<PropsWithChildren<{ tabKey: string }>>;
 };
 
 // @build scenario of toast.feature: keep the name in sync (`pnpm lint:spec`).
@@ -112,6 +116,57 @@ describe("The published package offers the dropdown as a client component", () =
         "DropdownItemProps",
         "DropdownPlacement",
         "DropdownItemColor",
+      ])
+    );
+  });
+});
+
+// @build scenarios of tabs.feature: keep the names in sync (`pnpm lint:spec`).
+describe("The published package offers the tabs as a client component", () => {
+  it.each<[string, () => Promise<PackageExports>]>([
+    ["import", () => import(/* @vite-ignore */ PACKAGE_NAME)],
+    ["require", async () => requirePackage(PACKAGE_NAME)],
+  ])("renders the Tabs obtained with %s, with its tabs and its panels", async (_format, load) => {
+    const { Tabs, TabList, Tab, TabPanel } = await load();
+    const html = renderToString(
+      createElement(
+        Tabs,
+        { defaultSelectedKey: "reviews" },
+        createElement(
+          TabList,
+          null,
+          createElement(Tab, { tabKey: "summary" }, "Summary"),
+          createElement(Tab, { tabKey: "reviews" }, "Reviews")
+        ),
+        createElement(TabPanel, { tabKey: "summary" }, "The summary"),
+        createElement(TabPanel, { tabKey: "reviews" }, "The reviews")
+      )
+    );
+    expect(html).toMatch(/<button[^>]* aria-selected="false"[^>]*>Summary<\/button>/);
+    expect(html).toMatch(/<button[^>]* aria-selected="true"[^>]*>Reviews<\/button>/);
+    expect(html).toMatch(/<div[^>]* hidden=""[^>]*>The summary<\/div>/);
+    expect(html).toMatch(/<div(?![^>]* hidden)[^>]* role="tabpanel"[^>]*>The reviews<\/div>/);
+  });
+
+  it.each(["index.js", "index.cjs"])("%s starts with the client directive", (file) => {
+    expect(firstLineOf(file)).toBe('"use client";');
+  });
+
+  it.each(["index.d.ts", "index.d.cts"])("%s exports the Tabs, its parts and its types", (file) => {
+    expect(typesExportedBy(file)).toEqual(
+      expect.arrayContaining([
+        "Tabs",
+        "TabList",
+        "Tab",
+        "TabPanel",
+        "TabsProps",
+        "TabListProps",
+        "TabProps",
+        "TabPanelProps",
+        "TabsVariant",
+        "TabsSize",
+        "TabsColor",
+        "TabsOrientation",
       ])
     );
   });
@@ -206,6 +261,43 @@ describe("An invalid dropdown option does not compile", () => {
     "rejects an invalid %s with an error in that prop",
     (prop, props) => {
       expect(typeErrorsOfDropdown(props)).toEqual([
+        expect.stringMatching(new RegExp(`^${prop}: Type '"invalid"' is not assignable to type`)),
+      ]);
+    },
+    COMPILATION_TIMEOUT
+  );
+});
+
+describe("An invalid tabs option does not compile", () => {
+  const typeErrorsOfTabs = (props: string) =>
+    typeErrorsOf(
+      "Tabs, TabList, Tab, TabPanel",
+      `(
+        <Tabs ${props}>
+          <TabList aria-label="Product">
+            <Tab tabKey="summary" testId="product-summary-open">Summary</Tab>
+            <Tab tabKey="reviews" isDisabled>Reviews</Tab>
+          </TabList>
+          <TabPanel tabKey="summary">The summary</TabPanel>
+          <TabPanel tabKey="reviews">The reviews</TabPanel>
+        </Tabs>
+      )`
+    );
+
+  it(
+    "accepts the valid options",
+    () => {
+      const props =
+        'variant="solid" size="lg" color="danger" orientation="vertical" defaultSelectedKey="summary" onSelectionChange={(key) => key.trim()}';
+      expect(typeErrorsOfTabs(props)).toEqual([]);
+    },
+    COMPILATION_TIMEOUT
+  );
+
+  it.each(["variant", "size", "color", "orientation"])(
+    "rejects an invalid %s with an error in that prop",
+    (prop) => {
+      expect(typeErrorsOfTabs(`${prop}="invalid"`)).toEqual([
         expect.stringMatching(new RegExp(`^${prop}: Type '"invalid"' is not assignable to type`)),
       ]);
     },

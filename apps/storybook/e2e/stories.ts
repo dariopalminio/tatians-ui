@@ -58,6 +58,7 @@ export const VISUAL_CASES: VisualCase[] = [
   { id: "components-skeleton--shapes" },
   { id: "components-spinner--colors" },
   { id: "components-switch--with-group" },
+  { id: "components-tabs--variants" },
   { id: "components-textarea--invalid" },
   { id: "components-toast--variants" },
   {

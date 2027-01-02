@@ -134,6 +134,31 @@
   --ui-badge-danger-flat-bg:      var(--ui-palette-error-900);
   --ui-badge-danger-faded-bg:     var(--ui-palette-error-950);
   --ui-badge-danger-fg:           var(--ui-palette-error-300);
+
+  /* Tabs colors ---------------------------------------------------------- */
+  --ui-tabs-default-solid-bg:     var(--ui-palette-neutral-400);
+  --ui-tabs-default-solid-fg:     var(--ui-palette-neutral-950);
+  --ui-tabs-default-fg:           var(--ui-palette-neutral-200);
+
+  --ui-tabs-primary-solid-bg:     var(--ui-palette-brand-400);
+  --ui-tabs-primary-solid-fg:     var(--ui-palette-neutral-950);
+  --ui-tabs-primary-fg:           var(--ui-palette-brand-300);
+
+  --ui-tabs-secondary-solid-bg:   var(--ui-palette-teal-400);
+  --ui-tabs-secondary-solid-fg:   var(--ui-palette-neutral-950);
+  --ui-tabs-secondary-fg:         var(--ui-palette-teal-300);
+
+  --ui-tabs-success-solid-bg:     var(--ui-palette-success-400);
+  --ui-tabs-success-solid-fg:     var(--ui-palette-neutral-950);
+  --ui-tabs-success-fg:           var(--ui-palette-success-300);
+
+  --ui-tabs-warning-solid-bg:     var(--ui-palette-warning-400);
+  --ui-tabs-warning-solid-fg:     var(--ui-palette-neutral-950);
+  --ui-tabs-warning-fg:           var(--ui-palette-warning-300);
+
+  --ui-tabs-danger-solid-bg:      var(--ui-palette-error-400);
+  --ui-tabs-danger-solid-fg:      var(--ui-palette-neutral-950);
+  --ui-tabs-danger-fg:            var(--ui-palette-error-300);
 }
 
 /* Fallback: auto-detect OS preference when JavaScript is disabled.
@@ -261,5 +286,30 @@
     --ui-badge-danger-flat-bg:      var(--ui-palette-error-900);
     --ui-badge-danger-faded-bg:     var(--ui-palette-error-950);
     --ui-badge-danger-fg:           var(--ui-palette-error-300);
+
+    /* Tabs colors */
+    --ui-tabs-default-solid-bg:     var(--ui-palette-neutral-400);
+    --ui-tabs-default-solid-fg:     var(--ui-palette-neutral-950);
+    --ui-tabs-default-fg:           var(--ui-palette-neutral-200);
+
+    --ui-tabs-primary-solid-bg:     var(--ui-palette-brand-400);
+    --ui-tabs-primary-solid-fg:     var(--ui-palette-neutral-950);
+    --ui-tabs-primary-fg:           var(--ui-palette-brand-300);
+
+    --ui-tabs-secondary-solid-bg:   var(--ui-palette-teal-400);
+    --ui-tabs-secondary-solid-fg:   var(--ui-palette-neutral-950);
+    --ui-tabs-secondary-fg:         var(--ui-palette-teal-300);
+
+    --ui-tabs-success-solid-bg:     var(--ui-palette-success-400);
+    --ui-tabs-success-solid-fg:     var(--ui-palette-neutral-950);
+    --ui-tabs-success-fg:           var(--ui-palette-success-300);
+
+    --ui-tabs-warning-solid-bg:     var(--ui-palette-warning-400);
+    --ui-tabs-warning-solid-fg:     var(--ui-palette-neutral-950);
+    --ui-tabs-warning-fg:           var(--ui-palette-warning-300);
+
+    --ui-tabs-danger-solid-bg:      var(--ui-palette-error-400);
+    --ui-tabs-danger-solid-fg:      var(--ui-palette-neutral-950);
+    --ui-tabs-danger-fg:            var(--ui-palette-error-300);
   }
 }
