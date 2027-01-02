@@ -15,7 +15,7 @@ expect.extend(axeMatchers);
 // Installing fresh in-memory happy-dom `Storage` instances works on every Node
 // version without extra flags and never reads Node's getter, which would print
 // an ExperimentalWarning.
-if (typeof Storage === 'function') {
+if ('happyDOM' in globalThis) {
   for (const key of ['localStorage', 'sessionStorage'] as const) {
     Object.defineProperty(globalThis, key, {
       value: new Storage(),

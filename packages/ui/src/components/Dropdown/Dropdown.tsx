@@ -8,7 +8,7 @@ import { DropdownContext } from "./DropdownContext";
 import { DropdownItem } from "./DropdownItem";
 import { DropdownMenu } from "./DropdownMenu";
 import { DropdownTrigger } from "./DropdownTrigger";
-import { resolveOption } from "./resolveOption";
+import { resolveOption } from "../../utils/resolveOption";
 import "./Dropdown.css";
 
 /** The trigger is the consumer's own button, so it is found by what the Dropdown adds to it. */

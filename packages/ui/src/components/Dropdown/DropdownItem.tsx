@@ -3,7 +3,7 @@
 import type { DropdownItemProps } from "./types";
 import { VALID_ITEM_COLORS } from "./types";
 import { useDropdownContext } from "./DropdownContext";
-import { resolveOption } from "./resolveOption";
+import { resolveOption } from "../../utils/resolveOption";
 
 /** An action of the menu. */
 export function DropdownItem({
