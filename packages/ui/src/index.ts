@@ -15,6 +15,16 @@ export {
 } from "./components/ButtonGroup";
 
 export {
+  Dropdown,
+  type DropdownProps,
+  type DropdownTriggerProps,
+  type DropdownMenuProps,
+  type DropdownItemProps,
+  type DropdownPlacement,
+  type DropdownItemColor,
+} from "./components/Dropdown";
+
+export {
   MenuBarIcon,
   type MenuBarIconProps,
   AddIcon,

@@ -4,11 +4,11 @@ type: technical-story
 id: STORY-041
 slug: STORY-041-living-spec-with-features
 title: "Living spec with features"
-status: DELIVER
+status: COMPLETED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2027-01-01
 related:
   - EPIC-002-fundation
 ---

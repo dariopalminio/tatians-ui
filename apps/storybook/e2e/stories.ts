@@ -23,6 +23,14 @@ export const VISUAL_CASES: VisualCase[] = [
   { id: "components-checkboxgroup--invalid" },
   { id: "components-code--in-paragraph" },
   { id: "components-divider--default" },
+  {
+    id: "components-dropdown--item-types",
+    prepare: async (page) => {
+      await page.getByRole("button", { name: "Actions" }).click();
+      await page.getByRole("menu").waitFor();
+    },
+    viewport: true,
+  },
   { id: "components-input--all-states" },
   { id: "components-label--all-states" },
   { id: "components-link--colors" },

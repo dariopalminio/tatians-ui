@@ -10,6 +10,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Dropdown component (STORY-039)**: Nuevo componente `Dropdown` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `DropdownProps`, `DropdownTriggerProps`, `DropdownMenuProps`, `DropdownItemProps`, `DropdownPlacement` y `DropdownItemColor`. Es un menú de acciones que un botón abre y cierra, para las acciones de una navbar, una tabla o un listado. Gestiona su propia apertura. `Menu` y `Select` no cambian.
+  - **Partes y props**:
+    - `Dropdown`: `placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'` (default `'bottom-start'`), `className` y `testId` (default `'ui-dropdown'`).
+    - `Dropdown.Trigger`: su hijo es un único `Button` o `<button>`, que conserva su `id`, su `type`, su `onClick` y su `onKeyDown`. Sin `type`, recibe `type="button"`.
+    - `Dropdown.Menu`: `className`.
+    - `Dropdown.Item`: la etiqueta es su contenido. Admite `startIcon`, `color?: 'default' | 'danger'` (default `'default'`), `isDisabled` (default `false`), `onAction`, `className` y `testId`.
+  - **Clases BEM**:
+    - raíz: `.ui-dropdown`;
+    - elementos: `__menu`, con el modificador `--{placement}`; `__item`, con los modificadores `--{color}` y `--disabled`; `__item-icon` y `__item-label`.
+  - **Estilos**: sin tokens nuevos. El ítem resaltado usa un tinte del 8 % del color de su texto, que cumple 4.5:1 en ambos temas también con `color="danger"`.
+  - **Testing**: `data-testid` derivados `{testId}-menu` y `{testId}-item`, este último sustituible con el `testId` del ítem.
+  - **Teclado**: Enter o Espacio abren el menú y activan el ítem; las flechas Arriba y Abajo dan la vuelta en los extremos; Inicio y Fin van al primero y al último. Al teclear una o varias letras, el foco va al ítem que empieza por ellas. Los ítems deshabilitados se saltan.
+  - **Cierre y foco**:
+    - Al abrirse, el foco pasa al primer ítem disponible o, si no hay ninguno, al panel.
+    - Al elegir un ítem o pulsar Escape, el foco vuelve al trigger. Si la acción lo mueve, por ejemplo al abrir un `Modal`, se queda donde la acción lo deje. Dentro de un `Modal`, Escape cierra primero el menú.
+    - Tab cierra el menú y pasa al elemento siguiente; Mayús+Tab vuelve al trigger.
+    - Un clic fuera cierra el menú y tiene su efecto normal. El elemento pulsado conserva el foco si lo recibe.
+  - **Accesibilidad**: patrón de botón de menú de la WAI-ARIA (`aria-haspopup`, `aria-expanded`, `role="menu"` y `role="menuitem"`). El ícono no forma parte del nombre del ítem. La animación de entrada se desactiva bajo `prefers-reduced-motion: reduce`.
+  - **Demo**: en `apps/react-demo`, ruta `/dropdown`.
+  - **Limitaciones conocidas**:
+    - Un contenedor con `overflow` recorta el panel, por ejemplo una tabla con scroll propio o un `Modal` con `scrollBehavior="inside"`. El panel no cambia de lado si le falta espacio.
+    - Espacio activa el ítem también en mitad de una búsqueda por texto.
+    - Si una acción elimina el trigger, por ejemplo al borrar su propia fila, el consumidor debe decidir adónde va el foco.
+  - **Fuera de alcance**: selección persistente, secciones y separadores, descripciones y atajos en el ítem, posicionamiento con colisión, apertura controlada (`isOpen`, `onOpenChange`), submenús e ítems que son enlaces.
+
 - **Badge component (STORY-037)**: Nuevo componente `Badge` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `BadgeProps`, `BadgeColor`, `BadgeVariant`, `BadgePlacement` y `BadgeShape`. Superpone a su hijo (un ícono, un avatar o un botón) un indicador con un conteo, un texto corto o un punto de estado. Sin hijo, el indicador se muestra solo.
   - **Props**:
     - Contenido: `children`, `content` (número o texto; el `0` se muestra), `maxCount` (default `99`; por encima se muestra `99+`) e `isDot` (default `false`), que prevalece sobre `content`. Sin `content` ni `isDot` no hay indicador.

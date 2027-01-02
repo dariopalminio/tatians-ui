@@ -16,6 +16,7 @@ import {
   HomeIcon,
   LayersIcon,
   Menu,
+  MenuIcon,
   ModalIcon,
   Sidebar,
   StarIcon,
@@ -33,6 +34,7 @@ const sidebarIcons = {
   components: <ComponentsIcon size={16} aria-hidden="true" />,
   button: <ButtonIcon size={16} aria-hidden="true" />,
   buttonGroup: <ButtonGroupIcon size={16} aria-hidden="true" />,
+  dropdown: <MenuIcon size={16} aria-hidden="true" />,
   icons: <StarIcon size={16} aria-hidden="true" />,
   input: <EditIcon size={16} aria-hidden="true" />,
   label: <EditIcon size={16} aria-hidden="true" />,
@@ -75,6 +77,7 @@ const navItems: MenuItem[] = [
     children: [
       { key: 'button', href: '/button', label: 'Button', startContent: sidebarIcons.button },
       { key: 'button-group', href: '/button-group', label: 'Button Group', startContent: sidebarIcons.buttonGroup },
+      { key: 'dropdown', href: '/dropdown', label: 'Dropdown', startContent: sidebarIcons.dropdown },
     ],
   },
   {
