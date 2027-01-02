@@ -1,12 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Footer } from "./Footer";
 import { AppLayout } from "../AppLayout/AppLayout";
+import { Sidebar } from "../Sidebar/Sidebar";
 import { Topbar } from "../Topbar/Topbar";
 import { Content } from "../Content/Content";
 
 const meta = {
   title: "Layout/Footer",
   component: Footer,
+  args: {
+    children: null,
+  },
   parameters: {
     layout: "fullscreen",
     docs: {
@@ -185,7 +189,7 @@ export const MultiColumn: Story = {
                 </ul>
               </div>
             </div>
-            <div style={{ borderTop: "1px solid var(--ui-border-base)", paddingTop: "1rem", fontSize: "0.875rem", color: "var(--ui-fg-muted)", textAlign: "center" }}>
+            <div style={{ borderTop: "1px solid var(--ui-border-default)", paddingTop: "1rem", fontSize: "0.875rem", color: "var(--ui-fg-muted)", textAlign: "center" }}>
               © 2026 Company Name. All rights reserved.
             </div>
           </div>
@@ -219,9 +223,9 @@ export const WithNewsletter: Story = {
                 style={{
                   flex: 1,
                   padding: "0.5rem 1rem",
-                  border: "1px solid var(--ui-border-base)",
+                  border: "1px solid var(--ui-border-default)",
                   borderRadius: "4px",
-                  background: "var(--ui-bg-base)",
+                  background: "var(--ui-bg-surface)",
                 }}
               />
               <button type="submit" style={{ padding: "0.5rem 1.5rem", cursor: "pointer" }}>
@@ -294,14 +298,16 @@ export const StickyFooter: Story = {
 export const WithSidebar: Story = {
   render: () => (
     <AppLayout hasSider>
-      <div style={{ display: "flex", flex: 1 }}>
-        <div style={{ width: "240px", background: "var(--ui-bg-secondary)", borderRight: "1px solid var(--ui-border-base)", padding: "1rem" }}>
-          <h3>Sidebar</h3>
-        </div>
+      <Topbar>
+        <span>With Sidebar Layout</span>
+      </Topbar>
+      <div className="ui-app-layout__body">
+        <Sidebar>
+          <div style={{ padding: "1rem" }}>
+            <h3>Sidebar</h3>
+          </div>
+        </Sidebar>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <Topbar>
-            <span>With Sidebar Layout</span>
-          </Topbar>
           <Content padding="lg">
             <h2>Footer in Layout with Sidebar</h2>
             <p>The footer spans the full width of the content area, not the entire viewport.</p>
@@ -390,8 +396,8 @@ export const ThemedFooter: Story = {
         <Footer>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
             <span>© 2026 Theme-Aware App</span>
-            <span style={{ padding: "0.25rem 0.5rem", background: "var(--ui-bg-secondary)", borderRadius: "4px", fontSize: "0.75rem" }}>
-              Uses --ui-bg-base
+            <span style={{ padding: "0.25rem 0.5rem", background: "var(--ui-bg-muted)", borderRadius: "4px", fontSize: "0.75rem" }}>
+              Uses --ui-bg-surface
             </span>
           </div>
         </Footer>
