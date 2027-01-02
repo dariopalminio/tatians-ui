@@ -6,7 +6,11 @@
  * user preferences), so those steps never need to touch `this.page` directly.
  */
 
+import { AxeBuilder } from "@axe-core/playwright";
 import { type Locator, type Page } from "@playwright/test";
+
+/** Contrast that WCAG 2.1 AA requires for normal text. */
+export const MIN_TEXT_CONTRAST = 4.5;
 
 export class DemoPage {
   readonly page: Page;
@@ -56,6 +60,35 @@ export class DemoPage {
     await this.page
       .locator(`html[data-theme="${theme}"]`)
       .waitFor({ state: "attached", timeout: 2000 });
+  }
+
+  /** Waits until the colors stop changing: the demo fades them when the theme changes. */
+  async waitForColorTransitions() {
+    await this.page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) => animation instanceof CSSTransition)
+          .map((animation) => animation.finished)
+      ).then(() => undefined)
+    );
+  }
+
+  /** Contrast ratio of a text against its background, measured by axe-core. */
+  async textContrast(selector: string): Promise<number> {
+    // axe skips the text that is scrolled out of view
+    await this.page.locator(selector).scrollIntoViewIfNeeded();
+    await this.waitForColorTransitions();
+    const { passes, violations } = await new AxeBuilder({ page: this.page })
+      .include(selector)
+      .withRules(["color-contrast"])
+      .analyze();
+    const measured = [...passes, ...violations]
+      .flatMap(({ nodes }) => nodes)
+      .flatMap(({ any }) => any)
+      .find(({ id }) => id === "color-contrast");
+    if (!measured) throw new Error(`axe-core could not measure the contrast of ${selector}`);
+    return measured.data.contrastRatio;
   }
 
   /** Tag name of the element rendered for a testId — used to assert polymorphic `as` props */

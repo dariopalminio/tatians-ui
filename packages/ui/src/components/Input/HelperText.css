@@ -13,9 +13,8 @@
 }
 
 /* Error State
-   Uses semantic danger color and sets ARIA role for screen readers
-   Using error-700 for better color contrast (WCAG 2 AA compliant)
+   The component sets the ARIA role for screen readers
    ========================================================================== */
 .ui-helper-text--error {
-  color: var(--ui-palette-error-700, #a82424);
+  color: var(--ui-status-error);
 }

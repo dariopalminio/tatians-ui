@@ -46,7 +46,7 @@
 
 /* Invalid State */
 .ui-checkbox-group--invalid .ui-checkbox-group__description {
-  color: var(--ui-action-danger);
+  color: var(--ui-status-error);
 }
 
 /* Reduced Motion */

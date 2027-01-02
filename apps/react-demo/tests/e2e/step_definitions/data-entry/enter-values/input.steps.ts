@@ -2,7 +2,11 @@ import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect, type Locator } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { PlaywrightWorld } from '../../../support/world';
+import { DemoPage, MIN_TEXT_CONTRAST } from '../../../pages/DemoPage';
 import { InputPage } from '../../../pages/InputPage';
+
+// ── Reused generic steps for this feature ───────────────────────────────────
+// "I use the {word} theme" → toast.steps.ts
 
 type InputWorld = PlaywrightWorld & { inputPage: InputPage };
 
@@ -224,6 +228,11 @@ Then('the required input field should have the {string} attribute', async functi
 });
 
 // ── Accessibility ────────────────────────────────────────────────────────────
+
+Then('the error message of the invalid input should be readable', async function (this: InputWorld) {
+  const contrast = await new DemoPage(this.page).textContrast(this.inputPage.errorMessageSelector);
+  expect(contrast).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+});
 
 Then('the input demo section should have no accessibility violations', async function (this: InputWorld) {
   await this.inputPage.waitForNetworkIdle();
