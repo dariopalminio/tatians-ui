@@ -1,0 +1,118 @@
+/* ==========================================
+   Dropdown Component — BEM + CSS Tokens
+   ========================================== */
+
+/* ── Root ──────────────────────────────────────── */
+
+.ui-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ── Panel ─────────────────────────────────────── */
+
+.ui-dropdown__menu {
+  position: absolute;
+  z-index: var(--ui-z-index-dropdown);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding: var(--ui-space-xs);
+
+  background-color: var(--ui-bg-surface-raised);
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-md);
+
+  color: var(--ui-fg-default);
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-normal);
+  line-height: var(--ui-line-height-normal);
+  text-align: left;
+
+  /* Only the entrance: the panel leaves the DOM as soon as the menu closes */
+  animation: ui-dropdown-in 150ms ease;
+}
+
+@keyframes ui-dropdown-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The panel takes the focus when the menu has no available item */
+.ui-dropdown__menu:focus {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* ── Placement ─────────────────────────────────── */
+
+.ui-dropdown__menu--bottom-start,
+.ui-dropdown__menu--bottom-end {
+  top: calc(100% + var(--ui-space-xs));
+}
+
+.ui-dropdown__menu--top-start,
+.ui-dropdown__menu--top-end {
+  bottom: calc(100% + var(--ui-space-xs));
+}
+
+.ui-dropdown__menu--bottom-start,
+.ui-dropdown__menu--top-start {
+  left: 0;
+}
+
+.ui-dropdown__menu--bottom-end,
+.ui-dropdown__menu--top-end {
+  right: 0;
+}
+
+/* ── Item ──────────────────────────────────────── */
+
+.ui-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-sm);
+  padding: var(--ui-space-sm) var(--ui-space-md);
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-dropdown__item--danger {
+  color: var(--ui-status-error);
+}
+
+/* A tint of the text color, so that one rule works for every item color. 8% is almost the
+   limit: with 10%, the focus outline drops below 3:1 against it in the dark theme. */
+.ui-dropdown__item:hover:not(.ui-dropdown__item--disabled),
+.ui-dropdown__item:focus {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* :focus and not :focus-visible, to show it also when the menu is opened with the mouse.
+   Inside the item, because the panel leaves no room around it. */
+.ui-dropdown__item:focus {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: -2px;
+}
+
+.ui-dropdown__item--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-dropdown__item-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* ── Reduced motion ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dropdown__menu {
+    animation: none;
+  }
+}

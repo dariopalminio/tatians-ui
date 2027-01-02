@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import { createElement, type FunctionComponent } from "react";
+import { createElement, type FunctionComponent, type PropsWithChildren } from "react";
 import { renderToString } from "react-dom/server";
 import ts from "typescript";
 import { describe, it, expect } from "vitest";
@@ -25,6 +25,11 @@ function typesExportedBy(file: string): string[] {
 type PackageExports = {
   Toast: FunctionComponent<{ title: string }>;
   Badge: FunctionComponent<{ content: number }>;
+  Dropdown: FunctionComponent<PropsWithChildren> & {
+    Trigger: FunctionComponent<PropsWithChildren>;
+    Menu: FunctionComponent<PropsWithChildren>;
+    Item: FunctionComponent<PropsWithChildren>;
+  };
 };
 
 // @build scenario of toast.feature: keep the name in sync (`pnpm lint:spec`).
@@ -69,6 +74,44 @@ describe("The published package offers the badge as a client component", () => {
         "BadgeVariant",
         "BadgePlacement",
         "BadgeShape",
+      ])
+    );
+  });
+});
+
+// @build scenarios of dropdown.feature: keep the names in sync (`pnpm lint:spec`).
+describe("The published package offers the dropdown as a client component", () => {
+  it.each<[string, () => Promise<PackageExports>]>([
+    ["import", () => import(/* @vite-ignore */ PACKAGE_NAME)],
+    ["require", async () => requirePackage(PACKAGE_NAME)],
+  ])("renders the closed Dropdown obtained with %s, with its parts", async (_format, load) => {
+    const { Dropdown } = await load();
+    const html = renderToString(
+      createElement(
+        Dropdown,
+        null,
+        createElement(Dropdown.Trigger, null, createElement("button", null, "Actions")),
+        createElement(Dropdown.Menu, null, createElement(Dropdown.Item, null, "Edit"))
+      )
+    );
+    expect(html).toMatch(/<button[^>]* aria-expanded="false"[^>]*>Actions<\/button>/);
+    expect(html).not.toContain("Edit");
+  });
+
+  it.each(["index.js", "index.cjs"])("%s starts with the client directive", (file) => {
+    expect(firstLineOf(file)).toBe('"use client";');
+  });
+
+  it.each(["index.d.ts", "index.d.cts"])("%s exports the Dropdown and its types", (file) => {
+    expect(typesExportedBy(file)).toEqual(
+      expect.arrayContaining([
+        "Dropdown",
+        "DropdownProps",
+        "DropdownTriggerProps",
+        "DropdownMenuProps",
+        "DropdownItemProps",
+        "DropdownPlacement",
+        "DropdownItemColor",
       ])
     );
   });
@@ -127,6 +170,42 @@ describe("An invalid badge option does not compile", () => {
     "rejects an invalid %s with an error in that prop",
     (prop) => {
       expect(typeErrorsOfBadge(`content={3} ${prop}="invalid"`)).toEqual([
+        expect.stringMatching(new RegExp(`^${prop}: Type '"invalid"' is not assignable to type`)),
+      ]);
+    },
+    COMPILATION_TIMEOUT
+  );
+});
+
+describe("An invalid dropdown option does not compile", () => {
+  const typeErrorsOfDropdown = ({ rootProps = "", itemProps = "" }) =>
+    typeErrorsOf(
+      "Dropdown",
+      `(
+        <Dropdown ${rootProps}>
+          <Dropdown.Trigger><button>Actions</button></Dropdown.Trigger>
+          <Dropdown.Menu><Dropdown.Item ${itemProps}>Delete</Dropdown.Item></Dropdown.Menu>
+        </Dropdown>
+      )`
+    );
+
+  it(
+    "accepts the valid options",
+    () => {
+      const rootProps = 'placement="top-end" className="actions" testId="row-actions"';
+      const itemProps = 'color="danger" startIcon={<svg />} isDisabled onAction={() => {}}';
+      expect(typeErrorsOfDropdown({ rootProps, itemProps })).toEqual([]);
+    },
+    COMPILATION_TIMEOUT
+  );
+
+  it.each([
+    ["placement", { rootProps: 'placement="invalid"' }],
+    ["color", { itemProps: 'color="invalid"' }],
+  ])(
+    "rejects an invalid %s with an error in that prop",
+    (prop, props) => {
+      expect(typeErrorsOfDropdown(props)).toEqual([
         expect.stringMatching(new RegExp(`^${prop}: Type '"invalid"' is not assignable to type`)),
       ]);
     },

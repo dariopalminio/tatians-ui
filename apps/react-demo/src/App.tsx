@@ -12,6 +12,7 @@ import { LayoutPage } from './pages/LayoutPage';
 import { ThemePage } from './pages/ThemePage';
 import { ButtonPage } from './pages/ButtonPage';
 import { ButtonGroupPage } from './pages/ButtonGroupPage';
+import { DropdownPage } from './pages/DropdownPage';
 import { IconsPage } from './pages/IconsPage';
 import { InputPage } from './pages/InputPage';
 import { LabelPage } from './pages/LabelPage';
@@ -49,6 +50,7 @@ function App() {
           <Route path="theme" element={<ThemePage />} />
           <Route path="button" element={<ButtonPage />} />
           <Route path="button-group" element={<ButtonGroupPage />} />
+          <Route path="dropdown" element={<DropdownPage />} />
           <Route path="icons" element={<IconsPage />} />
           <Route path="input" element={<InputPage />} />
           <Route path="label" element={<LabelPage />} />

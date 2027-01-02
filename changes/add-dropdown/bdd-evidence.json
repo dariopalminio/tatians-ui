@@ -1,0 +1,474 @@
+{
+  "change": "add-dropdown",
+  "reviewed": true,
+  "files": {
+    "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md": "f4350774559a282ef54c74c71fd31bf8db9e5f8663b62d71fe374769fcc6caf8",
+    "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature": "4be2ab4d8d0ce52a03f5d10a00511230532b35e7620f82242b55a12547a980d5"
+  },
+  "mappings": [
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Apertura desde el trigger",
+      "scenarios": [
+        {
+          "name": "Clicking the trigger opens the menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Enter and Space open the menu from the trigger",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 2 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Clicking the trigger of an open menu closes it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A disabled trigger does not open the menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Foco al abrir",
+      "scenarios": [
+        {
+          "name": "Opening the menu focuses its first item",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Opening the menu skips a disabled first item",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A menu without available items takes the focus itself",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Activación de un ítem",
+      "scenarios": [
+        {
+          "name": "Clicking an item runs its action and closes the menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Enter and Space run the action of the focused item once",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 2 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "An action that opens a dialog leaves the focus in it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Ítem deshabilitado",
+      "scenarios": [
+        {
+          "name": "A disabled item looks dimmed and is exposed as disabled",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Clicking a disabled item does nothing",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A disabled item ignores Enter and Space",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"A disabled item ignores Enter and Space\", 1 test(s) passed"
+        },
+        {
+          "name": "The keyboard still works after clicking a disabled item",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Cierre con Escape",
+      "scenarios": [
+        {
+          "name": "Escape closes the menu without running any action",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Escape closes the menu but not the dialog around it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Cierre con un clic fuera",
+      "scenarios": [
+        {
+          "name": "Clicking on an empty area closes the menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Clicking on a text field closes the menu and keeps the focus in the field",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Opening a second dropdown closes the first one",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Cierre con Tab",
+      "scenarios": [
+        {
+          "name": "Tab closes the menu and moves on to the next element",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Shift and Tab close the menu and go back to the trigger",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Navegación entre ítems",
+      "scenarios": [
+        {
+          "name": "A destructive item after a disabled one is reached and run from the keyboard",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "The up arrow goes back over a disabled item",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "The arrow keys wrap around at both ends of the menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Home and End reach the first and the last available item",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Búsqueda por la primera letra",
+      "scenarios": [
+        {
+          "name": "Repeating a letter goes through the items that start with it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Typing a letter skips the disabled items",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "Typing a letter without matches leaves the focus where it was",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Búsqueda por varias letras",
+      "scenarios": [
+        {
+          "name": "Typing several letters finds the item that starts with them",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A pause while typing starts a new search",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"A pause while typing starts a new search\", 1 test(s) passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Contenido del ítem",
+      "scenarios": [
+        {
+          "name": "An item shows its icon before its label",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "The icon of an item is not part of its name",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Ítem destructivo",
+      "scenarios": [
+        {
+          "name": "A destructive item has its own color",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "An item without a color is shown as default",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"An item without a color is shown as default\", 1 test(s) passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Foco visible",
+      "scenarios": [
+        {
+          "name": "The focused item stands out from the rest",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Posición del panel",
+      "scenarios": [
+        {
+          "name": "The panel opens on the requested side of the trigger",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 4 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A dropdown without a placement opens below its trigger",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Panel superpuesto",
+      "scenarios": [
+        {
+          "name": "Opening the menu does not move the content below it",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Semántica de menú",
+      "scenarios": [
+        {
+          "name": "An open dropdown is exposed as a menu",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        },
+        {
+          "name": "A closed dropdown exposes only its trigger",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Menú con movimiento reducido",
+      "scenarios": [
+        {
+          "name": "The menu opens and closes at once with reduced motion",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Estilo basado en tokens semánticos",
+      "scenarios": [
+        {
+          "name": "The menu takes the colors of the dark theme when the theme changes",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Auditoría de accesibilidad sin violaciones",
+      "scenarios": [
+        {
+          "name": "The dropdown has no accessibility violations in either theme",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 2 run(s) passed in chromium, firefox and webkit (dropdown.feature 46/46 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Identificadores de testing",
+      "scenarios": [
+        {
+          "name": "A dropdown has default identifiers",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"A dropdown has default identifiers\", 1 test(s) passed"
+        },
+        {
+          "name": "A dropdown uses the identifier given by its consumer",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"A dropdown uses the identifier given by its consumer\", 1 test(s) passed"
+        },
+        {
+          "name": "A dropdown item uses its own identifier",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/src/components/Dropdown/Dropdown.test.tsx, \"A dropdown item uses its own identifier\", 1 test(s) passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Valores restringidos por tipos",
+      "scenarios": [
+        {
+          "name": "An invalid dropdown option does not compile",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/tests/package/package-exports.build.ts, \"An invalid dropdown option does not compile\", 3 test(s) passed"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-dropdown/specs/actions-and-dialogs/trigger-actions/dropdown/spec.md",
+      "file": "specs/features/actions-and-dialogs/trigger-actions/dropdown.feature",
+      "rule": "Compatibilidad de consumo",
+      "scenarios": [
+        {
+          "name": "The published package offers the dropdown as a client component",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02: packages/ui/tests/package/package-exports.build.ts, \"The published package offers the dropdown as a client component\", 6 test(s) passed"
+        }
+      ]
+    }
+  ]
+}
