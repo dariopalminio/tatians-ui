@@ -4,7 +4,7 @@ type: story
 id: STORY-033
 slug: STORY-033-tabs-navegacion-secciones
 title: "Tabs — navegación entre secciones con variantes, selección y accesibilidad"
-status: PLAN
+status: CANCELED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
@@ -81,3 +81,4 @@ DEBE incluir stories (`Tabs.stories.tsx`) para variantes, tamaños, colores y or
 - El inventario de props/variantes y la nomenclatura de clases CSS (BEM) son **intención de producto**; su contrato definitivo se cierra en `design.md`, no en los criterios de aceptación.
 - Inspirado en el componente Tabs de HeroUI (variantes underlined/solid/bordered/light, color, size, orientación, selección controlada/no controlada, disabledKeys).
 - **Fuera de scope (futuras historias):** generación dinámica de pestañas a partir de una colección de datos, scroll/overflow con botones de desplazamiento, lazy mount/desmontaje de paneles, pestañas cerrables, íconos/badges dentro de la pestaña e indicador deslizante animado. Esta historia se acota a anatomía + variantes/tamaños/colores + selección + navegación por teclado + accesibilidad para cumplir INVEST "Small".
+- CANCELED: fue cancelada por haber sido implementada por changes\add-tabs usando specagile.

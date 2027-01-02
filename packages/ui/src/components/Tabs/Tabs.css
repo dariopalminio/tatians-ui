@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Tabs Component
+   BEM: ui-tabs, ui-tabs__list, ui-tabs__tab, ui-tabs__panel, each one with its
+        own modifiers
+   Semantic tokens only.
+
+   Each part has its own modifiers, and no selector depends on the root: a Tabs
+   inside the panel of another one does not take its look.
+   ========================================================================== */
+
+/* --- Root ---------------------------------------------------------------- */
+
+.ui-tabs {
+  display: flex;
+  gap: var(--ui-space-md);
+}
+
+.ui-tabs--horizontal { flex-direction: column; }
+.ui-tabs--vertical   { align-items: flex-start; }
+
+/* --- List ---------------------------------------------------------------- */
+
+.ui-tabs__list {
+  display: flex;
+  /* The list does not scroll: the tabs that do not fit go to another line. */
+  flex-wrap: wrap;
+  gap: var(--ui-space-xs);
+  box-sizing: border-box;
+  width: fit-content;
+}
+
+.ui-tabs__list--vertical {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+/* A line along the edge next to the panel */
+.ui-tabs__list--underlined.ui-tabs__list--horizontal {
+  width: auto;
+  border-bottom: 1px solid var(--ui-border-default);
+}
+
+.ui-tabs__list--underlined.ui-tabs__list--vertical {
+  border-inline-end: 1px solid var(--ui-border-default);
+}
+
+.ui-tabs__list--solid {
+  padding: var(--ui-space-xs);
+  border-radius: var(--ui-radius-md);
+  background-color: var(--ui-bg-muted);
+}
+
+.ui-tabs__list--bordered {
+  padding: var(--ui-space-xs);
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-radius-md);
+}
+
+/* --- Tab ----------------------------------------------------------------- */
+
+.ui-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-sm);
+  background-color: transparent;
+  color: var(--ui-fg-muted);
+  font-family: var(--ui-font-family);
+  font-weight: var(--ui-font-weight-medium);
+  line-height: var(--ui-line-height-tight);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* --- Size: the heights of Button ----------------------------------------- */
+
+.ui-tabs__tab--sm {
+  min-height: var(--ui-space-xl);
+  padding: var(--ui-space-xs) var(--ui-space-sm);
+  font-size: var(--ui-font-size-xs);
+}
+
+.ui-tabs__tab--md {
+  min-height: calc(var(--ui-space-xl) + var(--ui-space-sm));
+  padding: var(--ui-space-xs) var(--ui-space-md);
+  font-size: var(--ui-font-size-sm);
+}
+
+.ui-tabs__tab--lg {
+  min-height: calc(var(--ui-space-xl) + var(--ui-space-md));
+  padding: var(--ui-space-sm) var(--ui-space-lg);
+  font-size: var(--ui-font-size-md);
+}
+
+/* --- Color palette (sets component-scoped custom props) ------------------ */
+
+.ui-tabs__tab--default {
+  --_tabs-solid-bg: var(--ui-tabs-default-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-default-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-default-fg);
+}
+
+.ui-tabs__tab--primary {
+  --_tabs-solid-bg: var(--ui-tabs-primary-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-primary-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-primary-fg);
+}
+
+.ui-tabs__tab--secondary {
+  --_tabs-solid-bg: var(--ui-tabs-secondary-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-secondary-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-secondary-fg);
+}
+
+.ui-tabs__tab--success {
+  --_tabs-solid-bg: var(--ui-tabs-success-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-success-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-success-fg);
+}
+
+.ui-tabs__tab--warning {
+  --_tabs-solid-bg: var(--ui-tabs-warning-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-warning-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-warning-fg);
+}
+
+.ui-tabs__tab--danger {
+  --_tabs-solid-bg: var(--ui-tabs-danger-solid-bg);
+  --_tabs-solid-fg: var(--ui-tabs-danger-solid-fg);
+  --_tabs-fg:       var(--ui-tabs-danger-fg);
+}
+
+/* --- Visual variants ----------------------------------------------------- */
+
+/* The muted text does not reach 4.5:1 on the background of this list. */
+.ui-tabs__tab--solid {
+  color: var(--ui-fg-default);
+}
+
+.ui-tabs__tab--underlined {
+  border-width: 0;
+  border-radius: var(--ui-radius-none);
+}
+
+/* The negative margin places the line of the tab over the one of the list. */
+.ui-tabs__tab--underlined.ui-tabs__tab--horizontal {
+  margin-bottom: -1px;
+  border-bottom-width: 2px;
+}
+
+.ui-tabs__tab--underlined.ui-tabs__tab--vertical {
+  margin-inline-end: -1px;
+  border-inline-end-width: 2px;
+}
+
+/* --- States -------------------------------------------------------------- */
+
+.ui-tabs__tab:hover:not(.ui-tabs__tab--selected):not(.ui-tabs__tab--disabled) {
+  color: var(--ui-fg-default);
+}
+
+/* The border is what makes it stand out from the list (3:1): some fills do not
+   reach it in the light theme. */
+.ui-tabs__tab--selected {
+  border-color: var(--_tabs-fg);
+  background-color: var(--_tabs-solid-bg);
+  color: var(--_tabs-solid-fg);
+}
+
+.ui-tabs__tab--selected.ui-tabs__tab--underlined {
+  background-color: transparent;
+  color: var(--_tabs-fg);
+}
+
+.ui-tabs__tab--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-tabs__tab:focus-visible,
+.ui-tabs__panel:focus-visible {
+  outline: 2px solid var(--ui-border-focus);
+  outline-offset: 2px;
+}
+
+/* --- Panel --------------------------------------------------------------- */
+
+/* Takes the room that the list leaves, even if its content is wider. */
+.ui-tabs__panel--vertical {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- Forced colors ------------------------------------------------------- */
+
+/* The fills and the colors of the theme disappear, and with them the difference
+   between the selected tab and the rest. */
+@media (forced-colors: active) {
+  .ui-tabs__tab--selected,
+  .ui-tabs__tab--selected.ui-tabs__tab--underlined {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tabs__tab {
+    transition: none;
+  }
+}

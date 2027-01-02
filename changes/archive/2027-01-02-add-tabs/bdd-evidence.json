@@ -1,0 +1,482 @@
+{
+  "change": "add-tabs",
+  "reviewed": true,
+  "files": {
+    "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md": "02049012b2a686248ae594f907da98cfdf921b842e38b2ddeb772b2f1acbff4c",
+    "specs/features/layout-and-navigation/navigate-between-views/tabs.feature": "1fa9a5e536f30f7faa86906b12823cba549ab89e891269b59ee348651bc995d7"
+  },
+  "mappings": [
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Cambio de pestaña",
+      "scenarios": [
+        {
+          "name": "Clicking a tab shows its panel and hides the others",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Clicking the selected tab keeps it selected",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Selección inicial",
+      "scenarios": [
+        {
+          "name": "The tabs start on the tab chosen by the developer",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The tabs start on the first available tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Aviso de cambio de selección",
+      "scenarios": [
+        {
+          "name": "Choosing another tab notifies its key once",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Selección controlada",
+      "scenarios": [
+        {
+          "name": "Controlled tabs follow the key of the consumer",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Controlled tabs do not change by themselves",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "An unknown key leaves the tabs without a selection",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Conservación del contenido de los paneles",
+      "scenarios": [
+        {
+          "name": "A text typed in a panel is still there after coming back",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Pestaña deshabilitada",
+      "scenarios": [
+        {
+          "name": "A disabled tab looks dimmed and is exposed as disabled",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Clicking a disabled tab changes nothing",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "A disabled tab ignores Enter and Space",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"A disabled tab ignores Enter and Space\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Navegación con las flechas",
+      "scenarios": [
+        {
+          "name": "The right arrow selects the next tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The arrow keys skip a disabled tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The arrow keys wrap around at both ends of the tab list",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The up and down arrows move along vertical tabs",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The arrow keys of the other orientation do nothing",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Primera y última pestaña",
+      "scenarios": [
+        {
+          "name": "End and Home select the last and the first tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "End and Home skip the disabled tabs at the ends",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Una sola parada de tabulación",
+      "scenarios": [
+        {
+          "name": "The Tab key reaches only the selected tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The tab list is reachable when its selected tab is disabled",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The tab list is reachable without a selected tab",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Paso de la lista al panel",
+      "scenarios": [
+        {
+          "name": "The Tab key goes from the tab to the first field of its panel",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The Tab key goes to a panel that has only text",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Foco visible en pestañas y paneles",
+      "scenarios": [
+        {
+          "name": "The focused tab shows a focus indicator",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "A focused panel shows a focus indicator",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Semántica de pestañas",
+      "scenarios": [
+        {
+          "name": "The tabs are exposed as a tab list with its panel",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Each tab is linked to its panel",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"Each tab is linked to its panel\""
+        },
+        {
+          "name": "Two groups of tabs with the same keys do not mix",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The tab list exposes its orientation",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"The tab list exposes its orientation\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Nombre de la lista de pestañas",
+      "scenarios": [
+        {
+          "name": "A screen reader gets the name of the tab list",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Orientación",
+      "scenarios": [
+        {
+          "name": "Vertical tabs are stacked next to their panel",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Tabs without an orientation are shown in a row",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Variantes visuales",
+      "scenarios": [
+        {
+          "name": "Each tabs variant has its own look",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "The selected tab stands out in every variant",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Tabs without a variant are shown as underlined",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"Tabs without a variant are shown as underlined\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Tamaños",
+      "scenarios": [
+        {
+          "name": "The tabs grow with each size",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Tabs without a size are shown as medium",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"Tabs without a size are shown as medium\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Colores semánticos",
+      "scenarios": [
+        {
+          "name": "Each tabs color is different from the others",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        },
+        {
+          "name": "Tabs without a color are shown as primary",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"Tabs without a color are shown as primary\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Pestañas con movimiento reducido",
+      "scenarios": [
+        {
+          "name": "The tabs change at once with reduced motion",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Estilo basado en tokens semánticos",
+      "scenarios": [
+        {
+          "name": "The tabs take the colors of the dark theme when the theme changes",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 1 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Auditoría de accesibilidad sin violaciones",
+      "scenarios": [
+        {
+          "name": "The tabs have no accessibility violations in either theme",
+          "level": "E2E",
+          "result": "passed",
+          "evidence": "Cucumber 2027-01-02, compiled demo: 2 run(s) passed in chromium, firefox and webkit (tabs.feature 38/38 in each one)"
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Identificadores de testing",
+      "scenarios": [
+        {
+          "name": "The tabs have default identifiers",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"The tabs have default identifiers\""
+        },
+        {
+          "name": "The tabs use the identifier given by their consumer",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"The tabs use the identifier given by their consumer\""
+        },
+        {
+          "name": "A tab and its panel use their own identifiers",
+          "level": "@unit",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02, Tabs.test.tsx: 1 test(s) passed under \"A tab and its panel use their own identifiers\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Valores restringidos por tipos",
+      "scenarios": [
+        {
+          "name": "An invalid tabs option does not compile",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02 after pnpm build, package-exports.build.ts: 5 test(s) passed under \"An invalid tabs option does not compile\""
+        }
+      ]
+    },
+    {
+      "operation": "ADDED",
+      "delta": "changes/add-tabs/specs/layout-and-navigation/navigate-between-views/tabs/spec.md",
+      "file": "specs/features/layout-and-navigation/navigate-between-views/tabs.feature",
+      "rule": "Compatibilidad de consumo",
+      "scenarios": [
+        {
+          "name": "The published package offers the tabs as a client component",
+          "level": "@build",
+          "result": "passed",
+          "evidence": "Vitest 2027-01-02 after pnpm build, package-exports.build.ts: 6 test(s) passed under \"The published package offers the tabs as a client component\""
+        }
+      ]
+    }
+  ]
+}

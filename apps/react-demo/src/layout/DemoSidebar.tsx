@@ -56,6 +56,7 @@ const sidebarIcons = {
   select: <EditIcon size={16} aria-hidden="true" />,
   tooltip: <MessageSquareIcon size={16} aria-hidden="true" />,
   radio: <CheckboxIcon size={16} aria-hidden="true" />,
+  tabs: <LayersIcon size={16} aria-hidden="true" />,
 };
 
 const navItems: MenuItem[] = [
@@ -133,6 +134,7 @@ const navItems: MenuItem[] = [
     startContent: sidebarIcons.components,
     children: [
       { key: 'link', href: '/link', label: 'Link', startContent: sidebarIcons.link },
+      { key: 'tabs', href: '/tabs', label: 'Tabs', startContent: sidebarIcons.tabs },
     ],
   },
   {
