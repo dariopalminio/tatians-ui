@@ -4,7 +4,7 @@ type: story
 id: STORY-039
 slug: STORY-039-dropdown-menus-contextuales
 title: "Implementar componente Dropdown (menú contextual de acciones)"
-status: PLAN
+status: CANCELED
 substatus: DONE
 parent: EPIC-002-fundation
 created: 2026-06-11
@@ -103,3 +103,4 @@ export function Basic() {
   );
 }
 ```
+- Cancelada porque ya fue implementada en otro workitems.

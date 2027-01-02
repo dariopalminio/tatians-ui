@@ -37,7 +37,7 @@ Se excluyen explicitamente los componentes ya incluidos en el MVP (1.0.0): Alert
 
 ### Navegacion
 
-- [ ] Dropdown (FR-016)
+- [x] Dropdown (FR-016)
 Razon: habilita menus contextuales y acciones de overflow; base para patrones de Navbar y acciones en tablas/listados.
 
 - [ ] Menu (horizontal) (FR-012)
