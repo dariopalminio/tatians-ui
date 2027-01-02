@@ -74,5 +74,5 @@ Va en un commit propio: no toca Tabs ni cambia ningún comportamiento.
 ## Workflow follow-up
 
 - Archivar con `node tools/archive-bdd.mjs add-tabs --prepare`, revisar `changes/add-tabs/bdd-evidence.json` y ejecutar `node tools/archive-bdd.mjs add-tabs`, sin sincronizar.
-- Cerrar la historia de origen: marcar Tabs (FR-017) en `changes/EPIC-002-fundation/epic.md` y decidir qué hacer con `changes/STORY-033-tabs-navegacion-secciones/`. Con el Badge y el Dropdown, su historia se canceló y se archivó.
+- Cerrar la historia de origen: marcar Tabs (FR-017) en `changes/EPIC-002-fundation/epic.md`. Con el Badge y el Dropdown, su historia se canceló y se archivó.
 - Publicar el cambio en una versión MINOR.

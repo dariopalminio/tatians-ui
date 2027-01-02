@@ -46,7 +46,7 @@ Razon: completa la navegacion superior para sitios/documentacion y se complement
 - [ ] Navbar (FR-013)
 Razon: pieza estructural para aplicaciones multipagina; reutiliza layout y menu horizontal.
 
-- [ ] Tabs (FR-017)
+- [x] Tabs (FR-017)
 Razon: patron esencial de navegacion intra-pagina; alto uso y complejidad controlada.
 
 ### Seleccion
