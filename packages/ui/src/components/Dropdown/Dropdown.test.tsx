@@ -122,6 +122,17 @@ describe("Dropdown", () => {
       expect(trigger()).toHaveFocus();
     });
 
+    it("runs the onKeyDown of its button", () => {
+      const handleKeyDown = vi.fn();
+      render(
+        dropdownWith(<Item>Edit</Item>, {
+          trigger: <Button onKeyDown={handleKeyDown}>Actions</Button>,
+        })
+      );
+      fireEvent.keyDown(trigger(), { key: "Enter", repeat: true });
+      expect(handleKeyDown).toHaveBeenCalledTimes(1);
+    });
+
     it("does not submit the form around it", () => {
       render(dropdownWith(<Item>Edit</Item>));
       expect(trigger()).toHaveAttribute("type", "button");
@@ -192,6 +203,19 @@ describe("Dropdown", () => {
       expect(edit).not.toHaveBeenCalled();
       expect(queryMenu()).toBeInTheDocument();
     });
+
+    it.each(["Enter", " "])(
+      "does not open the menu again while its key '%s' is held down",
+      async (key) => {
+        const user = await openDropdownWith(<Item>Edit</Item>);
+        await user.click(item("Edit"));
+        // The trigger has the focus now, so it gets the repeated presses. `fireEvent` returns
+        // false when their default effect, a click on the button, is prevented
+        expect(trigger()).toHaveFocus();
+        expect(fireEvent.keyDown(trigger(), { key, repeat: true })).toBe(false);
+        expect(fireEvent.keyDown(trigger(), { key })).toBe(true);
+      }
+    );
 
     it("A disabled item ignores Enter and Space", async () => {
       const edit = vi.fn();

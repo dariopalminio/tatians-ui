@@ -48,9 +48,9 @@ export interface DropdownTriggerProps {
    * The button that opens and closes the menu: a single `Button` or `<button>`.
    * Its text, or its `aria-label`, also names the menu.
    *
-   * The Dropdown adds `id`, `type`, `onClick` and the ARIA attributes to it, so a
-   * component of your own must pass its props on to the `<button>`. The `id`, the
-   * `type` and the `onClick` of the button are kept.
+   * The Dropdown adds `id`, `type`, `onClick`, `onKeyDown` and the ARIA attributes
+   * to it, so a component of your own must pass its props on to the `<button>`. The
+   * `id`, the `type`, the `onClick` and the `onKeyDown` of the button are kept.
    */
   children: ReactElement;
 }

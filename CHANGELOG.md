@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dropdown component (STORY-039)**: Nuevo componente `Dropdown` exportado desde `@tatians-react-ui-lib/ui`, con los tipos `DropdownProps`, `DropdownTriggerProps`, `DropdownMenuProps`, `DropdownItemProps`, `DropdownPlacement` y `DropdownItemColor`. Es un menú de acciones que un botón abre y cierra, para las acciones de una navbar, una tabla o un listado. Gestiona su propia apertura. `Menu` y `Select` no cambian.
   - **Partes y props**:
     - `Dropdown`: `placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'` (default `'bottom-start'`), `className` y `testId` (default `'ui-dropdown'`).
-    - `Dropdown.Trigger`: su hijo es un único `Button` o `<button>`, que conserva su `id`, su `type` y su `onClick`. Sin `type`, recibe `type="button"`.
+    - `Dropdown.Trigger`: su hijo es un único `Button` o `<button>`, que conserva su `id`, su `type`, su `onClick` y su `onKeyDown`. Sin `type`, recibe `type="button"`.
     - `Dropdown.Menu`: `className`.
     - `Dropdown.Item`: la etiqueta es su contenido. Admite `startIcon`, `color?: 'default' | 'danger'` (default `'default'`), `isDisabled` (default `false`), `onAction`, `className` y `testId`.
   - **Clases BEM**:

@@ -84,7 +84,7 @@ export interface DropdownItemProps {
 
 - Se exportan `Dropdown`, las cuatro interfaces y los dos tipos. `Dropdown.Trigger`, `Dropdown.Menu` y `Dropdown.Item` son propiedades de la función, como en `Tooltip`.
 - **La etiqueta del ítem es `children`**, como en el ejemplo de la historia. El typeahead toma el texto de `.ui-dropdown__item-label` con `textContent`, así que admite etiquetas con marcado y excluye el ícono. Con una prop `label: string`, el ejemplo de la historia no compilaría.
-- **El trigger se clona** para añadirle `id`, `aria-haspopup`, `aria-expanded` y `onClick`. Conserva su propio `id` y su `onClick`, que se ejecuta antes. Recibe `type="button"` si no define otro: dentro de un formulario, un `Button` sin `type` lo enviaría.
+- **El trigger se clona** para añadirle `id`, `aria-haspopup`, `aria-expanded`, `onClick` y `onKeyDown`. Conserva su propio `id` y sus manejadores, que se ejecutan antes. Recibe `type="button"` si no define otro: dentro de un formulario, un `Button` sin `type` lo enviaría.
 - La raíz localiza el trigger con `[aria-haspopup="menu"]` para devolverle el foco, sin depender de una ref.
 - Un valor inválido de `placement` o `color` en ejecución se trata como el valor por defecto, con `console.warn` en desarrollo. Una parte usada fuera de `<Dropdown>` lanza un error, como en `Tooltip`.
 
@@ -114,7 +114,7 @@ La segunda columna se midió en Chromium con `allowOutsideClick`. Otras opciones
 | Un carácter sin Ctrl, Alt ni Meta | Typeahead (decisión 6) |
 
 - **Activación única:** el teclado dispara el mismo `onClick` que el ratón y los lectores de pantalla. El ítem deshabilitado lo ignora.
-- **Tecla mantenida:** sin esa guarda, dejar pulsado Enter en el trigger abriría el menú y ejecutaría su primer ítem.
+- **Tecla mantenida:** sin esa guarda, dejar pulsado Enter en el trigger abriría el menú y ejecutaría su primer ítem. El trigger tiene la misma guarda por el caso inverso: al activar un ítem recibe el foco, y las repeticiones de la tecla volverían a abrir el menú.
 - **Escape dentro de un `Modal`:** la pulsación no llega a `document`, así que cierra solo el menú. La siguiente cierra el diálogo.
 - **Tab dentro de un `Modal`:** si el trigger es el último elemento enfocable, el `Modal` ya ha llevado el foco al primero. El panel lo detecta con `defaultPrevented` y se limita a cerrar.
 
