@@ -4,8 +4,8 @@ type: constitution
 slug: constitution
 title: "Constitución del Proyecto"
 created: 2026-06-02
-updated: 2026-12-31
-version: 1.2.2
+updated: 2027-01-01
+version: 1.2.3
 ---
 
 # Constitución del Proyecto
@@ -220,4 +220,4 @@ Las pruebas E2E complementan y no sustituyen las pruebas unitarias, de component
 - [Reglas de la especificación viva y verificación de escenarios](../guardrails/bdd-cucumber-checklist.md)
 - [Guía de Cucumber.js para el monorepo](../guardrails/test-living-spec-cucumber-checklist.md)
 
-**Version**: 1.2.2 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01
+**Version**: 1.2.3 | **Ratified**: 2026-02-10 | **Last Amended**: 2027-01-01
