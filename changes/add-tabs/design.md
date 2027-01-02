@@ -132,6 +132,8 @@ Archivos en `packages/ui/src/components/Tabs/`, uno por parte: `Tabs.tsx`, `TabL
 1. Sin selección inicial, selecciona la primera disponible.
 2. Sitúa la parada (`tabindex="0"`) en la seleccionada o, si está deshabilitada o no existe, en la primera disponible. Las demás llevan `tabindex="-1"`.
 
+El efecto solo lee las pestañas de su propia lista. Una búsqueda en toda la raíz incluiría las de otro Tabs situado en un panel, y podría elegir una de ellas si todas las propias están deshabilitadas o si la lista va después de los paneles.
+
 Cada `Tab` avisa a la raíz al montarse, desmontarse o cambiar `isDisabled`, y el efecto se repite. Cubre también una pestaña que cambia por su propio estado, sin que se renderice el resto.
 
 **Alternativa descartada:** registrar las pestañas en el contexto. Obliga a mantener a mano su orden cuando hay pestañas condicionales. `Dropdown` ya lee el orden del DOM por el mismo motivo.
@@ -150,6 +152,8 @@ Un único manejador en `TabList`:
 Al mover el foco se usa `focus({ focusVisible: true })` y el anillo se dibuja con `:focus-visible`. Sin esa opción, WebKit no mostraba el anillo al usar las flechas después de un clic, y la spec lo exige. TypeScript 5.9 no la declara, así que necesita un tipo propio.
 
 **Alternativa descartada:** dibujar el anillo con `:focus`, como `Dropdown`. Aparecería en cada clic con el ratón.
+
+`jsx-a11y/interactive-supports-focus` rechaza un manejador en un `role="tablist"` sin `tabindex`. Se desactiva solo en esa línea, con su motivo: el foco está en las pestañas, y un `tabindex` en la lista añadiría otra parada.
 
 ### 6. El panel solo es una parada si no contiene otra
 
@@ -197,6 +201,7 @@ Son valores calculados con los tokens, el peor caso entre las superficies en las
 - **Si las pestañas no caben**, pasan a otra línea. Evita que la página se desplace en horizontal mientras no haya scroll propio, que está fuera de alcance.
 - **Colores forzados de Windows:** en ese modo desaparecen los rellenos y la pestaña seleccionada no se distinguía en ninguna variante. Una regla `@media (forced-colors: active)` le da los colores de sistema `Highlight` y `HighlightText`.
 - **Movimiento:** solo una transición de 150 ms en los colores de la pestaña, que se anula con `prefers-reduced-motion: reduce`. El panel cambia al instante.
+- **El panel no fija colores propios:** hereda el texto y el fondo de donde se coloca, como el contenido de `Card`. En la demo, el texto es `--ui-fg-default` en los dos temas.
 
 ### 8. Verificación
 
@@ -263,11 +268,11 @@ El feature se ejecuta también con `E2E_BROWSER=firefox` y `E2E_BROWSER=webkit`,
 | An invalid tabs option does not compile | `@build` | – |
 | The published package offers the tabs as a client component | `@build` | – |
 
-Los `@unit` cubren identificadores, valores por defecto, atributos ARIA que `ariaSnapshot()` no muestra y una pulsación que el usuario no puede provocar, porque una pestaña deshabilitada nunca recibe su foco. Vitest añade, sin escenario propio, las teclas con modificadores, una clave con espacios, una pestaña que cambia o desaparece por su propio estado, los valores inválidos, una parte fuera de `<Tabs>`, el renderizado en servidor sin avisos de React y una auditoría axe del marcado.
+Los `@unit` cubren identificadores, valores por defecto, atributos ARIA que `ariaSnapshot()` no muestra y una pulsación que el usuario no puede provocar, porque una pestaña deshabilitada nunca recibe su foco. Vitest añade, sin escenario propio, las teclas con modificadores, una clave con espacios, una pestaña que cambia o desaparece por su propio estado, un Tabs dentro del panel de otro, los valores inválidos, una parte fuera de `<Tabs>`, el renderizado en servidor sin avisos de React y una auditoría axe del marcado.
 
 **Contraste de los tokens.** Un test de Vitest en `src/tokens/` comprueba los mínimos de la decisión 7 en los tres bloques de tema. Cubre lo que los E2E no ven: la línea, el borde y el bloque de respaldo sin JavaScript. Comparte las funciones de `error-contrast.test.ts`, que se extraen a un módulo de apoyo.
 
-**Demo.** `/tabs`, con su entrada en el grupo Navigation de `DemoSidebar.tsx`. Todos los ejemplos usan las mismas claves. Salvo que se indique, contienen "Resumen", "Detalles" y "Reseñas", disponibles y con la primera seleccionada.
+**Demo.** `/tabs`, con su entrada en el grupo Navigation de `DemoSidebar.tsx`. Todos los ejemplos usan las mismas claves. Salvo que se indique, contienen "Resumen", "Detalles" y "Reseñas", disponibles y con la primera seleccionada. `tabs-basic`, `tabs-default`, `tabs-unknown` y `tabs-locked` tienen un botón justo delante, desde el que los E2E llegan a la lista con Tab.
 
 | Ejemplo | Contenido |
 |---|---|
@@ -309,10 +314,11 @@ Los `@unit` cubren identificadores, valores por defecto, atributos ARIA que `ari
 Es un componente aditivo y no requiere migración. El orden importa por la demo: si importa unas partes que aún no existen, falla la aplicación entera y no solo su página.
 
 1. Trasladar `resolveOption` y las funciones de contraste, con los tests existentes en verde.
-2. Tipos y las cuatro partes exportadas, que renderizan su contenido sin comportamiento.
-3. Demo, ruta, entrada en `DemoSidebar.tsx`, feature, pasos y Page Object. Los escenarios fallan en su aserción, no por infraestructura.
-4. Comportamiento por partes, con sus tests unitarios antes que el código: selección, pestaña inicial y parada, teclado, y panel.
-5. Tokens con su test de contraste, estilos y stories.
-6. Tests `@build`, referencias de la regresión visual con `pnpm test:visual:update` (necesita Docker) y entrada en `CHANGELOG.md`. Corresponde a una versión MINOR.
+2. Feature y tests `@build`, que fallan porque el componente no existe.
+3. Tipos y las cuatro partes exportadas, que renderizan su contenido sin comportamiento.
+4. Demo, ruta, entrada en `DemoSidebar.tsx`, pasos y Page Object. Los escenarios fallan en su aserción, no por infraestructura.
+5. Comportamiento por partes, con sus tests unitarios antes que el código: selección, pestaña inicial y parada, teclado, y panel.
+6. Tokens con su test de contraste, estilos y stories.
+7. Referencias de la regresión visual con `pnpm test:visual:update` (necesita Docker) y entrada en `CHANGELOG.md`. Corresponde a una versión MINOR.
 
 **Rollback:** revertir los commits del componente. Los traslados del paso 1 pueden mantenerse.
