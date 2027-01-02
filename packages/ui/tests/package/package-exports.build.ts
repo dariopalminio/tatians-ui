@@ -77,10 +77,10 @@ describe("The published package offers the badge as a client component", () => {
 /** Compiling loads the types of React and of the whole package. */
 const COMPILATION_TIMEOUT = 30_000;
 
-/** Type errors, in strict mode, of a consumer that renders a Badge with the given props. */
-function typeErrorsOfBadge(props: string): string[] {
-  const consumer = resolve(__dirname, "badge-consumer.tsx");
-  const source = `import { Badge } from "${PACKAGE_NAME}";\nexport const badge = <Badge ${props} />;\n`;
+/** Type errors, in strict mode, of a consumer that renders the given JSX with a component of the package. */
+function typeErrorsOf(component: string, jsx: string): string[] {
+  const consumer = resolve(__dirname, "consumer.tsx");
+  const source = `import { ${component} } from "${PACKAGE_NAME}";\nexport const element = ${jsx};\n`;
   const options: ts.CompilerOptions = {
     strict: true,
     noEmit: true,
@@ -112,6 +112,8 @@ function typeErrorsOfBadge(props: string): string[] {
 }
 
 describe("An invalid badge option does not compile", () => {
+  const typeErrorsOfBadge = (props: string) => typeErrorsOf("Badge", `<Badge ${props} />`);
+
   it(
     "accepts the valid options",
     () => {
