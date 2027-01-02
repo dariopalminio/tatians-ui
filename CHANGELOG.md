@@ -123,6 +123,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Build de `packages/ui` con el error `TS2688`**: la generación de tipos cargaba todos los `@types/*` instalados, incluido `@types/minimatch`, que está vacío. `tsup.config.ts` carga ahora solo los de `node`.
 
+- **Escenario de la cuenta atrás de `Toast`, intermitente en WebKit**: el test adelantaba el reloj simulado antes de que React procesara la entrada o la salida del puntero. `ToastPage` espera ahora a React antes y después de avanzar el tiempo. El componente no cambia.
+
 - **Contraste insuficiente en `--ui-status-error` (STORY-032)**: El token semántico resolvía a `--ui-palette-error-500` (`#e53e3e`) en tema claro, que rinde **4.13:1** sobre blanco — por debajo del 4.5:1 que WCAG 2.1 AA exige para texto normal. Se recalibra a `--ui-palette-error-600` (`#cc2d2d`, **5.28:1**). Corrige de una vez los cuatro consumidores del token: `.ui-label--invalid`, `.ui-select__label--required::after`, `.ui-select__description` y `.ui-radio-group__error`. El tema oscuro no cambia (`error-400`, ya conforme).
 
 - **Asterisco de campo obligatorio invisible en tema oscuro (STORY-032)**: `.ui-label__required` usaba el primitivo `--ui-palette-error-700` con fallback hardcodeado `#a82424`, ciego al tema: sobre fondo oscuro medía **2.30:1**. Pasa a consumir el token semántico `--ui-status-error`, con contraste suficiente en ambos temas. Elimina además una violación de la regla de solo-tokens-semánticos de `constitution.md`.
