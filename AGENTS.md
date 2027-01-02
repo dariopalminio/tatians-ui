@@ -171,3 +171,17 @@ Key files per spec: `spec.md`, `plan.md`, `tasks.md`, `research.md`, `contracts/
 **Use the generated `.specify/specs/{ID}-{name}/` directory for GitHub Spec Kit change artifacts.**
 
 Implementation branches must match the spec: `feat/{ID}-{name}` or `{ID}-{name}`.
+
+## Reglas de seguridad en GitHub — prohibido sin autorización explícita
+
+Las siguientes acciones están **prohibidas** salvo que el usuario proporcione en el mismo mensaje el comando exacto y confirme explícitamente que comprende las consecuencias irreversibles:
+
+- `git push --force` / `git push -f` (incluye `--force-with-lease`)
+- `git reset --hard` sobre commits ya enviados
+- `git rebase` sobre ramas ya enviadas
+- `git filter-repo` o cualquier reescritura de historial
+- `gh pr merge` / fusionar en `main` / `master` / ramas de release
+- `gh release delete` / eliminar tags
+- `gh secret set/delete` / modificar permisos de Actions
+- Eliminar ramas remotas (`git push origin --delete`)
+- Cualquier comando `gh` que elimine recursos del repositorio
